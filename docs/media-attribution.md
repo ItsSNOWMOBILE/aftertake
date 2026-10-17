@@ -85,3 +85,9 @@ first/last-frame forest transition is included under `examples/crystal-transitio
 Both carry their input images, actual graphs and Qwen frame recipes. The
 mirrored-driver comparison and audio-bearing timed variant remain local build
 evidence; the refreshed 106-second demo includes those diagnostic outputs too.
+
+The 24-second portrait teaser uses the same reviewed Signal, portal, golden
+falls and Reclaimed assets. It scales their displayed frames into captioned
+1080 × 1920 layouts; that canvas size does not represent native generation
+resolution. It introduces no outside footage, image model or soundtrack.
+Pexels and original-robot credits are retained in its closing card and metadata.

@@ -101,7 +101,9 @@ not been validated.
   control/cue previews are explicitly labeled as looped. Verify the new binary
   is public before the final social post or entry; the prior 97-second cut
   remains public until this refresh is uploaded.
-- Social post: draft below; no post has been sent.
+- Social post: draft below and a captioned 24-second portrait cut are prepared
+  locally. No post has been sent; verify the public media and social destination
+  before posting. The teaser adds no outside sources beyond the credited examples.
 - Sign-up/submission: pending; inspect the final terms and required identity
   fields before submission. No registration or award is claimed.
 

@@ -741,6 +741,22 @@ download hit `ERR_BLOCKED_BY_CLIENT`; the user completed the ordinary download.
   at width 375: document width 360, video width 324, no horizontal overflow.
   Temporary viewport overrides were reset after testing.
 
+## Portrait social cut — October 17
+
+- Prepared a captioned 24-second portrait cut at 1080 × 1920 / 24 fps from
+  the reviewed Signal, portal, golden-falls and Reclaimed examples. It shows
+  an actual gesture transfer, local Qwen appearance, source/result region
+  edits and the repository link. Source footage and model credits remain
+  visible; no actor research footage or outside soundtrack is included.
+- All 576 encoded frames decode, fast-start metadata is present, and native
+  browser playback and seeking were verified. The canvas scales the existing
+  outputs for display; it does not claim native 1080p inference. A 221-character
+  caption draft includes the demo link and required #OpenSourceHiggsfield tag.
+- The local landing-page candidate links both the 106-second full demo and
+  portrait cut. Both new media files and the nine-example source bundle remain
+  prepared locally until their public upload is verified. No social post or
+  entry submission has been sent.
+
 ## Remaining work
 
 - Continue edge, motion-tracking and prompt-following quality work.
