@@ -654,6 +654,38 @@ download hit `ERR_BLOCKED_BY_CLIENT`; the user completed the ordinary download.
   temporarily, then restored the exact saved settings without starting a job.
   The production build passes. The refreshed demo uses this actual review UI.
 
+## Nine-example demo refresh — October 17
+
+- Prepared a new 106-second, 1280 × 720 / 24 fps demo. It adds the actual
+  Qwen character editor, Wan driving-video/appearance workflow, controlled
+  mirrored-driver pair, timed motion cue and LTX starting/ending-frame
+  transition. Generation waits are omitted. Repeated diagnostic previews are
+  explicitly labeled as looped. The encoded movie decodes all 2,544 frames,
+  seeks and plays in the browser, and has fast-start metadata.
+- Added Signal and Between falling water and crystal to the reviewed media
+  bundle: nine examples, 486 checksum-verified assets, 28,614,943 manifest
+  bytes. Both new examples include source, image reference, actual output,
+  executed video graph and the Qwen frame-creation recipe.
+- The recipe library now filters motion examples and labels appearance and
+  ending images by their roles. Exploring an example restores its own media;
+  applying its settings preserves the user's source and does not silently
+  copy the example character or destination image. Existing, corrupted media
+  are preserved while importing verified replacement copies under new IDs.
+- Engine-offline browser QA played both new examples and restored their input
+  images. A motion recipe applied to the existing portal source retained its
+  source hash and seed and left the new appearance/caption unselected. The
+  browser's recorded-motion graph export exactly matches the bundled native
+  graph. The nine-example workspace created no generation jobs.
+- At viewport width 375, the four category filters fit without horizontal
+  overflow. All 35 TypeScript tests and the production build pass. The
+  generation graphs and Python nodes are unchanged from the previously
+  passing 17 Python tests and 22 live workflow contracts.
+- This refresh is prepared locally on `codex/demo-refresh`. The public site
+  still serves the previous 97-second movie and seven-example bundle until
+  the new media upload is verified. Evidence is retained in
+  `.runtime/evidence/demo-v5-proof.json` and
+  `.runtime/evidence/nine-example-bundle-proof.json`.
+
 ## Remaining work
 
 - Continue edge, motion-tracking and prompt-following quality work.

@@ -395,7 +395,7 @@ export default function App() {
       video.current?.pause(); outputVideo.current?.pause(); setPlaying(false); setTime(0); setTake(null);
       const next = applyTemplate(recipe, item); setRecipe(next); setMode(initialView(next));
       if (video.current) video.current.currentTime = next.trimStart;
-      setLibraryOpen(false); setToast(next.pipeline === 'cinema' ? 'Camera recipe applied. Your source and scene direction stay yours.' : 'Effect applied to your source. Paint a region or adjust your existing cue, then render a new take.');
+      setLibraryOpen(false); setToast(next.pipeline === 'motion-transfer' ? 'Motion recipe applied. Review your appearance image and driving motion, then render a take.' : item.recipe.endFrame ? 'Transition recipe applied. Choose an ending image for your own shot.' : next.pipeline === 'cinema' ? 'Camera recipe applied. Your source and scene direction stay yours.' : 'Effect applied to your source. Paint a region or adjust your existing cue, then render a new take.');
     } catch (error) { setToast((error as Error).message); }
   }
   function openExample(render: Render, clip: Clip) {
@@ -414,7 +414,7 @@ export default function App() {
     <aside className="rail" aria-label="Studio navigation">
       <div className="brand-mark" aria-label="Aftertake">a<span>↗</span></div>
       <button className="rail-button selected" title="Studio" onClick={() => setMode(recipe ? initialView(recipe) : 'cue')}><Clapperboard size={21}/></button>
-      <button className="rail-button" title="Effects and camera recipes" onClick={() => setLibraryOpen(true)}><Sparkles size={21}/></button>
+      <button className="rail-button" title="Effects, motion and camera recipes" onClick={() => setLibraryOpen(true)}><Sparkles size={21}/></button>
       <button className="rail-button" title="Import source" onClick={() => fileInput.current?.click()}><FolderOpen size={21}/></button>
       <button className="rail-button" title="Import a recipe" onClick={() => recipeInput.current?.click()}><Layers2 size={21}/></button>
       <div className="rail-bottom"><button className="rail-button" title="Engine settings" onClick={() => setEngineOpen(true)}><Settings2 size={20}/></button><button className="rail-button" title="How it works" onClick={() => setHelpOpen(true)}><CircleHelp size={20}/></button><div className="avatar">J</div></div>

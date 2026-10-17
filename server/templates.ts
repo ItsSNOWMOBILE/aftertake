@@ -3,7 +3,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { readFile, writeFile, readdir, stat, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 import { templateNotes, type Template } from '../src/templates.js';
-import { clipSchema, recipeSchema, type Clip, type Render } from '../src/domain.js';
+import { bindRecipeReference, clipSchema, recipeReference, recipeSchema, type Clip, type Render } from '../src/domain.js';
 import { frameEditRequestSchema } from '../src/frame-edit.js';
 
 export async function templateRouter(root: string, data: string, renders: Map<string, Render>) {
@@ -32,14 +32,15 @@ export async function templateRouter(root: string, data: string, renders: Map<st
     const record = JSON.parse((await verified(`${item.slug}/render.json`)).toString('utf8')) as Render;
     record.recipe = recipeSchema.parse(record.recipe);
     await Promise.all([verified(item.result), verified(item.source, record.recipe.clip.sha256), verified(item.poster)]);
-    if (record.recipe.editReference) {
-      if (!item.reference) throw Error('The packaged example needs its edited first frame.');
-      await verified(item.reference, record.recipe.editReference.sha256);
+    const reference = recipeReference(record.recipe);
+    if (reference) {
+      if (!item.reference) throw Error('The packaged example needs its reference image.');
+      await verified(item.reference, reference.sha256);
     }
     if (item.frameRecipe) {
       const creation = JSON.parse((await verified(item.frameRecipe)).toString('utf8'));
       const request = frameEditRequestSchema.parse(creation.request);
-      if (creation.output?.sha256 !== record.recipe.editReference?.sha256 || request.clip.sha256 !== record.recipe.clip.sha256 || request.trimStart !== record.recipe.trimStart) throw Error('The packaged appearance recipe does not match this video.');
+      if (creation.output?.sha256 !== reference?.sha256 || request.clip.sha256 !== record.recipe.clip.sha256 || request.trimStart !== record.recipe.trimStart) throw Error('The packaged appearance recipe does not match this video.');
     }
     bundled.set(item.slug, record);
     templates.push({ ...item, ...templateNotes[item.slug], recipe: record.recipe,
@@ -66,13 +67,14 @@ export async function templateRouter(root: string, data: string, renders: Map<st
     try {
       const existing = [...renders.values()].find(render => render.origin?.slug === template.slug || render.id === template.renderId);
       if (existing?.state === 'succeeded') {
+        const existingReference = recipeReference(existing.recipe), expectedReference = recipeReference(source.recipe);
         const [output, input, reference] = await Promise.all([
           readFile(path.join(data, 'outputs', `${existing.id}.mp4`)).catch(() => null),
           readFile(path.join(data, 'clips', path.basename(existing.recipe.clip.url))).catch(() => null),
-          existing.recipe.editReference ? readFile(path.join(data, 'clips', path.basename(existing.recipe.editReference.url))).catch(() => null) : null,
+          existingReference ? readFile(path.join(data, 'clips', path.basename(existingReference.url))).catch(() => null) : null,
         ]);
         const resultPath = manifest.cases.find(item => item.slug === template.slug)!.result;
-        const referenceMatches = !source.recipe.editReference || (reference && createHash('sha256').update(reference).digest('hex') === source.recipe.editReference.sha256);
+        const referenceMatches = !expectedReference || (reference && createHash('sha256').update(reference).digest('hex') === expectedReference.sha256);
         if (referenceMatches && output && input && createHash('sha256').update(output).digest('hex') === files.get(resultPath)?.sha256 &&
           createHash('sha256').update(input).digest('hex') === source.recipe.clip.sha256) return void res.json({ render: existing, clip: existing.recipe.clip });
       }
@@ -80,7 +82,7 @@ export async function templateRouter(root: string, data: string, renders: Map<st
         for (const file of await readdir(path.join(data, 'clips'))) {
           if (!file.endsWith('.json')) continue;
           const candidate = clipSchema.parse(JSON.parse(await readFile(path.join(data, 'clips', file), 'utf8')));
-          if (candidate.sha256 === requested.sha256) {
+          if (candidate.sha256 === requested.sha256 && (candidate.kind === 'image') === (requested.kind === 'image')) {
             const original = await readFile(path.join(data, 'clips', path.basename(candidate.url))).catch(() => null);
             if (original && createHash('sha256').update(original).digest('hex') === candidate.sha256) return candidate;
           }
@@ -93,8 +95,9 @@ export async function templateRouter(root: string, data: string, renders: Map<st
       }
       const item = manifest.cases.find(item => item.slug === template.slug)!;
       const clip = await importClip(source.recipe.clip, item.source);
-      const reference = source.recipe.editReference ? await importClip(source.recipe.editReference, item.reference!) : undefined;
-      const id = randomUUID(), render: Render = { ...source, id, recipe: { ...source.recipe, clip, editReference: reference ? { ...reference, kind: 'image' } : undefined },
+      const expectedReference = recipeReference(source.recipe);
+      const reference = expectedReference ? await importClip(expectedReference, item.reference!) : undefined;
+      const id = randomUUID(), render: Render = { ...source, id, recipe: bindRecipeReference({ ...source.recipe, clip }, reference ? { ...reference, kind: 'image' } : undefined),
         origin: { kind: 'example', slug: template.slug, renderId: template.renderId },
         createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
       for (const [field, file, suffix] of [['output', 'result.mp4', ''], ['rawOutput', 'raw.mp4', '-raw'], ['coarseOutput', 'coarse.mp4', '-coarse'], ['guideOutput', 'guide.mp4', '-guide']] as const) {

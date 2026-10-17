@@ -1,6 +1,6 @@
 # Aftertake
 
-[Watch the 97-second demo](https://itssnowmobile.github.io/aftertake/) ·
+[Watch the 106-second demo](https://itssnowmobile.github.io/aftertake/) ·
 [Build evidence](docs/progress.md)
 
 **Direct where the impossible happens. And when.**
@@ -9,7 +9,7 @@ Aftertake is an open-source VFX studio for short video clips. Paint a region,
 set a temporal cue, describe a transformation, and render a remixable take with
 open-weight models through the official Comfy SDK.
 
-Open **Recipes** to browse seven reviewed effects and camera examples. Search
+Open **Recipes** to browse nine reviewed effects, camera and motion examples. Search
 by direction or tag, play the original and result, inspect the actual settings,
 then explore the recorded take or apply its direction to your own source.
 Region effects keep your painted cue and timing. Camera recipes keep your scene
@@ -94,6 +94,8 @@ original animation tests changed the waved arm when only the driving video
 was mirrored, keeping the appearance image, seed and neutral prompts fixed.
 This is evidence for that test, not a guarantee of arbitrary human identity,
 facial performance or motion fidelity. Review short takes before finishing.
+The eighth example, **Signal — a new character**, includes the original robot
+animation, generated appearance, Qwen frame recipe and completed Wan transfer.
 
 **Animate a frame** creates a new shot from a photo or a selected video frame.
 Choose camera movement, lens character, lighting and palette; save a named film
@@ -119,6 +121,8 @@ is single-stage generation. Share the starting source and ending image with
 the recipe; both are content-bound and checked before a render. A shared
 generated PNG remains recognizable after metadata normalization, and the
 imported recipe binds to the actual normalized file.
+The ninth example, **Between falling water and crystal**, includes both image
+guides, the Qwen ending-frame recipe and the actual generated transition.
 
 For stronger framing guidance, enable **Guide framing with tracks**. The app
 shows the exact screen-space trajectories that enter LTX's motion-control
@@ -142,7 +146,7 @@ the final composite. Outside the cue, source pixels are preserved exactly
 **before lossy video encoding**. Paint adds to the region; erase protects detail.
 
 This is an early competition build. Native inpainting and structural guidance
-have completed real local renders, including 768-pixel takes. Seven examples
+have completed real local renders, including 768-pixel takes. Nine examples
 include source media, recipes and executed graphs. Visual quality remains
 experimental, and competition submission is still outstanding. See
 [build evidence](docs/progress.md) and the [Higgsfield feature benchmark](docs/higgsfield-benchmark.md).
@@ -164,11 +168,13 @@ pnpm install
 pnpm demo
 ```
 
-Open http://127.0.0.1:4312 to explore seven real, pre-rendered examples in a
+Open http://127.0.0.1:4312 to explore nine real, pre-rendered examples in a
 separate workspace. No Python, GPU or model download is needed for this
 walkthrough. You can inspect the cues and export editable recipes and graphs.
 Generating new takes requires the runtime below. See
 [example provenance and remixing instructions](examples/README.md).
+If an older example workspace contains different records, preserve it and use
+`pnpm demo --data-dir=.runtime/examples-v5` to open a fresh example workspace.
 
 ## Run locally
 

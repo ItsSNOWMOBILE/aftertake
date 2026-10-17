@@ -80,5 +80,8 @@ pack supplies these tests.
 Mint knitted-bear appearance frames were generated locally with the pinned
 Qwen-Image-Edit-2511 profile. Motion was generated locally with the pinned
 Wan Animate 2 distilled profile. Their model licenses remain applicable.
-These motion studies are retained as local build evidence; they are not part
-of the published seven-example bundle or the current 97-second public demo.
+The complete Signal workflow is included under `examples/signal/`, and the
+first/last-frame forest transition is included under `examples/crystal-transition/`.
+Both carry their input images, actual graphs and Qwen frame recipes. The
+mirrored-driver comparison and audio-bearing timed variant remain local build
+evidence; the refreshed 106-second demo includes those diagnostic outputs too.

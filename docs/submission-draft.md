@@ -49,7 +49,7 @@ source sound where available. Its 720p exports include a portable shot manifest
 with output hashes, recipes and actual workflows. Rotated phone footage stays
 upright throughout import, cue preview and generation.
 
-Seven real examples include source media, recipes, actual graphs and outputs.
+Nine real examples include source media, recipes, actual graphs and outputs.
 The searchable recipe library shows actual source/result previews, opens the
 recorded take, or applies its direction while keeping the user's source and cue.
 The example workspace works without Python, model downloads or a GPU; new
@@ -93,10 +93,14 @@ not been validated.
 
 - Repository: https://github.com/ItsSNOWMOBILE/aftertake — public MIT source,
   workflows, setup and seven recorded examples. Anonymous Git access verified.
-- Demo: https://itssnowmobile.github.io/aftertake/ — live 97-second silent
-  captioned video, verified at 1280 × 720 / 24 fps. Generation waits are omitted.
-  Refresh this cut with motion transfer and the ending-frame workflow before
-  the final social post and entry; those newer capabilities are local evidence.
+  The refreshed nine-example bundle is prepared locally; verify publication
+  before using the nine-example description in the final entry.
+- Demo: https://itssnowmobile.github.io/aftertake/ — the refreshed 106-second
+  silent cut is prepared locally at 1280 × 720 / 24 fps, with motion transfer
+  and the ending-frame workflow. Generation waits are omitted, and short
+  control/cue previews are explicitly labeled as looped. Verify the new binary
+  is public before the final social post or entry; the prior 97-second cut
+  remains public until this refresh is uploaded.
 - Social post: draft below; no post has been sent.
 - Sign-up/submission: pending; inspect the final terms and required identity
   fields before submission. No registration or award is claimed.
@@ -106,10 +110,11 @@ not been validated.
 Aftertake: an open studio for impossible takes.
 
 Paint what changes. Erase what stays. Choose when it happens. Animate a still
-with motion-track framing guides, then pass on the editable recipe and actual
-ComfyUI graph.
+with motion-track framing guides, transfer a driving performance to your own
+character, or give a shot an ending frame. Pass on the editable recipe and
+actual ComfyUI graph.
 
-Local open weights through the Comfy SDK. MIT app code. Seven real examples
+Local open weights through the Comfy SDK. MIT app code. Nine real examples
 you can explore without downloading the models.
 
 https://itssnowmobile.github.io/aftertake/

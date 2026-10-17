@@ -17,6 +17,10 @@ const cases = [
   { slug: 'reference-portal', title: 'An image to follow', renderId: '49b0792c-855f-43ed-b656-403351bb0976', workspace: '.runtime/showcase-data', studio: 'http://127.0.0.1:4314', credit: 'Curtis Adams / Pexels; edited reference extracted from the earlier Aftertake portal render', sourceUrl: 'https://www.pexels.com/video/empty-room-with-ceiling-fan-and-carpet-19227392/', license: 'Pexels License; model terms also apply to generated results and the edited reference' },
   { slug: 'crystal-forest', title: 'The forest keeps a secret', renderId: 'bbe90566-782e-49c2-b308-43a1643103d9', frameEditId: '5009120d-9816-41d2-9733-032b32541a1f', workspace: '.runtime/showcase-v3-data', studio: 'http://127.0.0.1:4314', credit: 'Mikhail Nilov / Pexels; appearance edited locally with Qwen-Image-Edit-2511', sourceUrl: 'https://www.pexels.com/video/waterfall-in-the-middle-of-the-forest-6989026/', license: 'Pexels License; Qwen and LTX model terms apply to generated results' },
 ];
+cases.push(
+  { slug: 'signal', title: 'Signal — a new character', renderId: 'd18450f0-a9ca-4a2b-9d24-fd75d00664c6', frameEditId: '729c2e07-8881-4a36-8125-3f86ddd26efe', workspace: '.runtime/showcase-v4-data', studio: 'http://127.0.0.1:4314', credit: 'Original robot animation by Aftertake contributors; appearance created locally with Qwen-Image-Edit-2511', license: 'MIT source; Qwen and Wan model terms apply to generated results' },
+  { slug: 'crystal-transition', title: 'Between falling water and crystal', renderId: '373aeb55-1569-411f-a541-7a7367617ec3', frameEditId: '5009120d-9816-41d2-9733-032b32541a1f', workspace: '.runtime/showcase-v4-data', studio: 'http://127.0.0.1:4314', credit: 'Mikhail Nilov / Pexels; ending image created locally with Qwen-Image-Edit-2511', sourceUrl: 'https://www.pexels.com/video/waterfall-in-the-middle-of-the-forest-6989026/', license: 'Pexels License; Qwen and LTX model terms apply to generated results' },
+);
 const manifest = { format: 'aftertake-examples/1', featuredRenderId: cases[1].renderId, cases: [], files: [] };
 const seen = new Set();
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -31,6 +35,7 @@ for (const item of cases) {
   const folder = path.join(examples, item.slug);
   await mkdir(folder, { recursive: true });
   const data = path.join(root, item.workspace || '.data');
+  const studioUrl = process.env.AFTERTAKE_STUDIO_URL || item.studio || 'http://127.0.0.1:4310';
   const render = JSON.parse(await readFile(path.join(data, 'renders', `${item.renderId}.json`), 'utf8'));
   if (render.state !== 'succeeded' || !render.output) throw new Error(`${item.slug} is not a completed render`);
   const clip = render.recipe.clip;
@@ -41,18 +46,18 @@ for (const item of cases) {
   await json(path.join(folder, 'clip.json'), clip);
   await json(path.join(folder, 'recipe.json'), render.recipe);
   let referenceName, frameRecipeName;
-  if (render.recipe.editReference) {
-    const reference = render.recipe.editReference;
+  const reference = render.recipe.pipeline === 'cinema' ? render.recipe.endFrame : render.recipe.pipeline === 'motion-transfer' ? render.recipe.transfer?.reference : render.recipe.editReference;
+  if (reference) {
     const original = path.join(data, 'clips', path.basename(reference.url));
     if (digest(await readFile(original)) !== reference.sha256) throw new Error(`${item.slug} reference hash mismatch`);
-    referenceName = 'edited-first-frame.png';
+    referenceName = render.recipe.pipeline === 'cinema' ? 'ending-frame.png' : render.recipe.pipeline === 'motion-transfer' ? 'appearance.png' : 'edited-first-frame.png';
     await copyFile(original, path.join(folder, referenceName));
     await json(path.join(folder, 'reference.json'), reference);
     await asset(path.join(folder, referenceName), `clips/${path.basename(reference.url)}`);
     await asset(path.join(folder, 'reference.json'), `clips/${reference.id}.json`);
     const key = digest(`thumbnail/1:${reference.sha256}:0`), target = `previews/${key}.jpg`;
     if (!seen.has(target)) {
-      const response = await fetch(`${item.studio || 'http://127.0.0.1:4310'}/api/thumbnails/${reference.id}?time=0`);
+      const response = await fetch(`${studioUrl}/api/thumbnails/${reference.id}?time=0`);
       if (!response.ok || !response.headers.get('content-type')?.includes('image/jpeg')) throw new Error('Reference thumbnail generation failed');
       const file = path.join(examples, target); await mkdir(path.dirname(file), { recursive: true });
       await writeFile(file, Buffer.from(await response.arrayBuffer())); await asset(file, target);
@@ -60,7 +65,7 @@ for (const item of cases) {
   }
   if (item.frameEditId) {
     const edit = JSON.parse(await readFile(path.join(data, 'frame-edits', `${item.frameEditId}.json`), 'utf8'));
-    if (edit.state !== 'succeeded' || edit.clip?.sha256 !== render.recipe.editReference?.sha256 || edit.request.clip.sha256 !== clip.sha256 || edit.request.trimStart !== render.recipe.trimStart) throw new Error('Frame-edit provenance does not match the video recipe');
+    if (edit.state !== 'succeeded' || edit.clip?.sha256 !== reference?.sha256 || edit.request.clip.sha256 !== clip.sha256 || edit.request.trimStart !== render.recipe.trimStart) throw new Error('Frame-edit provenance does not match the video recipe');
     if (/[A-Za-z]:[\\/]/.test(JSON.stringify(edit))) throw new Error('Refusing to package machine-specific frame-edit paths');
     await json(path.join(folder, 'frame-edit.json'), edit);
     await asset(path.join(folder, 'frame-edit.json'), `frame-edits/${edit.id}.json`);
@@ -96,7 +101,7 @@ for (const item of cases) {
     const key = digest(`thumbnail/1:${clip.sha256}:${time}`);
     const target = `previews/${key}.jpg`;
     if (seen.has(target)) continue;
-    const response = await fetch(`${item.studio || process.env.AFTERTAKE_STUDIO_URL || 'http://127.0.0.1:4310'}/api/thumbnails/${clip.id}?time=${requested}`);
+    const response = await fetch(`${studioUrl}/api/thumbnails/${clip.id}?time=${requested}`);
     if (!response.ok || !response.headers.get('content-type')?.includes('image/jpeg')) throw new Error('Thumbnail generation failed');
     const file = path.join(examples, target);
     await mkdir(path.dirname(file), { recursive: true });

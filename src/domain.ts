@@ -70,6 +70,16 @@ export function usesCue(recipe: Pick<Recipe, 'pipeline' | 'transfer'>) {
   return recipe.pipeline !== 'cinema' && !(recipe.pipeline === 'motion-transfer' && (recipe.transfer?.scope || 'frame') === 'frame');
 }
 
+export function recipeReference(recipe: Recipe) {
+  return recipe.pipeline === 'cinema' ? recipe.endFrame : recipe.pipeline === 'motion-transfer' ? recipe.transfer?.reference : recipe.pipeline === 'inpaint' ? recipe.editReference : undefined;
+}
+
+export function bindRecipeReference(recipe: Recipe, reference: Recipe['editReference']): Recipe {
+  return { ...recipe, editReference: recipe.pipeline === 'inpaint' ? reference : undefined,
+    endFrame: recipe.pipeline === 'cinema' ? reference : undefined,
+    transfer: recipe.pipeline === 'motion-transfer' ? { ...recipe.transfer, scope: recipe.transfer?.scope || 'frame', reference } : undefined };
+}
+
 export function renderSettingsKey(r: Recipe) {
   if (r.pipeline === 'motion-transfer') {
     return JSON.stringify([r.clip.sha256, r.prompt.trim(), r.seed, r.quality, r.trimStart, 'motion-transfer',
