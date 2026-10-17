@@ -26,7 +26,8 @@ export function applyTemplate(current: Recipe, template: Template): Recipe {
   if (template.recipe.pipeline === 'motion-transfer') {
     result.prompt = current.pipeline === 'motion-transfer' ? current.prompt : 'A continuous shot of the character in the appearance image performing the gesture from the driving video. Preserve the character and scene.';
     result.transfer = { scope: template.recipe.transfer?.scope || 'frame', reference: current.pipeline === 'motion-transfer' ? current.transfer?.reference : undefined,
-      motionCaption: current.pipeline === 'motion-transfer' ? current.transfer?.motionCaption : undefined };
+      motionCaption: current.pipeline === 'motion-transfer' ? current.transfer?.motionCaption : undefined,
+      poseStrength: current.pipeline === 'motion-transfer' ? current.transfer?.poseStrength : undefined };
   }
   if (cinema && template.recipe.endFrame && current.pipeline !== 'cinema')
     result.prompt = 'A smooth continuous transition from the selected starting frame to the chosen ending image. Keep the camera stable and the surrounding scene coherent.';

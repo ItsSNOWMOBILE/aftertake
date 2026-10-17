@@ -713,6 +713,34 @@ download hit `ERR_BLOCKED_BY_CLIENT`; the user completed the ordinary download.
   they are excluded from the nine-example bundle and 106-second demo.
   Neither establishes general facial performance or human identity fidelity.
 
+## Adjustable motion guidance — October 17
+
+- A paired native experiment held the isolated-performer source, appearance,
+  prompt, seed, framing and other inference settings fixed. Changing only
+  `pose_strength` from 1.0 to 1.4 increased the final head rotation in this
+  scene and exaggerated an arm entering at the edge. The stronger setting is
+  not a universal quality improvement. SDK job:
+  `223e93ee-b32f-4e49-940d-603626571e29`.
+- Added a Motion strength control bounded to 0.50–1.50, with the model's
+  original 1.00 default and an explicit Reset. Its value survives recipe
+  sharing/import and reference rebinding, reaches the native Wan input, and
+  changes take matching. Older recipes keep the same default behavior.
+- Browser QA exported a 1.40 recipe and a portable graph with the actual
+  1.4 native value. Reset restored the recorded default match; importing
+  the recipe restored 1.40. No example generation was started. The control
+  fits at viewport width 375 without horizontal overflow, and is disabled
+  during generation.
+- The normal browser then submitted and completed take
+  `fa3f5c76-d46b-44d0-bbbd-460ca1598d20`, SDK job
+  `ac9c6fe7-6162-4c78-9724-db1c133591c9`: 448 × 768, 73 frames / 24 fps.
+  Its embedded recipe and actual graph both retain 1.4. All decoded frames
+  match the controlled 1.4 native probe on this machine. These actor-based
+  studies remain local research, outside the nine-example media bundle.
+- All 36 TypeScript tests and the production build pass. The Python nodes
+  and model files are unchanged. The candidate landing page was also checked
+  at width 375: document width 360, video width 324, no horizontal overflow.
+  Temporary viewport overrides were reset after testing.
+
 ## Remaining work
 
 - Continue edge, motion-tracking and prompt-following quality work.

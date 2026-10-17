@@ -44,9 +44,10 @@ test('motion and transition templates retain user media without copying example 
   assert.equal(next.pipeline, 'motion-transfer'); assert.equal(next.transfer?.scope, 'frame');
   assert.equal(next.transfer?.reference, undefined); assert.equal(next.transfer?.motionCaption, undefined);
   assert.doesNotMatch(next.prompt, /bear|robot|mint|studio background/i);
-  const owned = { ...next, prompt: 'My clay astronaut performs the driving action.', transfer: { ...motion.recipe.transfer!, motionCaption: 'A person jumps.' } };
+  const owned = { ...next, prompt: 'My clay astronaut performs the driving action.', transfer: { ...motion.recipe.transfer!, motionCaption: 'A person jumps.', poseStrength: 0.75 } };
   assert.equal(applyTemplate(owned, motion).transfer?.reference, owned.transfer.reference);
   assert.equal(applyTemplate(owned, motion).transfer?.motionCaption, owned.transfer.motionCaption);
+  assert.equal(applyTemplate(owned, motion).transfer?.poseStrength, 0.75);
   assert.equal(applyTemplate(owned, motion).prompt, owned.prompt);
   const ending = { recipe: JSON.parse(await readFile(new URL('../examples/crystal-transition/recipe.json', import.meta.url), 'utf8')) } as Template;
   const transition = applyTemplate(current, ending);
