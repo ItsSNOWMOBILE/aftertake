@@ -67,7 +67,7 @@ Apache-2.0 license metadata are recorded in `models-frame-editor.json`.
 No new third-party image or closed image API supplied the crystal. The image
 recipe, generated PNG, video recipe and actual workflows are included under
 `examples/crystal-forest/`. The local ruby-red two-reference test is evidence
-only and is not part of the packaged seven-example library.
+only and is not part of the packaged example library.
 
 ## Motion-transfer studies
 
