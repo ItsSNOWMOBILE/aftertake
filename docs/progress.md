@@ -494,7 +494,11 @@ download hit `ERR_BLOCKED_BY_CLIENT`; the user completed the ordinary download.
   explicit root, retaining the dotfile-denial policy inside that root.
 - The regression test copies the real example catalog into a hidden checkout
   and exercises preview serving and source/result imports without Python or a
-  GPU. All 27 TypeScript tests and the production build pass after the fix.
+  GPU. All 27 TypeScript tests and the production build pass after the fix. The
+  HTTPS clone was then fast-forwarded to the fix, passed its own tests/build,
+  and launched all seven examples with Python absent and engine URLs offline.
+  Poster, video, reference PNG and frame-recipe routes returned their expected
+  MIME types. Evidence: `.runtime/publication/clean-clone-proof.json`.
 - GitHub created the public repository, but the import view returns HTTP 500
   and anonymous Git access still reports no refs. The import is not treated as
   complete. The reviewed source ZIP and Git export are retained locally.
