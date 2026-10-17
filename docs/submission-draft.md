@@ -93,6 +93,9 @@ not been validated.
 
 - Repository: https://github.com/ItsSNOWMOBILE/aftertake — public MIT source,
   workflows, setup and seven recorded examples. Anonymous Git access verified.
+- Try the editor: https://itssnowmobile.github.io/aftertake/studio/ — browser
+  trial with seven recorded examples, editable cues and workflow exports.
+  Recorded results stay unchanged; new generation runs in the local studio.
   The refreshed nine-example bundle is prepared locally; verify publication
   before using the nine-example description in the final entry.
 - Demo: https://itssnowmobile.github.io/aftertake/ — the refreshed 106-second
