@@ -485,6 +485,20 @@ download hit `ERR_BLOCKED_BY_CLIENT`; the user completed the ordinary download.
   Watch action starts playback. The Copy commands control copied the exact
   displayed setup commands. No model generation occurs on this document.
 
+## Clean-clone portability correction — October 17
+
+- A complete clone from the read-only HTTPS export installed its frozen pnpm
+  lockfile and built successfully. Its template HTTP test exposed a hidden-path
+  issue: Express rejected an absolute media path containing `.runtime` in the
+  checkout location. Example assets now use a contained relative path and an
+  explicit root, retaining the dotfile-denial policy inside that root.
+- The regression test copies the real example catalog into a hidden checkout
+  and exercises preview serving and source/result imports without Python or a
+  GPU. All 27 TypeScript tests and the production build pass after the fix.
+- GitHub created the public repository, but the import view returns HTTP 500
+  and anonymous Git access still reports no refs. The import is not treated as
+  complete. The reviewed source ZIP and Git export are retained locally.
+
 ## Remaining work
 
 - Continue edge, motion-tracking and prompt-following quality work.
