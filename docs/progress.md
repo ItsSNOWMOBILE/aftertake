@@ -686,6 +686,33 @@ download hit `ERR_BLOCKED_BY_CLIENT`; the user completed the ordinary download.
   `.runtime/evidence/demo-v5-proof.json` and
   `.runtime/evidence/nine-example-bundle-proof.json`.
 
+## Live-action motion research — October 17
+
+- The existing silent Tears of Steel bridge excerpt supplied a two-performer
+  research scene. Local Qwen edit `0cd5b712-10da-4cf9-9d64-d326abf5c334`,
+  SDK job `1a920b61-5a23-4caa-863b-a19ad7be381a`, replaced the left performer
+  with a silver android while largely retaining the original composition.
+- A real painted-cue Wan take completed at 768 × 448, 73 frames / 24 fps:
+  `a2eb31b9-9fe5-4ef3-b37d-89f30e28f5d6`, SDK job
+  `f183d88d-9c46-44e8-b891-61d921287d46`. Its appearance remains coherent
+  in representative frames, and the composite retains the surrounding source.
+  Encoded RGB MAE outside the zero-alpha cue is 1.89 / 255. The end time of
+  3.04 seconds leaves a partial fade in the last sampled frame; it is not an
+  exact-source final-frame example. The raw android under-follows the head turn.
+- An exploratory crop isolates the left performer: source box
+  `(176, 0, 432, 432)` and the same crop of the Qwen appearance. The app
+  imported both and finished whole-frame take
+  `d9fee2d0-7255-4fa1-9447-f0163e3924c4`, SDK job
+  `4d1cc9ee-cf08-449a-a1be-b25556ccbd89`, at 448 × 768, 73 frames / 24 fps.
+  Representative frames show some facial and upper-body timing, but the final
+  head rotation remains weaker than the driver. This is an observational
+  comparison: the crop, output framing and prompt differ from the wide test.
+- Both MP4s decode fully, contain the matching recipe and actual executed
+  graph, and bind verified driver and appearance bytes separately. These two
+  studies remain local research under `.runtime/research/motion-transfer/`;
+  they are excluded from the nine-example bundle and 106-second demo.
+  Neither establishes general facial performance or human identity fidelity.
+
 ## Remaining work
 
 - Continue edge, motion-tracking and prompt-following quality work.
