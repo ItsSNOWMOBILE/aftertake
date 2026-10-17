@@ -6,12 +6,13 @@ import { build } from 'vite';
 import { buildDemoSnapshot } from './browser-demo-data.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const output = path.resolve(root, 'docs/studio');
+const output = path.resolve(root, process.argv.find(value => value.startsWith('--out-dir='))?.slice(10) || 'docs/studio');
 const resolvedRoot = await realpath(root), resolvedParent = await realpath(path.dirname(output));
 if (!resolvedParent.startsWith(resolvedRoot + path.sep) || (await lstat(output).catch(() => null))?.isSymbolicLink())
   throw Error('The generated browser-demo directory must stay inside this checkout.');
 const revision = process.argv.find(value => value.startsWith('--media-ref='))?.slice(12) || '38b0b339b1d5e8fe7b9360cf2af833e348ecea52';
-const snapshot = buildDemoSnapshot(root, revision);
+const mediaBase = process.argv.find(value => value.startsWith('--media-base='))?.slice(13);
+const snapshot = buildDemoSnapshot(root, revision, { mediaBase });
 const fonts = Object.fromEntries(await Promise.all(['dm-sans.ttf', 'manrope.ttf'].map(async name => [name, (await readFile(path.join(root, 'public/fonts', name))).toString('base64')])));
 const require = createRequire(path.join(root, 'package.json'));
 const notices = ['Aftertake app code\n' + await readFile(path.join(root, 'LICENSE'), 'utf8')];

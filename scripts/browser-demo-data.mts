@@ -7,7 +7,7 @@ import type { FrameEdit } from '../src/frame-edit.js';
 import type { DemoSnapshot } from '../src/demo-runtime.js';
 import { inspectVideoMetadata } from '../server/video-metadata.js';
 
-export function buildDemoSnapshot(root: string, revision: string): DemoSnapshot {
+export function buildDemoSnapshot(root: string, revision: string, options: { mediaBase?: string } = {}): DemoSnapshot {
   if (!/^[a-f0-9]{40,64}$/.test(revision)) throw Error('Choose a published immutable Git commit for example media.');
   const cache = new Map<string, Buffer>();
   function file(relative: string) {
@@ -19,7 +19,11 @@ export function buildDemoSnapshot(root: string, revision: string): DemoSnapshot 
   const manifest = json('manifest.json');
   if (manifest.format !== 'aftertake-examples/1') throw Error('Unsupported example bundle.');
   const digest = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex');
-  const base = `https://raw.githubusercontent.com/ItsSNOWMOBILE/aftertake/${revision}/examples/`;
+  const selectedBase = options.mediaBase ?? `https://raw.githubusercontent.com/ItsSNOWMOBILE/aftertake/${revision}/examples/`;
+  const parsedBase = new URL(selectedBase, 'https://aftertake.invalid/');
+  if (!selectedBase.trim() || selectedBase.includes('\\') || !['http:', 'https:'].includes(parsedBase.protocol) || parsedBase.username || parsedBase.password || parsedBase.search || parsedBase.hash)
+    throw Error('Example media must use a relative path or a plain HTTP(S) base URL.');
+  const base = selectedBase.endsWith('/') ? selectedBase : selectedBase + '/';
   const remote = (source: string) => base + source.split('/').map(encodeURIComponent).join('/');
   const media: Record<string, string> = {}, clips: Clip[] = [], frameEdits: FrameEdit[] = [];
   const byTarget = new Map<string, { source: string; sha256: string; size: number }>();

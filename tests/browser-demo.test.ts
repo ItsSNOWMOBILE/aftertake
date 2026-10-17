@@ -45,3 +45,14 @@ test('browser recipe edits export runnable portable graphs while generation neve
   assert.equal((await demo.request('/api/engine?pipeline=inpaint').then(r => r.json())).ready, false);
   assert.equal((await demo.request('/api/workflow', { method: 'POST', body: '{}' })).status, 422);
 });
+
+test('a self-contained static host can serve verified media without changing recorded settings or execution graphs', () => {
+  const local = buildDemoSnapshot(fileURLToPath(new URL('../', import.meta.url)), revision, { mediaBase: '../examples/' });
+  const demo = createDemoRuntime(local);
+  assert.deepEqual(local.renders, snapshot.renders);
+  assert.equal(demo.mediaUrl('/api/templates/portal/result'), '../examples/portal/result.mp4');
+  assert.equal(demo.mediaUrl('/api/templates/crystal-forest/reference'), '../examples/crystal-forest/edited-first-frame.png');
+  assert.ok(Object.values(local.thumbnails).every(choices => Object.values(choices).every(url => url.startsWith('../examples/previews/'))));
+  for (const mediaBase of ['javascript:alert(1)', 'file:///private/', 'https://user:password@example.com/', 'https://example.com/?token=secret'])
+    assert.throws(() => buildDemoSnapshot(fileURLToPath(new URL('../', import.meta.url)), revision, { mediaBase }), /plain HTTP/);
+});

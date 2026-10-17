@@ -207,6 +207,15 @@ fetches its source clips and results directly from immutable GitHub URLs.
 Keep `licenses.txt` and the bundled notices with the generated files. Normal
 `pnpm build` and the local server retain the full studio.
 
+To serve the verified media on the same static host, pass
+`--media-base=../examples/` and publish that revision's `examples/` directory
+beside `studio/`. The builder still checks its manifest, hashes and recorded
+execution graphs; only media addresses change. This exposes no inference engine.
+An optional `--out-dir=<directory>` writes the static editor elsewhere inside
+this checkout. `python scripts/package-showcase.py --output <directory> --source-ref <SHA>`
+then adds the reviewed media, landing page and complete source ZIP parts to an
+existing `<directory>/studio/` build made from that SHA with relative media URLs.
+
 ## Run locally
 
 Requirements: Node 22.12+, pnpm, Git, Python 3.12, an NVIDIA CUDA GPU. Current
