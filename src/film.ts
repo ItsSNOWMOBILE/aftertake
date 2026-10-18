@@ -41,15 +41,27 @@ export const filmDraftSchema = z.object({
 export const filmRequestSchema = filmDraftSchema.refine(film => film.shots.length > 0, 'Add footage to your film.')
   .refine(film => film.shots.reduce((sum, shot) => sum + shot.end - shot.start, 0) <= 600, 'Keep films under ten minutes.');
 const sha256 = z.string().regex(/^[a-f0-9]{64}$/);
-export const filmManifestSchema = filmDraftSchema.safeExtend({ format: z.enum(['aftertake-film/1', 'aftertake-film/2']),
-  shots: z.array(filmShotSchema.safeExtend({ sha256 })).min(1).max(48),
-  audio: z.array(filmAudioSchema.safeExtend({ sha256 })).max(32).optional() });
 export const narrationSchema = z.object({ text: z.string().trim().min(1).max(3000),
   voice: z.enum(['af_heart', 'af_sarah', 'am_michael', 'bm_george']), speed: z.number().min(.8).max(1.3), timedWords:z.boolean().optional() });
+export const narrationReceiptSchema=narrationSchema.extend({model:z.string().min(1).max(160),modelSha256:sha256,voicesSha256:sha256,
+  runner:z.string().min(1).max(200),wordTiming:voiceWordTimingSchema.optional(),wordTimingError:z.string().min(1).max(1000).optional()})
+  .refine(receipt=>!receipt.wordTiming||receipt.timedWords===true,'Word timings need a timed voice receipt.')
+  .refine(receipt=>!receipt.wordTiming||!receipt.wordTimingError,'A voice receipt cannot contain both timings and a timing error.')
+  .refine(receipt=>!receipt.wordTiming||receipt.wordTiming.words.map(word=>word.text).join(' ')===receipt.text.replace(/\s+/g,' '),'Voice word timings must match the saved script.');
+export const filmVoiceSourceSchema=z.object({kind:z.literal('audio'),sha256,duration:z.number().positive().max(600),narration:narrationReceiptSchema.optional()})
+  .refine(source=>!source.narration?.wordTiming||source.narration.wordTiming.words.at(-1)!.end<=source.duration+.001,'Voice word timings exceed their saved audio.');
+export const filmManifestSchema = filmDraftSchema.safeExtend({ format: z.enum(['aftertake-film/1', 'aftertake-film/2']),
+  shots: z.array(filmShotSchema.safeExtend({ sha256 })).min(1).max(48),
+  audio: z.array(filmAudioSchema.safeExtend({ sha256,asset:filmVoiceSourceSchema.optional() })
+    .refine(track=>!track.asset||track.asset.sha256===track.sha256,'Voice receipt and audio track hashes differ.')).max(32).optional() });
 export type FilmAsset = { id: string; name: string; kind: 'video' | 'image' | 'audio'; extension: string; url: string;
   sha256: string; duration: number; width?: number; height?: number; createdAt: string;
-  narration?: z.infer<typeof narrationSchema> & { model: string; modelSha256: string; voicesSha256: string; runner: string;
-    wordTiming?:z.infer<typeof voiceWordTimingSchema>;wordTimingError?:string } };
+  narrationOrigin?:'imported'; narration?: z.infer<typeof narrationReceiptSchema> };
+
+/** Keep voice provenance portable without carrying workspace paths or URLs. */
+export function portableVoiceSource(asset:FilmAsset){
+  return asset.narration?filmVoiceSourceSchema.parse({kind:'audio',sha256:asset.sha256,duration:asset.duration,narration:asset.narration}):undefined;
+}
 export type FilmDraft = z.infer<typeof filmDraftSchema>;
 // A dissolve overlaps the incoming shot with the outgoing tail. Keep a clean
 // half of each shot, even after the user shortens or reorders footage.

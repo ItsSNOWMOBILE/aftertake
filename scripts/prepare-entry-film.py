@@ -86,7 +86,8 @@ for beat in spec['beats']:
  else:cuts=[picture(canvas,length)]
  cuts[0]['dissolve']=.125 if first else 0;shots.extend(cuts);rows=timeline();start=rows[first]['start'];end=rows[-1]['end'];vs=start+.125
  if voice:
-  audio.append({'assetId':voice['id'],'sha256':voice['sha256'],'start':vs,'sourceStart':0,'sourceEnd':voice['duration'],'volume':1})
+  audio.append({'assetId':voice['id'],'sha256':voice['sha256'],'start':vs,'sourceStart':0,'sourceEnd':voice['duration'],'volume':1,
+   'asset':{key:voice[key]for key in ['kind','sha256','duration','narration']}})
   if vs+voice['duration']>end-.2:raise ValueError('Whole voice does not fit: '+name)
   if name not in ['brand','build-stack','twist','yours']:title(beat.get('caption',beat['text']),vs,end-.08)
  if name in tags and name!='character-result':title(tags[name],start+.125,end-.08,'kicker','top',23,color='#d5e991')

@@ -46,14 +46,18 @@ The prepared draft mutes original sound and normalizes the voice mix. Mastering
 measures the complete mix and applies one constant gain with peak headroom,
 preserving the volume envelope within each spoken line. Adjust
 those controls after applying it if your source sound belongs in the edit.
-Scripts and voice settings stay in this browser. Completed voices stay in the
-local media library and exact script/voice/speed requests reuse verified files.
+Unprepared scripts and settings stay in this browser. Exported projects retain
+the saved voice script, model receipts and word timings. Import verifies the
+audio hash and duration before restoring that metadata. The UI identifies an
+imported project receipt, and different receipts for identical WAVs stay separate.
+Completed voices stay in the local media library. Matching script/voice/speed
+requests reuse verified files; a timed voice also supports plain typography.
 Stopping preparation lets the current operation finish and retains its voices.
 Changing the draft or script requires a newly matched preview before applying.
 
 The UI and local MCP use the same content-bound beat compiler. Both produce the
-regular editable Film project. Narrated cuts require local Kokoro; exporting
-an existing project with its supplied WAVs requires only the CPU film runtime:
+regular editable Film project. New lines require local Kokoro. Reusing the
+supplied lines and exporting an existing project require only the CPU film runtime:
 
 ```sh
 pnpm install
@@ -71,6 +75,12 @@ python scripts/import-film-project.py examples/spoken-type/project.json --url ht
 ```
 
 Then choose **Import film project** in Film and select the corresponding JSON.
+For a short cut with one complete, uniform voice per picture, open **Make a
+narrated cut → Use this film's narration**. It recovers the saved lines, voice
+and typography settings. Prepare and review a new candidate before using it.
+The supplied Follow voice ad can be re-prepared with its cached WAVs, including
+a switch to bold typography, without installing the narration model. New copy
+or a different voice still needs the optional narration runtime.
 The complete source downloads retain the original licensed footage, exact
 voices, UI recordings, two hook variants and projects. Footage is Michael
 Burrows / Pexels; the coffee concept has no real offer or endorsement.

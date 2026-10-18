@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compileEditPlan, contentDigest, editPlanSchema, type PlanPicture } from './edit-plan.js';
-import { narrationSchema, type Film, type FilmAsset } from '../src/film.js';
+import { narrationSchema, portableVoiceSource, type Film, type FilmAsset } from '../src/film.js';
 import { displayDimensions, renderDimensions, type Render } from '../src/domain.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -110,7 +110,17 @@ tool('aftertake_save_plan','Compile and persist an editable, content-bound beat 
   for(const beat of input.beats){if(beat.voice){const voice=voices.get(beat.voice.assetId);if(!voice||hash(await bytes(`/api/films/assets/${voice.id}/media`))!==beat.voice.sha256)throw Error('A voice clip is missing or changed.');}}
   const compiled=compileEditPlan(input,pictures,voices),id=compiled.identity;
   let record;try{record=await planFile(id);}catch(error:any){if(error.code!=='ENOENT')throw error;}
-  if(!record){record={id,base,createdAt:new Date().toISOString(),...compiled};await persist(id,record);await writeFile(path.join(state,id+'.project.json'),JSON.stringify(compiled.manifest,null,2));}
+  let changed=!record;
+  if(!record)record={id,base,createdAt:new Date().toISOString(),...compiled};
+  else{
+    const audio=record.manifest.audio?.map((track:any)=>{
+      const voice=voices.get(track.assetId);
+      return voice&&voice.sha256===track.sha256&&voice.narration?{...track,asset:portableVoiceSource(voice)}:track;
+    });
+    if(contentDigest(audio)!==contentDigest(record.manifest.audio)){record={...record,manifest:{...record.manifest,audio}};changed=true;}
+  }
+  // Enrich older saved projects while preserving their edit IDs and jobs.
+  if(changed){await persist(id,record);await writeFile(path.join(state,id+'.project.json'),JSON.stringify(record.manifest,null,2));}
   return {data:{planId:id,duration:record.duration,ledger:record.ledger,projectPath:path.join(state,id+'.project.json'),state:'planned',note:'Import the project in Film assembly to edit it. Export only after reviewing the paired beats.'}};
 },false);
 type EditPlanBeat={visuals:{assetId?:string;renderId?:string}[]};

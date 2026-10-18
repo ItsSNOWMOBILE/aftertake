@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {prepareNarratedCut} from '../server/narrated-cut.js';
 import {contentDigest} from '../server/edit-plan.js';
-import {filmExportKey,exportAttemptKey,narratedRowKeys} from '../src/narrated-cut.js';
+import {filmExportKey,exportAttemptKey,narratedRowKeys,narrationFromFilm} from '../src/narrated-cut.js';
 import type {FilmAsset} from '../src/film.js';
 
 const picture='00000000-0000-4000-8000-000000000001',voiceId='00000000-0000-4000-8000-000000000002';
@@ -13,6 +13,19 @@ const input=()=>({name:'A faster coffee story',aspect:'portrait',look:'bold',dis
   {shot:{assetId:picture,start:.5,end:10,framing:{zoom:1,endZoom:1,x:.4,y:.5}},pictureSHA256:'a'.repeat(64),text:'Your morning called.',voice:{assetId:voiceId,sha256:voice.sha256}},
   {shot:{assetId:picture,start:3,end:10},pictureSHA256:'a'.repeat(64),text:'Your morning called.',voice:{assetId:voiceId,sha256:voice.sha256}},
 ]});
+
+test('reopened narrated cuts recover saved lines/settings without accepting truncated or ambiguous voice pairings',()=>{
+  const cut=prepareNarratedCut(input(),pictures,voices),assets=[voice];
+  assert.deepEqual(narrationFromFilm(cut.draft,assets),{lines:[voice.narration!.text,voice.narration!.text],
+    settings:{voice:'af_heart',speed:1.05,look:'bold',pace:'quick',dissolve:.125}});
+  const relaxed=prepareNarratedCut({...input(),pace:'relaxed'},pictures,voices);
+  assert.equal(narrationFromFilm(relaxed.draft,assets)?.settings.pace,'relaxed');
+  const trimmed=structuredClone(cut.draft);trimmed.audio![0].sourceEnd-=.2;assert.equal(narrationFromFilm(trimmed,assets),null);
+  const ambiguous=structuredClone(cut.draft);ambiguous.audio![1].start=ambiguous.audio![0].start;assert.equal(narrationFromFilm(ambiguous,assets),null);
+  assert.equal(narrationFromFilm(cut.draft,[{...voice,narration:undefined}]),null);
+  const mixed=structuredClone(cut.draft),other={...voice,id:'00000000-0000-4000-8000-000000000003',narration:{...voice.narration!,voice:'am_michael' as const}};
+  mixed.audio![1].assetId=other.id;assert.equal(narrationFromFilm(mixed,[voice,other]),null);
+});
 
 test('narrated cuts measure whole voices, keep trim origins and pair captions with actual speech on a shared frame clock',()=>{
   const cut=prepareNarratedCut(input(),pictures,voices);

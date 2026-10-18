@@ -378,7 +378,21 @@
       "sourceStart": 0,
       "sourceEnd": 1.2846666666666666,
       "volume": 1,
-      "sha256": "e13dcc89511b83c2cd241a95dc9919fbbd19ec95630b0e34b193f652fe2eb4ab"
+      "sha256": "e13dcc89511b83c2cd241a95dc9919fbbd19ec95630b0e34b193f652fe2eb4ab",
+      "asset": {
+        "kind": "audio",
+        "sha256": "e13dcc89511b83c2cd241a95dc9919fbbd19ec95630b0e34b193f652fe2eb4ab",
+        "duration": 1.2846666666666666,
+        "narration": {
+          "text": "Your morning called.",
+          "voice": "af_heart",
+          "speed": 1,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "8f65fc79-818b-4de7-8418-cc23f0d6b0c9",
@@ -386,7 +400,21 @@
       "sourceStart": 0,
       "sourceEnd": 0.8746666666666667,
       "volume": 1,
-      "sha256": "f5e1a42860494279cd37fa8995a88944cba4d6f985a0a96da2791446744823a6"
+      "sha256": "f5e1a42860494279cd37fa8995a88944cba4d6f985a0a96da2791446744823a6",
+      "asset": {
+        "kind": "audio",
+        "sha256": "f5e1a42860494279cd37fa8995a88944cba4d6f985a0a96da2791446744823a6",
+        "duration": 0.8746666666666667,
+        "narration": {
+          "text": "Ground.",
+          "voice": "af_heart",
+          "speed": 1,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "7ae9e5bb-1ae9-495e-a9f6-2e73c7b719ba",
@@ -394,7 +422,21 @@
       "sourceStart": 0,
       "sourceEnd": 0.8106666666666666,
       "volume": 1,
-      "sha256": "2aa7563b32a2512cb955a840506fe79d197866028bb66eda9a9c4dc1ab679d94"
+      "sha256": "2aa7563b32a2512cb955a840506fe79d197866028bb66eda9a9c4dc1ab679d94",
+      "asset": {
+        "kind": "audio",
+        "sha256": "2aa7563b32a2512cb955a840506fe79d197866028bb66eda9a9c4dc1ab679d94",
+        "duration": 0.8106666666666666,
+        "narration": {
+          "text": "Pour.",
+          "voice": "af_heart",
+          "speed": 1,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "25a5df99-df20-4cb9-9005-8dfc52ebef0c",
@@ -402,7 +444,21 @@
       "sourceStart": 0,
       "sourceEnd": 0.8746666666666667,
       "volume": 1,
-      "sha256": "b344ad3dd222acb48b768137621b392674a4f8b45c9ece271a417a1db737e7e8"
+      "sha256": "b344ad3dd222acb48b768137621b392674a4f8b45c9ece271a417a1db737e7e8",
+      "asset": {
+        "kind": "audio",
+        "sha256": "b344ad3dd222acb48b768137621b392674a4f8b45c9ece271a417a1db737e7e8",
+        "duration": 0.8746666666666667,
+        "narration": {
+          "text": "Pause.",
+          "voice": "af_heart",
+          "speed": 1,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "327bf348-e8a6-4e87-812f-be634593ad5d",
@@ -410,7 +466,21 @@
       "sourceStart": 0,
       "sourceEnd": 2.4073333333333333,
       "volume": 1,
-      "sha256": "8e72d41d75ed5daa0bce1607f983afaf3387687e3a26402474d4e7b1d8d7d4ac"
+      "sha256": "8e72d41d75ed5daa0bce1607f983afaf3387687e3a26402474d4e7b1d8d7d4ac",
+      "asset": {
+        "kind": "audio",
+        "sha256": "8e72d41d75ed5daa0bce1607f983afaf3387687e3a26402474d4e7b1d8d7d4ac",
+        "duration": 2.4073333333333333,
+        "narration": {
+          "text": "Slow mornings. Find your next cup.",
+          "voice": "af_heart",
+          "speed": 1,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "abf7dc54-0768-41c7-83bd-9856893a1433",
@@ -418,7 +488,21 @@
       "sourceStart": 0,
       "sourceEnd": 1.3186666666666667,
       "volume": 1,
-      "sha256": "b0dbab29213d8af77cdbf35144a7559918c9a1cf4991510371f0f163fb220041"
+      "sha256": "b0dbab29213d8af77cdbf35144a7559918c9a1cf4991510371f0f163fb220041",
+      "asset": {
+        "kind": "audio",
+        "sha256": "b0dbab29213d8af77cdbf35144a7559918c9a1cf4991510371f0f163fb220041",
+        "duration": 1.3186666666666667,
+        "narration": {
+          "text": "This is Aftertake.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "baf8699f-3842-40d7-8f36-b08cb39a1717",
@@ -426,7 +510,21 @@
       "sourceStart": 0,
       "sourceEnd": 1.43,
       "volume": 1,
-      "sha256": "392eff290e44dea8117e2daa54df8dc417e1845c17a60c89ca3e272b46f6b53d"
+      "sha256": "392eff290e44dea8117e2daa54df8dc417e1845c17a60c89ca3e272b46f6b53d",
+      "asset": {
+        "kind": "audio",
+        "sha256": "392eff290e44dea8117e2daa54df8dc417e1845c17a60c89ca3e272b46f6b53d",
+        "duration": 1.43,
+        "narration": {
+          "text": "Make ads and reels.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "a2745e65-a885-437d-9daa-d6a82222576f",
@@ -434,7 +532,21 @@
       "sourceStart": 0,
       "sourceEnd": 1.1679583333333334,
       "volume": 1,
-      "sha256": "da33c1cf0cb22b1a8cc65804866ee8571b6cdd2a8d59aeae3cc5f22014be25d2"
+      "sha256": "da33c1cf0cb22b1a8cc65804866ee8571b6cdd2a8d59aeae3cc5f22014be25d2",
+      "asset": {
+        "kind": "audio",
+        "sha256": "da33c1cf0cb22b1a8cc65804866ee8571b6cdd2a8d59aeae3cc5f22014be25d2",
+        "duration": 1.1679583333333334,
+        "narration": {
+          "text": "Try another hook.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "e6e0d4ca-0f62-49fa-8bf4-e3685b8570ba",
@@ -442,7 +554,21 @@
       "sourceStart": 0,
       "sourceEnd": 2.232,
       "volume": 1,
-      "sha256": "fb57ad18b5140d54127a378fbe5cca71f2dee3e7dbd1e730407b02170fe580a7"
+      "sha256": "fb57ad18b5140d54127a378fbe5cca71f2dee3e7dbd1e730407b02170fe580a7",
+      "asset": {
+        "kind": "audio",
+        "sha256": "fb57ad18b5140d54127a378fbe5cca71f2dee3e7dbd1e730407b02170fe580a7",
+        "duration": 2.232,
+        "narration": {
+          "text": "Change the words, voice, and timing.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "771abc4a-98c8-4ec4-8f1c-9751f539a4b8",
@@ -450,7 +576,21 @@
       "sourceStart": 0,
       "sourceEnd": 1.3786666666666667,
       "volume": 1,
-      "sha256": "adcd91fe5c75a412893ea3a97bb61b4086922bc97a73c730fc710538dfd3677f"
+      "sha256": "adcd91fe5c75a412893ea3a97bb61b4086922bc97a73c730fc710538dfd3677f",
+      "asset": {
+        "kind": "audio",
+        "sha256": "adcd91fe5c75a412893ea3a97bb61b4086922bc97a73c730fc710538dfd3677f",
+        "duration": 1.3786666666666667,
+        "narration": {
+          "text": "Generate an image.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "77693ea5-3246-4e67-835c-60aaf8853365",
@@ -458,7 +598,21 @@
       "sourceStart": 0,
       "sourceEnd": 1.4752916666666667,
       "volume": 1,
-      "sha256": "460030df725d3600988af4158b551100870229bfd4556908a65853151d9b79b9"
+      "sha256": "460030df725d3600988af4158b551100870229bfd4556908a65853151d9b79b9",
+      "asset": {
+        "kind": "audio",
+        "sha256": "460030df725d3600988af4158b551100870229bfd4556908a65853151d9b79b9",
+        "duration": 1.4752916666666667,
+        "narration": {
+          "text": "Bring it into motion.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "98b0d563-f8ae-44ae-a675-4ae4311f9ce1",
@@ -466,7 +620,21 @@
       "sourceStart": 0,
       "sourceEnd": 1.41,
       "volume": 1,
-      "sha256": "f6c98329342903c7c6a74751b08957bbc72ed281d76d1c3c8902c5f492770bd6"
+      "sha256": "f6c98329342903c7c6a74751b08957bbc72ed281d76d1c3c8902c5f492770bd6",
+      "asset": {
+        "kind": "audio",
+        "sha256": "f6c98329342903c7c6a74751b08957bbc72ed281d76d1c3c8902c5f492770bd6",
+        "duration": 1.41,
+        "narration": {
+          "text": "Choose what changes.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "db844e6d-5e46-4ce1-9a88-e75df84eae6b",
@@ -474,7 +642,21 @@
       "sourceStart": 0,
       "sourceEnd": 1.432625,
       "volume": 1,
-      "sha256": "73f671ed6bcac5dc5a1f0228918b8ce17b75f3627b0ddfd10fdb7e4f06b67bd3"
+      "sha256": "73f671ed6bcac5dc5a1f0228918b8ce17b75f3627b0ddfd10fdb7e4f06b67bd3",
+      "asset": {
+        "kind": "audio",
+        "sha256": "73f671ed6bcac5dc5a1f0228918b8ce17b75f3627b0ddfd10fdb7e4f06b67bd3",
+        "duration": 1.432625,
+        "narration": {
+          "text": "Or change reality.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "5ef68144-c4cd-43ab-9e0e-46ceb455362f",
@@ -482,7 +664,21 @@
       "sourceStart": 0,
       "sourceEnd": 1.4539583333333332,
       "volume": 1,
-      "sha256": "b634d0bd1159def1d5704afd49aa7ec94380cda9e95122f5f91ee284c315b4d4"
+      "sha256": "b634d0bd1159def1d5704afd49aa7ec94380cda9e95122f5f91ee284c315b4d4",
+      "asset": {
+        "kind": "audio",
+        "sha256": "b634d0bd1159def1d5704afd49aa7ec94380cda9e95122f5f91ee284c315b4d4",
+        "duration": 1.4539583333333332,
+        "narration": {
+          "text": "Cast your own character.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "98abc4d6-6e29-4090-8d2f-ec3271ac6406",
@@ -490,7 +686,21 @@
       "sourceStart": 0,
       "sourceEnd": 2.0593333333333335,
       "volume": 1,
-      "sha256": "ad521c99dbfb61c19a8c9232c94ffd90f7db78591314bb12b0ea4d8504f0a03b"
+      "sha256": "ad521c99dbfb61c19a8c9232c94ffd90f7db78591314bb12b0ea4d8504f0a03b",
+      "asset": {
+        "kind": "audio",
+        "sha256": "ad521c99dbfb61c19a8c9232c94ffd90f7db78591314bb12b0ea4d8504f0a03b",
+        "duration": 2.0593333333333335,
+        "narration": {
+          "text": "New character. Same scene.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "a3de7ec9-3a88-4219-bfde-4a9e0afe60fe",
@@ -498,7 +708,21 @@
       "sourceStart": 0,
       "sourceEnd": 1.496625,
       "volume": 1,
-      "sha256": "2b791a4f4d005ae2bb6464e78a5bce4d9016b3e9b8b2d26a3daaaedb9036be22"
+      "sha256": "2b791a4f4d005ae2bb6464e78a5bce4d9016b3e9b8b2d26a3daaaedb9036be22",
+      "asset": {
+        "kind": "audio",
+        "sha256": "2b791a4f4d005ae2bb6464e78a5bce4d9016b3e9b8b2d26a3daaaedb9036be22",
+        "duration": 1.496625,
+        "narration": {
+          "text": "Reuse the recipe.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "14c1c534-ee4f-4f1a-a24c-6e994516802b",
@@ -506,7 +730,21 @@
       "sourceStart": 0,
       "sourceEnd": 3.3292916666666668,
       "volume": 1,
-      "sha256": "d40ad30831ca108ccd07f284f1ad44f2e5213219d263d1343a35cce17f745d96"
+      "sha256": "d40ad30831ca108ccd07f284f1ad44f2e5213219d263d1343a35cce17f745d96",
+      "asset": {
+        "kind": "audio",
+        "sha256": "d40ad30831ca108ccd07f284f1ad44f2e5213219d263d1343a35cce17f745d96",
+        "duration": 3.3292916666666668,
+        "narration": {
+          "text": "Comfy S D K. Open code. Open weights.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "68808000-d439-44a9-bc90-98a8e91a00d6",
@@ -514,7 +752,21 @@
       "sourceStart": 0,
       "sourceEnd": 0.936,
       "volume": 1,
-      "sha256": "32e2940433a914366cc1c1037bf9c5a66072214171dad71c8c963e2017b1e5a9"
+      "sha256": "32e2940433a914366cc1c1037bf9c5a66072214171dad71c8c963e2017b1e5a9",
+      "asset": {
+        "kind": "audio",
+        "sha256": "32e2940433a914366cc1c1037bf9c5a66072214171dad71c8c963e2017b1e5a9",
+        "duration": 0.936,
+        "narration": {
+          "text": "The twist?",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "b3f38631-4135-4bed-ab6d-139475dd0960",
@@ -522,7 +774,21 @@
       "sourceStart": 0,
       "sourceEnd": 2.3586666666666667,
       "volume": 1,
-      "sha256": "8b4e00444e0d58ccbdd6555951a52c8f4d69b8c3218af513b55ee072d27f7fe2"
+      "sha256": "8b4e00444e0d58ccbdd6555951a52c8f4d69b8c3218af513b55ee072d27f7fe2",
+      "asset": {
+        "kind": "audio",
+        "sha256": "8b4e00444e0d58ccbdd6555951a52c8f4d69b8c3218af513b55ee072d27f7fe2",
+        "duration": 2.3586666666666667,
+        "narration": {
+          "text": "Even this demo was made in Aftertake.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "bb954e19-e71b-45a0-bb00-efe757e9e1e4",
@@ -530,7 +796,21 @@
       "sourceStart": 0,
       "sourceEnd": 1.602,
       "volume": 1,
-      "sha256": "123b60665d11669fc5129cae65f14b1e2db8a02f3335d40fb6c61d6a6ed5ee8d"
+      "sha256": "123b60665d11669fc5129cae65f14b1e2db8a02f3335d40fb6c61d6a6ed5ee8d",
+      "asset": {
+        "kind": "audio",
+        "sha256": "123b60665d11669fc5129cae65f14b1e2db8a02f3335d40fb6c61d6a6ed5ee8d",
+        "duration": 1.602,
+        "narration": {
+          "text": "Make the next take yours.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     }
   ],
   "sourceVolume": 0,

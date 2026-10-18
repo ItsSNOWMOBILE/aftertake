@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {filmShotSchema,narrationSchema,filmRenderRevision,type FilmDraft,type Film} from './film';
+import {filmShotSchema,narrationSchema,filmRenderRevision,filmTimeline,type FilmDraft,type Film,type FilmAsset} from './film';
 
 const sha256=z.string().regex(/^[a-f0-9]{64}$/);
 export const narratedSettingsSchema=z.object({voice:narrationSchema.shape.voice.default('af_heart'),speed:narrationSchema.shape.speed.default(1.05),
@@ -21,6 +21,27 @@ export type NarratedCut={identity:string,draft:FilmDraft,manifest:unknown,durati
 export function narratedRowKeys(shots:FilmDraft['shots']){
   const count=new Map<string,number>();
   return shots.map(shot=>{const media=shot.assetId||shot.renderId!,at=count.get(media)||0;count.set(media,at+1);return `${media}:${at}`;});
+}
+
+/** Recover authored copy only when complete, uniform voices map unambiguously to the pictures. */
+export function narrationFromFilm(draft:FilmDraft,assets:FilmAsset[]){
+  if(!draft.shots.length||draft.shots.length>16||draft.audio?.length!==draft.shots.length)return null;
+  const timeline=filmTimeline(draft.shots),tracks=draft.audio,voices:FilmAsset[]=[];
+  for(const cut of timeline){
+    const paired=tracks.filter(track=>Math.abs(track.start-cut.start-.125)<1/48);
+    if(paired.length!==1)return null;
+    const track=paired[0],asset=assets.find(asset=>asset.id===track.assetId&&asset.kind==='audio');
+    if(!asset?.narration||track.sourceStart!==0||Math.abs(track.sourceEnd-asset.duration)>.001||asset.narration.text.length>240)return null;
+    voices.push(asset);
+  }
+  const first=voices[0].narration!;
+  if(voices.some(asset=>asset.narration!.voice!==first.voice||asset.narration!.speed!==first.speed))return null;
+  const titles=timeline.map(cut=>draft.titles?.find(title=>Math.abs(title.start-cut.start-.125)<1/48));
+  const look=titles.every(title=>title?.animation==='spoken')?'spoken':titles.some(title=>title?.animation==='impact')?'bold':'captions';
+  const relaxed=timeline.every((cut,index)=>Math.abs(cut.duration-Math.ceil((.125+voices[index].duration+.5)*24)/24)<1e-6);
+  const transitions=draft.shots.slice(1).map(shot=>shot.dissolve||0),uniform=transitions.every(value=>value===transitions[0]);
+  return {lines:voices.map(asset=>asset.narration!.text),settings:narratedSettingsSchema.parse({voice:first.voice,speed:first.speed,look,pace:relaxed?'relaxed':'quick',
+    dissolve:uniform&&[0,.125,.25].includes(transitions[0]??0)?transitions[0]||0:.125})};
 }
 
 /** Stable serialization is shared with native export admission. */

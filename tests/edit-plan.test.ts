@@ -20,6 +20,8 @@ test('agent plans use measured whole narration, actual source hashes and the nat
   assert.deepEqual(result.draft.audio![0],{assetId:voiceId,start:.12,sourceStart:0,sourceEnd:1.25,volume:1});
   assert.equal(result.manifest.shots[0].sha256,'a'.repeat(64));
   assert.equal(result.manifest.audio[0].sha256,voice.sha256);
+  assert.deepEqual(result.manifest.audio[0].asset?.narration,voice.narration);
+  assert.equal('url' in result.manifest.audio[0].asset!,false);
   assert.equal(result.identity,compileEditPlan(plan(),pictures,voices).identity);
   const delayed=plan();Object.assign(delayed.beats[0],{voiceLead:.3});
   assert.equal(compileEditPlan(delayed,pictures,voices).draft.titles![0].start,.3);

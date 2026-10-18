@@ -175,7 +175,8 @@ for beat in voices:
     files[asset['id']] = {'path':target.relative_to(ROOT).as_posix(), 'sha256':asset['sha256']}
     voice_start = clock+.12
     audio.append({'assetId':asset['id'], 'start':voice_start, 'sourceStart':0,
-        'sourceEnd':asset['duration'], 'volume':1, 'sha256':asset['sha256']})
+        'sourceEnd':asset['duration'], 'volume':1, 'sha256':asset['sha256'],
+        'asset':{key:asset[key]for key in ['kind','sha256','duration','narration']}})
     first_shot = len(shots)
     if name == 'ordinary':
         image_shot(coast,length)

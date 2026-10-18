@@ -4,7 +4,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { filmGeometry, filmTimeline, filmRequestSchema, filmManifestSchema, narrationSchema, type Film, type FilmAsset } from '../src/film.js';
+import { filmGeometry, filmTimeline, filmRequestSchema, filmManifestSchema, narrationSchema, narrationReceiptSchema, type Film, type FilmAsset } from '../src/film.js';
 import { renderDimensions, type Render } from '../src/domain.js';
 import { contentDigest,type PlanPicture } from './edit-plan.js';
 import {narratedCutSchema,narratedSourcesSchema} from '../src/narrated-cut.js';
@@ -19,6 +19,7 @@ export async function filmRouter(root: string, data: string, python: string, ren
   const exec = promisify(execFile);
   const narratedFolder=path.join(folder,'narrated-cuts');await mkdir(narratedFolder,{recursive:true});
   const cutLocks=new Map<string,Promise<ReturnType<typeof prepareNarratedCut>>>();
+  const receiptLocks=new Map<string,Promise<FilmAsset>>();
   let admitting = false, narrating = false;
   for (const name of await readdir(assetFolder)) {
     if (!/^[a-f0-9-]{36}\.json$/.test(name)) continue;
@@ -38,6 +39,33 @@ export async function filmRouter(root: string, data: string, python: string, ren
     if (!asset || kind && asset.kind !== kind) throw Error('Import the original film asset into this workspace first.');
     if (createHash('sha256').update(await readFile(assetPath(asset))).digest('hex') !== asset.sha256) throw Error('A film asset has changed on disk. Import it again.');
     return asset;
+  }
+  async function restoreVoiceReceipt(source:FilmAsset,narration:NonNullable<FilmAsset['narration']>){
+    const key=source.sha256,prior=receiptLocks.get(key);
+    const saving=(prior||Promise.resolve()).catch(()=>{}).then(async()=>{
+      const candidates=[...assets.values()].filter(asset=>asset.kind==='audio'&&asset.sha256===key);
+      const exact=candidates.find(asset=>asset.narration&&contentDigest(narrationReceiptSchema.parse(asset.narration))===contentDigest(narration));
+      if(exact)return checkedAsset(exact.id,'audio');
+      const bare=candidates.find(asset=>!asset.narration);
+      if(!bare){
+        // Identical waveforms can legitimately have timed/untimed receipts or
+        // different written casing. Preserve the existing asset's provenance.
+        const current=await checkedAsset(source.id,'audio'),bytes=await readFile(assetPath(current));
+        if(createHash('sha256').update(bytes).digest('hex')!==key)throw Error('The imported audio changed on disk.');
+        const id=randomUUID(),file=path.join(assetFolder,id+current.extension);
+        await writeFile(file,bytes);
+        try{return await admitAsset(id,current.name,current.extension,{kind:'audio',duration:current.duration,narration,narrationOrigin:'imported'});}
+        catch(error){await unlink(file).catch(()=>{});throw error;}
+      }
+      const current=await checkedAsset(bare.id,'audio'),id=current.id;
+      const restored={...current,narration,narrationOrigin:'imported' as const};
+      const target=path.join(assetFolder,id+'.json'),temporary=target+'.'+randomUUID()+'.tmp';
+      try{await writeFile(temporary,JSON.stringify(restored,null,2));await rename(temporary,target);assets.set(id,restored);}
+      finally{await unlink(temporary).catch(()=>{});}
+      return restored;
+    });
+    receiptLocks.set(key,saving);
+    try{return await saving;}finally{if(receiptLocks.get(key)===saving)receiptLocks.delete(key);}
   }
   async function save(film: Film) {
     const target = path.join(folder, `${film.id}.json`), temporary = `${target}.${randomUUID()}.tmp`;
@@ -75,7 +103,12 @@ export async function filmRouter(root: string, data: string, python: string, ren
   });
   router.post('/narration', async (req, res) => {
     const input = narrationSchema.parse(req.body);
-    const cached = [...assets.values()].reverse().filter(asset => asset.narration && contentDigest(narrationSchema.parse(asset.narration)) === contentDigest(input));
+    const {timedWords,...spokenInput}=input;
+    const cached = [...assets.values()].reverse().filter(asset => {
+      if(!asset.narration)return false;
+      const {timedWords:hasTimings,...spoken}=narrationSchema.parse(asset.narration);
+      return (!timedWords||hasTimings===true)&&contentDigest(spoken)===contentDigest(spokenInput);
+    });
     for (const asset of cached) {
       try { return void res.json(await checkedAsset(asset.id, 'audio')); }
       catch { /* Changed or missing cached bytes are never reused. */ }
@@ -170,13 +203,24 @@ export async function filmRouter(root: string, data: string, python: string, ren
       if (shot.end > renderDimensions(match.recipe).duration + .001) throw new Error('A manifest trim ends after its matching take.');
       shots.push({ renderId: match.id, start: shot.start, end: shot.end, ...(shot.dissolve !== undefined ? { dissolve:shot.dissolve } : {}), ...(shot.framing ? { framing: shot.framing } : {}) });
     }
-    const audio = [];
+    const checkedAudio=[];
     for (const track of manifest.audio || []) {
       const asset = [...assets.values()].find(asset => asset.sha256 === track.sha256 && asset.kind === 'audio');
       if (!asset) throw Error('Import the original narration or audio before restoring this film.');
       await checkedAsset(asset.id, 'audio');
       if (track.sourceEnd > asset.duration + .001) throw Error('An audio trim ends after its source.');
-      const { sha256: _hash, ...cut } = track; audio.push({ ...cut, assetId: asset.id });
+      if(track.asset?.narration){
+        if(Math.abs(track.asset.duration-asset.duration)>.001)throw Error('The voice receipt duration differs from its imported audio.');
+      }
+      const { sha256: _hash,asset:_receipt, ...cut } = track;
+      checkedAudio.push({asset,narration:track.asset?.narration,cut});
+    }
+    // Validate every source and trim before restoring any metadata. Cached
+    // speech can then be reused without running the narration model again.
+    const audio=[];
+    for(const{asset,narration,cut}of checkedAudio){
+      const bound=narration?await restoreVoiceReceipt(asset,narration):asset;
+      audio.push({...cut,assetId:bound.id});
     }
     res.json({ name: manifest.name, aspect: manifest.aspect, shots,
       ...(manifest.titles ? { titles: manifest.titles } : {}), ...(manifest.audio ? { audio } : {}),

@@ -1,5 +1,32 @@
 # Build evidence — October 18, 2026
 
+## Portable voice receipts and script recovery
+
+A clean CPU-only import exposed a real defect: WAVs and title times reopened,
+but their voice metadata was discarded, so unchanged lines attempted synthesis.
+Film import now verifies media hashes and measured durations, validates scripts
+and word intervals, and restores supplied voice receipts. Different receipts
+for identical WAVs receive separate local identities; existing provenance stays
+intact. Imported receipts are identified in the UI. Timed voices also satisfy
+plain typography requests, avoiding unnecessary synthesis when the look changes.
+
+For recognizable short cuts, **Use this film's narration** recovers the saved
+lines, uniform voice settings and typography into the narrated-cut builder.
+The actual UI restored the three-line coffee ad, prepared both Follow voice and
+bold variants from its existing WAVs, and exported the restored Follow voice
+cut. The separate film runtime had no Torch or Kokoro, its configured voice
+runtime was absent, and both Comfy endpoints were unavailable. All 143 decoded
+picture frames and the complete decoded audio match the original exactly.
+The six-asset library did not grow; exact voices also rejoined after restart.
+See `examples/spoken-type/voice-roundtrip.json`.
+
+Eight older portable project files now retain 63 previously omitted receipts.
+All 17 film project files validate, with 114 inline voice receipts, and all
+102 distinct project sources retain their hashes. An actual MCP save enriched
+an older project without changing its edit, layer IDs, ledger, creation time
+or existing export job. Seventy TypeScript tests, the production build and
+twelve renderer checks pass. The published demo films remain unchanged.
+
 ## Consolidated entry candidate
 
 The new 71.67-second narrated candidate is available at `/judges/`. It starts

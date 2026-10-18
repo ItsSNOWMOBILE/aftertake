@@ -127,7 +127,21 @@
       "sourceStart": 0,
       "sourceEnd": 1.828,
       "volume": 1,
-      "sha256": "2bd294c4e53f3fa0e03168b89b21f39239f9cfb6d91ebbc8b9752eb583cbde38"
+      "sha256": "2bd294c4e53f3fa0e03168b89b21f39239f9cfb6d91ebbc8b9752eb583cbde38",
+      "asset": {
+        "kind": "audio",
+        "sha256": "2bd294c4e53f3fa0e03168b89b21f39239f9cfb6d91ebbc8b9752eb583cbde38",
+        "duration": 1.828,
+        "narration": {
+          "text": "Make your morning a little slower.",
+          "voice": "af_heart",
+          "speed": 1,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "93ef07e8-292a-4460-ab7d-e6b990873982",
@@ -135,7 +149,21 @@
       "sourceStart": 0,
       "sourceEnd": 0.8746666666666667,
       "volume": 1,
-      "sha256": "f5e1a42860494279cd37fa8995a88944cba4d6f985a0a96da2791446744823a6"
+      "sha256": "f5e1a42860494279cd37fa8995a88944cba4d6f985a0a96da2791446744823a6",
+      "asset": {
+        "kind": "audio",
+        "sha256": "f5e1a42860494279cd37fa8995a88944cba4d6f985a0a96da2791446744823a6",
+        "duration": 0.8746666666666667,
+        "narration": {
+          "text": "Ground.",
+          "voice": "af_heart",
+          "speed": 1,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "692406fe-7d59-4c49-841f-4d36e0dd364e",
@@ -143,7 +171,21 @@
       "sourceStart": 0,
       "sourceEnd": 0.8106666666666666,
       "volume": 1,
-      "sha256": "2aa7563b32a2512cb955a840506fe79d197866028bb66eda9a9c4dc1ab679d94"
+      "sha256": "2aa7563b32a2512cb955a840506fe79d197866028bb66eda9a9c4dc1ab679d94",
+      "asset": {
+        "kind": "audio",
+        "sha256": "2aa7563b32a2512cb955a840506fe79d197866028bb66eda9a9c4dc1ab679d94",
+        "duration": 0.8106666666666666,
+        "narration": {
+          "text": "Pour.",
+          "voice": "af_heart",
+          "speed": 1,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "abfaf0d0-6e69-4e09-8e89-d346cf087b1d",
@@ -151,7 +193,21 @@
       "sourceStart": 0,
       "sourceEnd": 0.8746666666666667,
       "volume": 1,
-      "sha256": "b344ad3dd222acb48b768137621b392674a4f8b45c9ece271a417a1db737e7e8"
+      "sha256": "b344ad3dd222acb48b768137621b392674a4f8b45c9ece271a417a1db737e7e8",
+      "asset": {
+        "kind": "audio",
+        "sha256": "b344ad3dd222acb48b768137621b392674a4f8b45c9ece271a417a1db737e7e8",
+        "duration": 0.8746666666666667,
+        "narration": {
+          "text": "Pause.",
+          "voice": "af_heart",
+          "speed": 1,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "71feadfa-2f43-4ac0-a772-72d5e101a558",
@@ -159,7 +215,21 @@
       "sourceStart": 0,
       "sourceEnd": 2.4073333333333333,
       "volume": 1,
-      "sha256": "8e72d41d75ed5daa0bce1607f983afaf3387687e3a26402474d4e7b1d8d7d4ac"
+      "sha256": "8e72d41d75ed5daa0bce1607f983afaf3387687e3a26402474d4e7b1d8d7d4ac",
+      "asset": {
+        "kind": "audio",
+        "sha256": "8e72d41d75ed5daa0bce1607f983afaf3387687e3a26402474d4e7b1d8d7d4ac",
+        "duration": 2.4073333333333333,
+        "narration": {
+          "text": "Slow mornings. Find your next cup.",
+          "voice": "af_heart",
+          "speed": 1,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     }
   ],
   "sourceVolume": 0,

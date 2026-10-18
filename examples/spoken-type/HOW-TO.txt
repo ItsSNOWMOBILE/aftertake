@@ -13,6 +13,13 @@ cpu-reexport.json records an actual export in the separate CPU film runtime
 without Torch or Kokoro. All 143 decoded frames matched the original export.
 To write new lines, also run python scripts/setup-narration.py.
 
+Import also restores the supplied voice scripts, model receipts and word times.
+Open Make a narrated cut, select Use this film's narration, then prepare/review
+to try its existing lines again. Follow voice and bold typography reuse these
+timed WAVs without a narration model. voice-roundtrip.json records the actual
+UI recovery, preparation and export, followed by voice reuse after restart.
+All 143 frames and the complete decoded audio match the original.
+
 Arrange pictures, set their In/Out ranges, open Make a narrated cut and choose
 Follow voice. Write one line per picture, prepare, review and use the cut.
 Typography > Speech timing exposes each word's start/end relative to its title.

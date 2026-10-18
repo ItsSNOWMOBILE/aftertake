@@ -15,7 +15,7 @@ test('native narrated-cut preparation verifies actual bytes and retains the same
   const hash=(bytes:Buffer)=>createHash('sha256').update(bytes).digest('hex');
   for(const [id,kind,extension,bytes,duration,extra]of [
     [picture,'video','.mp4',pictureBytes,10,{}],
-    [voice,'audio','.wav',voiceBytes,1.4,{narration:{text:'A slower morning.',voice:'af_heart',speed:1.05,model:'Kokoro'}}],
+    [voice,'audio','.wav',voiceBytes,1.4,{narration:{text:'A slower morning.',voice:'af_heart',speed:1.05,model:'Kokoro',modelSha256:'a'.repeat(64),voicesSha256:'b'.repeat(64),runner:'CPU'}}],
   ]as const){
     await writeFile(path.join(assets,id+extension),bytes);
     await writeFile(path.join(assets,id+'.json'),JSON.stringify({id,kind,extension,name:kind,url:'/asset',duration,sha256:hash(bytes),createdAt:'now',...extra}));

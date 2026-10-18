@@ -71,6 +71,13 @@ root, including resolved symbolic links; remote media URLs are not accepted.
 | `aftertake_plan_status` | Rejoins the recorded plan and reads actual native export states after client reconnection. |
 | `aftertake_review_film` | Returns decoded export frames, timestamps, sample audio diagnostics and embedded-project verification. |
 
+Saved projects carry the voice script, model receipts and any word timings
+alongside the audio hash. On import, verified audio regains its supplied receipt;
+an imported receipt is identified in the UI. Exact requests reuse those WAVs
+without a narration runtime. Timed voices can also supply plain typography.
+Saving an older MCP plan enriches its portable voice receipts while preserving
+the existing edit, layer IDs and export key. It does not start a new render.
+
 Suggested brief: “Use these coffee clips to make a short vertical concept ad.
 Inspect the useful action first. Voice three short lines locally, match each
 caption to its line, and leave every cut editable. Show me the export for review.”

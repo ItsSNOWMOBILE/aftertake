@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import { filmShotSchema, filmTimeline, filmRequestSchema, filmRenderRevision, voiceWordTimingSchema, type FilmAsset, type FilmDraft } from '../src/film.js';
+import { filmShotSchema, filmTimeline, filmRequestSchema, filmRenderRevision, voiceWordTimingSchema, portableVoiceSource, type FilmAsset, type FilmDraft } from '../src/film.js';
 import {canonicalJSON} from '../src/narrated-cut.js';
 import {speechPhrases} from '../src/title-motion.js';
 
@@ -76,6 +76,6 @@ export function compileEditPlan(input: unknown, pictures: Map<string, PlanPictur
   const identity=contentDigest({rendererRevision:filmRenderRevision,plan, draft:{...draft,titles:titles.map(title=>({...title,id:titleIds.get(title.id)}))}});
   const manifest={format:'aftertake-film/2',...draft,
     shots:shots.map((shot,index)=>({...shot,sha256:plan.beats.flatMap(beat=>beat.visuals)[index].sha256})),
-    audio:audio.map(track=>({...track,sha256:voices.get(track.assetId)!.sha256}))};
+    audio:audio.map(track=>{const voice=voices.get(track.assetId)!;return {...track,sha256:voice.sha256,...(voice.narration?{asset:portableVoiceSource(voice)}:{})};})};
   return {identity,plan,draft,manifest,ledger,duration:timeline.at(-1)!.end};
 }

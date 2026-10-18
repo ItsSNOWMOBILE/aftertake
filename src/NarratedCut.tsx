@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {Mic,LoaderCircle,Undo2} from 'lucide-react';
 import {filmDraftSchema,type FilmDraft,type FilmAsset} from './film';
-import {canonicalJSON,narratedRowKeys,narratedSettingsSchema,type NarratedCut as PreparedCut} from './narrated-cut';
+import {canonicalJSON,narratedRowKeys,narratedSettingsSchema,narrationFromFilm,type NarratedCut as PreparedCut} from './narrated-cut';
 import {apiFetch,browserDemo} from './transport';
 
 async function post<T>(route:string,input:unknown):Promise<T>{
@@ -10,8 +10,8 @@ async function post<T>(route:string,input:unknown):Promise<T>{
 }
 function stored<T>(key:string,fallback:T):T{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback;}catch{return fallback;}}
 
-export default function NarratedCut({draft,pictureNames,disabled,onAssets,onBusy,onApply,onPreview}:{
-  draft:FilmDraft;pictureNames:Record<string,string>;disabled:boolean;onAssets:(assets:FilmAsset[])=>void;
+export default function NarratedCut({draft,assets,pictureNames,disabled,onAssets,onBusy,onApply,onPreview}:{
+  draft:FilmDraft;assets:FilmAsset[];pictureNames:Record<string,string>;disabled:boolean;onAssets:(assets:FilmAsset[])=>void;
   onBusy:(message:string)=>void;onApply:(draft:FilmDraft)=>void;onPreview:(cut:Pick<PreparedCut,'draft'|'identity'>|null)=>void;
 }){
   const [open,setOpen]=useState(false),[lines,setLines]=useState<Record<string,string>>(()=>stored('aftertake-narrated-lines',{}));
@@ -22,6 +22,7 @@ export default function NarratedCut({draft,pictureNames,disabled,onAssets,onBusy
   const [backup,setBackup]=useState<FilmDraft|null>(()=>{const result=filmDraftSchema.safeParse(stored('aftertake-film-before-narration',null));return result.success?result.data:null;});
   const canceled=useRef(false),admitted=useRef(false);
   const rowKeys=narratedRowKeys(draft.shots),script=rowKeys.map(key=>typeof lines[key]==='string'?lines[key]:'');
+  const existing=narrationFromFilm(draft,assets);
   const inputKey=canonicalJSON({draft,script,voice,speed,look,pace,dissolve}),current=candidate?.inputKey===inputKey;
   const validDraft=filmDraftSchema.safeParse(draft);
   const canPrepare=validDraft.success&&draft.shots.length>0&&draft.shots.length<=16&&script.every(line=>line.trim().length>0&&line.trim().length<=240)&&draft.name.trim()&&speed>=.8&&speed<=1.3;
@@ -60,6 +61,7 @@ export default function NarratedCut({draft,pictureNames,disabled,onAssets,onBusy
   return <details className="film-narrated-cut" open={open} onToggle={event=>setOpen(event.currentTarget.open)}>
     <summary><Mic size={15}/><strong>Make a narrated cut</strong><span>One line per picture</span></summary>
     <p>Arrange your pictures below, then write a short line for each. Measured voices set the cut lengths and captions. Preview the prepared film before using it.</p>
+    {existing&&<div className="narrated-actions"><button className="film-import" disabled={disabled||preparing} onClick={()=>{setLines(all=>({...all,...Object.fromEntries(rowKeys.map((key,index)=>[key,existing.lines[index]]))}));setSettings(existing.settings);setCandidate(null);onPreview(null);}}>Use this film's narration</button><small>Copy its saved lines, voice and typography settings for a new prepared cut.</small></div>}
     {!draft.shots.length?<p>Add a picture in <b>01 / Picture</b> to start.</p>:draft.shots.length>16?<p>Use up to 16 pictures for a narrated cut. The regular Film editor supports longer edits.</p>:<ol className="narrated-lines">{draft.shots.map((shot,index)=><li key={rowKeys[index]}>
       <label><span><b>{String(index+1).padStart(2,'0')}</b>{pictureNames[shot.assetId||shot.renderId!]||'Picture unavailable'}</span>
         <textarea aria-label={`Spoken line ${index+1}`} maxLength={240} rows={2} placeholder={index===0?'Start with your hook.':'What happens in this picture?'} value={script[index]} disabled={disabled||preparing} onChange={event=>setLines(all=>({...all,[rowKeys[index]]:event.target.value}))}/></label>

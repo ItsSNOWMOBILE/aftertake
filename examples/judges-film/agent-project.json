@@ -145,7 +145,42 @@
       "sourceStart": 0,
       "sourceEnd": 1.2532916666666667,
       "volume": 1,
-      "sha256": "93f608a517de08a43558edda2a979d60d98e6de0ce93b744eca76cb7bfe901ae"
+      "sha256": "93f608a517de08a43558edda2a979d60d98e6de0ce93b744eca76cb7bfe901ae",
+      "asset": {
+        "kind": "audio",
+        "sha256": "93f608a517de08a43558edda2a979d60d98e6de0ce93b744eca76cb7bfe901ae",
+        "duration": 1.2532916666666667,
+        "narration": {
+          "text": "Your morning called.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "timedWords": true,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider",
+          "wordTiming": {
+            "method": "kokoro-phoneme-durations/1",
+            "words": [
+              {
+                "text": "Your",
+                "start": 0.119,
+                "end": 0.244
+              },
+              {
+                "text": "morning",
+                "start": 0.294,
+                "end": 0.594
+              },
+              {
+                "text": "called.",
+                "start": 0.644,
+                "end": 1.1733333333333333
+              }
+            ]
+          }
+        }
+      }
     },
     {
       "assetId": "e73bcee5-17de-4d2d-8173-2a50d17e0b8a",
@@ -153,7 +188,47 @@
       "sourceStart": 0,
       "sourceEnd": 1.4953333333333334,
       "volume": 1,
-      "sha256": "e1bb268b3caf9ea95b1a6285ade1017c880945b1630b59089e61e1d743d1e415"
+      "sha256": "e1bb268b3caf9ea95b1a6285ade1017c880945b1630b59089e61e1d743d1e415",
+      "asset": {
+        "kind": "audio",
+        "sha256": "e1bb268b3caf9ea95b1a6285ade1017c880945b1630b59089e61e1d743d1e415",
+        "duration": 1.4953333333333334,
+        "narration": {
+          "text": "Start with fresh grounds.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "timedWords": true,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider",
+          "wordTiming": {
+            "method": "kokoro-phoneme-durations/1",
+            "words": [
+              {
+                "text": "Start",
+                "start": 0.11533333333333333,
+                "end": 0.3403333333333333
+              },
+              {
+                "text": "with",
+                "start": 0.36533333333333334,
+                "end": 0.49033333333333334
+              },
+              {
+                "text": "fresh",
+                "start": 0.5403333333333333,
+                "end": 0.7403333333333333
+              },
+              {
+                "text": "grounds.",
+                "start": 0.7903333333333333,
+                "end": 1.3653333333333333
+              }
+            ]
+          }
+        }
+      }
     },
     {
       "assetId": "81dca322-f17f-46d6-b5c7-74335b9c8a59",
@@ -161,7 +236,52 @@
       "sourceStart": 0,
       "sourceEnd": 2.255333333333333,
       "volume": 1,
-      "sha256": "992569def73399286316087c5701af7918689df9ce60516d92061ab78d7500bb"
+      "sha256": "992569def73399286316087c5701af7918689df9ce60516d92061ab78d7500bb",
+      "asset": {
+        "kind": "audio",
+        "sha256": "992569def73399286316087c5701af7918689df9ce60516d92061ab78d7500bb",
+        "duration": 2.255333333333333,
+        "narration": {
+          "text": "Pour slowly. Savor the moment.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "timedWords": true,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider",
+          "wordTiming": {
+            "method": "kokoro-phoneme-durations/1",
+            "words": [
+              {
+                "text": "Pour",
+                "start": 0.069,
+                "end": 0.294
+              },
+              {
+                "text": "slowly.",
+                "start": 0.369,
+                "end": 0.919
+              },
+              {
+                "text": "Savor",
+                "start": 1.1840000000000002,
+                "end": 1.484
+              },
+              {
+                "text": "the",
+                "start": 1.5090000000000001,
+                "end": 1.5590000000000002
+              },
+              {
+                "text": "moment.",
+                "start": 1.609,
+                "end": 2.095333333333333
+              }
+            ]
+          }
+        }
+      }
     }
   ],
   "sourceVolume": 0,

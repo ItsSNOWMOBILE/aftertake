@@ -337,6 +337,14 @@ three voices in its opening ad. Exporting it uses the local
 CPU film runtime; revoicing is optional. The 44-second creative review has a
 separate project under `examples/submission-film/`.
 
+Film import also restores the supplied voice scripts, model receipts and word
+timings after checking their audio hashes and durations. In a short narrated
+cut, **Make a narrated cut → Use this film's narration** recovers its authored
+lines and settings. Unchanged lines reuse the WAVs, including when switching
+from Follow voice to plain typography. New scripts still need the optional
+voice runtime. The actual CPU round-trip proof is in
+[voice-roundtrip.json](examples/spoken-type/voice-roundtrip.json).
+
 ## Try the examples first
 
 ```sh

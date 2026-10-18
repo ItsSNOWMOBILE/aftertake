@@ -67,7 +67,21 @@
       "sourceStart": 0,
       "sourceEnd": 1.2532916666666667,
       "volume": 1,
-      "sha256": "aa3391aafe9d27f462899db5bbfa497e2f51aa11447caaa74658cc6b1a8e29bf"
+      "sha256": "aa3391aafe9d27f462899db5bbfa497e2f51aa11447caaa74658cc6b1a8e29bf",
+      "asset": {
+        "kind": "audio",
+        "sha256": "aa3391aafe9d27f462899db5bbfa497e2f51aa11447caaa74658cc6b1a8e29bf",
+        "duration": 1.2532916666666667,
+        "narration": {
+          "text": "Your morning called.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "7503a331-08a7-423a-a0a5-bc0db7239735",
@@ -75,7 +89,21 @@
       "sourceStart": 0,
       "sourceEnd": 1.4953333333333334,
       "volume": 1,
-      "sha256": "716698b77c99048010637dc0cad16d9bfcbf0741a589bdfce8f806d076ca92bf"
+      "sha256": "716698b77c99048010637dc0cad16d9bfcbf0741a589bdfce8f806d076ca92bf",
+      "asset": {
+        "kind": "audio",
+        "sha256": "716698b77c99048010637dc0cad16d9bfcbf0741a589bdfce8f806d076ca92bf",
+        "duration": 1.4953333333333334,
+        "narration": {
+          "text": "Start with fresh grounds.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     },
     {
       "assetId": "e5303629-2035-47ab-ae9e-e07a70a5676b",
@@ -83,7 +111,21 @@
       "sourceStart": 0,
       "sourceEnd": 2.255333333333333,
       "volume": 1,
-      "sha256": "9fcfd8de68485755dab58cb3684625619e80a938c446415f1db90252a383b753"
+      "sha256": "9fcfd8de68485755dab58cb3684625619e80a938c446415f1db90252a383b753",
+      "asset": {
+        "kind": "audio",
+        "sha256": "9fcfd8de68485755dab58cb3684625619e80a938c446415f1db90252a383b753",
+        "duration": 2.255333333333333,
+        "narration": {
+          "text": "Pour slowly. Savor the moment.",
+          "voice": "af_heart",
+          "speed": 1.05,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        }
+      }
     }
   ],
   "sourceVolume": 0,
