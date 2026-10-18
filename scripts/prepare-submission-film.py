@@ -70,7 +70,7 @@ coast = import_asset(coast_path, 'lighthouse-original.mp4')
 castle = import_asset(ROOT / 'examples/coastal-kingdom/edited-first-frame.png', 'castle-reference.png')
 captures = ROOT / args.captures
 screens = {}
-for name in ['cue', 'frame', 'camera', 'settings', 'film', 'titles', 'voice', 'project', 'reveal']:
+for name in ['cue', 'frame', 'camera', 'character-prompt', 'settings', 'film', 'titles', 'voice', 'project', 'reveal']:
     source = captures / f'{name}.png'
     if (captures / f'{name}.mp4').exists():
         source = captures / f'{name}.mp4'
@@ -79,6 +79,9 @@ for name in ['cue', 'frame', 'camera', 'settings', 'film', 'titles', 'voice', 'p
             parser.error(f'Capture the actual {name} UI before the final pass: {source}')
         source = MEDIA / 'type-canvas.png'
     screens[name] = import_asset(source, f'ui-{name}{source.suffix}')
+
+character_source = import_asset(ROOT / 'examples/character-replacement/source.mp4', 'character-source.mp4')
+character_result = import_asset(ROOT / 'examples/character-replacement/result.mp4', 'character-result.mp4')
 
 examples = {case['slug']: case for case in json.loads((ROOT / 'examples/manifest.json').read_text(encoding='utf-8'))['cases']}
 voices = json.loads((ROOT / args.voices).read_text(encoding='utf-8'))
@@ -114,6 +117,7 @@ captions = {
     'ordinary':'One ordinary shot.', 'ending':'A different ending.', 'brand':'AFTERTAKE',
     'footage':'Your footage.', 'paint':'Paint what changes.', 'frame':'Edit a reference frame.',
     'motion':'Bring the idea into motion.', 'camera':'Direct a new camera move.',
+    'character-prompt':'Cast your own character.', 'character-result':'Your character. The same scene.',
     'receipt':'Your settings. Your workflow.', 'sdk':'Comfy SDK.\nLocal open weights.',
     'cut':'Cut the story here.', 'titles':'Add titles.', 'voice':'Voice the script.',
     'project':'Keep the editable project.', 'twist':"And here's the twist.",
@@ -121,6 +125,7 @@ captions = {
     'code':'Open code.', 'weights':'Open weights.', 'yours':'Make the next take yours.',
 }
 screen_for = {'paint':'cue', 'frame':'frame', 'receipt':'settings', 'cut':'film',
+    'character-prompt':'character-prompt',
     'titles':'titles', 'voice':'voice', 'project':'project', 'reveal':'reveal', 'looking':'reveal'}
 for beat in voices:
     name, text = beat['name'], beat['text']
@@ -153,6 +158,11 @@ for beat in voices:
     elif name == 'camera':
         image_shot(castle,1)
         take_shot('castle-pullback',length-1)
+    elif name == 'character-result':
+        # Real-time source/result cut. Never loop or stretch the 73-frame take.
+        result_length = min(character_result['duration'], length)
+        image_shot(character_source,length-result_length)
+        image_shot(character_result,result_length)
     elif name in screen_for:
         key = screen_for[name]
         framing = zoom(1.15,1.23,.56,.42) if name == 'paint' else zoom(1,1.04)
@@ -164,7 +174,7 @@ for beat in voices:
     else:
         image_shot(canvas,length)
     # A caption belongs to one spoken beat; it cannot outlive that concept.
-    style = 'caption' if name in screen_for or name in ['motion','camera'] else 'headline'
+    style = 'caption' if name in screen_for or name in ['motion','camera','character-result'] else 'headline'
     position = 'center' if name in ['brand','sdk','twist','code','weights','yours'] else 'bottom'
     title(captions[name],clock+.12,clock+length-.08,style,position)
     motion_titles={
@@ -179,23 +189,25 @@ for beat in voices:
         title('AN OPEN CREATIVE STUDIO',clock+.12,clock+length-.08,'kicker','bottom','#d5e991')
     if name == 'reveal':
         title('CUT · TITLED · VOICED · EXPORTED HERE',clock+.12,clock+length-.08,'kicker','top','#d5e991')
+    if name == 'character-result':
+        title('TEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0',clock+.12,clock+length-.08,'kicker','top','#d5e991')
     ledger.append({'name':name,'start':clock,'end':clock+length,'spokenText':text,
         'voiceStart':voice_start,'voiceEnd':voice_start+asset['duration'],
         'caption':captions[name],'shotNumbers':list(range(first_shot+1,len(shots)+1)),
         'visual':screen_for.get(name,name),
-        'placeholder':name in screen_for and not (captures/f'{screen_for[name]}.png').exists()})
+        'placeholder':name in screen_for and not any((captures/f'{screen_for[name]}{suffix}').exists() for suffix in ['.png','.mp4'])})
     clock += length
 
 image_shot(canvas,3.0)
 title('AFTERTAKE',clock+.08,clock+2.9,'headline','center','#d5e991')
-title('FOOTAGE · DEAN DIEMERT / PEXELS\nQWEN IMAGE EDIT · LTX-2.5 · KOKORO\nGeneration waits omitted · Editable project included',clock+.08,clock+2.9,'kicker','bottom')
+title('FOOTAGE · DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nQWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · KOKORO\nGeneration waits omitted · Editable project included',clock+.08,clock+2.9,'kicker','bottom')
 clock += 3.0
 if any(row['voiceEnd'] > row['end']-.15 for row in ledger):
     raise ValueError('A voice recording spills into the next visual beat.')
 
-project = {'format':'aftertake-film/2', 'name':'Aftertake — made here / review 5', 'aspect':'landscape',
+project = {'format':'aftertake-film/2', 'name':'Aftertake — made here / review 6', 'aspect':'landscape',
     'shots':shots,'titles':titles,'audio':audio,'sourceVolume':0,'normalizeAudio':True,'sourceFiles':files,
-    'notes':'Narration-first paired beats. Licensed Dean Diemert / Pexels lighthouse footage, actual local outputs and actual app captures. Generation waits omitted. Review cut; not a contest submission.'}
+    'notes':'Narration-first paired beats. Licensed Dean Diemert / Pexels lighthouse footage and silent Tears of Steel / Blender Foundation CC BY 3.0 excerpt, with generated VFX. Actual local outputs and real UI typing capture. Generation waits omitted. Review cut; not a contest submission.'}
 (OUT/'project.json').write_text(json.dumps(project,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 (OUT/'storyboard.json').write_text(json.dumps({'status':'capture pass' if args.placeholders else 'review cut','duration':clock,'beats':ledger},indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 (OUT/'narration.txt').write_text('\n\n'.join(f"{row['voiceStart']:.3f}s — {row['voiceEnd']:.3f}s\n{row['spokenText']}" for row in ledger)+'\n',encoding='utf-8')

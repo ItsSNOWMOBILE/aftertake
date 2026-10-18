@@ -1,0 +1,85 @@
+{
+  "format": "aftertake-character-example/1",
+  "files": [
+    {
+      "file": "appearance.png",
+      "bytes": 470316,
+      "sha256": "52ece29d2ef536b2de71f2e3f1aa49c41c637a8151d41597771e422b30a54e4f"
+    },
+    {
+      "file": "ATTRIBUTION.txt",
+      "bytes": 921,
+      "sha256": "f5b0f346f6c08a5bb700b8d34b72db6f6e14db6a6e4a1e97054ec8830bc39d9a"
+    },
+    {
+      "file": "character-reference-crop.json",
+      "bytes": 453,
+      "sha256": "379df325078be00af5d16cf531ead0461800f45b4bab42d1c4e1cb14432b8819"
+    },
+    {
+      "file": "character-reference-origin.json",
+      "bytes": 6049,
+      "sha256": "f1f078e8207bd725b3e1eba0798b8529a968ecb48e1d25d141a1534da62680e6"
+    },
+    {
+      "file": "character-reference-origin.png",
+      "bytes": 453044,
+      "sha256": "c09067a12c90569e122e224f163b3dc1ee2ffc7dfd4c64d9d4ee427bd9c942ef"
+    },
+    {
+      "file": "character-reference.png",
+      "bytes": 153129,
+      "sha256": "c4253fd42907b3335de278a2f5e720d431a9ce0a4ebc0a672550d38ee542bf84"
+    },
+    {
+      "file": "contact.jpg",
+      "bytes": 599250,
+      "sha256": "6fff367700700512945a81937db62ac6957f2f8068810260982a7b301c42d3bd"
+    },
+    {
+      "file": "frame-edit.json",
+      "bytes": 6478,
+      "sha256": "3766adb794ce5ce6f8291c8a408126162dbdfbf3d1843747932570615b80e241"
+    },
+    {
+      "file": "frame-recipe.json",
+      "bytes": 6308,
+      "sha256": "db34d835527eb7b225f396ad9f417c29bbb5c90f106c197c4517856895cffe63"
+    },
+    {
+      "file": "proof.json",
+      "bytes": 1163,
+      "sha256": "dd5510d6fc826b7cc8938ef878811ebc0b3e22c18baa58d4d5dca76f4ac2a6e1"
+    },
+    {
+      "file": "raw.mp4",
+      "bytes": 448843,
+      "sha256": "06933be09d51f1409d3a8f52648f4d4c2f5d4101cfdbce74773da82265de62dc"
+    },
+    {
+      "file": "recipe.json",
+      "bytes": 2320,
+      "sha256": "96c1c141e1a1d6f8464ce54de3affbddbf1f2cd11e309e7af58486512298f6f2"
+    },
+    {
+      "file": "render.json",
+      "bytes": 14301,
+      "sha256": "6d0fb63e19ff8672367f3a2a5f5e60e2d153e35923301da5a935b5bc8a61b31f"
+    },
+    {
+      "file": "result.mp4",
+      "bytes": 563101,
+      "sha256": "5d1281038dcf4e60273db201751923c42e9e275b1300cf2be3f9f45fba9e05e3"
+    },
+    {
+      "file": "source.mp4",
+      "bytes": 672912,
+      "sha256": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19"
+    },
+    {
+      "file": "workflow-api.json",
+      "bytes": 10773,
+      "sha256": "2b1169c270d86994b687ba1bbd46f47dad245e0a805d51909fd60e161b18f533"
+    }
+  ]
+}

@@ -22,38 +22,44 @@ Then bring the idea into motion.
 17.953s — 20.601s
 Or direct a new camera move from a still.
 
-21.953s — 25.356s
+21.953s — 23.545s
+Cast your own character.
+
+26.203s — 29.148s
+Replace the person on the left. Keep the scene.
+
+29.953s — 33.356s
 Every take keeps its settings, and the workflow that ran it.
 
-25.828s — 30.062s
+33.828s — 38.062s
 Built on the Comfy S D K, using local, open weight models.
 
-30.495s — 32.120s
+38.495s — 40.120s
 Then cut the story here.
 
-32.745s — 33.992s
+40.745s — 41.992s
 Add titles.
 
-34.578s — 35.917s
+42.578s — 43.917s
 Voice the script.
 
-36.412s — 38.314s
+44.412s — 46.314s
 Keep the editable project.
 
-38.787s — 40.242s
+46.787s — 48.242s
 And here's the twist.
 
-40.703s — 44.853s
+48.703s — 52.853s
 This demo was cut, titled, voiced, and exported in Aftertake.
 
-45.537s — 47.588s
+53.537s — 55.588s
 You're looking at the project that made it.
 
-48.162s — 49.292s
+56.162s — 57.292s
 Open code.
 
-49.703s — 50.938s
+57.703s — 58.938s
 Open weights.
 
-51.370s — 53.047s
+59.370s — 61.047s
 Make the next take yours.

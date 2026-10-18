@@ -40,6 +40,16 @@
     "minimumHold": 4.0
   },
   {
+    "name": "character-prompt",
+    "text": "Cast your own character.",
+    "minimumHold": 4.25
+  },
+  {
+    "name": "character-result",
+    "text": "Replace the person on the left. Keep the scene.",
+    "minimumHold": 3.75
+  },
+  {
     "name": "receipt",
     "text": "Every take keeps its settings, and the workflow that ran it.",
     "minimumHold": 3.85

@@ -1,0 +1,8 @@
+Tears of Steel (2012) — Blender Foundation / mango.blender.org
+Source film: https://mango.blender.org/about/
+Source download: https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov
+License: Creative Commons Attribution 3.0 — https://creativecommons.org/licenses/by/3.0/
+Changes by Aftertake contributors: silent short excerpt, resized; left performer replaced by a generated silver android using a generated reference, local Qwen Image Edit and Wan Animate 2; painted region composited over the original scene.
+The film soundtrack is excluded. No actor or Blender Foundation endorsement is implied.
+App code is MIT. Qwen and Wan model licenses apply separately to generated derivatives.
+Character reference: crop of Aftertake Qwen frame edit 0cd5b712-10da-4cf9-9d64-d326abf5c334, SDK job 1a920b61-5a23-4caa-863b-a19ad7be381a. It is a generated film derivative under the same source attribution.

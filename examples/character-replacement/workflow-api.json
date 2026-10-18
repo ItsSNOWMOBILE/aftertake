@@ -1,0 +1,342 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "wan_animate_2_distill_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "type": "wan",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "Wan2_1_VAE_bf16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPVisionLoader",
+    "inputs": {
+      "clip_name": "clip_vision_h.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "A polished silver humanoid android with an exposed metal torso and limbs stands on the left of a bridge railing beside a woman in a blue jacket. The android follows the left performer\u2019s speaking and head gestures from the driving video. Preserve the android design and proportions from the appearance image. Keep the woman, canal, railings, trees, buildings, daylight and camera framing coherent. One continuous shot."
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "frozen motion, blurred hands, malformed limbs, extra arms, text, logos"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "Two people stand at a bridge railing in a medium-wide shot. The man on the left speaks, opens his mouth, lifts and turns his head, then turns toward the woman on the right. His hands rest near the railing. The woman turns toward him and gestures. The camera remains almost stationary."
+    }
+  },
+  "8": {
+    "class_type": "AftertakeLoadClip",
+    "inputs": {
+      "filename": "00d3c2d1-1716-441f-9a71-0cf288030e2d.mp4",
+      "width": 768,
+      "height": 448,
+      "frames": 73,
+      "fps": 24.0,
+      "trim_start": 0.0
+    },
+    "is_changed": [
+      "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19"
+    ]
+  },
+  "9": {
+    "class_type": "AftertakeCueMask",
+    "inputs": {
+      "width": 768,
+      "height": 448,
+      "frames": 73,
+      "fps": 24.0,
+      "cue_json": "{\"start\":0,\"end\":3.05,\"fade\":0,\"feather\":0.02,\"tracking\":\"static\",\"anchor\":0,\"strokes\":[{\"points\":[{\"x\":0.39,\"y\":0.02},{\"x\":0.39,\"y\":0.3},{\"x\":0.39,\"y\":0.6},{\"x\":0.39,\"y\":0.98}],\"radius\":0.27}]}",
+      "images": [
+        "8",
+        0
+      ]
+    }
+  },
+  "10": {
+    "class_type": "ImageFromBatch",
+    "inputs": {
+      "image": [
+        "8",
+        0
+      ],
+      "batch_index": 0,
+      "length": 1
+    }
+  },
+  "11": {
+    "class_type": "CLIPVisionEncode",
+    "inputs": {
+      "clip_vision": [
+        "4",
+        0
+      ],
+      "image": [
+        "46",
+        0
+      ],
+      "crop": "none"
+    }
+  },
+  "12": {
+    "class_type": "CLIPVisionEncode",
+    "inputs": {
+      "clip_vision": [
+        "4",
+        0
+      ],
+      "image": [
+        "10",
+        0
+      ],
+      "crop": "none"
+    }
+  },
+  "13": {
+    "class_type": "WanAnimate2ToVideo",
+    "inputs": {
+      "positive": [
+        "5",
+        0
+      ],
+      "negative": [
+        "6",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "width": 768,
+      "height": 448,
+      "length": 73,
+      "batch_size": 1,
+      "reference_image": [
+        "46",
+        0
+      ],
+      "pose_video": [
+        "8",
+        0
+      ],
+      "clip_vision_output": [
+        "11",
+        0
+      ],
+      "positive_pose": [
+        "7",
+        0
+      ],
+      "clip_vision_output_pose": [
+        "12",
+        0
+      ],
+      "video_frame_offset": 0,
+      "pose_strength": 1.0,
+      "pose_start_percent": 0.0,
+      "pose_end_percent": 1.0,
+      "reference_image_strength": 1.0
+    }
+  },
+  "14": {
+    "class_type": "WanAnimate2Cache",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "device": "gpu",
+      "dtype": "int4"
+    }
+  },
+  "15": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": [
+        "14",
+        0
+      ],
+      "shift": 5.0
+    }
+  },
+  "16": {
+    "class_type": "BasicScheduler",
+    "inputs": {
+      "model": [
+        "14",
+        0
+      ],
+      "scheduler": "simple",
+      "steps": 10,
+      "denoise": 1.0
+    }
+  },
+  "17": {
+    "class_type": "SamplerCustom",
+    "inputs": {
+      "model": [
+        "15",
+        0
+      ],
+      "add_noise": true,
+      "noise_seed": 5090,
+      "cfg": 1.0,
+      "positive": [
+        "13",
+        0
+      ],
+      "negative": [
+        "13",
+        1
+      ],
+      "sampler": [
+        "23",
+        0
+      ],
+      "sigmas": [
+        "16",
+        0
+      ],
+      "latent_image": [
+        "13",
+        2
+      ]
+    }
+  },
+  "18": {
+    "class_type": "TrimVideoLatent",
+    "inputs": {
+      "samples": [
+        "17",
+        0
+      ],
+      "trim_amount": [
+        "13",
+        3
+      ]
+    }
+  },
+  "19": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "18",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "20": {
+    "class_type": "AftertakeComposite",
+    "inputs": {
+      "original": [
+        "8",
+        0
+      ],
+      "generated": [
+        "19",
+        0
+      ],
+      "mask": [
+        "9",
+        0
+      ]
+    }
+  },
+  "21": {
+    "class_type": "AftertakeSaveVideo",
+    "inputs": {
+      "images": [
+        "20",
+        0
+      ],
+      "fps": 24.0,
+      "filename_prefix": "aftertake/motion-transfer",
+      "recipe_json": "{\"format\":\"aftertake/1\",\"name\":\"Cast your own character \u2014 silver android\",\"clip\":{\"id\":\"00d3c2d1-1716-441f-9a71-0cf288030e2d\",\"name\":\"Bridge - Blender Foundation research.mp4\",\"sha256\":\"2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19\",\"width\":768,\"height\":432,\"duration\":3.125,\"url\":\"/media/00d3c2d1-1716-441f-9a71-0cf288030e2d.mp4\"},\"prompt\":\"A polished silver humanoid android with an exposed metal torso and limbs stands on the left of a bridge railing beside a woman in a blue jacket. The android follows the left performer\u2019s speaking and head gestures from the driving video. Preserve the android design and proportions from the appearance image. Keep the woman, canal, railings, trees, buildings, daylight and camera framing coherent. One continuous shot.\",\"cue\":{\"start\":0,\"end\":3.05,\"fade\":0,\"feather\":0.02,\"tracking\":\"static\",\"anchor\":0,\"strokes\":[{\"points\":[{\"x\":0.39,\"y\":0.02},{\"x\":0.39,\"y\":0.3},{\"x\":0.39,\"y\":0.6},{\"x\":0.39,\"y\":0.98}],\"radius\":0.27}]},\"seed\":5090,\"quality\":\"final\",\"trimStart\":0,\"pipeline\":\"motion-transfer\",\"transfer\":{\"reference\":{\"id\":\"2ba0e9eb-6adc-4f97-b42a-121826e59681\",\"name\":\"Edited frame \u00b7 Replace the man on the left with the android in Picture 2. Keep the wo\",\"sha256\":\"52ece29d2ef536b2de71f2e3f1aa49c41c637a8151d41597771e422b30a54e4f\",\"width\":768,\"height\":432,\"duration\":1,\"url\":\"/media/2ba0e9eb-6adc-4f97-b42a-121826e59681.png\",\"kind\":\"image\",\"hasAudio\":false},\"motionCaption\":\"Two people stand at a bridge railing in a medium-wide shot. The man on the left speaks, opens his mouth, lifts and turns his head, then turns toward the woman on the right. His hands rest near the railing. The woman turns toward him and gestures. The camera remains almost stationary.\",\"poseStrength\":1,\"scope\":\"cue\"}}",
+      "source_audio": [
+        "8",
+        1
+      ],
+      "audio_start": 0.0
+    }
+  },
+  "22": {
+    "class_type": "AftertakeSaveVideo",
+    "inputs": {
+      "images": [
+        "19",
+        0
+      ],
+      "fps": 24.0,
+      "filename_prefix": "aftertake/generation",
+      "recipe_json": "{\"format\":\"aftertake/1\",\"name\":\"Cast your own character \u2014 silver android\",\"clip\":{\"id\":\"00d3c2d1-1716-441f-9a71-0cf288030e2d\",\"name\":\"Bridge - Blender Foundation research.mp4\",\"sha256\":\"2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19\",\"width\":768,\"height\":432,\"duration\":3.125,\"url\":\"/media/00d3c2d1-1716-441f-9a71-0cf288030e2d.mp4\"},\"prompt\":\"A polished silver humanoid android with an exposed metal torso and limbs stands on the left of a bridge railing beside a woman in a blue jacket. The android follows the left performer\u2019s speaking and head gestures from the driving video. Preserve the android design and proportions from the appearance image. Keep the woman, canal, railings, trees, buildings, daylight and camera framing coherent. One continuous shot.\",\"cue\":{\"start\":0,\"end\":3.05,\"fade\":0,\"feather\":0.02,\"tracking\":\"static\",\"anchor\":0,\"strokes\":[{\"points\":[{\"x\":0.39,\"y\":0.02},{\"x\":0.39,\"y\":0.3},{\"x\":0.39,\"y\":0.6},{\"x\":0.39,\"y\":0.98}],\"radius\":0.27}]},\"seed\":5090,\"quality\":\"final\",\"trimStart\":0,\"pipeline\":\"motion-transfer\",\"transfer\":{\"reference\":{\"id\":\"2ba0e9eb-6adc-4f97-b42a-121826e59681\",\"name\":\"Edited frame \u00b7 Replace the man on the left with the android in Picture 2. Keep the wo\",\"sha256\":\"52ece29d2ef536b2de71f2e3f1aa49c41c637a8151d41597771e422b30a54e4f\",\"width\":768,\"height\":432,\"duration\":1,\"url\":\"/media/2ba0e9eb-6adc-4f97-b42a-121826e59681.png\",\"kind\":\"image\",\"hasAudio\":false},\"motionCaption\":\"Two people stand at a bridge railing in a medium-wide shot. The man on the left speaks, opens his mouth, lifts and turns his head, then turns toward the woman on the right. His hands rest near the railing. The woman turns toward him and gestures. The camera remains almost stationary.\",\"poseStrength\":1,\"scope\":\"cue\"}}"
+    }
+  },
+  "23": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "lcm"
+    }
+  },
+  "45": {
+    "class_type": "AftertakeLoadClip",
+    "inputs": {
+      "filename": "2ba0e9eb-6adc-4f97-b42a-121826e59681.png",
+      "width": 768,
+      "height": 432,
+      "frames": 1,
+      "fps": 24.0,
+      "trim_start": 0.0
+    },
+    "is_changed": [
+      "52ece29d2ef536b2de71f2e3f1aa49c41c637a8151d41597771e422b30a54e4f"
+    ]
+  },
+  "46": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "45",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 768,
+      "height": 448,
+      "crop": "center"
+    }
+  }
+}

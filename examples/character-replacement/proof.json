@@ -1,0 +1,23 @@
+{
+  "renderId": "588abf42-ff53-413b-add2-7c2476ad6799",
+  "jobId": "870cd02a-5a82-41e7-8288-f1d18bff4d3d",
+  "state": "succeeded",
+  "width": 768,
+  "height": 448,
+  "frames": 73,
+  "fps": 24.0,
+  "duration": 3.0416666666666665,
+  "embeddedRecipeMatches": true,
+  "driverAndAppearanceBoundSeparately": true,
+  "outsideCueEncodedRGBMAE": 1.8743383884429932,
+  "firstFrameEncodedRGBMAE": 15.940387725830078,
+  "lastFrameEncodedRGBMAE": 18.130191802978516,
+  "source": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19",
+  "reference": "52ece29d2ef536b2de71f2e3f1aa49c41c637a8151d41597771e422b30a54e4f",
+  "result": "5d1281038dcf4e60273db201751923c42e9e275b1300cf2be3f9f45fba9e05e3",
+  "hasAudio": false,
+  "scope": "Reference-based replacement of the left character in one scene. Mouth, hand and head timing can differ from the driver.",
+  "sourceAttribution": "Tears of Steel (2012), Blender Foundation / mango.blender.org; CC BY 3.0. Silent excerpt; generated VFX.",
+  "frameEditJob": "e14bb85b-a23e-400e-9871-6d2803021044",
+  "characterReferenceSHA256": "c4253fd42907b3335de278a2f5e720d431a9ce0a4ebc0a672550d38ee542bf84"
+}

@@ -3,6 +3,29 @@
 Goal remains active: win at least an RTX 5090. No award or completed submission
 has been claimed. This is a working prototype with substantial quality work left.
 
+## Prompt typing and character replacement
+
+Jay requested a demo beat showing the prompt being typed in the real UI and a
+character on the left replaced by our own character. The new eight-second beat
+uses 103 actual screenshots of the frame-editor prompt and a separately selected
+silver-android reference. The typed request was submitted with the real Create
+edited frame button; local Qwen job `e14bb85b-a23e-400e-9871-6d2803021044` produced
+the new appearance. The native Render take button then completed Wan job
+`870cd02a-5a82-41e7-8288-f1d18bff4d3d`, app take
+`588abf42-ff53-413b-add2-7c2476ad6799`.
+
+The 73-frame take plays at 24 fps without looping or slow motion. A painted
+composite limits the replacement to the left region; decoded RGB error outside
+the zero-alpha region is 1.87 / 255 after lossy encoding. Head, mouth and hand
+timing still differ from the driver. Source, appearance, subject reference,
+recipes, executed graphs and credits are in `examples/character-replacement/`.
+The silent Tears of Steel excerpt is credited to Blender Foundation under
+CC BY 3.0. Its soundtrack is excluded.
+
+Review 6 is 65 seconds with 25 cuts, 27 title layers and 22 complete voice clips.
+Its refreshed reveal shows the character sequence inside the actual Film editor.
+It remains a review cut; Jay will make the submission after reviewing it.
+
 ## Motion stability and editable kinetic typography
 
 Jay reported shake in the review footage. Two independent causes were verified:

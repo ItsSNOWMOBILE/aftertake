@@ -1,7 +1,7 @@
 {
   "format": "aftertake-film/2",
-  "id": "f08e2126-0b83-4096-b5d1-6dba82d3dade",
-  "name": "Aftertake — made here / review 5",
+  "id": "f3c2fdf8-7759-462e-aa55-0679a392f6ed",
+  "name": "Aftertake — made here / review 6",
   "aspect": "landscape",
   "shots": [
     {
@@ -1423,6 +1423,69 @@
       }
     },
     {
+      "assetId": "459c9807-b59d-48c2-ac7d-a0e4854bf15f",
+      "framing": {
+        "zoom": 1,
+        "endZoom": 1.04,
+        "x": 0.5,
+        "y": 0.5
+      },
+      "start": 0,
+      "end": 4.25,
+      "title": "ui-character-prompt.mp4",
+      "sha256": "0755fe5e3aad0526074f9ec84b5f6852203ebf959c6e6dfaab3f116fa30193f2",
+      "asset": {
+        "kind": "video",
+        "duration": 4.25,
+        "width": 1280,
+        "height": 720,
+        "id": "459c9807-b59d-48c2-ac7d-a0e4854bf15f",
+        "name": "ui-character-prompt.mp4",
+        "extension": ".mp4",
+        "sha256": "0755fe5e3aad0526074f9ec84b5f6852203ebf959c6e6dfaab3f116fa30193f2",
+        "url": "/api/films/assets/459c9807-b59d-48c2-ac7d-a0e4854bf15f/media",
+        "createdAt": "2026-10-18T03:55:11.627Z"
+      }
+    },
+    {
+      "assetId": "a42d673d-0e5c-407f-93c4-f3267729e997",
+      "start": 0,
+      "end": 0.7083333333333334,
+      "title": "character-source.mp4",
+      "sha256": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19",
+      "asset": {
+        "kind": "video",
+        "duration": 3.125,
+        "width": 768,
+        "height": 432,
+        "id": "a42d673d-0e5c-407f-93c4-f3267729e997",
+        "name": "character-source.mp4",
+        "extension": ".mp4",
+        "sha256": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19",
+        "url": "/api/films/assets/a42d673d-0e5c-407f-93c4-f3267729e997/media",
+        "createdAt": "2026-10-18T03:54:16.978Z"
+      }
+    },
+    {
+      "assetId": "5f095529-da89-4dff-88a9-b49e6aa0ec62",
+      "start": 0,
+      "end": 3.0416666666666665,
+      "title": "character-result.mp4",
+      "sha256": "5d1281038dcf4e60273db201751923c42e9e275b1300cf2be3f9f45fba9e05e3",
+      "asset": {
+        "kind": "video",
+        "duration": 3.0416666666666665,
+        "width": 768,
+        "height": 448,
+        "id": "5f095529-da89-4dff-88a9-b49e6aa0ec62",
+        "name": "character-result.mp4",
+        "extension": ".mp4",
+        "sha256": "5d1281038dcf4e60273db201751923c42e9e275b1300cf2be3f9f45fba9e05e3",
+        "url": "/api/films/assets/5f095529-da89-4dff-88a9-b49e6aa0ec62/media",
+        "createdAt": "2026-10-18T03:54:17.118Z"
+      }
+    },
+    {
       "assetId": "dcb2639d-fc6f-49c5-a529-96a5895e700a",
       "framing": {
         "zoom": 1.3,
@@ -1467,7 +1530,7 @@
       }
     },
     {
-      "assetId": "b9477f44-97e4-4643-89b5-1176f80e8c20",
+      "assetId": "483557e1-5c5a-4252-8384-bf5f43b87af9",
       "framing": {
         "zoom": 1,
         "endZoom": 1.04,
@@ -1477,18 +1540,18 @@
       "start": 0,
       "end": 2.25,
       "title": "ui-film.mp4",
-      "sha256": "9433383163397e51e228230c9dd8abc2bdae17f1197814e7bd5b836a44848895",
+      "sha256": "b5be0cbef5be835c097856e76650ea841c7beb214e3edb13d1beb76f84865848",
       "asset": {
         "kind": "video",
-        "duration": 8.5,
+        "duration": 8.625,
         "width": 1280,
         "height": 720,
-        "id": "b9477f44-97e4-4643-89b5-1176f80e8c20",
+        "id": "483557e1-5c5a-4252-8384-bf5f43b87af9",
         "name": "ui-film.mp4",
         "extension": ".mp4",
-        "sha256": "9433383163397e51e228230c9dd8abc2bdae17f1197814e7bd5b836a44848895",
-        "url": "/api/films/assets/b9477f44-97e4-4643-89b5-1176f80e8c20/media",
-        "createdAt": "2026-10-18T03:28:29.014Z"
+        "sha256": "b5be0cbef5be835c097856e76650ea841c7beb214e3edb13d1beb76f84865848",
+        "url": "/api/films/assets/483557e1-5c5a-4252-8384-bf5f43b87af9/media",
+        "createdAt": "2026-10-18T03:56:53.574Z"
       }
     },
     {
@@ -1586,7 +1649,7 @@
       }
     },
     {
-      "assetId": "b9477f44-97e4-4643-89b5-1176f80e8c20",
+      "assetId": "483557e1-5c5a-4252-8384-bf5f43b87af9",
       "framing": {
         "zoom": 1.15,
         "endZoom": 1,
@@ -1596,22 +1659,22 @@
       "start": 0,
       "end": 4.833333333333333,
       "title": "ui-film.mp4",
-      "sha256": "9433383163397e51e228230c9dd8abc2bdae17f1197814e7bd5b836a44848895",
+      "sha256": "b5be0cbef5be835c097856e76650ea841c7beb214e3edb13d1beb76f84865848",
       "asset": {
         "kind": "video",
-        "duration": 8.5,
+        "duration": 8.625,
         "width": 1280,
         "height": 720,
-        "id": "b9477f44-97e4-4643-89b5-1176f80e8c20",
+        "id": "483557e1-5c5a-4252-8384-bf5f43b87af9",
         "name": "ui-film.mp4",
         "extension": ".mp4",
-        "sha256": "9433383163397e51e228230c9dd8abc2bdae17f1197814e7bd5b836a44848895",
-        "url": "/api/films/assets/b9477f44-97e4-4643-89b5-1176f80e8c20/media",
-        "createdAt": "2026-10-18T03:28:29.014Z"
+        "sha256": "b5be0cbef5be835c097856e76650ea841c7beb214e3edb13d1beb76f84865848",
+        "url": "/api/films/assets/483557e1-5c5a-4252-8384-bf5f43b87af9/media",
+        "createdAt": "2026-10-18T03:56:53.574Z"
       }
     },
     {
-      "assetId": "b9477f44-97e4-4643-89b5-1176f80e8c20",
+      "assetId": "483557e1-5c5a-4252-8384-bf5f43b87af9",
       "framing": {
         "zoom": 1,
         "endZoom": 1.04,
@@ -1621,18 +1684,18 @@
       "start": 4.791666666666667,
       "end": 7.416666666666667,
       "title": "ui-film.mp4",
-      "sha256": "9433383163397e51e228230c9dd8abc2bdae17f1197814e7bd5b836a44848895",
+      "sha256": "b5be0cbef5be835c097856e76650ea841c7beb214e3edb13d1beb76f84865848",
       "asset": {
         "kind": "video",
-        "duration": 8.5,
+        "duration": 8.625,
         "width": 1280,
         "height": 720,
-        "id": "b9477f44-97e4-4643-89b5-1176f80e8c20",
+        "id": "483557e1-5c5a-4252-8384-bf5f43b87af9",
         "name": "ui-film.mp4",
         "extension": ".mp4",
-        "sha256": "9433383163397e51e228230c9dd8abc2bdae17f1197814e7bd5b836a44848895",
-        "url": "/api/films/assets/b9477f44-97e4-4643-89b5-1176f80e8c20/media",
-        "createdAt": "2026-10-18T03:28:29.014Z"
+        "sha256": "b5be0cbef5be835c097856e76650ea841c7beb214e3edb13d1beb76f84865848",
+        "url": "/api/films/assets/483557e1-5c5a-4252-8384-bf5f43b87af9/media",
+        "createdAt": "2026-10-18T03:56:53.574Z"
       }
     },
     {
@@ -1806,70 +1869,100 @@
       "color": "#ffffff"
     },
     {
-      "id": "22ecba06-c725-5512-b7ac-d2109ce76f1d",
-      "text": "Your settings. Your workflow.",
+      "id": "0ae840a2-aafa-5e42-a84f-41c39429151d",
+      "text": "Cast your own character.",
       "start": 21.953333333333337,
-      "end": 25.628333333333337,
+      "end": 26.003333333333337,
       "style": "caption",
       "position": "bottom",
       "animation": "fade",
       "color": "#ffffff"
     },
     {
-      "id": "43bc7add-0e98-5303-b21c-b7087a30f221",
+      "id": "31407ad0-36bb-5c4f-83b2-aaa8c841dd9e",
+      "text": "Your character. The same scene.",
+      "start": 26.203333333333337,
+      "end": 29.753333333333337,
+      "style": "caption",
+      "position": "bottom",
+      "animation": "fade",
+      "color": "#ffffff"
+    },
+    {
+      "id": "df1d9a67-a408-5a3b-a365-c470dd165c7a",
+      "text": "TEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0",
+      "start": 26.203333333333337,
+      "end": 29.753333333333337,
+      "style": "kicker",
+      "position": "top",
+      "animation": "fade",
+      "color": "#d5e991"
+    },
+    {
+      "id": "3012114f-95a0-5c7f-b159-284f71d88468",
+      "text": "Your settings. Your workflow.",
+      "start": 29.953333333333337,
+      "end": 33.62833333333334,
+      "style": "caption",
+      "position": "bottom",
+      "animation": "fade",
+      "color": "#ffffff"
+    },
+    {
+      "id": "d5121d77-4690-5dc5-88fb-0dd523fdf065",
       "text": "Comfy SDK.\nLocal open weights.",
-      "start": 25.828333333333337,
-      "end": 30.295000000000005,
+      "start": 33.82833333333333,
+      "end": 38.295,
       "style": "headline",
       "position": "center",
       "animation": "fade",
       "color": "#ffffff"
     },
     {
-      "id": "ee9c0f63-3016-5efd-a32a-c45789a2cc72",
+      "id": "c8a236d6-58c4-5a67-8d00-e23b11c71c35",
       "text": "Cut the story here.",
-      "start": 30.495000000000005,
-      "end": 32.545,
+      "start": 38.495,
+      "end": 40.545,
       "style": "caption",
       "position": "bottom",
       "animation": "fade",
       "color": "#ffffff"
     },
     {
-      "id": "7a99c67c-0a12-5165-a81d-a3288f982ba6",
+      "id": "776f47fd-5f04-54c9-bc93-930f268d3caf",
       "text": "Add titles.",
-      "start": 32.745,
-      "end": 34.37833333333334,
+      "start": 40.745,
+      "end": 42.37833333333334,
       "style": "caption",
       "position": "bottom",
       "animation": "fade",
       "color": "#ffffff"
     },
     {
-      "id": "007a0a23-fc68-5b67-868e-9076f8b09dbd",
+      "id": "fa8de618-38b5-5874-b1a6-dec739f3d8d0",
       "text": "Voice the script.",
-      "start": 34.57833333333333,
-      "end": 36.21166666666667,
+      "start": 42.57833333333333,
+      "end": 44.21166666666667,
       "style": "caption",
       "position": "bottom",
       "animation": "fade",
       "color": "#ffffff"
     },
     {
-      "id": "6fe9dfe3-be36-5ba4-8786-3867687dd399",
+      "id": "1b8854a7-3c05-5674-a897-66db5953b2e1",
       "text": "Keep the editable project.",
-      "start": 36.41166666666667,
-      "end": 38.58666666666667,
+      "start": 44.41166666666667,
+      "end": 46.58666666666667,
       "style": "caption",
       "position": "bottom",
       "animation": "fade",
       "color": "#ffffff"
     },
     {
-      "id": "dd921e42-c4be-589b-9a88-c81dc7140272",
+      "id": "eb14c513-88aa-5c44-b4c2-a6558968a91b",
       "text": "And here's the twist.",
-      "start": 38.78666666666667,
-      "end": 40.50333333333334,
+      "start": 46.78666666666667,
+      "end": 48.50333333333334,
       "style": "headline",
       "position": "center",
       "animation": "typewriter",
@@ -1878,40 +1971,40 @@
       "color": "#ffffff"
     },
     {
-      "id": "9b49f2cf-b5cf-5c7f-9dbb-1a2f2b70f2bf",
+      "id": "26c57bc6-acce-5796-a556-6b52ffcfd3b9",
       "text": "Made in Aftertake.",
-      "start": 40.70333333333333,
-      "end": 45.33666666666667,
+      "start": 48.70333333333333,
+      "end": 53.33666666666667,
       "style": "caption",
       "position": "bottom",
       "animation": "fade",
       "color": "#ffffff"
     },
     {
-      "id": "ab0e6357-ec01-5261-82a1-28c53783e014",
+      "id": "91be82fc-fbb8-5891-9f91-5a4e52cf0740",
       "text": "CUT · TITLED · VOICED · EXPORTED HERE",
-      "start": 40.70333333333333,
-      "end": 45.33666666666667,
+      "start": 48.70333333333333,
+      "end": 53.33666666666667,
       "style": "kicker",
       "position": "top",
       "animation": "fade",
       "color": "#d5e991"
     },
     {
-      "id": "d755183f-756d-5f1c-a483-7fc198eac7dc",
+      "id": "4c5764bf-cc20-513c-b35a-bc7e971136ac",
       "text": "The project that made it.",
-      "start": 45.53666666666667,
-      "end": 47.96166666666667,
+      "start": 53.53666666666667,
+      "end": 55.96166666666667,
       "style": "caption",
       "position": "bottom",
       "animation": "fade",
       "color": "#ffffff"
     },
     {
-      "id": "e9520c11-8703-5dda-8852-b812f4282478",
+      "id": "4b70d88f-1882-5a65-85eb-2852527ac862",
       "text": "Open code.",
-      "start": 48.16166666666667,
-      "end": 49.50333333333334,
+      "start": 56.16166666666667,
+      "end": 57.50333333333334,
       "style": "headline",
       "position": "center",
       "animation": "impact",
@@ -1920,10 +2013,10 @@
       "color": "#ffffff"
     },
     {
-      "id": "96f4840d-05ca-5d8e-b398-48e4da5d7f1f",
+      "id": "f255ca78-b798-5ed5-91df-29223da7e4ab",
       "text": "Open weights.",
-      "start": 49.70333333333333,
-      "end": 51.17,
+      "start": 57.70333333333333,
+      "end": 59.17,
       "style": "headline",
       "position": "center",
       "animation": "build",
@@ -1932,10 +2025,10 @@
       "color": "#ffffff"
     },
     {
-      "id": "874f3132-aa77-5df1-8d6f-46f802ba1e0d",
+      "id": "b546cf0c-9ee9-56a8-9367-3399b714590e",
       "text": "Make the next take yours.",
-      "start": 51.37,
-      "end": 53.87833333333334,
+      "start": 59.37,
+      "end": 61.87833333333334,
       "style": "headline",
       "position": "center",
       "animation": "build",
@@ -1944,20 +2037,20 @@
       "color": "#ffffff"
     },
     {
-      "id": "542cb37b-ec1d-5e66-9c6d-26b37cc80358",
+      "id": "3890cd1b-88d9-5533-9240-6f9ed6b4651d",
       "text": "AFTERTAKE",
-      "start": 54.038333333333334,
-      "end": 56.858333333333334,
+      "start": 62.038333333333334,
+      "end": 64.85833333333333,
       "style": "headline",
       "position": "center",
       "animation": "fade",
       "color": "#d5e991"
     },
     {
-      "id": "2ec7d1f8-d5b2-54c9-a8ca-b1d0687a8904",
-      "text": "FOOTAGE · DEAN DIEMERT / PEXELS\nQWEN IMAGE EDIT · LTX-2.5 · KOKORO\nGeneration waits omitted · Editable project included",
-      "start": 54.038333333333334,
-      "end": 56.858333333333334,
+      "id": "47760228-c215-5e10-bc22-16d64a16be41",
+      "text": "FOOTAGE · DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nQWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · KOKORO\nGeneration waits omitted · Editable project included",
+      "start": 62.038333333333334,
+      "end": 64.85833333333333,
       "style": "kicker",
       "position": "bottom",
       "animation": "fade",
@@ -2182,8 +2275,62 @@
       }
     },
     {
-      "assetId": "03edf393-a1c8-4af2-9171-d7ea3abaccee",
+      "assetId": "1fd1f574-a829-4891-bc90-ae17b02f28b0",
       "start": 21.953333333333337,
+      "sourceStart": 0,
+      "sourceEnd": 1.592,
+      "volume": 1,
+      "sha256": "039c44771fa3f8a1b78956e35d503ae19596c82914fb60f2d2ddeea8ce3a560e",
+      "asset": {
+        "kind": "audio",
+        "duration": 1.592,
+        "narration": {
+          "text": "Cast your own character.",
+          "voice": "af_heart",
+          "speed": 0.95,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        },
+        "id": "1fd1f574-a829-4891-bc90-ae17b02f28b0",
+        "name": "Narration · Cast your own character.",
+        "extension": ".wav",
+        "sha256": "039c44771fa3f8a1b78956e35d503ae19596c82914fb60f2d2ddeea8ce3a560e",
+        "url": "/api/films/assets/1fd1f574-a829-4891-bc90-ae17b02f28b0/media",
+        "createdAt": "2026-10-18T03:49:49.658Z"
+      }
+    },
+    {
+      "assetId": "9ad420dd-77ae-436c-ab43-422f204ae858",
+      "start": 26.203333333333337,
+      "sourceStart": 0,
+      "sourceEnd": 2.9446666666666665,
+      "volume": 1,
+      "sha256": "ec952db558f92a8cd88dd91bb013256fdaca5f3dbe94367018e758fa893e3573",
+      "asset": {
+        "kind": "audio",
+        "duration": 2.9446666666666665,
+        "narration": {
+          "text": "Replace the person on the left. Keep the scene.",
+          "voice": "af_heart",
+          "speed": 0.95,
+          "model": "Kokoro-82M v1.0 (Apache-2.0)",
+          "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+          "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+          "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+        },
+        "id": "9ad420dd-77ae-436c-ab43-422f204ae858",
+        "name": "Narration · Replace the person on the left. Keep the scene.",
+        "extension": ".wav",
+        "sha256": "ec952db558f92a8cd88dd91bb013256fdaca5f3dbe94367018e758fa893e3573",
+        "url": "/api/films/assets/9ad420dd-77ae-436c-ab43-422f204ae858/media",
+        "createdAt": "2026-10-18T03:49:52.268Z"
+      }
+    },
+    {
+      "assetId": "03edf393-a1c8-4af2-9171-d7ea3abaccee",
+      "start": 29.953333333333337,
       "sourceStart": 0,
       "sourceEnd": 3.4026666666666667,
       "volume": 1,
@@ -2210,7 +2357,7 @@
     },
     {
       "assetId": "e2b27e97-dc65-4b37-b70c-cf1e30528a2a",
-      "start": 25.828333333333337,
+      "start": 33.82833333333333,
       "sourceStart": 0,
       "sourceEnd": 4.233333333333333,
       "volume": 1,
@@ -2237,7 +2384,7 @@
     },
     {
       "assetId": "a2c33a7b-49c7-4ba0-93ba-57336ba38cdb",
-      "start": 30.495000000000005,
+      "start": 38.495,
       "sourceStart": 0,
       "sourceEnd": 1.624625,
       "volume": 1,
@@ -2264,7 +2411,7 @@
     },
     {
       "assetId": "930a280d-fabd-4e9a-8707-73d6ef85c3f2",
-      "start": 32.745,
+      "start": 40.745,
       "sourceStart": 0,
       "sourceEnd": 1.2473333333333334,
       "volume": 1,
@@ -2291,7 +2438,7 @@
     },
     {
       "assetId": "ee84abe0-c272-4440-b4e3-7435ef332fc2",
-      "start": 34.57833333333333,
+      "start": 42.57833333333333,
       "sourceStart": 0,
       "sourceEnd": 1.338625,
       "volume": 1,
@@ -2318,7 +2465,7 @@
     },
     {
       "assetId": "2be70b0e-c1c4-4a8f-95cc-be041a8a4fd6",
-      "start": 36.41166666666667,
+      "start": 44.41166666666667,
       "sourceStart": 0,
       "sourceEnd": 1.9019583333333334,
       "volume": 1,
@@ -2345,7 +2492,7 @@
     },
     {
       "assetId": "fc0ead2a-47f5-4869-8358-9f7b31068629",
-      "start": 38.78666666666667,
+      "start": 46.78666666666667,
       "sourceStart": 0,
       "sourceEnd": 1.4553333333333334,
       "volume": 1,
@@ -2372,7 +2519,7 @@
     },
     {
       "assetId": "5fcf6151-c8f9-477c-8ca6-a7d8fab93d5d",
-      "start": 40.70333333333333,
+      "start": 48.70333333333333,
       "sourceStart": 0,
       "sourceEnd": 4.149333333333334,
       "volume": 1,
@@ -2399,7 +2546,7 @@
     },
     {
       "assetId": "73d8fdad-ece7-49ae-b2d6-83751068e3f7",
-      "start": 45.53666666666667,
+      "start": 53.53666666666667,
       "sourceStart": 0,
       "sourceEnd": 2.0512916666666667,
       "volume": 1,
@@ -2426,7 +2573,7 @@
     },
     {
       "assetId": "231948e6-dbb5-4485-acd4-1e881d33e1a0",
-      "start": 48.16166666666667,
+      "start": 56.16166666666667,
       "sourceStart": 0,
       "sourceEnd": 1.1306666666666667,
       "volume": 1,
@@ -2453,7 +2600,7 @@
     },
     {
       "assetId": "3e87d22a-184b-4230-ba93-a4d5922b8755",
-      "start": 49.70333333333333,
+      "start": 57.70333333333333,
       "sourceStart": 0,
       "sourceEnd": 1.2346666666666666,
       "volume": 1,
@@ -2480,7 +2627,7 @@
     },
     {
       "assetId": "f418f4f0-abc8-4713-bb08-6c39b6d77bcb",
-      "start": 51.37,
+      "start": 59.37,
       "sourceStart": 0,
       "sourceEnd": 1.6773333333333333,
       "volume": 1,
@@ -2509,7 +2656,7 @@
   "sourceVolume": 0,
   "normalizeAudio": true,
   "state": "ready",
-  "duration": 56.958333333333336,
-  "createdAt": "2026-10-18T03:28:37.339Z",
-  "output": "/api/films/f08e2126-0b83-4096-b5d1-6dba82d3dade/video"
+  "duration": 64.95833333333334,
+  "createdAt": "2026-10-18T03:57:02.292Z",
+  "output": "/api/films/f3c2fdf8-7759-462e-aa55-0679a392f6ed/video"
 }

@@ -42,7 +42,7 @@ remain the source, rather than relying on a text model to preserve them.
 - [x] Spatial and temporal controls visibly affect the actual generation/composite.
 - [x] Fresh Windows runtime install, actual import/render, UI import/export and source-hash matching exercised. Other hardware/OS combinations remain unverified.
 - [x] [Public repository](https://github.com/ItsSNOWMOBILE/aftertake) with MIT license, setup, model inventory, third-party attribution.
-- [ ] Demo approved by Jay. The 116-second draft was rejected for bad cutting and narration/title mismatch. A rebuilt [57-second review cut](https://aftertake-studio.right-bard-9761.chatgpt.site/#demo) pairs each spoken beat with its visual and ends with its actual editing project. It is awaiting review.
+- [ ] Demo approved by Jay. The 116-second draft was rejected for bad cutting and narration/title mismatch. A rebuilt [65-second review cut](https://aftertake-studio.right-bard-9761.chatgpt.site/#demo) pairs each spoken beat with its visual and ends with its actual editing project. It is awaiting review.
 - [ ] Required social post linking the demo with #OpenSourceHiggsfield published.
 - [ ] Registration and submission completed with the correct category and links.
 - [ ] Award decision checked when published (official page currently says November 6).

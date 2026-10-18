@@ -7,7 +7,7 @@ The code is MIT licensed. No stock footage, AI image API or external texture
 is used to make that source. Model-generated derivatives remain subject to
 the model license as well as the source code's license.
 
-## Research footage (not bundled with the app)
+## Open film footage
 
 Tears of Steel (2012), Blender Foundation / mango.blender.org.
 Downloaded from https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov
@@ -21,8 +21,13 @@ changes made (crop, trim, generated VFX). Do not imply an actor endorses the app
 Primary source for the technical-demo use of original footage:
 https://mango.blender.org/production/4-tb-original-4k-footage-available-as-cc-by/
 
-This research footage is ignored under `.runtime/sources/`; it is not a
-required installation asset or part of the source repository.
+The full research download stays ignored under `.runtime/sources/`. The silent
+3.125-second bridge excerpt now supplies the character-replacement demo under
+`examples/character-replacement/`. That folder retains the source, generated
+appearance, separate android reference, frame recipe, video recipe and executed
+graphs. `ATTRIBUTION.txt` identifies the film, license, edits and reference
+origin. The narrated film credits Blender Foundation and CC BY 3.0 both beside
+the scene and in its closing card. The film's original soundtrack is excluded.
 
 ## Licensed demo candidates
 
@@ -45,8 +50,8 @@ the demo and alongside any distributed excerpt.
 Generated derivatives add localized model-generated VFX and temporal blending.
 Reviewed source excerpts and generated results are now included under
 `examples/portal` and `examples/golden-falls`, with license/credit notes in
-`examples/README.md` and a SHA-256 manifest. Research footage with actors is
-excluded from that bundle.
+`examples/README.md` and a SHA-256 manifest. The bridge character study is
+separate from the thirteen-example interactive library and has its own credits.
 
 ## Edited-first-frame example
 
@@ -111,9 +116,10 @@ graphs are retained with their examples. Model terms apply separately. These
 are demonstrations using credited excerpts and generated derivatives; no
 creator endorsement is implied.
 
-The narrated film uses actual Aftertake UI captures, the same credited Pexels
-coastal, mountain, room and forest excerpts and the original procedural robot. Its titles, cuts and
-audio mix are exported by Aftertake's Film editor. The editable project and
+The current 65-second narrated film uses actual Aftertake UI captures, the
+credited Pexels coastal excerpt and the silent Tears of Steel bridge excerpt
+with generated VFX. Its titles, cuts and audio mix are exported by Aftertake's
+Film editor. The editable project and
 original voice clips are included under `examples/submission-film/`.
 
 Narration is a generic synthetic preset (`af_heart`) generated locally with

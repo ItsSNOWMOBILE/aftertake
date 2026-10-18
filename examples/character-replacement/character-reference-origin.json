@@ -1,0 +1,245 @@
+{
+  "id": "0cd5b712-10da-4cf9-9d64-d326abf5c334",
+  "request": {
+    "format": "aftertake-frame-edit/1",
+    "clip": {
+      "id": "00d3c2d1-1716-441f-9a71-0cf288030e2d",
+      "name": "Bridge - Blender Foundation research.mp4",
+      "sha256": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19",
+      "width": 768,
+      "height": 432,
+      "duration": 3.125,
+      "url": "/media/00d3c2d1-1716-441f-9a71-0cf288030e2d.mp4"
+    },
+    "trimStart": 0,
+    "prompt": "Replace only the man standing on the left with a photorealistic silver humanoid android. His face, neck and hands are brushed metal with subtle mechanical seams; he wears the same dark casual jacket and gray shirt. Keep his exact starting pose, body proportions, position and hands on the railing. Keep the woman on the right, the railings, canal, trees, buildings, daylight, camera framing and all other details unchanged. The android has an expressive, friendly mechanical face. No text or logos.",
+    "seed": 5090,
+    "mode": "fast"
+  },
+  "workflow": {
+    "1": {
+      "class_type": "UnetLoaderGGUF",
+      "inputs": {
+        "unet_name": "qwen-image-edit-2511-Q4_K_M.gguf"
+      }
+    },
+    "2": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "type": "qwen_image",
+        "device": "default"
+      }
+    },
+    "3": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "qwen_image_vae.safetensors"
+      }
+    },
+    "4": {
+      "class_type": "ModelSamplingAuraFlow",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "shift": 3.1
+      }
+    },
+    "5": {
+      "class_type": "CFGNorm",
+      "inputs": {
+        "model": [
+          "4",
+          0
+        ],
+        "strength": 1,
+        "pre_cfg": false
+      }
+    },
+    "6": {
+      "class_type": "LoraLoaderModelOnly",
+      "inputs": {
+        "model": [
+          "5",
+          0
+        ],
+        "lora_name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+        "strength_model": 1
+      }
+    },
+    "8": {
+      "class_type": "AftertakeLoadClip",
+      "inputs": {
+        "filename": "00d3c2d1-1716-441f-9a71-0cf288030e2d.mp4",
+        "width": 768,
+        "height": 432,
+        "frames": 1,
+        "fps": 1,
+        "trim_start": 0
+      },
+      "is_changed": [
+        "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19"
+      ]
+    },
+    "9": {
+      "class_type": "FluxKontextImageScale",
+      "inputs": {
+        "image": [
+          "8",
+          0
+        ]
+      }
+    },
+    "10": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "image1": [
+          "9",
+          0
+        ],
+        "prompt": "Replace only the man standing on the left with a photorealistic silver humanoid android. His face, neck and hands are brushed metal with subtle mechanical seams; he wears the same dark casual jacket and gray shirt. Keep his exact starting pose, body proportions, position and hands on the railing. Keep the woman on the right, the railings, canal, trees, buildings, daylight, camera framing and all other details unchanged. The android has an expressive, friendly mechanical face. No text or logos."
+      }
+    },
+    "11": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": [
+          "2",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ],
+        "image1": [
+          "9",
+          0
+        ],
+        "prompt": ""
+      }
+    },
+    "12": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {
+        "conditioning": [
+          "10",
+          0
+        ],
+        "reference_latents_method": "index_timestep_zero"
+      }
+    },
+    "13": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {
+        "conditioning": [
+          "11",
+          0
+        ],
+        "reference_latents_method": "index_timestep_zero"
+      }
+    },
+    "14": {
+      "class_type": "VAEEncode",
+      "inputs": {
+        "pixels": [
+          "9",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "17": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "6",
+          0
+        ],
+        "seed": 5090,
+        "steps": 4,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "positive": [
+          "12",
+          0
+        ],
+        "negative": [
+          "13",
+          0
+        ],
+        "latent_image": [
+          "14",
+          0
+        ],
+        "denoise": 1
+      }
+    },
+    "19": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "17",
+          0
+        ],
+        "vae": [
+          "3",
+          0
+        ]
+      }
+    },
+    "20": {
+      "class_type": "ImageScale",
+      "inputs": {
+        "image": [
+          "19",
+          0
+        ],
+        "upscale_method": "lanczos",
+        "width": 768,
+        "height": 432,
+        "crop": "disabled"
+      }
+    },
+    "21": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "20",
+          0
+        ],
+        "filename_prefix": "aftertake/frame-edit"
+      }
+    }
+  },
+  "state": "succeeded",
+  "progress": 1,
+  "createdAt": "2026-10-17T21:54:46.907Z",
+  "updatedAt": "2026-10-17T21:55:27.480Z",
+  "jobId": "1a920b61-5a23-4caa-863b-a19ad7be381a",
+  "stage": "Ready to review",
+  "clip": {
+    "id": "0cd5b712-10da-4cf9-9d64-d326abf5c334",
+    "name": "Edited frame · Replace only the man standing on the left with a photorealistic silver",
+    "kind": "image",
+    "width": 768,
+    "height": 432,
+    "duration": 1,
+    "hasAudio": false,
+    "sha256": "c09067a12c90569e122e224f163b3dc1ee2ffc7dfd4c64d9d4ee427bd9c942ef",
+    "url": "/media/0cd5b712-10da-4cf9-9d64-d326abf5c334.png"
+  }
+}
