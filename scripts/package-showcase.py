@@ -99,22 +99,19 @@ def main():
                 raise ValueError('Asset path escapes output: ' + name)
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(data)
-    # Build the convenience ad download from the exact source snapshot. Its
-    # contents already belong in source ZIPs; checking in another ZIP of those
-    # same files needlessly duplicated about 15 MB in every release.
+    # Verify both ad projects and their licensed media before including them in
+    # the complete source downloads from this exact snapshot.
     ad_prefix = 'examples/social-ad/'
     ad_files = {name.removeprefix(ad_prefix): data for name, data in blobs.items() if name.startswith(ad_prefix)}
     if not {'project-a.json', 'project-b.json', 'ATTRIBUTION.txt', 'media/pour.mp4', 'media/grounds.mp4', 'media/brew.mp4'} <= set(ad_files):
         raise ValueError('The ad convenience download needs both editable projects and their licensed media.')
-    ad_package = output / 'assets/aftertake-social-ad-projects.zip'
-    with zipfile.ZipFile(ad_package, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
-        for name in sorted(ad_files):
-            entry = zipfile.ZipInfo(name, date_time=(2026, 10, 15, 0, 0, 0))
-            entry.compress_type = zipfile.ZIP_DEFLATED
-            archive.writestr(entry, ad_files[name], compresslevel=6)
-    with zipfile.ZipFile(ad_package) as archive:
-        if set(archive.namelist()) != set(ad_files) or any(archive.read(name) != data for name, data in ad_files.items()):
-            raise ValueError('The ad convenience download differs from the source snapshot.')
+    # All ad projects and original media are already in the complete source
+    # downloads below. Do not retain another 15 MB ZIP of those same bytes as
+    # new workflow examples are added to the showcase.
+    ad_package = (output / 'assets/aftertake-social-ad-projects.zip').resolve()
+    if output not in ad_package.parents:
+        raise ValueError('Ad archive cleanup escaped the showcase.')
+    ad_package.unlink(missing_ok=True)
     # Target 20 MiB per independent ZIP. A larger individual film may occupy its
     # own part, provided the resulting archive still passes the host's 25 MiB cap.
     # All application code and JSON workflows go into part one.
@@ -193,8 +190,7 @@ def main():
              'demoSHA256': hashlib.sha256(blobs['docs/assets/aftertake-demo.mp4']).hexdigest(),
              'judgesSHA256': hashlib.sha256(blobs['docs/assets/aftertake-judges.mp4']).hexdigest(),
              'portraitSHA256': hashlib.sha256(blobs['docs/assets/aftertake-portrait-teaser.mp4']).hexdigest(),
-             'socialAdPackage': {'files': len(ad_files), 'bytes': ad_package.stat().st_size,
-                                 'sha256': hashlib.sha256(ad_package.read_bytes()).hexdigest(), 'allSourceFilesVerified': True},
+             'socialAdPackage': {'files': len(ad_files), 'includedIn': 'sourceParts', 'allSourceFilesVerified': True},
              'castleHostedAliases':castle_aliases,'exampleHostedAliases':example_aliases}
     (output / 'showcase.json').write_text(json.dumps(proof, indent=2) + '\n', encoding='utf-8')
     for path in output.rglob('*'):
