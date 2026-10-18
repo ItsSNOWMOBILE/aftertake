@@ -29,6 +29,19 @@ editor reveal was freshly recorded at 1280 × 720 from the updated project.
 Forty-one Python tests pass, including rejection of a mismatched driver clock
 and insufficient source coverage. Jay's review and submission remain pending.
 
+Two subsequent native Wan Animate studies narrowed the performer focus to the
+head, generating at 768 × 672 before returning to the 768 × 432 plate. The first
+held the parent appearance, seed, sampler, motion strength and caption fixed;
+the second changed only the motion caption to request the final profile turn.
+Both completed with 73 frames on the exact 24 fps clock. The closer view improved
+detail but weakened the turn and regenerated background inside the crop. Neither
+is an accepted composite or a published replacement. A stronger caption did not
+resolve those observed problems; the current judge movie remains unchanged.
+
+The performance page's phone download actions now use a two-column grid. At a
+390 × 844 viewport all four actions have equal widths and heights, with no
+horizontal overflow. This layout change does not alter the media or recipes.
+
 ## Reviewed local script drafts
 
 Film's narrated-cut panel now offers **Draft from a brief**. An optional pinned
