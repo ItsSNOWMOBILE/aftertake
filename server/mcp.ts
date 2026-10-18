@@ -9,7 +9,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compileEditPlan, contentDigest, editPlanSchema, type PlanPicture } from './edit-plan.js';
 import { narrationSchema, portableVoiceSource, type Film, type FilmAsset } from '../src/film.js';
-import { displayDimensions, renderDimensions, type Render } from '../src/domain.js';
+import { displayDimensions, renderDimensions, type Render, type Clip } from '../src/domain.js';
+import {clipMediaRoute,registerGenerationTools}from'./generation-tools.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const args=process.argv.slice(2);
@@ -63,7 +64,8 @@ function tool(name:string,description:string,schema:z.ZodType,run:(input:any)=>P
 }
 const guide={
   workflow:['Inspect the brief and available media. Import only the user-selected files.','Voice each short beat first; use the returned measured duration and hash.','Choose source trims covering the full voice, lead and tail. Preserve source clocks across before/after cuts; do not add accidental zooms.','Save a beat plan. Caption defaults to the actual narration text. Inspect its timing ledger and editable project before exporting.','Export that plan once, retain its plan/job IDs and poll status. Repeating an export key rejoins the same native job.','Review decoded frames and audio diagnostics, listen to the film, then revise only the affected beat. Technical checks do not establish visual or editorial quality.'],
-  constraints:{filmCuts:48,beats:32,seconds:600,fps:24,voice:'Local Kokoro presets; no identity cloning.',inference:'Uses the local studio and open-weight workflows. This MCP edits existing media; it does not invent new video-generation support.'},
+  constraints:{filmCuts:48,beats:32,seconds:600,fps:24,voice:'Local Kokoro presets; no identity cloning.',inference:'Uses native Z-Image, Qwen, LTX and Wan workflows through the configured Comfy engine. Generate/inspect a reference, render a take, review actual frames, then use its renderId in the same film plan. Generative quality and motion adherence require review.'},
+  generationWorkflow:['Read aftertake_generation_workspace and check the needed model profile. Voice the short beat before choosing its available video coverage.','Keep a stable requestId for each deliberate image, frame edit or video generation. Status rejoins native records after reconnection.','A timeout is not failure. Reconcile a recorded uncertain admission with aftertake_generation_action using that same requestId.','Inspect the actual generated image with clipId, or finished video with renderId. The user reviews the result before final delivery.'],
   planSchema:z.toJSONSchema(editPlanSchema,{unrepresentable:'any'}),
   reviewBoundary:'No social publishing or competition-submission tool is exposed. A user reviews the final film and submits it.',
 };
@@ -77,31 +79,44 @@ tool('aftertake_workspace','List local film pictures, voice clips, finished take
     films:films.filter(f=>matches(f.name)).slice(0,limit).map(f=>({id:f.id,name:f.name,state:f.state,duration:f.duration,video:f.output?base+f.output:undefined})),
     totals:{filmAssets:assets.length,finishedTakes:takes.filter(t=>t.state==='succeeded').length,films:films.length}}};
 });
-tool('aftertake_import_media','Import one selected local file as editable film media. Paths must stay under the configured media root; existing identical bytes are reused. No network media URL is accepted.',z.object({path:z.string().min(1).max(2000)}),async input=>{
+tool('aftertake_import_media','Import one selected local file for Film editing or studio generation. Paths stay under the configured media root; identical verified bytes are reused. Studio stills are normalized by the same native importer as the UI. No network media URL is accepted.',z.object({path:z.string().min(1).max(2000),destination:z.enum(['film','studio']).default('film')}),async input=>{
   const filename=await realpath(path.resolve(mediaRoot,input.path)),relative=path.relative(mediaRoot,filename);
   if(relative.startsWith('..'+path.sep)||relative==='..'||path.isAbsolute(relative))throw Error('Choose a file inside the configured media root.');
   const info=await stat(filename);if(!info.isFile()||info.size>100*1024*1024)throw Error('Choose a regular media file under 100 MB.');
-  const data=await readFile(filename),sha256=hash(data),assets=await api<FilmAsset[]>('/api/films/assets');
+  const data=await readFile(filename),sha256=hash(data);
+  if(input.destination==='studio'){
+    const clips=await api<Clip[]>('/api/clips');
+    for(const clip of clips.filter(clip=>clip.sha256===sha256||clip.originalSha256===sha256))try{
+      if(hash(await bytes(clipMediaRoute(clip)))===clip.sha256)return{data:{clip,reused:true,destination:'studio'}};
+    }catch{/* A stale copy is not a successful import. */}
+    const response=await fetch(base+'/api/clips?name='+encodeURIComponent(path.basename(filename)),{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:data,redirect:'error',signal:AbortSignal.timeout(60000)});
+    const clip=await response.json();if(!response.ok)throw Error(clip.error||'Source import failed.');
+    if(clip.sha256!==sha256&&clip.originalSha256!==sha256||hash(await bytes(clipMediaRoute(clip)))!==clip.sha256)throw Error('The studio source does not match the selected bytes.');
+    return{data:{clip,reused:false,destination:'studio'}};
+  }
+  const assets=await api<FilmAsset[]>('/api/films/assets');
   const existing=assets.find(asset=>asset.sha256===sha256);if(existing && hash(await bytes(`/api/films/assets/${existing.id}/media`))===sha256)return {data:{asset:existing,reused:true}};
   const response=await fetch(base+'/api/films/assets?name='+encodeURIComponent(path.basename(filename)),{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:data,redirect:'error',signal:AbortSignal.timeout(60000)});
   const asset=await response.json();if(!response.ok)throw Error(asset.error || 'Media import failed.');if(asset.sha256!==sha256)throw Error('Imported media does not match the selected file.');
   return {data:{asset,reused:false}};
 },false);
 tool('aftertake_voice','Voice a short beat locally before choosing its picture duration. Set timedWords:true for model word timings used by spoken titles. Exact script/voice/speed/timing requests are reused. A busy/timeout response is not permission to launch a duplicate.',narrationSchema,async input=>({data:{asset:await api('/api/films/narration',input)}}),false);
-tool('aftertake_inspect_picture','Inspect decoded frames from one imported picture or completed take before choosing trims. Returns the actual content hash and review images; preserves the source orientation.',z.object({assetId:uuid.optional(),renderId:uuid.optional(),sha256:digest.optional(),times:z.array(z.number().min(0).max(600)).min(1).max(8).default([0])}).refine(input=>!!input.assetId!==!!input.renderId,'Choose exactly one film asset or completed take.'),async input=>{
+tool('aftertake_inspect_picture','Inspect decoded frames from one Film asset, studio source/generated still, or completed take before choosing trims. Returns the actual content hash and review images; preserves source orientation.',z.object({assetId:uuid.optional(),clipId:uuid.optional(),renderId:uuid.optional(),sha256:digest.optional(),times:z.array(z.number().min(0).max(600)).min(1).max(8).default([0])}).refine(input=>[input.assetId,input.clipId,input.renderId].filter(Boolean).length===1,'Choose exactly one film asset, studio source or completed take.'),async input=>{
+  const clip:Clip|undefined=input.clipId?(await api<Clip[]>('/api/clips')).find(clip=>clip.id===input.clipId):undefined;
+  if(input.clipId&&!clip)throw Error('Choose a source from the current generation workspace.');
   const {assets,takes}=await inventory(),asset=assets.find(a=>a.id===input.assetId),take=takes.find(t=>t.id===input.renderId&&t.state==='succeeded');
   if(input.assetId && (!asset||asset.kind==='audio') || input.renderId && !take)throw Error('Choose a picture asset or completed take from the current workspace.');
-  const id=input.assetId || input.renderId,route=asset?`/api/films/assets/${id}/media`:`/outputs/${id}.mp4`;
-  const data=await bytes(route),sha256=hash(data),duration=asset?.duration || renderDimensions(take!.recipe).duration;
-  if(input.sha256&&sha256!==input.sha256 || asset&&sha256!==asset.sha256)throw Error('The inspected picture differs from its expected bytes.');
-  if(input.times.some((time:number)=>time>=duration || asset?.kind==='image'&&time!==0))throw Error('Choose times inside the source video, or zero for a still image.');
+  const id=input.assetId || input.clipId || input.renderId,route=clip?clipMediaRoute(clip):asset?`/api/films/assets/${id}/media`:`/outputs/${id}.mp4`;
+  const data=await bytes(route),sha256=hash(data),duration=clip?.duration || asset?.duration || renderDimensions(take!.recipe).duration;
+  if(input.sha256&&sha256!==input.sha256 || asset&&sha256!==asset.sha256||clip&&sha256!==clip.sha256)throw Error('The inspected picture differs from its expected bytes.');
+  if(input.times.some((time:number)=>time>=duration || (clip?.kind==='image'||asset?.kind==='image')&&time!==0))throw Error('Choose times inside the source video, or zero for a still image.');
   const folder=path.join(state,'inspect',sha256);await mkdir(folder,{recursive:true});
-  const source=path.join(folder,'source'+(asset?.extension || '.mp4'));await writeFile(source,data);
+  const source=path.join(folder,'source'+(clip?path.extname(clip.url):asset?.extension || '.mp4'));await writeFile(source,data);
   const frames=[],images=[];
   for(const time of input.times){const filename=`frame-${String(time).replace('.','_')}.jpg`,file=path.join(folder,filename);
     await exec(python,[path.join(root,'scripts/thumbnail.py'),source,file,String(time),'960'],{timeout:30000,windowsHide:true});
     frames.push({requestedTime:time,file});images.push({mimeType:'image/jpeg',data:(await readFile(file)).toString('base64')});}
-  return {data:{assetId:input.assetId,renderId:input.renderId,sha256,duration,frames,note:'Video review frames are decoded at or immediately after the requested source time. Inspect action, framing and any unwanted motion before planning cuts.'},images};
+  return {data:{assetId:input.assetId,clipId:input.clipId,renderId:input.renderId,sha256,duration,frames,note:'Video review frames are decoded at or immediately after the requested source time. Inspect action, framing and any unwanted motion before planning cuts.'},images};
 });
 tool('aftertake_save_plan','Compile and persist an editable, content-bound beat plan. Rejects insufficient footage, changed media and overlapping narration; it never truncates a voice or stretches a shot. Does not render.',editPlanSchema,async input=>{
   const {assets,takes}=await inventory();
@@ -151,4 +166,5 @@ tool('aftertake_review_film','Decode an actual completed export and return revie
   const images=[];for(const frame of report.frames)images.push({mimeType:'image/jpeg',data:(await readFile(path.join(folder,frame.file))).toString('base64')});
   return {data:{filmId,sha256,video:base+film.output,reviewDirectory:folder,embeddedProjectMatches,...report,review:'Inspect all returned frames and listen to the full film before declaring the edit acceptable.'},images};
 });
+registerGenerationTools({tool,api,bytes,base});
 await server.connect(new StdioServerTransport());

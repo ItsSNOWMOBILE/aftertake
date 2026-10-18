@@ -1,11 +1,12 @@
-# Local agent editing
+# Local agent creation and editing
 
 Aftertake exposes its real local film workflow through a stdio MCP server.
 An MCP client chooses the edit using the user's brief and selected assets.
 The server supplies media inspection, measured local narration, a persistent
 beat plan, native export and decoded review frames. It contains no LLM and
-requires no hosted inference service. This is an editing interface for existing
-footage and finished takes; video-generation tools are not exposed yet.
+requires no hosted inference service. Sixteen typed tools cover native image
+creation, reference editing, video generation and narration-first Film editing.
+New generation requires the configured local Comfy engine and its model profile.
 
 ## Start the studio
 
@@ -70,6 +71,42 @@ root, including resolved symbolic links; remote media URLs are not accepted.
 | `aftertake_export_plan` | Exports through the native Film renderer using a persistent idempotency key. |
 | `aftertake_plan_status` | Rejoins the recorded plan and reads actual native export states after client reconnection. |
 | `aftertake_review_film` | Returns decoded export frames, timestamps, sample audio diagnostics and embedded-project verification. |
+| `aftertake_generation_workspace` | Lists canonical studio sources and actual generation records; optionally checks a model profile without starting work. |
+| `aftertake_generate_image` | Starts or rejoins the native Z-Image Turbo workflow with a stable operation `requestId`. |
+| `aftertake_edit_frame` | Starts or rejoins native Qwen reference editing with its original source bytes. |
+| `aftertake_render_take` | Starts or rejoins the same video recipe and Comfy SDK workflow used by the UI. |
+| `aftertake_generation_status` | Finds an operation by kind and original request ID after reconnect; optionally returns its saved graph and actual output state. |
+| `aftertake_generation_action` | Cancels or reconciles that same native operation; no automatic new revision is created. |
+| `aftertake_use_source` | Hash-verifies and brings a canonical source or generated still into Film; reuses an existing verified copy. |
+
+`aftertake_import_media` defaults to Film. Set `destination: "studio"` to import
+a generation source through the native source normalizer. Inspect a canonical
+source or generated still with `aftertake_inspect_picture` using `clipId`;
+finished video takes use `renderId`. Exactly one media role must be selected.
+
+## Generate, inspect, then edit
+
+Check `aftertake_generation_workspace` with the desired profile, then assign
+each deliberate operation a stable `requestId`, such as `product-reference-v1`.
+The generation tools accept the native image request, frame-edit request or
+video recipe schemas. Retain the complete input and use exactly the same ID
+and input to rejoin. Changed inputs under the same key are rejected.
+
+Generate and inspect the reference before animating it. Poll actual generation
+status, inspect the completed take, then use its `renderId` and inspected hash
+in `aftertake_save_plan`. Voice the intended line before choosing picture
+coverage. This keeps generation, measured narration, editable type and export
+within the real studio. An agent supplies creative decisions; the MCP contains
+no built-in LLM, copy generator or campaign optimizer.
+
+The native studio persists caller keys and input digests before SDK submission.
+An older running backend is rejected until restarted with the current code.
+Observation does not cause another admission. If submission is uncertain, use
+`aftertake_generation_action` with `action: "reconcile"`, the original kind and
+request ID. Recovery retains the saved graph, original source bytes and SDK
+idempotency key, and waits for other generation work before resubmission. A
+known job resumes observation. A timeout is not evidence that a job failed.
+Create a new operation ID only for a deliberate new revision.
 
 Saved projects carry the voice script, model receipts and any word timings
 alongside the audio hash. On import, verified audio regains its supplied receipt;
@@ -140,6 +177,17 @@ Film editor with all three picture, title and sound tracks. Per-line ASR and
 whole-recording correlations were checked separately. A second complete run
 used a freshly installed CPU film runtime with unavailable Comfy endpoints.
 See `docs/agent-edit-evidence.json` for the measured scope.
+
+`examples/agent-generation/` adds a real local creative chain: a 1024-square
+Z-Image product reference, its 97-frame LTX camera take and a 2.5-second square
+narrated Film export. The official MCP client inspected the image and take,
+retained all five Kokoro word timings, and rejoined the same native operations
+after both client reconnect and studio restart. The complete voice correlation
+exceeds .9999; the embedded native project matches. The companion portable
+project uses the exact take bytes as imported footage for a fresh CPU workspace.
+Image, video, voice, both project forms and actual workflow receipts are included.
+This one short product shot is the live generation proof; mocked router tests
+for other branches are protocol tests, not additional generation evidence.
 
 The server uses the official [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk)
 v2 packages, pinned in `pnpm-lock.yaml`; their Apache-2.0 and retained MIT

@@ -17,6 +17,7 @@ import { resolveRecipeAssets, RecipeAssetError } from './assets.js';
 import { frameEditorRouter } from './frame-edits.js';
 import { imageRouter } from './images.js';
 import { inspectVideoMetadata } from './video-metadata.js';
+import {generationAdmission,generationKeyConflict} from './generation-admission.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.loadEnvFile && await stat(path.join(root, '.env')).then(() => process.loadEnvFile('.env')).catch(() => {});
@@ -185,7 +186,7 @@ app.get('/previews/:name', (req, res) => {
 });
 app.get('/api/engine', async (req, res) => { res.json(await engine(req.query.pipeline === 'image-gen' ? 'image-gen' : req.query.pipeline === 'frame-edit' ? 'frame-edit' : req.query.pipeline === 'motion-transfer' ? 'motion-transfer' : req.query.pipeline === 'motion' ? 'motion' : req.query.pipeline === 'cinema' ? 'cinema' : req.query.pipeline === 'inpaint' ? 'inpaint' : 'structure')); });
 app.get('/api/workspace', (_req, res) => {
-  res.json({ examples: process.env.AFTERTAKE_EXAMPLES === '1', exampleCount: Number(process.env.AFTERTAKE_EXAMPLE_COUNT || 3),
+  res.json({ generationProtocol:1,examples: process.env.AFTERTAKE_EXAMPLES === '1', exampleCount: Number(process.env.AFTERTAKE_EXAMPLE_COUNT || 3),
     exampleNames: { ...bundledTitles, ...JSON.parse(process.env.AFTERTAKE_EXAMPLE_TITLES || '{}') }, featuredRenderId: process.env.AFTERTAKE_FEATURED_RENDER || null });
 });
 app.get('/api/thumbnails/:id', async (req, res) => {
@@ -297,42 +298,47 @@ app.get('/api/renders/:id', (req, res) => {
   res.json(render);
 });
 app.post('/api/workflow', (req, res) => { res.json(buildWorkflow(recipeSchema.parse(req.body))); });
+async function submitTake(render:Render){
+  if(!render.workflow)throw Error('The original generation workflow is missing. Keep this record for review and create a deliberate new take.');
+  const recipe=render.recipe,storedClip=recipe.clip;
+  const wf = client.workflows.fromJson(structuredClone(render.workflow));
+  wf.setInput('8', 'filename', client.assets.fromFile(path.join(clipDir, path.basename(storedClip.url))));
+  if (recipe.pipeline === 'inpaint' && recipe.editReference) {
+    const image = client.assets.fromFile(path.join(clipDir, path.basename(recipe.editReference.url)));
+    wf.setInput('45', 'filename', image);
+    if (recipe.quality === 'final') wf.setInput('47', 'filename', image);
+  }
+  if (recipe.pipeline === 'cinema' && recipe.endFrame)
+    wf.setInput('45', 'filename', client.assets.fromFile(path.join(clipDir, path.basename(recipe.endFrame.url))));
+  if (recipe.pipeline === 'motion-transfer' && recipe.transfer?.reference)
+    wf.setInput('45', 'filename', client.assets.fromFile(path.join(clipDir, path.basename(recipe.transfer.reference.url))));
+  if(recipe.pipeline==='motion-transfer' && recipe.transfer?.finish){
+    wf.setInput('19','filename',client.assets.fromFile(path.join(clipDir,path.basename(recipe.transfer.finish.generation.url))));
+    wf.setInput('49','filename',client.assets.fromFile(path.join(clipDir,path.basename(recipe.transfer.finish.matte.url))));
+  }
+  const job = await client.submit(wf, { idempotencyKey: render.id });
+  render.jobId = job.id; render.state = job.status === 'succeeded' ? 'finalizing' : job.status;
+  await persist(render); void track(render, job);
+}
 app.post('/api/renders', async (req, res) => {
+  const input=recipeSchema.parse(req.body),admission=generationAdmission(req.get('Idempotency-Key'),input,renders.values());
+  if(admission.conflict)return void res.status(409).json({error:generationKeyConflict});
+  if(admission.existing)return void res.status(terminal.has(admission.existing.state)?200:202).json(admission.existing);
   if (admittingRender) return void res.status(409).json({ error: 'A take is already being submitted.' });
   admittingRender = true;
   try {
-  let recipe = recipeSchema.parse(req.body);
+  let recipe = input;
   if (!(await engine(recipe.pipeline === 'cinema' && recipe.cinema?.guidance === 'tracks' ? 'motion' : recipe.pipeline)).ready) return void res.status(409).json({ error: 'The selected local workflow is not ready. Check the engine panel.' });
   if ([...renders.values()].some(r => !terminal.has(r.state)) || frameEdits.busy() || images.busy()) return void res.status(409).json({ error: 'A generation is already active. Let it finish, cancel it, or reconcile its submission before starting another.' });
   try { recipe = await resolveRecipeAssets(recipe, clipDir); }
   catch (error) { if (error instanceof RecipeAssetError) return void res.status(409).json({ error: error.message }); throw error; }
-  const storedClip = recipe.clip;
-  const render: Render = { id: randomUUID(), recipe, state: 'submitting', progress: null,
+  const render: Render = { id: randomUUID(), ...admission.identity, recipe, state: 'submitting', progress: null,
     createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
   render.workflow = buildWorkflow(recipe);
   renders.set(render.id, render);
   await persist(render);
   try {
-    const wf = client.workflows.fromJson(structuredClone(render.workflow));
-    wf.setInput('8', 'filename', client.assets.fromFile(path.join(clipDir, path.basename(storedClip.url))));
-    if (recipe.pipeline === 'inpaint' && recipe.editReference) {
-      const image = client.assets.fromFile(path.join(clipDir, path.basename(recipe.editReference.url)));
-      wf.setInput('45', 'filename', image);
-      if (recipe.quality === 'final') wf.setInput('47', 'filename', image);
-    }
-    if (recipe.pipeline === 'cinema' && recipe.endFrame)
-      wf.setInput('45', 'filename', client.assets.fromFile(path.join(clipDir, path.basename(recipe.endFrame.url))));
-    if (recipe.pipeline === 'motion-transfer' && recipe.transfer?.reference)
-      wf.setInput('45', 'filename', client.assets.fromFile(path.join(clipDir, path.basename(recipe.transfer.reference.url))));
-    if(recipe.pipeline==='motion-transfer' && recipe.transfer?.finish){
-      wf.setInput('19','filename',client.assets.fromFile(path.join(clipDir,path.basename(recipe.transfer.finish.generation.url))));
-      wf.setInput('49','filename',client.assets.fromFile(path.join(clipDir,path.basename(recipe.transfer.finish.matte.url))));
-    }
-    const job = await client.submit(wf, { idempotencyKey: render.id });
-    render.jobId = job.id;
-    render.state = job.status === 'succeeded' ? 'finalizing' : job.status;
-    await persist(render);
-    void track(render, job);
+    await submitTake(render);
     res.status(201).json(render);
   } catch (error) {
     // A submit may reach the server before a network failure. Never retry it blindly.
@@ -345,12 +351,26 @@ app.post('/api/renders', async (req, res) => {
 });
 app.post('/api/renders/:id/cancel', async (req, res) => {
   const render = renders.get(req.params.id);
-  if (!render?.jobId) return void res.status(404).json({ error: 'No submitted job was found.' });
+  if (!render?.jobId||terminal.has(render.state)||render.state==='finalizing') return void res.status(409).json({ error: 'No active take can be canceled.' });
   const job = handles.get(render.id) || await client.jobs.get(render.jobId);
   await job.cancel();
   render.state = job.status;
   await persist(render);
   res.json(render);
+});
+app.post('/api/renders/:id/reconcile',async(req,res)=>{
+  const render=renders.get(req.params.id);
+  if(!render||!['submission_unknown','connection_lost','output_error'].includes(render.state))return void res.status(409).json({error:'This take does not need recovery.'});
+  if(render.jobId){void track(render);return void res.json(render);}
+  if(admittingRender||frameEdits.busy()||images.busy()||[...renders.values()].some(other=>other.id!==render.id&&!terminal.has(other.state)))
+    return void res.status(409).json({error:'Another generation is active. Rejoin this same take after it finishes.'});
+  admittingRender=true;
+  try{
+    // Preserve the original graph and SDK key after an unobserved admission.
+    render.recipe=await resolveRecipeAssets(render.recipe,clipDir);
+    try{await submitTake(render);res.json(render);}
+    catch(error){render.state=submissionRejected(error)?'failed':'submission_unknown';render.error=error instanceof Error?error.message:String(error);await persist(render);res.status(502).json({error:render.error,render});}
+  }finally{admittingRender=false;}
 });
 
 const httpServer = createServer(app);

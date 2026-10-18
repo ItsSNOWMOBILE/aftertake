@@ -171,3 +171,10 @@ original scene before a newly tracked SAM matte protects the other performer.
 The original CC BY 3.0 credit and model licenses still apply. Executed and
 portable annotation requests differ only in their relative input paths; source
 hashes and annotations match. Research media remains in the full source ZIPs.
+
+The `examples/agent-generation/` headphone concept uses a locally generated
+Z-Image Turbo reference and LTX camera take, plus generic local Kokoro narration.
+It contains no third-party product photo, stock footage, music or real identity.
+Original request seeds, executed graphs, source hashes and model receipts are
+included. The image, LTX/IC-LoRA and voice model terms remain separately
+applicable; the MIT app license does not replace them.

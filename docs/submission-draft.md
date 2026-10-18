@@ -33,13 +33,13 @@ casts. Saved motion generations can be finished through an annotated local
 SAM 2.1 subject matte, with a separate protected foreground subject, without
 resampling the performance. Every take retains its recipe and executed graph.
 
-The local MCP editing interface lets an agent inspect actual footage, measure
-narration, save paired picture/voice/title beats, export through the native
-renderer and inspect decoded review frames. It refuses insufficient picture
-coverage and overlapping narration. Persistent export keys rejoin recorded
-jobs; unchanged media and voice clips remain reusable. The project remains
-editable in the same Film UI. This MCP edits existing footage and completed
-takes; it is not a general autonomous video-generation agent.
+The sixteen-tool local MCP interface lets an agent generate an image, edit a
+reference, render a native video recipe, inspect actual results and assemble
+measured narration and editable type. The actual product-shot chain retains
+its original image/take IDs across studio restart. Film refuses insufficient
+picture coverage and overlapping narration; stable keys rejoin recorded jobs.
+The finished project remains editable in the same Film UI. General autonomous
+creative direction and arbitrary generation quality remain unproven.
 
 ## Tools and techniques to explain in the final video
 

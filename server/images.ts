@@ -9,6 +9,7 @@ import { imageBusy, imageDimensions, imageRequestSchema, imageTerminal, type Ima
 import { buildImageWorkflow } from './image-workflow.js';
 import { inspectFramePng } from './frame-edits.js';
 import { submissionRejected } from './submission.js';
+import {generationAdmission,generationKeyConflict} from './generation-admission.js';
 
 export async function imageRouter(context: { data: string; client: Comfy; uiUrl: string; engine: () => Promise<Engine>;
   takeBusy: () => boolean; setAdmitting: (value: boolean) => void }) {
@@ -68,7 +69,8 @@ export async function imageRouter(context: { data: string; client: Comfy; uiUrl:
     } finally { controller.abort(); active.delete(image.id); handles.delete(image.id); }
   }
   async function submit(image: ImageGeneration) {
-    const job = await client.submit(client.workflows.fromJson(buildImageWorkflow(image.request)), { idempotencyKey: image.id });
+    if (!image.workflow) throw Error('The original image workflow is missing. Keep this record for review and create a deliberate new image.');
+    const job = await client.submit(client.workflows.fromJson(structuredClone(image.workflow)), { idempotencyKey: image.id });
     image.jobId = job.id; image.state = job.status === 'succeeded' ? 'finalizing' : job.status;
     await persist(image); void track(image, job);
   }
@@ -84,12 +86,14 @@ export async function imageRouter(context: { data: string; client: Comfy; uiUrl:
   router.get('/', (_req, res) => { for (const image of images.values()) if (image.jobId && imageBusy(image) && !active.has(image.id)) void track(image);
     res.json([...images.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt))); });
   router.post('/', async (req, res) => {
+    const request=imageRequestSchema.parse(req.body),admission=generationAdmission(req.get('Idempotency-Key'),request,images.values());
+    if(admission.conflict)return void res.status(409).json({error:generationKeyConflict});
+    if(admission.existing)return void res.status(imageBusy(admission.existing)?202:200).json(admission.existing);
     if (context.takeBusy() || [...images.values()].some(imageBusy)) return void res.status(409).json({ error: 'A generation is already active. Finish or cancel it before creating an image.' });
     context.setAdmitting(true);
     try {
-      const request = imageRequestSchema.parse(req.body);
       if (!(await context.engine()).ready) return void res.status(409).json({ error: 'Install the optional Z-Image Turbo weights and start the local engine.' });
-      const image: ImageGeneration = { id: randomUUID(), request, workflow: buildImageWorkflow(request), state: 'submitting', progress: null,
+      const image: ImageGeneration = { id: randomUUID(), ...admission.identity, request, workflow: buildImageWorkflow(request), state: 'submitting', progress: null,
         createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
       images.set(image.id, image); await persist(image);
       try { await submit(image); res.status(201).json(image); }
@@ -102,7 +106,14 @@ export async function imageRouter(context: { data: string; client: Comfy; uiUrl:
   });
   router.post('/:id/reconcile', async (req, res) => {
     const image = images.get(req.params.id); if (!image || !['submission_unknown', 'connection_lost', 'output_error'].includes(image.state)) return void res.status(409).json({ error: 'This image does not need recovery.' });
-    if (image.jobId) void track(image); else await submit(image); res.json(image);
+    if (image.jobId) { void track(image); return void res.json(image); }
+    if (context.takeBusy() || [...images.values()].some(other => other.id !== image.id && imageBusy(other)))
+      return void res.status(409).json({ error: 'Another generation is active. Rejoin this same image after it finishes.' });
+    context.setAdmitting(true);
+    try {
+      try { await submit(image); res.json(image); }
+      catch (error) { image.state = submissionRejected(error) ? 'failed' : 'submission_unknown'; image.error = error instanceof Error ? error.message : String(error); await persist(image); res.status(502).json({ error: image.error, image }); }
+    } finally { context.setAdmitting(false); }
   });
   router.get('/:id/recipe', (req, res) => { const image = images.get(req.params.id); if (!image) return void res.sendStatus(404);
     res.attachment('aftertake-image-recipe.json').json({ format: 'aftertake-image/1', request: image.request, workflow: image.workflow, output: image.clip, jobId: image.jobId }); });

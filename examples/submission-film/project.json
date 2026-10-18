@@ -825,7 +825,7 @@
       "sha256": "dc60869a0327d078c8bc13762168365f141df267c0a4adbf3b9ad670027f83b5"
     },
     "5968fb90-e442-429c-b054-9ca087bb131f": {
-      "path": "examples/submission-film/media/castle-reference.png",
+      "path": "examples/coastal-kingdom/edited-first-frame.png",
       "sha256": "43d829b7bcc252e0c4df8d4080065428534794c159ca7e680d2dc4f315a113fa"
     },
     "0ae40c4c-57b6-46d6-abc9-69c5961ec28b": {
@@ -857,19 +857,19 @@
       "sha256": "fe7a1367fcba2d8a592d6f24909faf8a597d1540b8e6e979281bb3a44154af0c"
     },
     "6834bc7c-8fad-4788-b597-46cb4bd6c837": {
-      "path": "examples/submission-film/media/character-source.mp4",
+      "path": "examples/character-replacement/source.mp4",
       "sha256": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19"
     },
     "e672f8ab-5c46-40e1-903a-138868554626": {
-      "path": "examples/submission-film/media/character-result.mp4",
+      "path": "examples/character-replacement/result.mp4",
       "sha256": "5ab72a5d19a4d0221c2bb7b682d58a2c9ad5cea7277ba052729aaf6b761bd065"
     },
     "85499150-66f2-4d4c-804b-170ecbd295de": {
-      "path": "examples/submission-film/media/social-ad-a.mp4",
+      "path": "examples/social-ad/ad-a.mp4",
       "sha256": "bcfa0cee54b90dd578b90fa233d596f586a6e17dd9bbd13c9ef73b258a72df28"
     },
     "fa49debb-78d9-4e4f-8067-d4409943cdb2": {
-      "path": "examples/submission-film/media/social-ad-b.mp4",
+      "path": "examples/social-ad/ad-b.mp4",
       "sha256": "a7bda9fce4ba15423ccf41e44582caa29c5ccabf525abc045c400f550f02d83c"
     },
     "604c417e-539b-408f-82f1-73d3e3cf56e9": {
@@ -917,7 +917,7 @@
       "sha256": "460030df725d3600988af4158b551100870229bfd4556908a65853151d9b79b9"
     },
     "83343580-83f9-4a37-9e99-8c85676aae8f": {
-      "path": "examples/submission-film/media/observatory-source.png",
+      "path": "examples/observatory/source.png",
       "sha256": "d84ec8cc2db8a9589ce4e5247d4f7dcdc040fc248d1bec3144b4f4aebb73e4d5"
     },
     "98b0d563-f8ae-44ae-a675-4ae4311f9ce1": {
@@ -929,7 +929,7 @@
       "sha256": "73f671ed6bcac5dc5a1f0228918b8ce17b75f3627b0ddfd10fdb7e4f06b67bd3"
     },
     "76b741dc-e2ee-40a6-acca-30abffcaf448": {
-      "path": "examples/submission-film/media/castle-source.mp4",
+      "path": "examples/coastal-kingdom/source.mp4",
       "sha256": "5029ea3c92f7fd79fe154116804bb12c76b7b88669d40980443813ac62f2b88b"
     },
     "5ef68144-c4cd-43ab-9e0e-46ceb455362f": {

@@ -12,6 +12,7 @@ import type { Comfy } from '@comfyorg/sdk';
 import { imageRouter } from '../server/images.js';
 import { buildImageWorkflow, imageRequirements } from '../server/image-workflow.js';
 import { imageBusy, imageDimensions, imagePrompt, imageRequestSchema, type ImageGeneration, type ImageRequest } from '../src/image-generation.js';
+import {contentDigest}from'../server/edit-plan.js';
 
 const request: ImageRequest = { format: 'aftertake-image/1', name: 'A new scene', prompt: 'An observatory above a sea of clouds.', seed: 5090, aspect: 'landscape', style: 'cinematic' };
 
@@ -82,12 +83,15 @@ test('ambiguous image admission keeps its key and rejects a mismatched output be
   app.post('/free', (_req, res) => { freeCalls++; res.json({}); });
   const server = createServer(app).listen(0, '127.0.0.1'); await once(server, 'listening');
   const address = server.address(); assert.ok(address && typeof address !== 'string'); context.uiUrl = `http://127.0.0.1:${address.port}`;
-  const post = (url: string, body: unknown = {}) => fetch(context.uiUrl + url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const post = (url: string, body: unknown = {},key?:string) => fetch(context.uiUrl + url, { method: 'POST', headers: { 'Content-Type': 'application/json',...(key?{'Idempotency-Key':key}:{}) }, body: JSON.stringify(body) });
   const read = () => fetch(context.uiUrl + '/api/images').then(r => r.json());
   try {
-    const initial = await post('/api/images', request); assert.equal(initial.status, 502);
+    const initial = await post('/api/images', request,'image-original'); assert.equal(initial.status, 502);
     const { image } = await initial.json(); assert.equal(image.state, 'submission_unknown'); assert.equal(images.busy(), true);
     assert.equal(admitting, false); assert.equal((await post('/api/images', request)).status, 409);
+    const rejoined=await post('/api/images',request,'image-original');assert.equal(rejoined.status,202);assert.equal((await rejoined.json()).id,image.id);assert.equal(keys.length,1);
+    assert.equal((await post('/api/images',{...request,seed:123},'image-original')).status,409);assert.equal(keys.length,1);
+    admitting=true;assert.equal((await post(`/api/images/${image.id}/reconcile`)).status,409);assert.equal(keys.length,1);admitting=false;
     assert.equal((await post(`/api/images/${image.id}/reconcile`)).status, 200);
     assert.deepEqual(keys, [image.id, image.id]); assert.equal((await post('/api/images', request)).status, 409);
     job.status = 'succeeded'; const rejected = await until(read, 'output_error');
@@ -111,6 +115,7 @@ test('ambiguous image admission keeps its key and rejects a mismatched output be
     const recipe = await fetch(context.uiUrl + `/api/images/${image.id}/recipe`).then(r => r.json());
     assert.deepEqual(recipe.workflow, actual); assert.equal(recipe.request.prompt, request.prompt);
     assert.equal(recipe.jobId, job.id);
+    const finished=await post('/api/images',request,'image-original');assert.equal(finished.status,200);assert.equal((await finished.json()).id,image.id);assert.equal(keys.length,2);
   } finally {
     job.status = 'canceled'; server.close(); server.closeAllConnections();
     assert.equal(path.dirname(path.resolve(data)), path.resolve(tmpdir())); assert.ok(path.basename(data).startsWith('aftertake-image-test-'));
@@ -121,21 +126,23 @@ test('ambiguous image admission keeps its key and rejects a mismatched output be
 test('restarting observes known image jobs and holds uncertain submissions for explicit recovery with their original key', async () => {
   const data = await mkdtemp(path.join(tmpdir(), 'aftertake-image-test-')); await mkdir(path.join(data, 'images'));
   const base = { request, workflow: buildImageWorkflow(request), progress: null, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
-  const unknown = { ...base, id: randomUUID(), state: 'submitting' }, known = { ...base, id: randomUUID(), state: 'running', jobId: randomUUID() };
+  const originalGraph=structuredClone(base.workflow);originalGraph['5'].inputs.text='Original saved prompt from a previous workflow revision';
+  const unknown = { ...base, workflow:originalGraph,id: randomUUID(), state: 'submitting',requestKey:'persisted-image',requestDigest:contentDigest(request) }, known = { ...base, id: randomUUID(), state: 'running', jobId: randomUUID() };
   for (const record of [unknown, known]) await writeFile(path.join(data, 'images', record.id + '.json'), JSON.stringify(record));
   let submits = 0, observations = 0, ready = true;
   const job = { id: known.jobId, status: 'canceled', refresh: async () => {}, events: async function* () {} };
   const client = { workflows: { fromJson: (graph: unknown) => graph }, jobs: { get: async () => { observations++; return job; } },
-    submit: async (_graph: unknown, options: { idempotencyKey: string }) => { submits++; assert.equal(options.idempotencyKey, unknown.id); return job; } } as unknown as Comfy;
+    submit: async (graph: unknown, options: { idempotencyKey: string }) => { submits++; assert.deepEqual(graph,originalGraph);assert.equal(options.idempotencyKey, unknown.id); return job; } } as unknown as Comfy;
   const images = await imageRouter({ data, client, uiUrl: '', engine: async () => ({ connected: true, ready, missing: [], message: '' }), takeBusy: () => false, setAdmitting: () => {} });
   const app = express(); app.use(express.json()); app.use('/api/images', images.router);
   const server = createServer(app).listen(0, '127.0.0.1'); await once(server, 'listening');
   const address = server.address(); assert.ok(address && typeof address !== 'string'); const url = `http://127.0.0.1:${address.port}`;
-  const post = (endpoint: string, body: unknown = {}) => fetch(url + endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const post = (endpoint: string, body: unknown = {},key?:string) => fetch(url + endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json',...(key?{'Idempotency-Key':key}:{}) }, body: JSON.stringify(body) });
   try {
     const records: ImageGeneration[] = await fetch(url + '/api/images').then(r => r.json());
     assert.equal(records.find(image => image.id === unknown.id)?.state, 'submission_unknown');
     assert.equal(observations, 1); assert.equal(submits, 0); assert.equal(images.busy(), true);
+    const rejoined=await post('/api/images',request,'persisted-image');assert.equal(rejoined.status,202);assert.equal((await rejoined.json()).id,unknown.id);assert.equal(submits,0);
     assert.equal((await post('/api/images', request)).status, 409);
     assert.equal((await post(`/api/images/${unknown.id}/cancel`)).status, 409);
     assert.equal((await post(`/api/images/${unknown.id}/reconcile`)).status, 200);

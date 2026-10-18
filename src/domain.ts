@@ -66,6 +66,7 @@ export function findImportedClip(clips: Clip[], requested: Clip): Clip | undefin
     clips.find(clip => clip.kind === 'image' && requested.kind === 'image' && clip.originalSha256 === requested.sha256);
 }
 export type Render = {
+  requestKey?:string;requestDigest?:string;
   id: string; recipe: Recipe; state: string; progress: number | null;
   createdAt: string; updatedAt: string; jobId?: string; error?: string;
   output?: string; rawOutput?: string; workflow?: Record<string, unknown>;

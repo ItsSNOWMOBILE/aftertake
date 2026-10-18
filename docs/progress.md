@@ -1,5 +1,42 @@
 # Build evidence — October 18, 2026
 
+## Agent generation joins native editing
+
+The local MCP now exposes sixteen typed tools. Agents can inspect the generation
+workspace, create a Z-Image still, edit a Qwen reference, render a native video
+recipe, observe/reconcile/cancel that same operation, and transfer a verified
+source into Film. Source imports use the native normalizer. The API persists
+caller keys and original input digests before SDK admission; repeated inputs
+rejoin the same native record, while changed inputs under that key are rejected.
+Unknown admissions retain their original saved graphs and SDK keys. Recovery
+checks original media and waits for other generation work before resubmission.
+An older running native backend is refused until restarted with this protocol.
+
+An actual official MCP client generated a 1024-square unbranded headphone
+reference, inspected it, then rendered a 97-frame square LTX camera take on the
+local RTX 5080. Four decoded frames retain the rigid product silhouette during
+a gentle push. One complete Kokoro line and all five supplied word timings
+were assembled into a 60-frame, 2.5-second native Film export. Its embedded
+project matches and complete-voice correlation is .99997 after the measured
+239-sample mixer delay. The actual native UI reopened its editable picture,
+type and voice. Repeating the image/take requests after client reconnect and a
+native studio restart returned the same IDs; the take count stayed at fourteen.
+See `examples/agent-generation/` and the public `/agent/generate.html` proof.
+
+The companion portable project also imported and exported in a fresh CPU studio
+with unavailable Comfy endpoints and an absent narration runtime. Its sixty
+decoded picture frames match exactly (RGB mean absolute error zero), as does
+the complete decoded audio (correlation one). It retained all five word timings
+and reused the same native export on repeat. See `portable-reopen.json`.
+
+Seventy-three TypeScript tests and the production build pass, including native
+restart tests and MCP reconnect/routing tests. Mock routing tests establish the
+contract, not additional GPU-generation quality. This one short product shot
+does not establish full Higgsfield parity or arbitrary identity consistency.
+The 44-second and 72-second demo movie bytes remain unchanged. Seven verified
+identical preparation copies were removed; projects now reference their exact
+canonical example bytes, preserving every source hash and the complete edit.
+
 ## Portable voice receipts and script recovery
 
 A clean CPU-only import exposed a real defect: WAVs and title times reopened,

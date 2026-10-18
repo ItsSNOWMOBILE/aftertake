@@ -48,7 +48,7 @@ test('the real MCP stdio server discovers typed editing tools and confines impor
   const client=new Client({name:'aftertake-regression',version:'1.0.0'});
   try{
     await client.connect(transport);
-    const list=await client.listTools();assert.equal(list.tools.length,9);
+    const list=await client.listTools();assert.equal(list.tools.length,16);
     assert.ok(list.tools.every(tool=>tool.inputSchema.type==='object'));
     assert.ok(list.tools.find(tool=>tool.name==='aftertake_export_plan')?.annotations?.idempotentHint);
     const guide=await client.callTool({name:'aftertake_editing_guide',arguments:{}});assert.ok(!guide.isError);

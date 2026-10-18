@@ -9,6 +9,7 @@ export const imageRequestSchema = z.object({
 });
 export type ImageRequest = z.infer<typeof imageRequestSchema>;
 export type ImageGeneration = { id: string; request: ImageRequest; state: string; progress: number | null;
+  requestKey?:string;requestDigest?:string;
   createdAt: string; updatedAt: string; jobId?: string; stage?: string; error?: string;
   workflow: Record<string, unknown>; clip?: Clip };
 export const imageTerminal = new Set(['succeeded', 'failed', 'canceled', 'expired', 'output_error']);

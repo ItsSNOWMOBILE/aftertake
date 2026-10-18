@@ -14,14 +14,15 @@ and impossible scenes. Cut footage in portrait, square or landscape; add editabl
 kinetic typography and local narration. Paint a timed region or direct a
 character transformation with open-weight models through the official Comfy SDK.
 
-**Agent editing:** the [local MCP interface](docs/mcp.md) inspects selected
-footage, measures local narration, saves paired picture/voice/title beats,
-exports through the real Film renderer, and returns decoded review frames.
-Persistent export keys rejoin an existing job after a client timeout. Editing
-existing footage works with the small CPU film runtime; new image/video
-generation still uses the local Comfy engine. A complete recorded example is
-in `examples/agent-edit/`.
+**Agent creation and editing:** the [local MCP interface](docs/mcp.md) generates
+images, edits reference frames, renders native video recipes, inspects actual
+results, and assembles measured narration and editable type through Film.
+Sixteen typed tools retain native operation keys across reconnect and restart.
+Editing existing footage works with the small CPU film runtime; new image/video
+generation uses the local Comfy engine. Complete recorded examples are in
+`examples/agent-edit/` and `examples/agent-generation/`.
 [Watch the recorded MCP edit](https://aftertake-studio.right-bard-9761.chatgpt.site/agent/).
+[Review the generated product shot and narrated export](https://aftertake-studio.right-bard-9761.chatgpt.site/agent/generate.html).
 
 [Two narrated vertical ads](https://aftertake-studio.right-bard-9761.chatgpt.site/ads/)
 show the short-form workflow using matching licensed coffee footage. Their

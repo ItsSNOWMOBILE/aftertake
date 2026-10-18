@@ -46,9 +46,13 @@ files, imported = {}, {}
 def import_asset(source, public_name):
     if public_name in imported:
         return imported[public_name]
-    target = MEDIA / public_name
-    if Path(source).resolve() != target.resolve():
-        incoming = Path(source).read_bytes()
+    source = Path(source).resolve()
+    # Canonical examples already travel with the portable project. Retain their
+    # paths instead of copying the same bytes into the preparation-media folder.
+    canonical = source.is_relative_to((ROOT / 'examples').resolve()) and not source.is_relative_to(MEDIA.resolve())
+    target = source if canonical else MEDIA / public_name
+    if source != target.resolve():
+        incoming = source.read_bytes()
         # Keep unchanged media in place while the native editor is open.
         if not target.exists() or hashlib.sha256(target.read_bytes()).digest() != hashlib.sha256(incoming).digest():
             temporary = target.with_name(target.name + '.tmp')
