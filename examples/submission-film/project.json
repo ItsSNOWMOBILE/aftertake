@@ -1,19 +1,13 @@
 {
   "format": "aftertake-film/2",
-  "name": "Aftertake — made here / review 6",
+  "name": "Aftertake — ads, reels and impossible takes / review 7",
   "aspect": "landscape",
   "shots": [
     {
-      "assetId": "80ea9fda-08cc-49d2-b506-84b3c1e38651",
+      "assetId": "a19dcac8-6a1e-4fc7-9704-c020de9e967f",
       "start": 0,
-      "end": 2.2916666666666665,
-      "sha256": "dc60869a0327d078c8bc13762168365f141df267c0a4adbf3b9ad670027f83b5"
-    },
-    {
-      "renderId": "f15f0f87-510a-4ecb-9ef5-393fec7ea8e8",
-      "start": 0.5,
-      "end": 2.625,
-      "sha256": "0082a7102a54f6419c76c8af860a3e9525beb267036a44239022948eba65ee96"
+      "end": 10.5,
+      "sha256": "bcfa0cee54b90dd578b90fa233d596f586a6e17dd9bbd13c9ef73b258a72df28"
     },
     {
       "assetId": "c0d171d7-aa74-49d3-a02d-9d40bf3bbb3f",
@@ -22,28 +16,10 @@
       "sha256": "7eefc1c4d3324c090b2084f924e91e5b72ebcc6e1fe35dae0d74d13a76544e77"
     },
     {
-      "assetId": "80ea9fda-08cc-49d2-b506-84b3c1e38651",
-      "start": 2.5,
-      "end": 5.125,
-      "sha256": "dc60869a0327d078c8bc13762168365f141df267c0a4adbf3b9ad670027f83b5"
-    },
-    {
-      "assetId": "0a3eaa76-8c8e-47a6-ae03-cb4cf45389e2",
+      "assetId": "9bc04232-e6f9-4120-9270-9d67455e31ee",
       "start": 0,
-      "end": 2.625,
-      "sha256": "fe7a1367fcba2d8a592d6f24909faf8a597d1540b8e6e979281bb3a44154af0c",
-      "framing": {
-        "zoom": 1.15,
-        "endZoom": 1.23,
-        "x": 0.56,
-        "y": 0.42
-      }
-    },
-    {
-      "assetId": "45bf9732-a148-41ae-9c4c-e3a5561cf00d",
-      "start": 0,
-      "end": 2.3333333333333335,
-      "sha256": "7364b3a459fd3422fb39d7718726874e0716e465948646d6322e32e2293fa09e",
+      "end": 3.5,
+      "sha256": "80a0497e9c8e43a7a0c3f95cb7cf51dbd3d11741ef39ce505cf60fb0d13314c7",
       "framing": {
         "zoom": 1,
         "endZoom": 1.04,
@@ -52,22 +28,40 @@
       }
     },
     {
+      "assetId": "13c7a957-48d3-4b22-abf6-bfb472ce5a44",
+      "start": 0,
+      "end": 3.0,
+      "sha256": "b443b12befe67143e68f37779b61ab3f474da098e43b9b1a4cb0274cc84582d5",
+      "framing": {
+        "zoom": 1,
+        "endZoom": 1.04,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "assetId": "9bc04232-e6f9-4120-9270-9d67455e31ee",
+      "start": 4,
+      "end": 7.5,
+      "sha256": "80a0497e9c8e43a7a0c3f95cb7cf51dbd3d11741ef39ce505cf60fb0d13314c7",
+      "framing": {
+        "zoom": 1,
+        "endZoom": 1.04,
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "assetId": "80ea9fda-08cc-49d2-b506-84b3c1e38651",
+      "start": 0,
+      "end": 0.75,
+      "sha256": "dc60869a0327d078c8bc13762168365f141df267c0a4adbf3b9ad670027f83b5"
+    },
+    {
       "renderId": "a1bad2db-e904-4e76-a9a3-90d467dffcd9",
       "start": 0,
-      "end": 4,
+      "end": 3.25,
       "sha256": "5e0f02c4878781df0af2aaee002b0c6bbed3ebad84fe1b33cc549b662df5af0b"
-    },
-    {
-      "assetId": "0444536c-ce3a-4149-8bd5-bc4342ebefa7",
-      "start": 0,
-      "end": 1,
-      "sha256": "43d829b7bcc252e0c4df8d4080065428534794c159ca7e680d2dc4f315a113fa"
-    },
-    {
-      "renderId": "f15f0f87-510a-4ecb-9ef5-393fec7ea8e8",
-      "start": 0,
-      "end": 3,
-      "sha256": "0082a7102a54f6419c76c8af860a3e9525beb267036a44239022948eba65ee96"
     },
     {
       "assetId": "459c9807-b59d-48c2-ac7d-a0e4854bf15f",
@@ -94,82 +88,16 @@
       "sha256": "5d1281038dcf4e60273db201751923c42e9e275b1300cf2be3f9f45fba9e05e3"
     },
     {
-      "assetId": "dcb2639d-fc6f-49c5-a529-96a5895e700a",
-      "start": 0,
-      "end": 3.875,
-      "sha256": "0452699814fc073df48dad89a840991c98f0f64dc44471fc05b52d501ba5aae7",
-      "framing": {
-        "zoom": 1.3,
-        "endZoom": 1.4,
-        "x": 0.94,
-        "y": 0.45
-      }
-    },
-    {
-      "assetId": "c0d171d7-aa74-49d3-a02d-9d40bf3bbb3f",
-      "start": 0,
-      "end": 4.666666666666667,
-      "sha256": "7eefc1c4d3324c090b2084f924e91e5b72ebcc6e1fe35dae0d74d13a76544e77"
-    },
-    {
-      "assetId": "483557e1-5c5a-4252-8384-bf5f43b87af9",
-      "start": 0,
-      "end": 2.25,
-      "sha256": "b5be0cbef5be835c097856e76650ea841c7beb214e3edb13d1beb76f84865848",
-      "framing": {
-        "zoom": 1,
-        "endZoom": 1.04,
-        "x": 0.5,
-        "y": 0.5
-      }
-    },
-    {
-      "assetId": "c6bd2609-6bd6-44ef-b0e0-1a975f5e4a13",
-      "start": 0,
-      "end": 1.8333333333333333,
-      "sha256": "a81320ff9eea26a0b818bf591d6388a2be2767b5cbc71350323ee23b729bd659",
-      "framing": {
-        "zoom": 1,
-        "endZoom": 1.04,
-        "x": 0.5,
-        "y": 0.5
-      }
-    },
-    {
-      "assetId": "d09270e7-6f16-4a55-b319-680682c2e53c",
-      "start": 0,
-      "end": 1.8333333333333333,
-      "sha256": "1944715a12437f53c8f74dc141ad4d6a8bb65db8d497adc3b0817ca7afbde9f4",
-      "framing": {
-        "zoom": 1,
-        "endZoom": 1.04,
-        "x": 0.5,
-        "y": 0.5
-      }
-    },
-    {
-      "assetId": "e5eb53f1-24b0-440a-b919-1f6860dd2cfe",
-      "start": 0,
-      "end": 2.375,
-      "sha256": "797beda5511be070f7a331ba6ad999425fb59a9e1a211ce8d6b896d336c1b078",
-      "framing": {
-        "zoom": 1,
-        "endZoom": 1.04,
-        "x": 0.5,
-        "y": 0.5
-      }
-    },
-    {
       "assetId": "c0d171d7-aa74-49d3-a02d-9d40bf3bbb3f",
       "start": 0,
       "end": 1.9166666666666667,
       "sha256": "7eefc1c4d3324c090b2084f924e91e5b72ebcc6e1fe35dae0d74d13a76544e77"
     },
     {
-      "assetId": "483557e1-5c5a-4252-8384-bf5f43b87af9",
+      "assetId": "5cd19ae5-4108-4960-af35-dedb6fc61719",
       "start": 0,
       "end": 4.833333333333333,
-      "sha256": "b5be0cbef5be835c097856e76650ea841c7beb214e3edb13d1beb76f84865848",
+      "sha256": "a46a55eea8e7ef41f2e534a398fe3578cb1b9dc76d01e653829a4f5ad31f4283",
       "framing": {
         "zoom": 1.15,
         "endZoom": 1,
@@ -178,16 +106,22 @@
       }
     },
     {
-      "assetId": "483557e1-5c5a-4252-8384-bf5f43b87af9",
+      "assetId": "5cd19ae5-4108-4960-af35-dedb6fc61719",
       "start": 4.8,
       "end": 7.425,
-      "sha256": "b5be0cbef5be835c097856e76650ea841c7beb214e3edb13d1beb76f84865848",
+      "sha256": "a46a55eea8e7ef41f2e534a398fe3578cb1b9dc76d01e653829a4f5ad31f4283",
       "framing": {
         "zoom": 1,
         "endZoom": 1.04,
         "x": 0.5,
         "y": 0.5
       }
+    },
+    {
+      "assetId": "c0d171d7-aa74-49d3-a02d-9d40bf3bbb3f",
+      "start": 0,
+      "end": 4.666666666666667,
+      "sha256": "7eefc1c4d3324c090b2084f924e91e5b72ebcc6e1fe35dae0d74d13a76544e77"
     },
     {
       "assetId": "c0d171d7-aa74-49d3-a02d-9d40bf3bbb3f",
@@ -216,30 +150,10 @@
   ],
   "titles": [
     {
-      "id": "56ae3ed1-abdf-5684-a85a-1a1eabf04b8e",
-      "text": "One ordinary shot.",
-      "start": 0.12,
-      "end": 2.2116666666666664,
-      "style": "headline",
-      "position": "bottom",
-      "animation": "fade",
-      "color": "#ffffff"
-    },
-    {
-      "id": "8d92d190-3439-5c33-9418-cf2f4beb74d8",
-      "text": "A different ending.",
-      "start": 2.4116666666666666,
-      "end": 4.336666666666666,
-      "style": "headline",
-      "position": "bottom",
-      "animation": "fade",
-      "color": "#ffffff"
-    },
-    {
-      "id": "cbc95971-5a97-5440-bf9f-28c22ef4a4b1",
+      "id": "42218d95-444d-54a1-9c11-2b3f9482b5dd",
       "text": "AFTERTAKE",
-      "start": 4.536666666666666,
-      "end": 6.169999999999999,
+      "start": 10.62,
+      "end": 12.253333333333334,
       "style": "headline",
       "position": "center",
       "animation": "wipe",
@@ -248,160 +162,90 @@
       "fontSize": 130
     },
     {
-      "id": "19a83293-d481-58b3-b817-a2be391cfaca",
+      "id": "3f91a610-6b96-55db-a171-b273203bfdb2",
       "text": "AN OPEN CREATIVE STUDIO",
-      "start": 4.536666666666666,
-      "end": 6.169999999999999,
+      "start": 10.62,
+      "end": 12.253333333333334,
       "style": "kicker",
       "position": "bottom",
       "animation": "fade",
       "color": "#d5e991"
     },
     {
-      "id": "cf46e455-6b31-5177-9c0b-d924fcfe2c80",
-      "text": "Your footage.",
-      "start": 6.369999999999999,
-      "end": 8.795,
+      "id": "b08621f8-cd96-5122-b871-b7d0c0be930e",
+      "text": "Ads. Reels. Product stories.",
+      "start": 12.453333333333333,
+      "end": 15.753333333333334,
+      "style": "caption",
+      "position": "bottom",
+      "animation": "fade",
+      "color": "#ffffff"
+    },
+    {
+      "id": "ac0caea0-826e-5af0-ab05-7b37f29452d8",
+      "text": "Try another hook.",
+      "start": 15.953333333333333,
+      "end": 18.753333333333337,
+      "style": "caption",
+      "position": "bottom",
+      "animation": "fade",
+      "color": "#ffffff"
+    },
+    {
+      "id": "6497b035-ce17-5cca-ac9a-d667880c97f5",
+      "text": "Change the words, voice and timing.",
+      "start": 18.953333333333337,
+      "end": 22.253333333333337,
+      "style": "caption",
+      "position": "bottom",
+      "animation": "fade",
+      "color": "#ffffff"
+    },
+    {
+      "id": "09969043-611a-5371-9ba3-71f9eb49e78b",
+      "text": "Give your footage a different ending.",
+      "start": 22.453333333333337,
+      "end": 26.253333333333337,
       "style": "headline",
       "position": "bottom",
       "animation": "fade",
       "color": "#ffffff"
     },
     {
-      "id": "f059dd9e-cbae-5a43-8c24-557d4956f05b",
-      "text": "Paint what changes.",
-      "start": 8.995,
-      "end": 11.42,
-      "style": "caption",
-      "position": "bottom",
-      "animation": "fade",
-      "color": "#ffffff"
-    },
-    {
-      "id": "b059d366-53ab-5f6c-b2a7-9385d8a92d3b",
-      "text": "Edit a reference frame.",
-      "start": 11.62,
-      "end": 13.753333333333334,
-      "style": "caption",
-      "position": "bottom",
-      "animation": "fade",
-      "color": "#ffffff"
-    },
-    {
-      "id": "70a92c3b-3ee9-5df5-bafd-20bb69681ee6",
-      "text": "Bring the idea into motion.",
-      "start": 13.953333333333333,
-      "end": 17.753333333333337,
-      "style": "caption",
-      "position": "bottom",
-      "animation": "fade",
-      "color": "#ffffff"
-    },
-    {
-      "id": "5c32b2dc-ff72-5f86-8392-5629402400c3",
-      "text": "Direct a new camera move.",
-      "start": 17.953333333333337,
-      "end": 21.753333333333337,
-      "style": "caption",
-      "position": "bottom",
-      "animation": "fade",
-      "color": "#ffffff"
-    },
-    {
-      "id": "0ae840a2-aafa-5e42-a84f-41c39429151d",
+      "id": "57a61a6f-95db-5944-8389-a0234daf5552",
       "text": "Cast your own character.",
-      "start": 21.953333333333337,
-      "end": 26.003333333333337,
+      "start": 26.453333333333337,
+      "end": 30.503333333333337,
       "style": "caption",
       "position": "bottom",
       "animation": "fade",
       "color": "#ffffff"
     },
     {
-      "id": "31407ad0-36bb-5c4f-83b2-aaa8c841dd9e",
+      "id": "85a7617a-f1f5-5c13-be4f-636f83f18736",
       "text": "Your character. The same scene.",
-      "start": 26.203333333333337,
-      "end": 29.753333333333337,
+      "start": 30.703333333333337,
+      "end": 34.25333333333334,
       "style": "caption",
       "position": "bottom",
       "animation": "fade",
       "color": "#ffffff"
     },
     {
-      "id": "df1d9a67-a408-5a3b-a365-c470dd165c7a",
+      "id": "ee9e9a4e-ff83-51a5-b67d-02c82c55ac58",
       "text": "TEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0",
-      "start": 26.203333333333337,
-      "end": 29.753333333333337,
+      "start": 30.703333333333337,
+      "end": 34.25333333333334,
       "style": "kicker",
       "position": "top",
       "animation": "fade",
       "color": "#d5e991"
     },
     {
-      "id": "3012114f-95a0-5c7f-b159-284f71d88468",
-      "text": "Your settings. Your workflow.",
-      "start": 29.953333333333337,
-      "end": 33.62833333333334,
-      "style": "caption",
-      "position": "bottom",
-      "animation": "fade",
-      "color": "#ffffff"
-    },
-    {
-      "id": "d5121d77-4690-5dc5-88fb-0dd523fdf065",
-      "text": "Comfy SDK.\nLocal open weights.",
-      "start": 33.82833333333333,
-      "end": 38.295,
-      "style": "headline",
-      "position": "center",
-      "animation": "fade",
-      "color": "#ffffff"
-    },
-    {
-      "id": "c8a236d6-58c4-5a67-8d00-e23b11c71c35",
-      "text": "Cut the story here.",
-      "start": 38.495,
-      "end": 40.545,
-      "style": "caption",
-      "position": "bottom",
-      "animation": "fade",
-      "color": "#ffffff"
-    },
-    {
-      "id": "776f47fd-5f04-54c9-bc93-930f268d3caf",
-      "text": "Add titles.",
-      "start": 40.745,
-      "end": 42.37833333333334,
-      "style": "caption",
-      "position": "bottom",
-      "animation": "fade",
-      "color": "#ffffff"
-    },
-    {
-      "id": "fa8de618-38b5-5874-b1a6-dec739f3d8d0",
-      "text": "Voice the script.",
-      "start": 42.57833333333333,
-      "end": 44.21166666666667,
-      "style": "caption",
-      "position": "bottom",
-      "animation": "fade",
-      "color": "#ffffff"
-    },
-    {
-      "id": "1b8854a7-3c05-5674-a897-66db5953b2e1",
-      "text": "Keep the editable project.",
-      "start": 44.41166666666667,
-      "end": 46.58666666666667,
-      "style": "caption",
-      "position": "bottom",
-      "animation": "fade",
-      "color": "#ffffff"
-    },
-    {
-      "id": "eb14c513-88aa-5c44-b4c2-a6558968a91b",
+      "id": "874ac14b-c1b2-5538-be8a-4bada42074e4",
       "text": "And here's the twist.",
-      "start": 46.78666666666667,
-      "end": 48.50333333333334,
+      "start": 34.45333333333333,
+      "end": 36.17,
       "style": "headline",
       "position": "center",
       "animation": "typewriter",
@@ -410,40 +254,50 @@
       "fontSize": 88
     },
     {
-      "id": "26c57bc6-acce-5796-a556-6b52ffcfd3b9",
+      "id": "47ab764d-f09c-585f-8abb-0a8e30afe346",
       "text": "Made in Aftertake.",
-      "start": 48.70333333333333,
-      "end": 53.33666666666667,
+      "start": 36.37,
+      "end": 41.00333333333334,
       "style": "caption",
       "position": "bottom",
       "animation": "fade",
       "color": "#ffffff"
     },
     {
-      "id": "91be82fc-fbb8-5891-9f91-5a4e52cf0740",
+      "id": "48593cb4-489e-52fa-8e9f-b145c8e29ef5",
       "text": "CUT · TITLED · VOICED · EXPORTED HERE",
-      "start": 48.70333333333333,
-      "end": 53.33666666666667,
+      "start": 36.37,
+      "end": 41.00333333333334,
       "style": "kicker",
       "position": "top",
       "animation": "fade",
       "color": "#d5e991"
     },
     {
-      "id": "4c5764bf-cc20-513c-b35a-bc7e971136ac",
+      "id": "2ca9bf54-3334-57d7-b89e-28e251e4c542",
       "text": "The project that made it.",
-      "start": 53.53666666666667,
-      "end": 55.96166666666667,
+      "start": 41.20333333333333,
+      "end": 43.62833333333334,
       "style": "caption",
       "position": "bottom",
       "animation": "fade",
       "color": "#ffffff"
     },
     {
-      "id": "4b70d88f-1882-5a65-85eb-2852527ac862",
+      "id": "fc0da637-b5c0-5482-8e66-c825e530c935",
+      "text": "Comfy SDK.\nLocal open weights.",
+      "start": 43.82833333333333,
+      "end": 48.295,
+      "style": "headline",
+      "position": "center",
+      "animation": "fade",
+      "color": "#ffffff"
+    },
+    {
+      "id": "5eca77a3-a62d-58d8-9e01-fc113e6b648f",
       "text": "Open code.",
-      "start": 56.16166666666667,
-      "end": 57.50333333333334,
+      "start": 48.495,
+      "end": 49.836666666666666,
       "style": "headline",
       "position": "center",
       "animation": "impact",
@@ -452,10 +306,10 @@
       "fontSize": 132
     },
     {
-      "id": "f255ca78-b798-5ed5-91df-29223da7e4ab",
+      "id": "e2e82ad7-be53-5b38-b1ae-1d6a3630b9f0",
       "text": "Open weights.",
-      "start": 57.70333333333333,
-      "end": 59.17,
+      "start": 50.03666666666666,
+      "end": 51.50333333333333,
       "style": "headline",
       "position": "center",
       "animation": "build",
@@ -464,10 +318,10 @@
       "fontSize": 128
     },
     {
-      "id": "b546cf0c-9ee9-56a8-9367-3399b714590e",
+      "id": "6343ae58-7caf-5a96-a47b-d77ca9d2326b",
       "text": "Make the next take yours.",
-      "start": 59.37,
-      "end": 61.87833333333334,
+      "start": 51.703333333333326,
+      "end": 54.211666666666666,
       "style": "headline",
       "position": "center",
       "animation": "build",
@@ -476,20 +330,20 @@
       "fontSize": 112
     },
     {
-      "id": "3890cd1b-88d9-5533-9240-6f9ed6b4651d",
+      "id": "01969440-274a-55ec-877a-c6410665bc3f",
       "text": "AFTERTAKE",
-      "start": 62.038333333333334,
-      "end": 64.85833333333333,
+      "start": 54.37166666666666,
+      "end": 57.19166666666666,
       "style": "headline",
       "position": "center",
       "animation": "fade",
       "color": "#d5e991"
     },
     {
-      "id": "47760228-c215-5e10-bc22-16d64a16be41",
-      "text": "FOOTAGE · DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nQWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · KOKORO\nGeneration waits omitted · Editable project included",
-      "start": 62.038333333333334,
-      "end": 64.85833333333333,
+      "id": "4a0c7bfc-7d03-56cf-bbfb-aa8b834e9370",
+      "text": "FOOTAGE · MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nQWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · KOKORO\nFictional coffee concept · Generation waits omitted",
+      "start": 54.37166666666666,
+      "end": 57.19166666666666,
       "style": "kicker",
       "position": "bottom",
       "animation": "fade",
@@ -498,72 +352,88 @@
   ],
   "audio": [
     {
-      "assetId": "7cebe74c-41d0-45f8-ac77-70c01d33f397",
-      "start": 0.12,
+      "assetId": "4ebaf349-a23f-4403-81dc-bb118ac6c615",
+      "start": 0.16,
       "sourceStart": 0,
-      "sourceEnd": 1.8893333333333333,
+      "sourceEnd": 1.2846666666666666,
       "volume": 1,
-      "sha256": "b69833de4c161bb6e7c1e76fbbe52e94e9b9ffbbaf98606b302cb6f8223e6fa8"
+      "sha256": "e13dcc89511b83c2cd241a95dc9919fbbd19ec95630b0e34b193f652fe2eb4ab"
     },
     {
-      "assetId": "eeabb028-eddb-43ef-8682-9f4829447821",
-      "start": 2.4116666666666666,
+      "assetId": "93ef07e8-292a-4460-ab7d-e6b990873982",
+      "start": 3.12,
       "sourceStart": 0,
-      "sourceEnd": 1.6032916666666666,
+      "sourceEnd": 0.8746666666666667,
       "volume": 1,
-      "sha256": "4d32eddb639de2bfb34054d500d9baf22eefcf43b06596e757cfa7b93f4e8860"
+      "sha256": "f5e1a42860494279cd37fa8995a88944cba4d6f985a0a96da2791446744823a6"
+    },
+    {
+      "assetId": "692406fe-7d59-4c49-841f-4d36e0dd364e",
+      "start": 4.37,
+      "sourceStart": 0,
+      "sourceEnd": 0.8106666666666666,
+      "volume": 1,
+      "sha256": "2aa7563b32a2512cb955a840506fe79d197866028bb66eda9a9c4dc1ab679d94"
+    },
+    {
+      "assetId": "abfaf0d0-6e69-4e09-8e89-d346cf087b1d",
+      "start": 5.62,
+      "sourceStart": 0,
+      "sourceEnd": 0.8746666666666667,
+      "volume": 1,
+      "sha256": "b344ad3dd222acb48b768137621b392674a4f8b45c9ece271a417a1db737e7e8"
+    },
+    {
+      "assetId": "71feadfa-2f43-4ac0-a772-72d5e101a558",
+      "start": 6.93,
+      "sourceStart": 0,
+      "sourceEnd": 2.4073333333333333,
+      "volume": 1,
+      "sha256": "8e72d41d75ed5daa0bce1607f983afaf3387687e3a26402474d4e7b1d8d7d4ac"
     },
     {
       "assetId": "2ba820c4-f7cb-42be-a5cc-0a063f5f73d2",
-      "start": 4.536666666666666,
+      "start": 10.62,
       "sourceStart": 0,
       "sourceEnd": 1.3613333333333333,
       "volume": 1,
       "sha256": "b2603366c33cbbdb18dcb423893b5c87c323cefd3207a836ad1104b13b2c8046"
     },
     {
-      "assetId": "2a6b9011-c9a6-451b-84fd-5dd7215a435f",
-      "start": 6.369999999999999,
+      "assetId": "33c61605-dc41-42a9-bf59-daecac7a52d0",
+      "start": 12.453333333333333,
       "sourceStart": 0,
-      "sourceEnd": 1.7113333333333334,
+      "sourceEnd": 2.6573333333333333,
       "volume": 1,
-      "sha256": "00a3fd20c34c9fc4e1d0fc4eba316254a2f39cc78899d838c42f504203ec17be"
+      "sha256": "66a1df8079244153a2ae08539ad93e8b8d6ee1118f96075b01792b5c54651ee9"
     },
     {
-      "assetId": "603b1135-74c4-4ede-9ed2-7c1fd9a57e8f",
-      "start": 8.995,
+      "assetId": "3e689e40-87ea-40da-a4bd-efac9af15e3c",
+      "start": 15.953333333333333,
       "sourceStart": 0,
-      "sourceEnd": 1.4853333333333334,
+      "sourceEnd": 1.2973333333333332,
       "volume": 1,
-      "sha256": "0274a5abf89079483640e4862b771e6f8b1bc35e1a7699e2c3d6ec6aacdcf5bb"
+      "sha256": "3e6b16790b8cc74fbbd14639ca31d212537dca4ad97e0c6b042742fe71d258ee"
     },
     {
-      "assetId": "95b0a9b1-3947-4080-b265-557d6640c283",
-      "start": 11.62,
+      "assetId": "96c01da1-4675-472b-9119-da18d304c275",
+      "start": 18.953333333333337,
       "sourceStart": 0,
-      "sourceEnd": 1.5493333333333332,
+      "sourceEnd": 2.3486666666666665,
       "volume": 1,
-      "sha256": "16b3e0d716a8074a6a0eed1513f208d7a847370c296115d9d2c1b2d525e98d98"
+      "sha256": "61bd0be6a580db161ccfa339f074812fbe1fad49bbb3ee6bb1d01b62f24e4766"
     },
     {
-      "assetId": "ce4ea545-aaa9-4c66-93c8-ab7261e56d41",
-      "start": 13.953333333333333,
+      "assetId": "6a103e60-a923-4647-94a1-b378f49f57e2",
+      "start": 22.453333333333337,
       "sourceStart": 0,
-      "sourceEnd": 2.04,
+      "sourceEnd": 2.199333333333333,
       "volume": 1,
-      "sha256": "7d706b109645a740e35eafd38dbe7ab73865895f6ef2c51615cae02fdf62373b"
-    },
-    {
-      "assetId": "9991035f-55b4-4796-8913-5e5cfbb5e560",
-      "start": 17.953333333333337,
-      "sourceStart": 0,
-      "sourceEnd": 2.6473333333333335,
-      "volume": 1,
-      "sha256": "272e3c721f2546732e4c1d490ad5b67695a5574307cafb16710abc6b58a8371f"
+      "sha256": "40fee057310d60cc2dccc2c39b9ce98a2b12c6da328e3a30bf99eb57a03a0f82"
     },
     {
       "assetId": "1fd1f574-a829-4891-bc90-ae17b02f28b0",
-      "start": 21.953333333333337,
+      "start": 26.453333333333337,
       "sourceStart": 0,
       "sourceEnd": 1.592,
       "volume": 1,
@@ -571,63 +441,15 @@
     },
     {
       "assetId": "9ad420dd-77ae-436c-ab43-422f204ae858",
-      "start": 26.203333333333337,
+      "start": 30.703333333333337,
       "sourceStart": 0,
       "sourceEnd": 2.9446666666666665,
       "volume": 1,
       "sha256": "ec952db558f92a8cd88dd91bb013256fdaca5f3dbe94367018e758fa893e3573"
     },
     {
-      "assetId": "03edf393-a1c8-4af2-9171-d7ea3abaccee",
-      "start": 29.953333333333337,
-      "sourceStart": 0,
-      "sourceEnd": 3.4026666666666667,
-      "volume": 1,
-      "sha256": "a9e05bf43b4f5127940ae6ad54c875f9ca14dc17439b7cd20f11b9caca33a5cb"
-    },
-    {
-      "assetId": "e2b27e97-dc65-4b37-b70c-cf1e30528a2a",
-      "start": 33.82833333333333,
-      "sourceStart": 0,
-      "sourceEnd": 4.233333333333333,
-      "volume": 1,
-      "sha256": "ae11879d047fac12f8f2911450f5e87f4353cab0da0833406c4247ab682f8e3d"
-    },
-    {
-      "assetId": "a2c33a7b-49c7-4ba0-93ba-57336ba38cdb",
-      "start": 38.495,
-      "sourceStart": 0,
-      "sourceEnd": 1.624625,
-      "volume": 1,
-      "sha256": "4294bb5e3eeceec33add62da18e2cd1e5b3a993e02844cf854dd36d4674b4486"
-    },
-    {
-      "assetId": "930a280d-fabd-4e9a-8707-73d6ef85c3f2",
-      "start": 40.745,
-      "sourceStart": 0,
-      "sourceEnd": 1.2473333333333334,
-      "volume": 1,
-      "sha256": "77c14a286315c0c0c2b536033389defeee47737c19d8f472ee9538024c04b04b"
-    },
-    {
-      "assetId": "ee84abe0-c272-4440-b4e3-7435ef332fc2",
-      "start": 42.57833333333333,
-      "sourceStart": 0,
-      "sourceEnd": 1.338625,
-      "volume": 1,
-      "sha256": "64849014b6972eeb4821876746b5873293b4ab9831183ce509a1584309fadd5e"
-    },
-    {
-      "assetId": "2be70b0e-c1c4-4a8f-95cc-be041a8a4fd6",
-      "start": 44.41166666666667,
-      "sourceStart": 0,
-      "sourceEnd": 1.9019583333333334,
-      "volume": 1,
-      "sha256": "c9a320984802cbb41c307a33eba4f93925ca8924c7d399ffc96d67fe01a346b7"
-    },
-    {
       "assetId": "fc0ead2a-47f5-4869-8358-9f7b31068629",
-      "start": 46.78666666666667,
+      "start": 34.45333333333333,
       "sourceStart": 0,
       "sourceEnd": 1.4553333333333334,
       "volume": 1,
@@ -635,7 +457,7 @@
     },
     {
       "assetId": "5fcf6151-c8f9-477c-8ca6-a7d8fab93d5d",
-      "start": 48.70333333333333,
+      "start": 36.37,
       "sourceStart": 0,
       "sourceEnd": 4.149333333333334,
       "volume": 1,
@@ -643,15 +465,23 @@
     },
     {
       "assetId": "73d8fdad-ece7-49ae-b2d6-83751068e3f7",
-      "start": 53.53666666666667,
+      "start": 41.20333333333333,
       "sourceStart": 0,
       "sourceEnd": 2.0512916666666667,
       "volume": 1,
       "sha256": "a7f580c21cd87f2024828d8a12d0224de5b24289b8b0b45c7b6766bcddcf9843"
     },
     {
+      "assetId": "e2b27e97-dc65-4b37-b70c-cf1e30528a2a",
+      "start": 43.82833333333333,
+      "sourceStart": 0,
+      "sourceEnd": 4.233333333333333,
+      "volume": 1,
+      "sha256": "ae11879d047fac12f8f2911450f5e87f4353cab0da0833406c4247ab682f8e3d"
+    },
+    {
       "assetId": "231948e6-dbb5-4485-acd4-1e881d33e1a0",
-      "start": 56.16166666666667,
+      "start": 48.495,
       "sourceStart": 0,
       "sourceEnd": 1.1306666666666667,
       "volume": 1,
@@ -659,7 +489,7 @@
     },
     {
       "assetId": "3e87d22a-184b-4230-ba93-a4d5922b8755",
-      "start": 57.70333333333333,
+      "start": 50.03666666666666,
       "sourceStart": 0,
       "sourceEnd": 1.2346666666666666,
       "volume": 1,
@@ -667,7 +497,7 @@
     },
     {
       "assetId": "f418f4f0-abc8-4713-bb08-6c39b6d77bcb",
-      "start": 59.37,
+      "start": 51.703333333333326,
       "sourceStart": 0,
       "sourceEnd": 1.6773333333333333,
       "volume": 1,
@@ -689,41 +519,21 @@
       "path": "examples/submission-film/media/castle-reference.png",
       "sha256": "43d829b7bcc252e0c4df8d4080065428534794c159ca7e680d2dc4f315a113fa"
     },
-    "0a3eaa76-8c8e-47a6-ae03-cb4cf45389e2": {
-      "path": "examples/submission-film/media/ui-cue.mp4",
-      "sha256": "fe7a1367fcba2d8a592d6f24909faf8a597d1540b8e6e979281bb3a44154af0c"
+    "9bc04232-e6f9-4120-9270-9d67455e31ee": {
+      "path": "examples/submission-film/media/ui-social-editor.mp4",
+      "sha256": "80a0497e9c8e43a7a0c3f95cb7cf51dbd3d11741ef39ce505cf60fb0d13314c7"
     },
-    "45bf9732-a148-41ae-9c4c-e3a5561cf00d": {
-      "path": "examples/submission-film/media/ui-frame.png",
-      "sha256": "7364b3a459fd3422fb39d7718726874e0716e465948646d6322e32e2293fa09e"
-    },
-    "ecd0d8aa-0efd-4afc-8810-316776128f94": {
-      "path": "examples/submission-film/media/ui-camera.png",
-      "sha256": "fa127243adbbb7a3518238270521ecc23a0cf4831bad8ed60bf65f6a5ce8e942"
+    "13c7a957-48d3-4b22-abf6-bfb472ce5a44": {
+      "path": "examples/submission-film/media/ui-social-hook.mp4",
+      "sha256": "b443b12befe67143e68f37779b61ab3f474da098e43b9b1a4cb0274cc84582d5"
     },
     "459c9807-b59d-48c2-ac7d-a0e4854bf15f": {
       "path": "examples/submission-film/media/ui-character-prompt.mp4",
       "sha256": "0755fe5e3aad0526074f9ec84b5f6852203ebf959c6e6dfaab3f116fa30193f2"
     },
-    "dcb2639d-fc6f-49c5-a529-96a5895e700a": {
-      "path": "examples/submission-film/media/ui-settings.png",
-      "sha256": "0452699814fc073df48dad89a840991c98f0f64dc44471fc05b52d501ba5aae7"
-    },
-    "483557e1-5c5a-4252-8384-bf5f43b87af9": {
+    "5cd19ae5-4108-4960-af35-dedb6fc61719": {
       "path": "examples/submission-film/media/ui-reveal.mp4",
-      "sha256": "b5be0cbef5be835c097856e76650ea841c7beb214e3edb13d1beb76f84865848"
-    },
-    "c6bd2609-6bd6-44ef-b0e0-1a975f5e4a13": {
-      "path": "examples/submission-film/media/ui-titles.png",
-      "sha256": "a81320ff9eea26a0b818bf591d6388a2be2767b5cbc71350323ee23b729bd659"
-    },
-    "d09270e7-6f16-4a55-b319-680682c2e53c": {
-      "path": "examples/submission-film/media/ui-voice.png",
-      "sha256": "1944715a12437f53c8f74dc141ad4d6a8bb65db8d497adc3b0817ca7afbde9f4"
-    },
-    "e5eb53f1-24b0-440a-b919-1f6860dd2cfe": {
-      "path": "examples/submission-film/media/ui-project.png",
-      "sha256": "797beda5511be070f7a331ba6ad999425fb59a9e1a211ce8d6b896d336c1b078"
+      "sha256": "a46a55eea8e7ef41f2e534a398fe3578cb1b9dc76d01e653829a4f5ad31f4283"
     },
     "a42d673d-0e5c-407f-93c4-f3267729e997": {
       "path": "examples/submission-film/media/character-source.mp4",
@@ -733,37 +543,53 @@
       "path": "examples/submission-film/media/character-result.mp4",
       "sha256": "5d1281038dcf4e60273db201751923c42e9e275b1300cf2be3f9f45fba9e05e3"
     },
-    "7cebe74c-41d0-45f8-ac77-70c01d33f397": {
-      "path": "examples/submission-film/media/voice-ordinary.wav",
-      "sha256": "b69833de4c161bb6e7c1e76fbbe52e94e9b9ffbbaf98606b302cb6f8223e6fa8"
+    "a19dcac8-6a1e-4fc7-9704-c020de9e967f": {
+      "path": "examples/submission-film/media/social-ad-a.mp4",
+      "sha256": "bcfa0cee54b90dd578b90fa233d596f586a6e17dd9bbd13c9ef73b258a72df28"
     },
-    "eeabb028-eddb-43ef-8682-9f4829447821": {
-      "path": "examples/submission-film/media/voice-ending.wav",
-      "sha256": "4d32eddb639de2bfb34054d500d9baf22eefcf43b06596e757cfa7b93f4e8860"
+    "c13d3f45-cb25-4d6c-9e01-dd1c67f0473f": {
+      "path": "examples/submission-film/media/social-ad-b.mp4",
+      "sha256": "a7bda9fce4ba15423ccf41e44582caa29c5ccabf525abc045c400f550f02d83c"
+    },
+    "4ebaf349-a23f-4403-81dc-bb118ac6c615": {
+      "path": "examples/submission-film/media/social-voice-hook-a.wav",
+      "sha256": "e13dcc89511b83c2cd241a95dc9919fbbd19ec95630b0e34b193f652fe2eb4ab"
+    },
+    "93ef07e8-292a-4460-ab7d-e6b990873982": {
+      "path": "examples/submission-film/media/social-voice-ground.wav",
+      "sha256": "f5e1a42860494279cd37fa8995a88944cba4d6f985a0a96da2791446744823a6"
+    },
+    "692406fe-7d59-4c49-841f-4d36e0dd364e": {
+      "path": "examples/submission-film/media/social-voice-pour.wav",
+      "sha256": "2aa7563b32a2512cb955a840506fe79d197866028bb66eda9a9c4dc1ab679d94"
+    },
+    "abfaf0d0-6e69-4e09-8e89-d346cf087b1d": {
+      "path": "examples/submission-film/media/social-voice-pause.wav",
+      "sha256": "b344ad3dd222acb48b768137621b392674a4f8b45c9ece271a417a1db737e7e8"
+    },
+    "71feadfa-2f43-4ac0-a772-72d5e101a558": {
+      "path": "examples/submission-film/media/social-voice-cta.wav",
+      "sha256": "8e72d41d75ed5daa0bce1607f983afaf3387687e3a26402474d4e7b1d8d7d4ac"
     },
     "2ba820c4-f7cb-42be-a5cc-0a063f5f73d2": {
       "path": "examples/submission-film/media/voice-brand.wav",
       "sha256": "b2603366c33cbbdb18dcb423893b5c87c323cefd3207a836ad1104b13b2c8046"
     },
-    "2a6b9011-c9a6-451b-84fd-5dd7215a435f": {
-      "path": "examples/submission-film/media/voice-footage.wav",
-      "sha256": "00a3fd20c34c9fc4e1d0fc4eba316254a2f39cc78899d838c42f504203ec17be"
+    "33c61605-dc41-42a9-bf59-daecac7a52d0": {
+      "path": "examples/submission-film/media/voice-social.wav",
+      "sha256": "66a1df8079244153a2ae08539ad93e8b8d6ee1118f96075b01792b5c54651ee9"
     },
-    "603b1135-74c4-4ede-9ed2-7c1fd9a57e8f": {
-      "path": "examples/submission-film/media/voice-paint.wav",
-      "sha256": "0274a5abf89079483640e4862b771e6f8b1bc35e1a7699e2c3d6ec6aacdcf5bb"
+    "3e689e40-87ea-40da-a4bd-efac9af15e3c": {
+      "path": "examples/submission-film/media/voice-hook.wav",
+      "sha256": "3e6b16790b8cc74fbbd14639ca31d212537dca4ad97e0c6b042742fe71d258ee"
     },
-    "95b0a9b1-3947-4080-b265-557d6640c283": {
-      "path": "examples/submission-film/media/voice-frame.wav",
-      "sha256": "16b3e0d716a8074a6a0eed1513f208d7a847370c296115d9d2c1b2d525e98d98"
+    "96c01da1-4675-472b-9119-da18d304c275": {
+      "path": "examples/submission-film/media/voice-editable.wav",
+      "sha256": "61bd0be6a580db161ccfa339f074812fbe1fad49bbb3ee6bb1d01b62f24e4766"
     },
-    "ce4ea545-aaa9-4c66-93c8-ab7261e56d41": {
-      "path": "examples/submission-film/media/voice-motion.wav",
-      "sha256": "7d706b109645a740e35eafd38dbe7ab73865895f6ef2c51615cae02fdf62373b"
-    },
-    "9991035f-55b4-4796-8913-5e5cfbb5e560": {
-      "path": "examples/submission-film/media/voice-camera.wav",
-      "sha256": "272e3c721f2546732e4c1d490ad5b67695a5574307cafb16710abc6b58a8371f"
+    "6a103e60-a923-4647-94a1-b378f49f57e2": {
+      "path": "examples/submission-film/media/voice-vfx.wav",
+      "sha256": "40fee057310d60cc2dccc2c39b9ce98a2b12c6da328e3a30bf99eb57a03a0f82"
     },
     "1fd1f574-a829-4891-bc90-ae17b02f28b0": {
       "path": "examples/submission-film/media/voice-character-prompt.wav",
@@ -772,30 +598,6 @@
     "9ad420dd-77ae-436c-ab43-422f204ae858": {
       "path": "examples/submission-film/media/voice-character-result.wav",
       "sha256": "ec952db558f92a8cd88dd91bb013256fdaca5f3dbe94367018e758fa893e3573"
-    },
-    "03edf393-a1c8-4af2-9171-d7ea3abaccee": {
-      "path": "examples/submission-film/media/voice-receipt.wav",
-      "sha256": "a9e05bf43b4f5127940ae6ad54c875f9ca14dc17439b7cd20f11b9caca33a5cb"
-    },
-    "e2b27e97-dc65-4b37-b70c-cf1e30528a2a": {
-      "path": "examples/submission-film/media/voice-sdk.wav",
-      "sha256": "ae11879d047fac12f8f2911450f5e87f4353cab0da0833406c4247ab682f8e3d"
-    },
-    "a2c33a7b-49c7-4ba0-93ba-57336ba38cdb": {
-      "path": "examples/submission-film/media/voice-cut.wav",
-      "sha256": "4294bb5e3eeceec33add62da18e2cd1e5b3a993e02844cf854dd36d4674b4486"
-    },
-    "930a280d-fabd-4e9a-8707-73d6ef85c3f2": {
-      "path": "examples/submission-film/media/voice-titles.wav",
-      "sha256": "77c14a286315c0c0c2b536033389defeee47737c19d8f472ee9538024c04b04b"
-    },
-    "ee84abe0-c272-4440-b4e3-7435ef332fc2": {
-      "path": "examples/submission-film/media/voice-voice.wav",
-      "sha256": "64849014b6972eeb4821876746b5873293b4ab9831183ce509a1584309fadd5e"
-    },
-    "2be70b0e-c1c4-4a8f-95cc-be041a8a4fd6": {
-      "path": "examples/submission-film/media/voice-project.wav",
-      "sha256": "c9a320984802cbb41c307a33eba4f93925ca8924c7d399ffc96d67fe01a346b7"
     },
     "fc0ead2a-47f5-4869-8358-9f7b31068629": {
       "path": "examples/submission-film/media/voice-twist.wav",
@@ -808,6 +610,10 @@
     "73d8fdad-ece7-49ae-b2d6-83751068e3f7": {
       "path": "examples/submission-film/media/voice-looking.wav",
       "sha256": "a7f580c21cd87f2024828d8a12d0224de5b24289b8b0b45c7b6766bcddcf9843"
+    },
+    "e2b27e97-dc65-4b37-b70c-cf1e30528a2a": {
+      "path": "examples/submission-film/media/voice-sdk.wav",
+      "sha256": "ae11879d047fac12f8f2911450f5e87f4353cab0da0833406c4247ab682f8e3d"
     },
     "231948e6-dbb5-4485-acd4-1e881d33e1a0": {
       "path": "examples/submission-film/media/voice-code.wav",
@@ -822,5 +628,5 @@
       "sha256": "48f45b821f4350871eed51afdc138a0cfb890f3483e36988fe6783a9eafdd301"
     }
   },
-  "notes": "Narration-first paired beats. Licensed Dean Diemert / Pexels lighthouse footage and silent Tears of Steel / Blender Foundation CC BY 3.0 excerpt, with generated VFX. Actual local outputs and real UI typing capture. Generation waits omitted. Review cut; not a contest submission."
+  "notes": "Narration-first paired beats. Opens with an actual native 9:16 concept ad using Michael Burrows / Pexels footage, generic local Kokoro voices and editable companion projects for two manually prepared hooks. Licensed Dean Diemert / Pexels coast and silent Tears of Steel / Blender Foundation CC BY 3.0 excerpt with generated VFX. Actual local outputs and real UI captures. Generation waits omitted. Review cut; not a contest submission."
 }

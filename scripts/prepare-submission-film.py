@@ -17,7 +17,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--url', default='http://127.0.0.1:4321')
+parser.add_argument('--url', default='http://127.0.0.1:4322')
 parser.add_argument('--voices', default='examples/submission-film/beats.json')
 parser.add_argument('--captures', default='.runtime/editorial-rebuild')
 parser.add_argument('--placeholders', action='store_true')
@@ -70,7 +70,7 @@ coast = import_asset(coast_path, 'lighthouse-original.mp4')
 castle = import_asset(ROOT / 'examples/coastal-kingdom/edited-first-frame.png', 'castle-reference.png')
 captures = ROOT / args.captures
 screens = {}
-for name in ['cue', 'frame', 'camera', 'character-prompt', 'settings', 'film', 'titles', 'voice', 'project', 'reveal']:
+for name in ['social-editor', 'social-hook', 'character-prompt', 'reveal']:
     source = captures / f'{name}.png'
     if (captures / f'{name}.mp4').exists():
         source = captures / f'{name}.mp4'
@@ -82,6 +82,8 @@ for name in ['cue', 'frame', 'camera', 'character-prompt', 'settings', 'film', '
 
 character_source = import_asset(ROOT / 'examples/character-replacement/source.mp4', 'character-source.mp4')
 character_result = import_asset(ROOT / 'examples/character-replacement/result.mp4', 'character-result.mp4')
+social_a = import_asset(ROOT / 'examples/social-ad/ad-a.mp4', 'social-ad-a.mp4')
+social_b = import_asset(ROOT / 'examples/social-ad/ad-b.mp4', 'social-ad-b.mp4')
 
 examples = {case['slug']: case for case in json.loads((ROOT / 'examples/manifest.json').read_text(encoding='utf-8'))['cases']}
 voices = json.loads((ROOT / args.voices).read_text(encoding='utf-8'))
@@ -123,10 +125,27 @@ captions = {
     'project':'Keep the editable project.', 'twist':"And here's the twist.",
     'reveal':'Made in Aftertake.', 'looking':'The project that made it.',
     'code':'Open code.', 'weights':'Open weights.', 'yours':'Make the next take yours.',
+    'social':'Ads. Reels. Product stories.', 'hook':'Try another hook.',
+    'editable':'Change the words, voice and timing.',
+    'vfx':'Give your footage a different ending.',
 }
-screen_for = {'paint':'cue', 'frame':'frame', 'receipt':'settings', 'cut':'film',
-    'character-prompt':'character-prompt',
-    'titles':'titles', 'voice':'voice', 'project':'project', 'reveal':'reveal', 'looking':'reveal'}
+screen_for = {'social':'social-editor', 'hook':'social-hook', 'editable':'social-editor',
+    'character-prompt':'character-prompt', 'reveal':'reveal', 'looking':'reveal'}
+# The opening is a real native portrait export, including its original local
+# voice recordings on this editable timeline. Its separate project retains all
+# seven text layers, source trims and both hook variants.
+social_project = json.loads((ROOT / 'examples/social-ad/project-a.json').read_text(encoding='utf-8'))
+image_shot(social_a, 10.5)
+for index, (track, caption, begin, end) in enumerate(zip(social_project['audio'],
+    ['Your morning called.', 'Ground.', 'Pour.', 'Pause.', 'Slow mornings. Find your next cup.'],
+    [0, 3, 4.25, 5.5, 6.75], [3, 4.25, 5.5, 6.75, 10.5])):
+    row = social_project['sourceFiles'][track['assetId']]
+    asset = import_asset(ROOT / row['path'], f'social-{Path(row["path"]).name}')
+    audio.append({**track, 'assetId':asset['id'], 'sha256':asset['sha256']})
+    ledger.append({'name':f'ad-{index+1}', 'start':begin, 'end':end, 'spokenText':caption,
+        'voiceStart':track['start'], 'voiceEnd':track['start']+track['sourceEnd'],
+        'caption':caption, 'shotNumbers':[1], 'visual':'native vertical coffee concept ad', 'placeholder':False})
+clock = 10.5
 for beat in voices:
     name, text = beat['name'], beat['text']
     asset = next((item for item in assets if item.get('narration',{}).get('text') == text and item['narration'].get('voice') == 'af_heart' and item['narration'].get('speed') == .95), None)
@@ -158,6 +177,9 @@ for beat in voices:
     elif name == 'camera':
         image_shot(castle,1)
         take_shot('castle-pullback',length-1)
+    elif name == 'vfx':
+        image_shot(coast,.75)
+        take_shot('coastal-kingdom',length-.75)
     elif name == 'character-result':
         # Real-time source/result cut. Never loop or stretch the 73-frame take.
         result_length = min(character_result['duration'], length)
@@ -170,7 +192,10 @@ for beat in voices:
             framing = zoom(1.3,1.4,.94,.45)
         if name == 'reveal':
             framing = zoom(1.15,1,.53,.53)
-        image_shot(screens[key],length,framing,source_in=4.8 if name == 'looking' and screens[key]['kind'] == 'video' else 0)
+        source_in = 4.8 if name == 'looking' and screens[key]['kind'] == 'video' else 0
+        if name == 'editable' and screens[key]['kind'] == 'video':
+            source_in = 4
+        image_shot(screens[key],length,framing,source_in=source_in)
     else:
         image_shot(canvas,length)
     # A caption belongs to one spoken beat; it cannot outlive that concept.
@@ -200,14 +225,14 @@ for beat in voices:
 
 image_shot(canvas,3.0)
 title('AFTERTAKE',clock+.08,clock+2.9,'headline','center','#d5e991')
-title('FOOTAGE · DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nQWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · KOKORO\nGeneration waits omitted · Editable project included',clock+.08,clock+2.9,'kicker','bottom')
+title('FOOTAGE · MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nQWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · KOKORO\nFictional coffee concept · Generation waits omitted',clock+.08,clock+2.9,'kicker','bottom')
 clock += 3.0
 if any(row['voiceEnd'] > row['end']-.15 for row in ledger):
     raise ValueError('A voice recording spills into the next visual beat.')
 
-project = {'format':'aftertake-film/2', 'name':'Aftertake — made here / review 6', 'aspect':'landscape',
+project = {'format':'aftertake-film/2', 'name':'Aftertake — ads, reels and impossible takes / review 7', 'aspect':'landscape',
     'shots':shots,'titles':titles,'audio':audio,'sourceVolume':0,'normalizeAudio':True,'sourceFiles':files,
-    'notes':'Narration-first paired beats. Licensed Dean Diemert / Pexels lighthouse footage and silent Tears of Steel / Blender Foundation CC BY 3.0 excerpt, with generated VFX. Actual local outputs and real UI typing capture. Generation waits omitted. Review cut; not a contest submission.'}
+    'notes':'Narration-first paired beats. Opens with an actual native 9:16 concept ad using Michael Burrows / Pexels footage, generic local Kokoro voices and editable companion projects for two manually prepared hooks. Licensed Dean Diemert / Pexels coast and silent Tears of Steel / Blender Foundation CC BY 3.0 excerpt with generated VFX. Actual local outputs and real UI captures. Generation waits omitted. Review cut; not a contest submission.'}
 (OUT/'project.json').write_text(json.dumps(project,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 (OUT/'storyboard.json').write_text(json.dumps({'status':'capture pass' if args.placeholders else 'review cut','duration':clock,'beats':ledger},indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 (OUT/'narration.txt').write_text('\n\n'.join(f"{row['voiceStart']:.3f}s — {row['voiceEnd']:.3f}s\n{row['spokenText']}" for row in ledger)+'\n',encoding='utf-8')

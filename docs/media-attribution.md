@@ -116,8 +116,8 @@ graphs are retained with their examples. Model terms apply separately. These
 are demonstrations using credited excerpts and generated derivatives; no
 creator endorsement is implied.
 
-The current 65-second narrated film uses actual Aftertake UI captures, the
-credited Pexels coastal excerpt and the silent Tears of Steel bridge excerpt
+The current 57-second narrated film uses actual Aftertake UI captures, the
+credited Pexels coffee and coastal excerpts and the silent Tears of Steel bridge excerpt
 with generated VFX. Its titles, cuts and audio mix are exported by Aftertake's
 Film editor. The editable project and
 original voice clips are included under `examples/submission-film/`.
@@ -137,3 +137,14 @@ the public Apache-2.0 [Z-Image Turbo](https://huggingface.co/Comfy-Org/z_image_t
 profile. Its prompt, seed 5090, image recipe, PNG metadata and actual SDK job
 record are included. LTX-2.5 then generates the guided camera video from that
 image; LTX's model terms remain applicable. No outside photograph supplies it.
+
+The vertical **Slow Mornings** concept ads use three matching Michael Burrows
+clips under the [Pexels License](https://www.pexels.com/license/):
+[coffee pour](https://www.pexels.com/video/pouring-black-coffee-into-a-cup-7118100/),
+[coffee grounds](https://www.pexels.com/video/putting-coffee-powder-into-a-paper-filter-7118095/)
+and [brewing](https://www.pexels.com/video/pouring-hot-water-into-a-coffee-dripper-7118104/).
+Silent ten-second sources are scaled to 720 × 1280 and 24 fps. Source URLs,
+original and prepared checksums, editable projects and local narration remain
+in `examples/social-ad/`. Slow Mornings is a fictional concept with no real
+commercial offer or creator endorsement. Its two hooks are manually prepared
+creative variants, not measured ad-performance results.

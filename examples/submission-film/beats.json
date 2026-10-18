@@ -1,42 +1,27 @@
 [
   {
-    "name": "ordinary",
-    "text": "Take one ordinary shot.",
-    "minimumHold": 2.1
-  },
-  {
-    "name": "ending",
-    "text": "Give it a different ending.",
-    "minimumHold": 2.1
-  },
-  {
     "name": "brand",
     "text": "This is Aftertake.",
     "minimumHold": 1.8
   },
   {
-    "name": "footage",
-    "text": "Start with your own footage.",
-    "minimumHold": 2.6
+    "name": "social",
+    "text": "Make ads, reels, and product stories.",
+    "minimumHold": 3.5
   },
   {
-    "name": "paint",
-    "text": "Paint what changes.",
-    "minimumHold": 2.6
+    "name": "hook",
+    "text": "Try another hook.",
+    "minimumHold": 3.0
   },
   {
-    "name": "frame",
-    "text": "Edit a reference frame.",
-    "minimumHold": 2.3
+    "name": "editable",
+    "text": "Change the words, voice, and timing.",
+    "minimumHold": 3.5
   },
   {
-    "name": "motion",
-    "text": "Then bring the idea into motion.",
-    "minimumHold": 3.6
-  },
-  {
-    "name": "camera",
-    "text": "Or direct a new camera move from a still.",
+    "name": "vfx",
+    "text": "Or give your footage a different ending.",
     "minimumHold": 4.0
   },
   {
@@ -48,36 +33,6 @@
     "name": "character-result",
     "text": "Replace the person on the left. Keep the scene.",
     "minimumHold": 3.75
-  },
-  {
-    "name": "receipt",
-    "text": "Every take keeps its settings, and the workflow that ran it.",
-    "minimumHold": 3.85
-  },
-  {
-    "name": "sdk",
-    "text": "Built on the Comfy S D K, using local, open weight models.",
-    "minimumHold": 4.65
-  },
-  {
-    "name": "cut",
-    "text": "Then cut the story here.",
-    "minimumHold": 2.25
-  },
-  {
-    "name": "titles",
-    "text": "Add titles.",
-    "minimumHold": 1.8
-  },
-  {
-    "name": "voice",
-    "text": "Voice the script.",
-    "minimumHold": 1.8
-  },
-  {
-    "name": "project",
-    "text": "Keep the editable project.",
-    "minimumHold": 2.35
   },
   {
     "name": "twist",
@@ -93,6 +48,11 @@
     "name": "looking",
     "text": "You're looking at the project that made it.",
     "minimumHold": 2.6
+  },
+  {
+    "name": "sdk",
+    "text": "Built on the Comfy S D K, using local, open weight models.",
+    "minimumHold": 4.65
   },
   {
     "name": "code",

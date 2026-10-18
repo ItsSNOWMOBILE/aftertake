@@ -1,170 +1,226 @@
 {
   "status": "review cut",
-  "duration": 64.95833333333334,
+  "duration": 57.291666666666664,
   "beats": [
     {
-      "name": "ordinary",
+      "name": "ad-1",
       "start": 0,
-      "end": 2.2916666666666665,
-      "spokenText": "Take one ordinary shot.",
-      "voiceStart": 0.12,
-      "voiceEnd": 2.009333333333333,
-      "caption": "One ordinary shot.",
+      "end": 3,
+      "spokenText": "Your morning called.",
+      "voiceStart": 0.16,
+      "voiceEnd": 1.4446666666666665,
+      "caption": "Your morning called.",
       "shotNumbers": [
         1
       ],
-      "visual": "ordinary",
+      "visual": "native vertical coffee concept ad",
       "placeholder": false
     },
     {
-      "name": "ending",
-      "start": 2.2916666666666665,
-      "end": 4.416666666666666,
-      "spokenText": "Give it a different ending.",
-      "voiceStart": 2.4116666666666666,
-      "voiceEnd": 4.014958333333333,
-      "caption": "A different ending.",
+      "name": "ad-2",
+      "start": 3,
+      "end": 4.25,
+      "spokenText": "Ground.",
+      "voiceStart": 3.12,
+      "voiceEnd": 3.994666666666667,
+      "caption": "Ground.",
       "shotNumbers": [
-        2
+        1
       ],
-      "visual": "ending",
+      "visual": "native vertical coffee concept ad",
+      "placeholder": false
+    },
+    {
+      "name": "ad-3",
+      "start": 4.25,
+      "end": 5.5,
+      "spokenText": "Pour.",
+      "voiceStart": 4.37,
+      "voiceEnd": 5.180666666666667,
+      "caption": "Pour.",
+      "shotNumbers": [
+        1
+      ],
+      "visual": "native vertical coffee concept ad",
+      "placeholder": false
+    },
+    {
+      "name": "ad-4",
+      "start": 5.5,
+      "end": 6.75,
+      "spokenText": "Pause.",
+      "voiceStart": 5.62,
+      "voiceEnd": 6.494666666666667,
+      "caption": "Pause.",
+      "shotNumbers": [
+        1
+      ],
+      "visual": "native vertical coffee concept ad",
+      "placeholder": false
+    },
+    {
+      "name": "ad-5",
+      "start": 6.75,
+      "end": 10.5,
+      "spokenText": "Slow mornings. Find your next cup.",
+      "voiceStart": 6.93,
+      "voiceEnd": 9.337333333333333,
+      "caption": "Slow mornings. Find your next cup.",
+      "shotNumbers": [
+        1
+      ],
+      "visual": "native vertical coffee concept ad",
       "placeholder": false
     },
     {
       "name": "brand",
-      "start": 4.416666666666666,
-      "end": 6.249999999999999,
+      "start": 10.5,
+      "end": 12.333333333333334,
       "spokenText": "This is Aftertake.",
-      "voiceStart": 4.536666666666666,
-      "voiceEnd": 5.898,
+      "voiceStart": 10.62,
+      "voiceEnd": 11.981333333333332,
       "caption": "AFTERTAKE",
       "shotNumbers": [
-        3
+        2
       ],
       "visual": "brand",
       "placeholder": false
     },
     {
-      "name": "footage",
-      "start": 6.249999999999999,
-      "end": 8.875,
-      "spokenText": "Start with your own footage.",
-      "voiceStart": 6.369999999999999,
-      "voiceEnd": 8.081333333333333,
-      "caption": "Your footage.",
+      "name": "social",
+      "start": 12.333333333333334,
+      "end": 15.833333333333334,
+      "spokenText": "Make ads, reels, and product stories.",
+      "voiceStart": 12.453333333333333,
+      "voiceEnd": 15.110666666666667,
+      "caption": "Ads. Reels. Product stories.",
+      "shotNumbers": [
+        3
+      ],
+      "visual": "social-editor",
+      "placeholder": false
+    },
+    {
+      "name": "hook",
+      "start": 15.833333333333334,
+      "end": 18.833333333333336,
+      "spokenText": "Try another hook.",
+      "voiceStart": 15.953333333333333,
+      "voiceEnd": 17.250666666666667,
+      "caption": "Try another hook.",
       "shotNumbers": [
         4
       ],
-      "visual": "footage",
+      "visual": "social-hook",
       "placeholder": false
     },
     {
-      "name": "paint",
-      "start": 8.875,
-      "end": 11.5,
-      "spokenText": "Paint what changes.",
-      "voiceStart": 8.995,
-      "voiceEnd": 10.480333333333332,
-      "caption": "Paint what changes.",
+      "name": "editable",
+      "start": 18.833333333333336,
+      "end": 22.333333333333336,
+      "spokenText": "Change the words, voice, and timing.",
+      "voiceStart": 18.953333333333337,
+      "voiceEnd": 21.302000000000003,
+      "caption": "Change the words, voice and timing.",
       "shotNumbers": [
         5
       ],
-      "visual": "cue",
+      "visual": "social-editor",
       "placeholder": false
     },
     {
-      "name": "frame",
-      "start": 11.5,
-      "end": 13.833333333333334,
-      "spokenText": "Edit a reference frame.",
-      "voiceStart": 11.62,
-      "voiceEnd": 13.169333333333332,
-      "caption": "Edit a reference frame.",
+      "name": "vfx",
+      "start": 22.333333333333336,
+      "end": 26.333333333333336,
+      "spokenText": "Or give your footage a different ending.",
+      "voiceStart": 22.453333333333337,
+      "voiceEnd": 24.65266666666667,
+      "caption": "Give your footage a different ending.",
       "shotNumbers": [
-        6
-      ],
-      "visual": "frame",
-      "placeholder": false
-    },
-    {
-      "name": "motion",
-      "start": 13.833333333333334,
-      "end": 17.833333333333336,
-      "spokenText": "Then bring the idea into motion.",
-      "voiceStart": 13.953333333333333,
-      "voiceEnd": 15.993333333333332,
-      "caption": "Bring the idea into motion.",
-      "shotNumbers": [
+        6,
         7
       ],
-      "visual": "motion",
-      "placeholder": false
-    },
-    {
-      "name": "camera",
-      "start": 17.833333333333336,
-      "end": 21.833333333333336,
-      "spokenText": "Or direct a new camera move from a still.",
-      "voiceStart": 17.953333333333337,
-      "voiceEnd": 20.60066666666667,
-      "caption": "Direct a new camera move.",
-      "shotNumbers": [
-        8,
-        9
-      ],
-      "visual": "camera",
+      "visual": "vfx",
       "placeholder": false
     },
     {
       "name": "character-prompt",
-      "start": 21.833333333333336,
-      "end": 26.083333333333336,
+      "start": 26.333333333333336,
+      "end": 30.583333333333336,
       "spokenText": "Cast your own character.",
-      "voiceStart": 21.953333333333337,
-      "voiceEnd": 23.545333333333335,
+      "voiceStart": 26.453333333333337,
+      "voiceEnd": 28.045333333333335,
       "caption": "Cast your own character.",
       "shotNumbers": [
-        10
+        8
       ],
       "visual": "character-prompt",
       "placeholder": false
     },
     {
       "name": "character-result",
-      "start": 26.083333333333336,
-      "end": 29.833333333333336,
+      "start": 30.583333333333336,
+      "end": 34.333333333333336,
       "spokenText": "Replace the person on the left. Keep the scene.",
-      "voiceStart": 26.203333333333337,
-      "voiceEnd": 29.148000000000003,
+      "voiceStart": 30.703333333333337,
+      "voiceEnd": 33.648,
       "caption": "Your character. The same scene.",
       "shotNumbers": [
-        11,
-        12
+        9,
+        10
       ],
       "visual": "character-result",
       "placeholder": false
     },
     {
-      "name": "receipt",
-      "start": 29.833333333333336,
-      "end": 33.708333333333336,
-      "spokenText": "Every take keeps its settings, and the workflow that ran it.",
-      "voiceStart": 29.953333333333337,
-      "voiceEnd": 33.356,
-      "caption": "Your settings. Your workflow.",
+      "name": "twist",
+      "start": 34.333333333333336,
+      "end": 36.25,
+      "spokenText": "And here's the twist.",
+      "voiceStart": 34.45333333333333,
+      "voiceEnd": 35.90866666666667,
+      "caption": "And here's the twist.",
+      "shotNumbers": [
+        11
+      ],
+      "visual": "twist",
+      "placeholder": false
+    },
+    {
+      "name": "reveal",
+      "start": 36.25,
+      "end": 41.083333333333336,
+      "spokenText": "This demo was cut, titled, voiced, and exported in Aftertake.",
+      "voiceStart": 36.37,
+      "voiceEnd": 40.51933333333333,
+      "caption": "Made in Aftertake.",
+      "shotNumbers": [
+        12
+      ],
+      "visual": "reveal",
+      "placeholder": false
+    },
+    {
+      "name": "looking",
+      "start": 41.083333333333336,
+      "end": 43.708333333333336,
+      "spokenText": "You're looking at the project that made it.",
+      "voiceStart": 41.20333333333333,
+      "voiceEnd": 43.254625,
+      "caption": "The project that made it.",
       "shotNumbers": [
         13
       ],
-      "visual": "settings",
+      "visual": "reveal",
       "placeholder": false
     },
     {
       "name": "sdk",
-      "start": 33.708333333333336,
-      "end": 38.375,
+      "start": 43.708333333333336,
+      "end": 48.375,
       "spokenText": "Built on the Comfy S D K, using local, open weight models.",
-      "voiceStart": 33.82833333333333,
-      "voiceEnd": 38.06166666666667,
+      "voiceStart": 43.82833333333333,
+      "voiceEnd": 48.06166666666667,
       "caption": "Comfy SDK.\nLocal open weights.",
       "shotNumbers": [
         14
@@ -173,141 +229,43 @@
       "placeholder": false
     },
     {
-      "name": "cut",
-      "start": 38.375,
-      "end": 40.625,
-      "spokenText": "Then cut the story here.",
-      "voiceStart": 38.495,
-      "voiceEnd": 40.119625,
-      "caption": "Cut the story here.",
-      "shotNumbers": [
-        15
-      ],
-      "visual": "film",
-      "placeholder": false
-    },
-    {
-      "name": "titles",
-      "start": 40.625,
-      "end": 42.458333333333336,
-      "spokenText": "Add titles.",
-      "voiceStart": 40.745,
-      "voiceEnd": 41.99233333333333,
-      "caption": "Add titles.",
-      "shotNumbers": [
-        16
-      ],
-      "visual": "titles",
-      "placeholder": false
-    },
-    {
-      "name": "voice",
-      "start": 42.458333333333336,
-      "end": 44.29166666666667,
-      "spokenText": "Voice the script.",
-      "voiceStart": 42.57833333333333,
-      "voiceEnd": 43.91695833333333,
-      "caption": "Voice the script.",
-      "shotNumbers": [
-        17
-      ],
-      "visual": "voice",
-      "placeholder": false
-    },
-    {
-      "name": "project",
-      "start": 44.29166666666667,
-      "end": 46.66666666666667,
-      "spokenText": "Keep the editable project.",
-      "voiceStart": 44.41166666666667,
-      "voiceEnd": 46.313625,
-      "caption": "Keep the editable project.",
-      "shotNumbers": [
-        18
-      ],
-      "visual": "project",
-      "placeholder": false
-    },
-    {
-      "name": "twist",
-      "start": 46.66666666666667,
-      "end": 48.583333333333336,
-      "spokenText": "And here's the twist.",
-      "voiceStart": 46.78666666666667,
-      "voiceEnd": 48.242000000000004,
-      "caption": "And here's the twist.",
-      "shotNumbers": [
-        19
-      ],
-      "visual": "twist",
-      "placeholder": false
-    },
-    {
-      "name": "reveal",
-      "start": 48.583333333333336,
-      "end": 53.41666666666667,
-      "spokenText": "This demo was cut, titled, voiced, and exported in Aftertake.",
-      "voiceStart": 48.70333333333333,
-      "voiceEnd": 52.852666666666664,
-      "caption": "Made in Aftertake.",
-      "shotNumbers": [
-        20
-      ],
-      "visual": "reveal",
-      "placeholder": false
-    },
-    {
-      "name": "looking",
-      "start": 53.41666666666667,
-      "end": 56.04166666666667,
-      "spokenText": "You're looking at the project that made it.",
-      "voiceStart": 53.53666666666667,
-      "voiceEnd": 55.58795833333333,
-      "caption": "The project that made it.",
-      "shotNumbers": [
-        21
-      ],
-      "visual": "reveal",
-      "placeholder": false
-    },
-    {
       "name": "code",
-      "start": 56.04166666666667,
-      "end": 57.583333333333336,
+      "start": 48.375,
+      "end": 49.916666666666664,
       "spokenText": "Open code.",
-      "voiceStart": 56.16166666666667,
-      "voiceEnd": 57.29233333333334,
+      "voiceStart": 48.495,
+      "voiceEnd": 49.62566666666667,
       "caption": "Open code.",
       "shotNumbers": [
-        22
+        15
       ],
       "visual": "code",
       "placeholder": false
     },
     {
       "name": "weights",
-      "start": 57.583333333333336,
-      "end": 59.25,
+      "start": 49.916666666666664,
+      "end": 51.58333333333333,
       "spokenText": "Open weights.",
-      "voiceStart": 57.70333333333333,
-      "voiceEnd": 58.938,
+      "voiceStart": 50.03666666666666,
+      "voiceEnd": 51.27133333333333,
       "caption": "Open weights.",
       "shotNumbers": [
-        23
+        16
       ],
       "visual": "weights",
       "placeholder": false
     },
     {
       "name": "yours",
-      "start": 59.25,
-      "end": 61.958333333333336,
+      "start": 51.58333333333333,
+      "end": 54.291666666666664,
       "spokenText": "Make the next take yours.",
-      "voiceStart": 59.37,
-      "voiceEnd": 61.04733333333333,
+      "voiceStart": 51.703333333333326,
+      "voiceEnd": 53.380666666666656,
       "caption": "Make the next take yours.",
       "shotNumbers": [
-        24
+        17
       ],
       "visual": "yours",
       "placeholder": false

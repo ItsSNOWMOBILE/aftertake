@@ -1,14 +1,21 @@
 # Aftertake
 
 [Try the browser editor](https://aftertake-studio.right-bard-9761.chatgpt.site/studio/) ·
-[Review the rebuilt 65-second demo](https://aftertake-studio.right-bard-9761.chatgpt.site/) ·
+[Review the 57-second ads + VFX demo](https://aftertake-studio.right-bard-9761.chatgpt.site/) ·
 [Build evidence](docs/progress.md)
 
-**Direct where the impossible happens. And when.**
+**Your next ad. Your next impossible take.**
 
-Aftertake is an open-source VFX studio for short video clips. Paint a region,
-set a temporal cue, describe a transformation, and render a remixable take with
-open-weight models through the official Comfy SDK.
+Aftertake is an open-source creative studio for short-form ads, product stories
+and impossible scenes. Cut footage in portrait, square or landscape; add editable
+kinetic typography and local narration. Paint a timed region or direct a
+character transformation with open-weight models through the official Comfy SDK.
+
+[Two narrated vertical ads](https://aftertake-studio.right-bard-9761.chatgpt.site/ads/)
+show the short-form workflow using matching licensed coffee footage. Their
+editable projects, original voice clips and source receipts are included in
+`examples/social-ad/`. The opening hooks are manually prepared variants; no
+automatic ad optimization or campaign performance is claimed.
 
 The **[browser editor](https://aftertake-studio.right-bard-9761.chatgpt.site/studio/)** opens
 thirteen real, recorded examples without installation. Paint and erase cues,

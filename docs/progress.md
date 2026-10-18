@@ -1045,3 +1045,23 @@ The included source study is original procedural media. Blender-derived
 research footage is local only. Licensed Pexels clips without recognizable
 people are being used for demo candidates; see
 `docs/media-attribution.md`.
+
+
+### Short-form and marketing demo — October 18
+
+- Review 7 opens with a complete 10.5-second vertical coffee concept ad, then
+  shows the native 9:16 Film editor and an alternative opening hook. The main
+  narrated demo is now 57.29 seconds, with coastal VFX, prompt typing, character
+  replacement and the authentic editor reveal retained.
+- Two real native portrait exports use matching licensed Michael Burrows /
+  Pexels footage, seven editable typography layers and five whole local Kokoro
+  voice clips each. They are manually prepared creative variants, with no
+  campaign optimization or ad-performance claim. Source receipts and projects
+  are included under `examples/social-ad/`.
+- Verified every decoded frame timestamp, embedded project, source checksum
+  and complete voice alignment in both ads and the main demo. Reviewed paired
+  beat frames and narration separately. Evidence: `social-ad-evidence.json`
+  and `narrated-film-evidence.json`. Jay has not approved or submitted this cut.
+- The public showcase adds phone-friendly playback of both ads and a complete
+  project/media pack. Public GitHub branch synchronization remains outstanding;
+  matching source ZIPs are provided through the showcase.

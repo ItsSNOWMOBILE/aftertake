@@ -1,1779 +1,222 @@
 {
-  "filmId": "f3c2fdf8-7759-462e-aa55-0679a392f6ed",
+  "filmId": "20abdcd4-3722-43dd-83e1-487a53fbc225",
   "status": "review cut; awaiting Jay",
   "source": "Actual Film editor / Export film button",
-  "sha256": "7bd4bb60ae0de062933bb8cf609a227e279eab068c0ec2ae2e5397ee1dbfadc7",
-  "bytes": 14542696,
-  "duration": 64.95833333333333,
-  "frames": 1559,
+  "sha256": "58dd6780c3ba1a0d2f08a3b4a8949f6a6bb861764f588407a3ee716f746fbf85",
+  "bytes": 8176090,
+  "duration": 57.291666666666664,
+  "frames": 1375,
   "fps": 24,
   "width": 1280,
   "height": 720,
-  "shots": 25,
-  "titleLayers": 27,
-  "voiceClips": 22,
+  "shots": 18,
+  "titleLayers": 19,
+  "voiceClips": 19,
   "embeddedProjectMatchesAppExport": true,
   "placeholderVisuals": false,
   "audioTimestampsContinuous": true,
   "completeVoiceAlignment": [
     {
-      "beat": "ordinary",
-      "correlation": 0.9993220567703247,
+      "beat": "ad-1",
+      "correlation": 0.9950690865516663,
       "offsetMs": 5
     },
     {
-      "beat": "ending",
-      "correlation": 0.9991826415061951,
+      "beat": "ad-2",
+      "correlation": 0.9988616704940796,
+      "offsetMs": 5
+    },
+    {
+      "beat": "ad-3",
+      "correlation": 0.9997239112854004,
+      "offsetMs": 5
+    },
+    {
+      "beat": "ad-4",
+      "correlation": 0.99857497215271,
+      "offsetMs": 5
+    },
+    {
+      "beat": "ad-5",
+      "correlation": 0.998510479927063,
       "offsetMs": 5
     },
     {
       "beat": "brand",
-      "correlation": 0.9980648756027222,
+      "correlation": 0.9982404708862305,
       "offsetMs": 5
     },
     {
-      "beat": "footage",
-      "correlation": 0.9989234805107117,
+      "beat": "social",
+      "correlation": 0.9981890320777893,
       "offsetMs": 5
     },
     {
-      "beat": "paint",
-      "correlation": 0.9989545941352844,
+      "beat": "hook",
+      "correlation": 0.9992530941963196,
       "offsetMs": 5
     },
     {
-      "beat": "frame",
-      "correlation": 0.9985912442207336,
+      "beat": "editable",
+      "correlation": 0.9980814456939697,
       "offsetMs": 5
     },
     {
-      "beat": "motion",
-      "correlation": 0.999195396900177,
-      "offsetMs": 5
-    },
-    {
-      "beat": "camera",
-      "correlation": 0.998809814453125,
+      "beat": "vfx",
+      "correlation": 0.9993970990180969,
       "offsetMs": 5
     },
     {
       "beat": "character-prompt",
-      "correlation": 0.9986560344696045,
+      "correlation": 0.9987015128135681,
       "offsetMs": 5
     },
     {
       "beat": "character-result",
-      "correlation": 0.9983813166618347,
-      "offsetMs": 5
-    },
-    {
-      "beat": "receipt",
-      "correlation": 0.9986715316772461,
-      "offsetMs": 5
-    },
-    {
-      "beat": "sdk",
-      "correlation": 0.9988822937011719,
-      "offsetMs": 5
-    },
-    {
-      "beat": "cut",
-      "correlation": 0.9985762238502502,
-      "offsetMs": 5
-    },
-    {
-      "beat": "titles",
-      "correlation": 0.9985782504081726,
-      "offsetMs": 5
-    },
-    {
-      "beat": "voice",
-      "correlation": 0.9949325323104858,
-      "offsetMs": 5
-    },
-    {
-      "beat": "project",
-      "correlation": 0.9994660019874573,
+      "correlation": 0.9984194040298462,
       "offsetMs": 5
     },
     {
       "beat": "twist",
-      "correlation": 0.9982993602752686,
+      "correlation": 0.998420238494873,
       "offsetMs": 5
     },
     {
       "beat": "reveal",
-      "correlation": 0.9986670613288879,
+      "correlation": 0.9987210035324097,
       "offsetMs": 5
     },
     {
       "beat": "looking",
-      "correlation": 0.9994961619377136,
+      "correlation": 0.9994513988494873,
+      "offsetMs": 5
+    },
+    {
+      "beat": "sdk",
+      "correlation": 0.9988837838172913,
       "offsetMs": 5
     },
     {
       "beat": "code",
-      "correlation": 0.9996700286865234,
+      "correlation": 0.9996532797813416,
       "offsetMs": 5
     },
     {
       "beat": "weights",
-      "correlation": 0.9988133907318115,
+      "correlation": 0.9988130927085876,
       "offsetMs": 5
     },
     {
       "beat": "yours",
-      "correlation": 0.9991601705551147,
+      "correlation": 0.9991586208343506,
       "offsetMs": 5
     }
   ],
   "editorialReview": {
     "method": "Inspect decoded beat frames alongside spoken line and caption; check real UI content and timing ledger. This is separate from technical audio integrity.",
     "oldFailure": "116-second cut rejected: mismatched titles, pictures and narration.",
-    "visualSpine": "Coast transformation, camera, real prompt typing, reference-based left-character replacement, edit and reveal.",
+    "visualSpine": "Complete vertical coffee ad, short-form editor, alternate editable hook, coastal VFX, real prompt typing, left-character replacement and authentic editor reveal.",
     "limitations": [
       "Not yet approved by Jay.",
-      "Three showcased scenes use native video codecs; broader generation quality remains experimental.",
+      "Coffee footage is licensed stock, edited in Aftertake; it is not AI-generated. Broader VFX generation quality remains experimental.",
       "Some UI shots are still captures with gentle framing."
     ]
   },
-  "characterDemoEvidence": "docs/character-demo-evidence.json",
-  "motionAudit": "docs/film-motion-audit.json",
-  "generationMotionEvidence": "docs/generation-motion-evidence.json",
-  "kineticTypographyEvidence": "docs/kinetic-type-evidence.json",
-  "asrMethod": "faster-whisper base.en, CPU int8, each beat transcribed independently from the final decoded film. Automated transcript is evidence alongside waveform alignment and visual review.",
-  "asr": [
+  "perBeatTranscripts": [
     {
-      "start": 0.0,
-      "end": 1.5,
-      "text": " Take one ordinary shot.",
-      "words": [
-        {
-          "start": 0.0,
-          "end": 0.36,
-          "word": " Take"
-        },
-        {
-          "start": 0.36,
-          "end": 0.62,
-          "word": " one"
-        },
-        {
-          "start": 0.62,
-          "end": 1.0,
-          "word": " ordinary"
-        },
-        {
-          "start": 1.0,
-          "end": 1.5,
-          "word": " shot."
-        }
-      ]
+      "name": "ad-1",
+      "expected": "Your morning called.",
+      "transcript": "Your morning called."
     },
     {
-      "start": 2.2916666666666665,
-      "end": 3.5116666666666667,
-      "text": " Give it a different ending.",
-      "words": [
-        {
-          "start": 2.2916666666666665,
-          "end": 2.6316666666666664,
-          "word": " Give"
-        },
-        {
-          "start": 2.6316666666666664,
-          "end": 2.7516666666666665,
-          "word": " it"
-        },
-        {
-          "start": 2.7516666666666665,
-          "end": 2.8116666666666665,
-          "word": " a"
-        },
-        {
-          "start": 2.8116666666666665,
-          "end": 3.091666666666667,
-          "word": " different"
-        },
-        {
-          "start": 3.091666666666667,
-          "end": 3.5116666666666667,
-          "word": " ending."
-        }
-      ]
+      "name": "ad-2",
+      "expected": "Ground.",
+      "transcript": "ground"
     },
     {
-      "start": 4.416666666666666,
-      "end": 5.456666666666666,
-      "text": " This is after take.",
-      "words": [
-        {
-          "start": 4.416666666666666,
-          "end": 4.736666666666666,
-          "word": " This"
-        },
-        {
-          "start": 4.736666666666666,
-          "end": 4.8566666666666665,
-          "word": " is"
-        },
-        {
-          "start": 4.8566666666666665,
-          "end": 5.096666666666666,
-          "word": " after"
-        },
-        {
-          "start": 5.096666666666666,
-          "end": 5.456666666666666,
-          "word": " take."
-        }
-      ]
+      "name": "ad-3",
+      "expected": "Pour.",
+      "transcript": "Poor."
     },
     {
-      "start": 6.249999999999999,
-      "end": 7.549999999999999,
-      "text": " Start with your own footage.",
-      "words": [
-        {
-          "start": 6.249999999999999,
-          "end": 6.709999999999999,
-          "word": " Start"
-        },
-        {
-          "start": 6.709999999999999,
-          "end": 6.869999999999999,
-          "word": " with"
-        },
-        {
-          "start": 6.869999999999999,
-          "end": 7.009999999999999,
-          "word": " your"
-        },
-        {
-          "start": 7.009999999999999,
-          "end": 7.209999999999999,
-          "word": " own"
-        },
-        {
-          "start": 7.209999999999999,
-          "end": 7.549999999999999,
-          "word": " footage."
-        }
-      ]
+      "name": "ad-4",
+      "expected": "Pause.",
+      "transcript": "Pause."
     },
     {
-      "start": 8.875,
-      "end": 9.875,
-      "text": " Paint what changes.",
-      "words": [
-        {
-          "start": 8.875,
-          "end": 9.235,
-          "word": " Paint"
-        },
-        {
-          "start": 9.235,
-          "end": 9.435,
-          "word": " what"
-        },
-        {
-          "start": 9.435,
-          "end": 9.875,
-          "word": " changes."
-        }
-      ]
+      "name": "ad-5",
+      "expected": "Slow mornings. Find your next cup.",
+      "transcript": "Slow mornings, find your next cup."
     },
     {
-      "start": 11.5,
-      "end": 12.7,
-      "text": " Edit a reference frame.",
-      "words": [
-        {
-          "start": 11.5,
-          "end": 11.86,
-          "word": " Edit"
-        },
-        {
-          "start": 11.86,
-          "end": 11.98,
-          "word": " a"
-        },
-        {
-          "start": 11.98,
-          "end": 12.26,
-          "word": " reference"
-        },
-        {
-          "start": 12.26,
-          "end": 12.7,
-          "word": " frame."
-        }
-      ]
-    },
-    {
-      "start": 13.833333333333334,
-      "end": 15.533333333333333,
-      "text": " Then bring the idea into motion.",
-      "words": [
-        {
-          "start": 13.833333333333334,
-          "end": 14.173333333333334,
-          "word": " Then"
-        },
-        {
-          "start": 14.173333333333334,
-          "end": 14.373333333333335,
-          "word": " bring"
-        },
-        {
-          "start": 14.373333333333335,
-          "end": 14.553333333333335,
-          "word": " the"
-        },
-        {
-          "start": 14.553333333333335,
-          "end": 14.853333333333333,
-          "word": " idea"
-        },
-        {
-          "start": 14.853333333333333,
-          "end": 15.133333333333335,
-          "word": " into"
-        },
-        {
-          "start": 15.133333333333335,
-          "end": 15.533333333333333,
-          "word": " motion."
-        }
-      ]
-    },
-    {
-      "start": 17.833333333333336,
-      "end": 20.153333333333336,
-      "text": " or direct a new camera move from a still.",
-      "words": [
-        {
-          "start": 17.833333333333336,
-          "end": 18.133333333333336,
-          "word": " or"
-        },
-        {
-          "start": 18.133333333333336,
-          "end": 18.433333333333337,
-          "word": " direct"
-        },
-        {
-          "start": 18.433333333333337,
-          "end": 18.833333333333336,
-          "word": " a"
-        },
-        {
-          "start": 18.833333333333336,
-          "end": 19.013333333333335,
-          "word": " new"
-        },
-        {
-          "start": 19.013333333333335,
-          "end": 19.313333333333336,
-          "word": " camera"
-        },
-        {
-          "start": 19.313333333333336,
-          "end": 19.633333333333336,
-          "word": " move"
-        },
-        {
-          "start": 19.633333333333336,
-          "end": 19.813333333333336,
-          "word": " from"
-        },
-        {
-          "start": 19.813333333333336,
-          "end": 19.893333333333334,
-          "word": " a"
-        },
-        {
-          "start": 19.893333333333334,
-          "end": 20.153333333333336,
-          "word": " still."
-        }
-      ]
-    },
-    {
-      "start": 21.833333333333336,
-      "end": 22.953333333333337,
-      "text": " Cast your own character.",
-      "words": [
-        {
-          "start": 21.833333333333336,
-          "end": 22.153333333333336,
-          "word": " Cast"
-        },
-        {
-          "start": 22.153333333333336,
-          "end": 22.353333333333335,
-          "word": " your"
-        },
-        {
-          "start": 22.353333333333335,
-          "end": 22.553333333333335,
-          "word": " own"
-        },
-        {
-          "start": 22.553333333333335,
-          "end": 22.953333333333337,
-          "word": " character."
-        }
-      ]
-    },
-    {
-      "start": 26.083333333333336,
-      "end": 28.663333333333334,
-      "text": " Replace the person on the left. Keep the scene.",
-      "words": [
-        {
-          "start": 26.083333333333336,
-          "end": 26.463333333333335,
-          "word": " Replace"
-        },
-        {
-          "start": 26.463333333333335,
-          "end": 26.743333333333336,
-          "word": " the"
-        },
-        {
-          "start": 26.743333333333336,
-          "end": 27.003333333333337,
-          "word": " person"
-        },
-        {
-          "start": 27.003333333333337,
-          "end": 27.263333333333335,
-          "word": " on"
-        },
-        {
-          "start": 27.263333333333335,
-          "end": 27.363333333333337,
-          "word": " the"
-        },
-        {
-          "start": 27.363333333333337,
-          "end": 27.663333333333334,
-          "word": " left."
-        },
-        {
-          "start": 28.103333333333335,
-          "end": 28.183333333333337,
-          "word": " Keep"
-        },
-        {
-          "start": 28.183333333333337,
-          "end": 28.363333333333337,
-          "word": " the"
-        },
-        {
-          "start": 28.363333333333337,
-          "end": 28.663333333333334,
-          "word": " scene."
-        }
-      ]
-    },
-    {
-      "start": 29.833333333333336,
-      "end": 32.99333333333334,
-      "text": " Every take keeps its settings, and the workflow that ran it.",
-      "words": [
-        {
-          "start": 29.833333333333336,
-          "end": 30.213333333333335,
-          "word": " Every"
-        },
-        {
-          "start": 30.213333333333335,
-          "end": 30.453333333333337,
-          "word": " take"
-        },
-        {
-          "start": 30.453333333333337,
-          "end": 30.713333333333335,
-          "word": " keeps"
-        },
-        {
-          "start": 30.713333333333335,
-          "end": 30.893333333333334,
-          "word": " its"
-        },
-        {
-          "start": 30.893333333333334,
-          "end": 31.253333333333337,
-          "word": " settings,"
-        },
-        {
-          "start": 31.713333333333335,
-          "end": 31.893333333333334,
-          "word": " and"
-        },
-        {
-          "start": 31.893333333333334,
-          "end": 31.973333333333336,
-          "word": " the"
-        },
-        {
-          "start": 31.973333333333336,
-          "end": 32.21333333333334,
-          "word": " workflow"
-        },
-        {
-          "start": 32.21333333333334,
-          "end": 32.593333333333334,
-          "word": " that"
-        },
-        {
-          "start": 32.593333333333334,
-          "end": 32.75333333333334,
-          "word": " ran"
-        },
-        {
-          "start": 32.75333333333334,
-          "end": 32.99333333333334,
-          "word": " it."
-        }
-      ]
-    },
-    {
-      "start": 33.708333333333336,
-      "end": 37.54833333333333,
-      "text": " Built on the comfy SDK, using local, open weight models.",
-      "words": [
-        {
-          "start": 33.708333333333336,
-          "end": 34.04833333333334,
-          "word": " Built"
-        },
-        {
-          "start": 34.04833333333334,
-          "end": 34.248333333333335,
-          "word": " on"
-        },
-        {
-          "start": 34.248333333333335,
-          "end": 34.348333333333336,
-          "word": " the"
-        },
-        {
-          "start": 34.348333333333336,
-          "end": 34.68833333333333,
-          "word": " comfy"
-        },
-        {
-          "start": 34.68833333333333,
-          "end": 35.108333333333334,
-          "word": " SDK,"
-        },
-        {
-          "start": 35.76833333333334,
-          "end": 35.98833333333334,
-          "word": " using"
-        },
-        {
-          "start": 35.98833333333334,
-          "end": 36.348333333333336,
-          "word": " local,"
-        },
-        {
-          "start": 36.348333333333336,
-          "end": 36.98833333333334,
-          "word": " open"
-        },
-        {
-          "start": 36.98833333333334,
-          "end": 37.18833333333333,
-          "word": " weight"
-        },
-        {
-          "start": 37.18833333333333,
-          "end": 37.54833333333333,
-          "word": " models."
-        }
-      ]
-    },
-    {
-      "start": 38.375,
-      "end": 39.715,
-      "text": " Then cut the story here.",
-      "words": [
-        {
-          "start": 38.375,
-          "end": 38.755,
-          "word": " Then"
-        },
-        {
-          "start": 38.755,
-          "end": 38.975,
-          "word": " cut"
-        },
-        {
-          "start": 38.975,
-          "end": 39.135,
-          "word": " the"
-        },
-        {
-          "start": 39.135,
-          "end": 39.335,
-          "word": " story"
-        },
-        {
-          "start": 39.335,
-          "end": 39.715,
-          "word": " here."
-        }
-      ]
-    },
-    {
-      "start": 40.625,
-      "end": 41.505,
-      "text": " Add titles.",
-      "words": [
-        {
-          "start": 40.625,
-          "end": 41.025,
-          "word": " Add"
-        },
-        {
-          "start": 41.025,
-          "end": 41.505,
-          "word": " titles."
-        }
-      ]
-    },
-    {
-      "start": 42.458333333333336,
-      "end": 43.39833333333333,
-      "text": " Voice the script.",
-      "words": [
-        {
-          "start": 42.458333333333336,
-          "end": 42.83833333333334,
-          "word": " Voice"
-        },
-        {
-          "start": 42.83833333333334,
-          "end": 43.07833333333333,
-          "word": " the"
-        },
-        {
-          "start": 43.07833333333333,
-          "end": 43.39833333333333,
-          "word": " script."
-        }
-      ]
-    },
-    {
-      "start": 44.29166666666667,
-      "end": 45.71166666666667,
-      "text": " Keep the Edderbal project.",
-      "words": [
-        {
-          "start": 44.29166666666667,
-          "end": 44.631666666666675,
-          "word": " Keep"
-        },
-        {
-          "start": 44.631666666666675,
-          "end": 44.811666666666675,
-          "word": " the"
-        },
-        {
-          "start": 44.811666666666675,
-          "end": 45.25166666666667,
-          "word": " Edderbal"
-        },
-        {
-          "start": 45.25166666666667,
-          "end": 45.71166666666667,
-          "word": " project."
-        }
-      ]
-    },
-    {
-      "start": 46.66666666666667,
-      "end": 47.66666666666667,
-      "text": " And here's the twist.",
-      "words": [
-        {
-          "start": 46.66666666666667,
-          "end": 46.96666666666667,
-          "word": " And"
-        },
-        {
-          "start": 46.96666666666667,
-          "end": 47.30666666666667,
-          "word": " here's"
-        },
-        {
-          "start": 47.30666666666667,
-          "end": 47.40666666666667,
-          "word": " the"
-        },
-        {
-          "start": 47.40666666666667,
-          "end": 47.66666666666667,
-          "word": " twist."
-        }
-      ]
-    },
-    {
-      "start": 48.583333333333336,
-      "end": 52.42333333333333,
-      "text": " This demo was cut, titled Voiced, and exported in Aftertake.",
-      "words": [
-        {
-          "start": 48.583333333333336,
-          "end": 48.88333333333333,
-          "word": " This"
-        },
-        {
-          "start": 48.88333333333333,
-          "end": 49.083333333333336,
-          "word": " demo"
-        },
-        {
-          "start": 49.083333333333336,
-          "end": 49.36333333333334,
-          "word": " was"
-        },
-        {
-          "start": 49.36333333333334,
-          "end": 49.64333333333334,
-          "word": " cut,"
-        },
-        {
-          "start": 49.983333333333334,
-          "end": 50.32333333333334,
-          "word": " titled"
-        },
-        {
-          "start": 50.32333333333334,
-          "end": 50.983333333333334,
-          "word": " Voiced,"
-        },
-        {
-          "start": 51.18333333333334,
-          "end": 51.223333333333336,
-          "word": " and"
-        },
-        {
-          "start": 51.223333333333336,
-          "end": 51.583333333333336,
-          "word": " exported"
-        },
-        {
-          "start": 51.583333333333336,
-          "end": 51.88333333333333,
-          "word": " in"
-        },
-        {
-          "start": 51.88333333333333,
-          "end": 52.42333333333333,
-          "word": " Aftertake."
-        }
-      ]
-    },
-    {
-      "start": 53.41666666666667,
-      "end": 55.23666666666667,
-      "text": " You're looking at the project that made it.",
-      "words": [
-        {
-          "start": 53.41666666666667,
-          "end": 53.756666666666675,
-          "word": " You're"
-        },
-        {
-          "start": 53.756666666666675,
-          "end": 53.976666666666674,
-          "word": " looking"
-        },
-        {
-          "start": 53.976666666666674,
-          "end": 54.13666666666667,
-          "word": " at"
-        },
-        {
-          "start": 54.13666666666667,
-          "end": 54.21666666666667,
-          "word": " the"
-        },
-        {
-          "start": 54.21666666666667,
-          "end": 54.55666666666667,
-          "word": " project"
-        },
-        {
-          "start": 54.55666666666667,
-          "end": 54.81666666666667,
-          "word": " that"
-        },
-        {
-          "start": 54.81666666666667,
-          "end": 54.976666666666674,
-          "word": " made"
-        },
-        {
-          "start": 54.976666666666674,
-          "end": 55.23666666666667,
-          "word": " it."
-        }
-      ]
-    },
-    {
-      "start": 56.04166666666667,
-      "end": 56.84166666666667,
-      "text": " Open code.",
-      "words": [
-        {
-          "start": 56.04166666666667,
-          "end": 56.46166666666667,
-          "word": " Open"
-        },
-        {
-          "start": 56.46166666666667,
-          "end": 56.84166666666667,
-          "word": " code."
-        }
-      ]
-    },
-    {
-      "start": 57.583333333333336,
-      "end": 58.38333333333333,
-      "text": " Open weights.",
-      "words": [
-        {
-          "start": 57.583333333333336,
-          "end": 58.06333333333333,
-          "word": " Open"
-        },
-        {
-          "start": 58.06333333333333,
-          "end": 58.38333333333333,
-          "word": " weights."
-        }
-      ]
-    },
-    {
-      "start": 59.25,
-      "end": 60.45,
-      "text": " Make the next take yours.",
-      "words": [
-        {
-          "start": 59.25,
-          "end": 59.57,
-          "word": " Make"
-        },
-        {
-          "start": 59.57,
-          "end": 59.71,
-          "word": " the"
-        },
-        {
-          "start": 59.71,
-          "end": 59.87,
-          "word": " next"
-        },
-        {
-          "start": 59.87,
-          "end": 60.15,
-          "word": " take"
-        },
-        {
-          "start": 60.15,
-          "end": 60.45,
-          "word": " yours."
-        }
-      ]
-    }
-  ],
-  "beatTranscripts": [
-    {
-      "beat": "ordinary",
-      "expected": "Take one ordinary shot.",
-      "segments": [
-        {
-          "start": 0.0,
-          "end": 1.5,
-          "text": " Take one ordinary shot.",
-          "words": [
-            {
-              "start": 0.0,
-              "end": 0.36,
-              "word": " Take"
-            },
-            {
-              "start": 0.36,
-              "end": 0.62,
-              "word": " one"
-            },
-            {
-              "start": 0.62,
-              "end": 1.0,
-              "word": " ordinary"
-            },
-            {
-              "start": 1.0,
-              "end": 1.5,
-              "word": " shot."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "beat": "ending",
-      "expected": "Give it a different ending.",
-      "segments": [
-        {
-          "start": 2.2916666666666665,
-          "end": 3.5116666666666667,
-          "text": " Give it a different ending.",
-          "words": [
-            {
-              "start": 2.2916666666666665,
-              "end": 2.6316666666666664,
-              "word": " Give"
-            },
-            {
-              "start": 2.6316666666666664,
-              "end": 2.7516666666666665,
-              "word": " it"
-            },
-            {
-              "start": 2.7516666666666665,
-              "end": 2.8116666666666665,
-              "word": " a"
-            },
-            {
-              "start": 2.8116666666666665,
-              "end": 3.091666666666667,
-              "word": " different"
-            },
-            {
-              "start": 3.091666666666667,
-              "end": 3.5116666666666667,
-              "word": " ending."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "beat": "brand",
+      "name": "brand",
       "expected": "This is Aftertake.",
-      "segments": [
-        {
-          "start": 4.416666666666666,
-          "end": 5.456666666666666,
-          "text": " This is after take.",
-          "words": [
-            {
-              "start": 4.416666666666666,
-              "end": 4.736666666666666,
-              "word": " This"
-            },
-            {
-              "start": 4.736666666666666,
-              "end": 4.8566666666666665,
-              "word": " is"
-            },
-            {
-              "start": 4.8566666666666665,
-              "end": 5.096666666666666,
-              "word": " after"
-            },
-            {
-              "start": 5.096666666666666,
-              "end": 5.456666666666666,
-              "word": " take."
-            }
-          ]
-        }
-      ]
+      "transcript": "This is after take."
     },
     {
-      "beat": "footage",
-      "expected": "Start with your own footage.",
-      "segments": [
-        {
-          "start": 6.249999999999999,
-          "end": 7.549999999999999,
-          "text": " Start with your own footage.",
-          "words": [
-            {
-              "start": 6.249999999999999,
-              "end": 6.709999999999999,
-              "word": " Start"
-            },
-            {
-              "start": 6.709999999999999,
-              "end": 6.869999999999999,
-              "word": " with"
-            },
-            {
-              "start": 6.869999999999999,
-              "end": 7.009999999999999,
-              "word": " your"
-            },
-            {
-              "start": 7.009999999999999,
-              "end": 7.209999999999999,
-              "word": " own"
-            },
-            {
-              "start": 7.209999999999999,
-              "end": 7.549999999999999,
-              "word": " footage."
-            }
-          ]
-        }
-      ]
+      "name": "social",
+      "expected": "Make ads, reels, and product stories.",
+      "transcript": "Make ads, reels, and product stories."
     },
     {
-      "beat": "paint",
-      "expected": "Paint what changes.",
-      "segments": [
-        {
-          "start": 8.875,
-          "end": 9.875,
-          "text": " Paint what changes.",
-          "words": [
-            {
-              "start": 8.875,
-              "end": 9.235,
-              "word": " Paint"
-            },
-            {
-              "start": 9.235,
-              "end": 9.435,
-              "word": " what"
-            },
-            {
-              "start": 9.435,
-              "end": 9.875,
-              "word": " changes."
-            }
-          ]
-        }
-      ]
+      "name": "hook",
+      "expected": "Try another hook.",
+      "transcript": "Try another hook."
     },
     {
-      "beat": "frame",
-      "expected": "Edit a reference frame.",
-      "segments": [
-        {
-          "start": 11.5,
-          "end": 12.7,
-          "text": " Edit a reference frame.",
-          "words": [
-            {
-              "start": 11.5,
-              "end": 11.86,
-              "word": " Edit"
-            },
-            {
-              "start": 11.86,
-              "end": 11.98,
-              "word": " a"
-            },
-            {
-              "start": 11.98,
-              "end": 12.26,
-              "word": " reference"
-            },
-            {
-              "start": 12.26,
-              "end": 12.7,
-              "word": " frame."
-            }
-          ]
-        }
-      ]
+      "name": "editable",
+      "expected": "Change the words, voice, and timing.",
+      "transcript": "Change the words, voice and timing."
     },
     {
-      "beat": "motion",
-      "expected": "Then bring the idea into motion.",
-      "segments": [
-        {
-          "start": 13.833333333333334,
-          "end": 15.533333333333333,
-          "text": " Then bring the idea into motion.",
-          "words": [
-            {
-              "start": 13.833333333333334,
-              "end": 14.173333333333334,
-              "word": " Then"
-            },
-            {
-              "start": 14.173333333333334,
-              "end": 14.373333333333335,
-              "word": " bring"
-            },
-            {
-              "start": 14.373333333333335,
-              "end": 14.553333333333335,
-              "word": " the"
-            },
-            {
-              "start": 14.553333333333335,
-              "end": 14.853333333333333,
-              "word": " idea"
-            },
-            {
-              "start": 14.853333333333333,
-              "end": 15.133333333333335,
-              "word": " into"
-            },
-            {
-              "start": 15.133333333333335,
-              "end": 15.533333333333333,
-              "word": " motion."
-            }
-          ]
-        }
-      ]
+      "name": "vfx",
+      "expected": "Or give your footage a different ending.",
+      "transcript": "or give your footage a different ending."
     },
     {
-      "beat": "camera",
-      "expected": "Or direct a new camera move from a still.",
-      "segments": [
-        {
-          "start": 17.833333333333336,
-          "end": 20.153333333333336,
-          "text": " or direct a new camera move from a still.",
-          "words": [
-            {
-              "start": 17.833333333333336,
-              "end": 18.133333333333336,
-              "word": " or"
-            },
-            {
-              "start": 18.133333333333336,
-              "end": 18.433333333333337,
-              "word": " direct"
-            },
-            {
-              "start": 18.433333333333337,
-              "end": 18.833333333333336,
-              "word": " a"
-            },
-            {
-              "start": 18.833333333333336,
-              "end": 19.013333333333335,
-              "word": " new"
-            },
-            {
-              "start": 19.013333333333335,
-              "end": 19.313333333333336,
-              "word": " camera"
-            },
-            {
-              "start": 19.313333333333336,
-              "end": 19.633333333333336,
-              "word": " move"
-            },
-            {
-              "start": 19.633333333333336,
-              "end": 19.813333333333336,
-              "word": " from"
-            },
-            {
-              "start": 19.813333333333336,
-              "end": 19.893333333333334,
-              "word": " a"
-            },
-            {
-              "start": 19.893333333333334,
-              "end": 20.153333333333336,
-              "word": " still."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "beat": "character-prompt",
+      "name": "character-prompt",
       "expected": "Cast your own character.",
-      "segments": [
-        {
-          "start": 21.833333333333336,
-          "end": 22.953333333333337,
-          "text": " Cast your own character.",
-          "words": [
-            {
-              "start": 21.833333333333336,
-              "end": 22.153333333333336,
-              "word": " Cast"
-            },
-            {
-              "start": 22.153333333333336,
-              "end": 22.353333333333335,
-              "word": " your"
-            },
-            {
-              "start": 22.353333333333335,
-              "end": 22.553333333333335,
-              "word": " own"
-            },
-            {
-              "start": 22.553333333333335,
-              "end": 22.953333333333337,
-              "word": " character."
-            }
-          ]
-        }
-      ]
+      "transcript": "Cast your own character."
     },
     {
-      "beat": "character-result",
+      "name": "character-result",
       "expected": "Replace the person on the left. Keep the scene.",
-      "segments": [
-        {
-          "start": 26.083333333333336,
-          "end": 28.663333333333334,
-          "text": " Replace the person on the left. Keep the scene.",
-          "words": [
-            {
-              "start": 26.083333333333336,
-              "end": 26.463333333333335,
-              "word": " Replace"
-            },
-            {
-              "start": 26.463333333333335,
-              "end": 26.743333333333336,
-              "word": " the"
-            },
-            {
-              "start": 26.743333333333336,
-              "end": 27.003333333333337,
-              "word": " person"
-            },
-            {
-              "start": 27.003333333333337,
-              "end": 27.263333333333335,
-              "word": " on"
-            },
-            {
-              "start": 27.263333333333335,
-              "end": 27.363333333333337,
-              "word": " the"
-            },
-            {
-              "start": 27.363333333333337,
-              "end": 27.663333333333334,
-              "word": " left."
-            },
-            {
-              "start": 28.103333333333335,
-              "end": 28.183333333333337,
-              "word": " Keep"
-            },
-            {
-              "start": 28.183333333333337,
-              "end": 28.363333333333337,
-              "word": " the"
-            },
-            {
-              "start": 28.363333333333337,
-              "end": 28.663333333333334,
-              "word": " scene."
-            }
-          ]
-        }
-      ]
+      "transcript": "Replace the person on the left. Keep the scene."
     },
     {
-      "beat": "receipt",
-      "expected": "Every take keeps its settings, and the workflow that ran it.",
-      "segments": [
-        {
-          "start": 29.833333333333336,
-          "end": 32.99333333333334,
-          "text": " Every take keeps its settings, and the workflow that ran it.",
-          "words": [
-            {
-              "start": 29.833333333333336,
-              "end": 30.213333333333335,
-              "word": " Every"
-            },
-            {
-              "start": 30.213333333333335,
-              "end": 30.453333333333337,
-              "word": " take"
-            },
-            {
-              "start": 30.453333333333337,
-              "end": 30.713333333333335,
-              "word": " keeps"
-            },
-            {
-              "start": 30.713333333333335,
-              "end": 30.893333333333334,
-              "word": " its"
-            },
-            {
-              "start": 30.893333333333334,
-              "end": 31.253333333333337,
-              "word": " settings,"
-            },
-            {
-              "start": 31.713333333333335,
-              "end": 31.893333333333334,
-              "word": " and"
-            },
-            {
-              "start": 31.893333333333334,
-              "end": 31.973333333333336,
-              "word": " the"
-            },
-            {
-              "start": 31.973333333333336,
-              "end": 32.21333333333334,
-              "word": " workflow"
-            },
-            {
-              "start": 32.21333333333334,
-              "end": 32.593333333333334,
-              "word": " that"
-            },
-            {
-              "start": 32.593333333333334,
-              "end": 32.75333333333334,
-              "word": " ran"
-            },
-            {
-              "start": 32.75333333333334,
-              "end": 32.99333333333334,
-              "word": " it."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "beat": "sdk",
-      "expected": "Built on the Comfy S D K, using local, open weight models.",
-      "segments": [
-        {
-          "start": 33.708333333333336,
-          "end": 37.54833333333333,
-          "text": " Built on the comfy SDK, using local, open weight models.",
-          "words": [
-            {
-              "start": 33.708333333333336,
-              "end": 34.04833333333334,
-              "word": " Built"
-            },
-            {
-              "start": 34.04833333333334,
-              "end": 34.248333333333335,
-              "word": " on"
-            },
-            {
-              "start": 34.248333333333335,
-              "end": 34.348333333333336,
-              "word": " the"
-            },
-            {
-              "start": 34.348333333333336,
-              "end": 34.68833333333333,
-              "word": " comfy"
-            },
-            {
-              "start": 34.68833333333333,
-              "end": 35.108333333333334,
-              "word": " SDK,"
-            },
-            {
-              "start": 35.76833333333334,
-              "end": 35.98833333333334,
-              "word": " using"
-            },
-            {
-              "start": 35.98833333333334,
-              "end": 36.348333333333336,
-              "word": " local,"
-            },
-            {
-              "start": 36.348333333333336,
-              "end": 36.98833333333334,
-              "word": " open"
-            },
-            {
-              "start": 36.98833333333334,
-              "end": 37.18833333333333,
-              "word": " weight"
-            },
-            {
-              "start": 37.18833333333333,
-              "end": 37.54833333333333,
-              "word": " models."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "beat": "cut",
-      "expected": "Then cut the story here.",
-      "segments": [
-        {
-          "start": 38.375,
-          "end": 39.715,
-          "text": " Then cut the story here.",
-          "words": [
-            {
-              "start": 38.375,
-              "end": 38.755,
-              "word": " Then"
-            },
-            {
-              "start": 38.755,
-              "end": 38.975,
-              "word": " cut"
-            },
-            {
-              "start": 38.975,
-              "end": 39.135,
-              "word": " the"
-            },
-            {
-              "start": 39.135,
-              "end": 39.335,
-              "word": " story"
-            },
-            {
-              "start": 39.335,
-              "end": 39.715,
-              "word": " here."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "beat": "titles",
-      "expected": "Add titles.",
-      "segments": [
-        {
-          "start": 40.625,
-          "end": 41.505,
-          "text": " Add titles.",
-          "words": [
-            {
-              "start": 40.625,
-              "end": 41.025,
-              "word": " Add"
-            },
-            {
-              "start": 41.025,
-              "end": 41.505,
-              "word": " titles."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "beat": "voice",
-      "expected": "Voice the script.",
-      "segments": [
-        {
-          "start": 42.458333333333336,
-          "end": 43.39833333333333,
-          "text": " Voice the script.",
-          "words": [
-            {
-              "start": 42.458333333333336,
-              "end": 42.83833333333334,
-              "word": " Voice"
-            },
-            {
-              "start": 42.83833333333334,
-              "end": 43.07833333333333,
-              "word": " the"
-            },
-            {
-              "start": 43.07833333333333,
-              "end": 43.39833333333333,
-              "word": " script."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "beat": "project",
-      "expected": "Keep the editable project.",
-      "segments": [
-        {
-          "start": 44.29166666666667,
-          "end": 45.71166666666667,
-          "text": " Keep the Edderbal project.",
-          "words": [
-            {
-              "start": 44.29166666666667,
-              "end": 44.631666666666675,
-              "word": " Keep"
-            },
-            {
-              "start": 44.631666666666675,
-              "end": 44.811666666666675,
-              "word": " the"
-            },
-            {
-              "start": 44.811666666666675,
-              "end": 45.25166666666667,
-              "word": " Edderbal"
-            },
-            {
-              "start": 45.25166666666667,
-              "end": 45.71166666666667,
-              "word": " project."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "beat": "twist",
+      "name": "twist",
       "expected": "And here's the twist.",
-      "segments": [
-        {
-          "start": 46.66666666666667,
-          "end": 47.66666666666667,
-          "text": " And here's the twist.",
-          "words": [
-            {
-              "start": 46.66666666666667,
-              "end": 46.96666666666667,
-              "word": " And"
-            },
-            {
-              "start": 46.96666666666667,
-              "end": 47.30666666666667,
-              "word": " here's"
-            },
-            {
-              "start": 47.30666666666667,
-              "end": 47.40666666666667,
-              "word": " the"
-            },
-            {
-              "start": 47.40666666666667,
-              "end": 47.66666666666667,
-              "word": " twist."
-            }
-          ]
-        }
-      ]
+      "transcript": "And here's the twist."
     },
     {
-      "beat": "reveal",
+      "name": "reveal",
       "expected": "This demo was cut, titled, voiced, and exported in Aftertake.",
-      "segments": [
-        {
-          "start": 48.583333333333336,
-          "end": 52.42333333333333,
-          "text": " This demo was cut, titled Voiced, and exported in Aftertake.",
-          "words": [
-            {
-              "start": 48.583333333333336,
-              "end": 48.88333333333333,
-              "word": " This"
-            },
-            {
-              "start": 48.88333333333333,
-              "end": 49.083333333333336,
-              "word": " demo"
-            },
-            {
-              "start": 49.083333333333336,
-              "end": 49.36333333333334,
-              "word": " was"
-            },
-            {
-              "start": 49.36333333333334,
-              "end": 49.64333333333334,
-              "word": " cut,"
-            },
-            {
-              "start": 49.983333333333334,
-              "end": 50.32333333333334,
-              "word": " titled"
-            },
-            {
-              "start": 50.32333333333334,
-              "end": 50.983333333333334,
-              "word": " Voiced,"
-            },
-            {
-              "start": 51.18333333333334,
-              "end": 51.223333333333336,
-              "word": " and"
-            },
-            {
-              "start": 51.223333333333336,
-              "end": 51.583333333333336,
-              "word": " exported"
-            },
-            {
-              "start": 51.583333333333336,
-              "end": 51.88333333333333,
-              "word": " in"
-            },
-            {
-              "start": 51.88333333333333,
-              "end": 52.42333333333333,
-              "word": " Aftertake."
-            }
-          ]
-        }
-      ]
+      "transcript": "This demo was cut, titled Voiced, and exported in Aftertake."
     },
     {
-      "beat": "looking",
+      "name": "looking",
       "expected": "You're looking at the project that made it.",
-      "segments": [
-        {
-          "start": 53.41666666666667,
-          "end": 55.23666666666667,
-          "text": " You're looking at the project that made it.",
-          "words": [
-            {
-              "start": 53.41666666666667,
-              "end": 53.756666666666675,
-              "word": " You're"
-            },
-            {
-              "start": 53.756666666666675,
-              "end": 53.976666666666674,
-              "word": " looking"
-            },
-            {
-              "start": 53.976666666666674,
-              "end": 54.13666666666667,
-              "word": " at"
-            },
-            {
-              "start": 54.13666666666667,
-              "end": 54.21666666666667,
-              "word": " the"
-            },
-            {
-              "start": 54.21666666666667,
-              "end": 54.55666666666667,
-              "word": " project"
-            },
-            {
-              "start": 54.55666666666667,
-              "end": 54.81666666666667,
-              "word": " that"
-            },
-            {
-              "start": 54.81666666666667,
-              "end": 54.976666666666674,
-              "word": " made"
-            },
-            {
-              "start": 54.976666666666674,
-              "end": 55.23666666666667,
-              "word": " it."
-            }
-          ]
-        }
-      ]
+      "transcript": "You're looking at the project that made it."
     },
     {
-      "beat": "code",
+      "name": "sdk",
+      "expected": "Built on the Comfy S D K, using local, open weight models.",
+      "transcript": "Built on the comfy SDK, using local, open weight models."
+    },
+    {
+      "name": "code",
       "expected": "Open code.",
-      "segments": [
-        {
-          "start": 56.04166666666667,
-          "end": 56.84166666666667,
-          "text": " Open code.",
-          "words": [
-            {
-              "start": 56.04166666666667,
-              "end": 56.46166666666667,
-              "word": " Open"
-            },
-            {
-              "start": 56.46166666666667,
-              "end": 56.84166666666667,
-              "word": " code."
-            }
-          ]
-        }
-      ]
+      "transcript": "Open code."
     },
     {
-      "beat": "weights",
+      "name": "weights",
       "expected": "Open weights.",
-      "segments": [
-        {
-          "start": 57.583333333333336,
-          "end": 58.38333333333333,
-          "text": " Open weights.",
-          "words": [
-            {
-              "start": 57.583333333333336,
-              "end": 58.06333333333333,
-              "word": " Open"
-            },
-            {
-              "start": 58.06333333333333,
-              "end": 58.38333333333333,
-              "word": " weights."
-            }
-          ]
-        }
-      ]
+      "transcript": "Open weights."
     },
     {
-      "beat": "yours",
+      "name": "yours",
       "expected": "Make the next take yours.",
-      "segments": [
-        {
-          "start": 59.25,
-          "end": 60.45,
-          "text": " Make the next take yours.",
-          "words": [
-            {
-              "start": 59.25,
-              "end": 59.57,
-              "word": " Make"
-            },
-            {
-              "start": 59.57,
-              "end": 59.71,
-              "word": " the"
-            },
-            {
-              "start": 59.71,
-              "end": 59.87,
-              "word": " next"
-            },
-            {
-              "start": 59.87,
-              "end": 60.15,
-              "word": " take"
-            },
-            {
-              "start": 60.15,
-              "end": 60.45,
-              "word": " yours."
-            }
-          ]
-        }
-      ]
+      "transcript": "Make the next take yours."
     }
   ]
 }

@@ -1,65 +1,56 @@
-0.120s — 2.009s
-Take one ordinary shot.
+0.160s — 1.445s
+Your morning called.
 
-2.412s — 4.015s
-Give it a different ending.
+3.120s — 3.995s
+Ground.
 
-4.537s — 5.898s
+4.370s — 5.181s
+Pour.
+
+5.620s — 6.495s
+Pause.
+
+6.930s — 9.337s
+Slow mornings. Find your next cup.
+
+10.620s — 11.981s
 This is Aftertake.
 
-6.370s — 8.081s
-Start with your own footage.
+12.453s — 15.111s
+Make ads, reels, and product stories.
 
-8.995s — 10.480s
-Paint what changes.
+15.953s — 17.251s
+Try another hook.
 
-11.620s — 13.169s
-Edit a reference frame.
+18.953s — 21.302s
+Change the words, voice, and timing.
 
-13.953s — 15.993s
-Then bring the idea into motion.
+22.453s — 24.653s
+Or give your footage a different ending.
 
-17.953s — 20.601s
-Or direct a new camera move from a still.
-
-21.953s — 23.545s
+26.453s — 28.045s
 Cast your own character.
 
-26.203s — 29.148s
+30.703s — 33.648s
 Replace the person on the left. Keep the scene.
 
-29.953s — 33.356s
-Every take keeps its settings, and the workflow that ran it.
-
-33.828s — 38.062s
-Built on the Comfy S D K, using local, open weight models.
-
-38.495s — 40.120s
-Then cut the story here.
-
-40.745s — 41.992s
-Add titles.
-
-42.578s — 43.917s
-Voice the script.
-
-44.412s — 46.314s
-Keep the editable project.
-
-46.787s — 48.242s
+34.453s — 35.909s
 And here's the twist.
 
-48.703s — 52.853s
+36.370s — 40.519s
 This demo was cut, titled, voiced, and exported in Aftertake.
 
-53.537s — 55.588s
+41.203s — 43.255s
 You're looking at the project that made it.
 
-56.162s — 57.292s
+43.828s — 48.062s
+Built on the Comfy S D K, using local, open weight models.
+
+48.495s — 49.626s
 Open code.
 
-57.703s — 58.938s
+50.037s — 51.271s
 Open weights.
 
-59.370s — 61.047s
+51.703s — 53.381s
 Make the next take yours.
