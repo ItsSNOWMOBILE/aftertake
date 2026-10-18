@@ -44,7 +44,7 @@ const sha256 = z.string().regex(/^[a-f0-9]{64}$/);
 export const narrationSchema = z.object({ text: z.string().trim().min(1).max(3000),
   voice: z.enum(['af_heart', 'af_sarah', 'am_michael', 'bm_george']), speed: z.number().min(.8).max(1.3), timedWords:z.boolean().optional() });
 export const narrationReceiptSchema=narrationSchema.extend({model:z.string().min(1).max(160),modelSha256:sha256,voicesSha256:sha256,
-  runner:z.string().min(1).max(200),wordTiming:voiceWordTimingSchema.optional(),wordTimingError:z.string().min(1).max(1000).optional()})
+  runner:z.string().min(1).max(200),wordTiming:voiceWordTimingSchema.optional(),wordTimingError:z.string().min(1).max(1000).optional(),wordTimingMapper:z.literal('phoneme-boundaries/2').optional()})
   .refine(receipt=>!receipt.wordTiming||receipt.timedWords===true,'Word timings need a timed voice receipt.')
   .refine(receipt=>!receipt.wordTiming||!receipt.wordTimingError,'A voice receipt cannot contain both timings and a timing error.')
   .refine(receipt=>!receipt.wordTiming||receipt.wordTiming.words.map(word=>word.text).join(' ')===receipt.text.replace(/\s+/g,' '),'Voice word timings must match the saved script.');

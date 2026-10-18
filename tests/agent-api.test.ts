@@ -42,17 +42,24 @@ test('native exports rejoin a persisted idempotency key and reject a changed edi
 });
 test('the real MCP stdio server discovers typed editing tools and confines imports to its configured media root',async()=>{
   const directory=await mkdtemp(path.join(tmpdir(),'aftertake-agent-test-'));
-  const app=express();for(const route of ['/api/films/assets','/api/renders','/api/films'])app.get(route,(_req,res)=>res.json([]));
+  const app=express();app.use(express.json());for(const route of ['/api/films/assets','/api/renders','/api/films'])app.get(route,(_req,res)=>res.json([]));
+  const draftId='00000000-0000-4000-8000-000000000099';let scriptCalls=0,rejoinCalls=0;
+  app.post('/api/script-drafts',(req,res)=>{scriptCalls++;assert.equal(req.body.closingLine,'Keep it local.');assert.equal(req.body.pictures.length,1);res.status(202).json({id:draftId,state:'drafting',request:req.body});});
+  app.get('/api/script-drafts/:id',(req,res)=>{assert.equal(req.params.id,draftId);res.json({id:draftId,state:'ready',result:{lines:['Keep it local.']}});});
+  app.post('/api/script-drafts/:id/reconcile',(req,res)=>{assert.equal(req.params.id,draftId);rejoinCalls++;res.json({id:draftId,state:'ready'});});
   const server=app.listen(0,'127.0.0.1');await new Promise<void>(resolve=>server.on('listening',resolve));const address=server.address();assert.ok(address&&typeof address!=='string');
   const transport=new StdioClientTransport({command:process.execPath,args:['--import','tsx','server/mcp.ts','--url',`http://127.0.0.1:${address.port}`,'--media-root',directory,'--state-dir',path.join(directory,'plans')],cwd:process.cwd(),stderr:'pipe'});
   const client=new Client({name:'aftertake-regression',version:'1.0.0'});
   try{
     await client.connect(transport);
-    const list=await client.listTools();assert.equal(list.tools.length,16);
+    const list=await client.listTools();assert.equal(list.tools.length,19);
     assert.ok(list.tools.every(tool=>tool.inputSchema.type==='object'));
     assert.ok(list.tools.find(tool=>tool.name==='aftertake_export_plan')?.annotations?.idempotentHint);
     const guide=await client.callTool({name:'aftertake_editing_guide',arguments:{}});assert.ok(!guide.isError);
     const workspace=await client.callTool({name:'aftertake_workspace',arguments:{}});assert.ok(!workspace.isError);assert.deepEqual((workspace.structuredContent as any).filmAssets,[]);
+    const script=await client.callTool({name:'aftertake_draft_script',arguments:{brief:'A fictional product in a simple studio.',closingLine:'Keep it local.',pictures:[{key:'product:0',name:'Product still',seconds:3}]}});assert.ok(!script.isError);assert.equal((script.structuredContent as any).id,draftId);assert.equal(scriptCalls,1);
+    const status=await client.callTool({name:'aftertake_script_status',arguments:{draftId}});assert.deepEqual((status.structuredContent as any).result.lines,['Keep it local.']);
+    const rejoined=await client.callTool({name:'aftertake_rejoin_script',arguments:{draftId}});assert.equal((rejoined.structuredContent as any).id,draftId);assert.equal(rejoinCalls,1);
     const traversal=await client.callTool({name:'aftertake_import_media',arguments:{path:process.execPath}});assert.equal(traversal.isError,true);
     assert.match((traversal.content as any)[0].text,/inside the configured media root/);
   }finally{await client.close();await new Promise<void>(resolve=>server.close(()=>resolve()));await remove(directory);}

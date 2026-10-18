@@ -29,6 +29,7 @@ def narrate(settings):
     samples, rate, timings = kokoro.create_timed(settings['text'], voice=voice, speed=float(settings['speed']), lang=language)
     extra={}
     if settings.get('timedWords'):
+        extra['wordTimingMapper']='phoneme-boundaries/2'
         try:
             extra['wordTiming']={'method':'kokoro-phoneme-durations/1',
                 'words':spoken_words(settings['text'],timings,lambda text:kokoro.tokenizer.phonemize(text,language),len(samples)/rate)}

@@ -4,7 +4,7 @@ Aftertake exposes its real local film workflow through a stdio MCP server.
 An MCP client chooses the edit using the user's brief and selected assets.
 The server supplies media inspection, measured local narration, a persistent
 beat plan, native export and decoded review frames. It contains no LLM and
-requires no hosted inference service. Sixteen typed tools cover native image
+requires no hosted inference service. Nineteen typed tools cover native image
 creation, reference editing, video generation and narration-first Film editing.
 New generation requires the configured local Comfy engine and its model profile.
 
@@ -78,6 +78,9 @@ root, including resolved symbolic links; remote media URLs are not accepted.
 | `aftertake_generation_status` | Finds an operation by kind and original request ID after reconnect; optionally returns its saved graph and actual output state. |
 | `aftertake_generation_action` | Cancels or reconciles that same native operation; no automatic new revision is created. |
 | `aftertake_use_source` | Hash-verifies and brings a canonical source or generated still into Film; reuses an existing verified copy. |
+| `aftertake_draft_script` | Requests optional local Qwen3 copy suggestions for described pictures; identical requests rejoin their persisted draft. |
+| `aftertake_script_status` | Reads that same draft's actual proposal and model receipt without applying or voicing anything. |
+| `aftertake_rejoin_script` | Rejoins an interrupted native script job using its original request and result cache. |
 
 `aftertake_import_media` defaults to Film. Set `destination: "studio"` to import
 a generation source through the native source normalizer. Inspect a canonical
@@ -97,7 +100,9 @@ status, inspect the completed take, then use its `renderId` and inspected hash
 in `aftertake_save_plan`. Voice the intended line before choosing picture
 coverage. This keeps generation, measured narration, editable type and export
 within the real studio. An agent supplies creative decisions; the MCP contains
-no built-in LLM, copy generator or campaign optimizer.
+no built-in agent or campaign optimizer. The optional native script model can
+suggest copy through `aftertake_draft_script`; it uses text descriptions and
+requires review. Setup and its actual edited proof are in `script-draft.md`.
 
 The native studio persists caller keys and input digests before SDK submission.
 An older running backend is rejected until restarted with the current code.

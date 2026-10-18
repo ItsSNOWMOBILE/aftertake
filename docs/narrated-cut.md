@@ -91,5 +91,7 @@ workflow. The decoded regression also checks that the next title stays absent
 before its first frame. FFmpeg's frame counters and timeline enable expressions
 are documented in its [official filter reference](https://ffmpeg.org/ffmpeg-filters.html#Timeline-editing).
 
-This workflow prepares user-written lines and user-selected pictures. Footage
-selection, ad copy generation and campaign optimization remain separate work.
+This workflow prepares reviewed lines and user-selected pictures. The optional
+[local script draft](script-draft.md) can suggest copy from a brief and written
+picture descriptions. Suggestions require review and explicit application.
+Automatic footage selection and campaign optimization remain separate work.

@@ -18,6 +18,7 @@ import { frameEditorRouter } from './frame-edits.js';
 import { imageRouter } from './images.js';
 import { inspectVideoMetadata } from './video-metadata.js';
 import {generationAdmission,generationKeyConflict} from './generation-admission.js';
+import {scriptDraftRouter} from './script-drafts.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.loadEnvFile && await stat(path.join(root, '.env')).then(() => process.loadEnvFile('.env')).catch(() => {});
@@ -258,6 +259,7 @@ app.post('/api/clips', express.raw({ type: 'application/octet-stream', limit: '1
   }
 });
 app.use(express.json({ limit: '2mb' }));
+app.use('/api/script-drafts',await scriptDraftRouter({root,data}));
 const frameEdits = await frameEditorRouter({ data, client, uiUrl, engine: () => engine('frame-edit'),
   takeBusy: () => admittingRender || imagesBusy() || [...renders.values()].some(r => !terminal.has(r.state)),
   setAdmitting: value => { admittingRender = value; } });

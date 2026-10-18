@@ -11,6 +11,7 @@ import { compileEditPlan, contentDigest, editPlanSchema, type PlanPicture } from
 import { narrationSchema, portableVoiceSource, type Film, type FilmAsset } from '../src/film.js';
 import { displayDimensions, renderDimensions, type Render, type Clip } from '../src/domain.js';
 import {clipMediaRoute,registerGenerationTools}from'./generation-tools.js';
+import {scriptRequestSchema}from'../src/script-draft.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const args=process.argv.slice(2);
@@ -66,6 +67,7 @@ const guide={
   workflow:['Inspect the brief and available media. Import only the user-selected files.','Voice each short beat first; use the returned measured duration and hash.','Choose source trims covering the full voice, lead and tail. Preserve source clocks across before/after cuts; do not add accidental zooms.','Save a beat plan. Caption defaults to the actual narration text. Inspect its timing ledger and editable project before exporting.','Export that plan once, retain its plan/job IDs and poll status. Repeating an export key rejoins the same native job.','Review decoded frames and audio diagnostics, listen to the film, then revise only the affected beat. Technical checks do not establish visual or editorial quality.'],
   constraints:{filmCuts:48,beats:32,seconds:600,fps:24,voice:'Local Kokoro presets; no identity cloning.',inference:'Uses native Z-Image, Qwen, LTX and Wan workflows through the configured Comfy engine. Generate/inspect a reference, render a take, review actual frames, then use its renderId in the same film plan. Generative quality and motion adherence require review.'},
   generationWorkflow:['Read aftertake_generation_workspace and check the needed model profile. Voice the short beat before choosing its available video coverage.','Keep a stable requestId for each deliberate image, frame edit or video generation. Status rejoins native records after reconnection.','A timeout is not failure. Reconcile a recorded uncertain admission with aftertake_generation_action using that same requestId.','Inspect the actual generated image with clipId, or finished video with renderId. The user reviews the result before final delivery.'],
+  scriptDrafting:{setup:'Optional: python scripts/setup-script.py',workflow:'Describe inspected pictures, request aftertake_draft_script, then poll aftertake_script_status. Review and edit the proposed copy before voicing it. Keep the original request to rejoin it; use aftertake_rejoin_script for an interrupted native worker.',limits:'Local Qwen3 sees supplied descriptions, not video. Suggestions can invent details. Applying or voicing unreviewed copy is not automatic.'},
   planSchema:z.toJSONSchema(editPlanSchema,{unrepresentable:'any'}),
   reviewBoundary:'No social publishing or competition-submission tool is exposed. A user reviews the final film and submits it.',
 };
@@ -166,5 +168,8 @@ tool('aftertake_review_film','Decode an actual completed export and return revie
   const images=[];for(const frame of report.frames)images.push({mimeType:'image/jpeg',data:(await readFile(path.join(folder,frame.file))).toString('base64')});
   return {data:{filmId,sha256,video:base+film.output,reviewDirectory:folder,embeddedProjectMatches,...report,review:'Inspect all returned frames and listen to the full film before declaring the edit acceptable.'},images};
 });
+tool('aftertake_draft_script','Draft one short spoken line per described picture using the optional local open-weight script model. Returns a persisted native draft job. Keep the exact request to rejoin after a timeout. This model sees text descriptions; review its factual details before using its suggestions in a film.',scriptRequestSchema,async input=>({data:await api('/api/script-drafts',input)}),false);
+tool('aftertake_script_status','Observe the same native script draft by ID. Returns actual proposed lines and the local model receipt when complete; it does not apply text, voice it or start a new draft.',z.object({draftId:uuid}),async({draftId})=>({data:await api('/api/script-drafts/'+draftId)}));
+tool('aftertake_rejoin_script','Rejoin a script draft interrupted by studio restart, retaining its original request and result cache. The local worker lock prevents a second inference for that same draft if its original process is still finishing.',z.object({draftId:uuid}),async({draftId})=>({data:await api('/api/script-drafts/'+draftId+'/reconcile',{})}),false);
 registerGenerationTools({tool,api,bytes,base});
 await server.connect(new StdioServerTransport());

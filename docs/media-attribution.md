@@ -178,3 +178,10 @@ It contains no third-party product photo, stock footage, music or real identity.
 Original request seeds, executed graphs, source hashes and model receipts are
 included. The image, LTX/IC-LoRA and voice model terms remain separately
 applicable; the MIT app license does not replace them.
+
+`examples/script-draft/` reuses the Michael Burrows / Pexels coffee sources
+already attributed in `examples/social-ad/ATTRIBUTION.txt`. Its local Qwen3-4B
+proposal and two authored wording edits are retained with the result. The
+separately downloaded OpenVINO conversion and original Qwen model use Apache-2.0;
+exact files are pinned in `models-script.json`. Local Kokoro voices retain their
+own receipts. No music, real offer, endorsement or identity cloning is included.

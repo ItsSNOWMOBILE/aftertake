@@ -99,8 +99,10 @@ for (const item of cases) {
   }
   for (const [field, name, suffix] of [['output', 'result.mp4', ''], ['rawOutput', 'raw.mp4', '-raw'], ['coarseOutput', 'coarse.mp4', '-coarse'], ['guideOutput', 'guide.mp4', '-guide']]) {
     if (!render[field]) continue;
-    const destination = path.join(folder, name);
-    await copyFile(path.join(data, 'outputs', path.basename(render[field])), destination);
+    const original = path.join(data, 'outputs', path.basename(render[field]));
+    const sameResult = field !== 'output' && digest(await readFile(original)) === digest(await readFile(path.join(folder, 'result.mp4')));
+    const destination = path.join(folder, sameResult ? 'result.mp4' : name);
+    if (!sameResult) await copyFile(original, destination);
     await asset(destination, `outputs/${render.id}${suffix}.mp4`);
   }
   // Preserve the graph actually recorded by ComfyUI in the generated MP4.

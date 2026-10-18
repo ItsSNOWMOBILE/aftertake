@@ -107,7 +107,7 @@ export async function filmRouter(root: string, data: string, python: string, ren
     const cached = [...assets.values()].reverse().filter(asset => {
       if(!asset.narration)return false;
       const {timedWords:hasTimings,...spoken}=narrationSchema.parse(asset.narration);
-      return (!timedWords||hasTimings===true)&&contentDigest(spoken)===contentDigest(spokenInput);
+      return (!timedWords||hasTimings===true&&!!(asset.narration.wordTiming||asset.narration.wordTimingMapper==='phoneme-boundaries/2'))&&contentDigest(spoken)===contentDigest(spokenInput);
     });
     for (const asset of cached) {
       try { return void res.json(await checkedAsset(asset.id, 'audio')); }

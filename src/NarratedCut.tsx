@@ -3,6 +3,7 @@ import {Mic,LoaderCircle,Undo2} from 'lucide-react';
 import {filmDraftSchema,type FilmDraft,type FilmAsset} from './film';
 import {canonicalJSON,narratedRowKeys,narratedSettingsSchema,narrationFromFilm,type NarratedCut as PreparedCut} from './narrated-cut';
 import {apiFetch,browserDemo} from './transport';
+import ScriptDraft from './ScriptDraft';
 
 async function post<T>(route:string,input:unknown):Promise<T>{
   const response=await apiFetch(route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
@@ -61,6 +62,8 @@ export default function NarratedCut({draft,assets,pictureNames,disabled,onAssets
   return <details className="film-narrated-cut" open={open} onToggle={event=>setOpen(event.currentTarget.open)}>
     <summary><Mic size={15}/><strong>Make a narrated cut</strong><span>One line per picture</span></summary>
     <p>Arrange your pictures below, then write a short line for each. Measured voices set the cut lengths and captions. Preview the prepared film before using it.</p>
+    {draft.shots.length>0&&draft.shots.length<=16&&<ScriptDraft pictures={draft.shots.map((shot,index)=>({key:rowKeys[index],name:pictureNames[shot.assetId||shot.renderId!]||`Picture ${index+1}`,seconds:shot.end-shot.start}))}
+      disabled={disabled||preparing} onUse={drafted=>{setLines(all=>({...all,...Object.fromEntries(rowKeys.map((key,index)=>[key,drafted[index]]))}));setCandidate(null);onPreview(null);}}/>}
     {existing&&<div className="narrated-actions"><button className="film-import" disabled={disabled||preparing} onClick={()=>{setLines(all=>({...all,...Object.fromEntries(rowKeys.map((key,index)=>[key,existing.lines[index]]))}));setSettings(existing.settings);setCandidate(null);onPreview(null);}}>Use this film's narration</button><small>Copy its saved lines, voice and typography settings for a new prepared cut.</small></div>}
     {!draft.shots.length?<p>Add a picture in <b>01 / Picture</b> to start.</p>:draft.shots.length>16?<p>Use up to 16 pictures for a narrated cut. The regular Film editor supports longer edits.</p>:<ol className="narrated-lines">{draft.shots.map((shot,index)=><li key={rowKeys[index]}>
       <label><span><b>{String(index+1).padStart(2,'0')}</b>{pictureNames[shot.assetId||shot.renderId!]||'Picture unavailable'}</span>

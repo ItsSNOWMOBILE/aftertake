@@ -1,5 +1,50 @@
 # Build evidence — October 18, 2026
 
+## Reviewed local script drafts
+
+Film's narrated-cut panel now offers **Draft from a brief**. An optional pinned
+Qwen3-4B INT4 model proposes one short line per written picture description,
+with constrained JSON and an exact supplied closing line. It uses eight CPU
+threads. Proposals stay separate from authored copy until explicitly applied;
+changed inputs invalidate their application. The request and model receipt are
+persisted before inference. A process lock and atomic result cache let native
+recovery rejoin the original worker after restart. The MCP now exposes nineteen
+tools, including draft, status and rejoin operations.
+
+An actual three-picture coffee request took 5.92 seconds of CPU generation.
+The UI retained its existing copy during drafting and restored the proposal
+after page reload. Two lines were edited. Export inspection caught swapped
+picture descriptions, which were corrected using actual decoded source frames.
+The final 5.33-second portrait film now shows grounds, water over grounds, then
+brewed coffee into a cup, with the matching narration. It has 128 frames at
+24 fps, three cuts, three editable titles, three complete voices and eleven
+word timings. Complete voice correlations exceed .9999; its embedded native
+project matches. MCP requests rejoined the same script without rewriting its
+result file. See `examples/script-draft/` and `/ads/script.html`.
+The portable project also re-exported in a fresh CPU-only workspace with both
+optional language/voice runtimes absent and Comfy unavailable. All 128 decoded
+frames match exactly (RGB mean absolute error zero); complete audio correlation
+is effectively one. The new mapper receipt and all eleven timings survived.
+
+The workflow exposed eSpeak merging “with the” into a single phoneme group.
+The mapper now splits joined groups only when the complete per-word phoneme
+sequence exactly matches the recorded sequence, using measured phoneme
+boundaries. It never divides an unmeasured interval. Unmatched units still
+reject Follow voice. Old failed timing caches can be regenerated under this
+mapper; valid existing timings remain reusable. The actual four-word repair is
+retained beside the film. Seventy-six TypeScript tests, thirty-seven Python
+tests and the production build pass.
+
+The Intel AI Boost also ran a real Phi language-model trial: 41.0 seconds cold
+load and 12.42 seconds generation. Its unconstrained and constrained copy was
+unsuitable, so that model is not enabled in the app. Smaller Qwen copy also
+added unsupported details. The chosen model still needs human review; no
+automatic factual review or campaign-performance claim is made. Trial weights
+were removed after retaining immutable manifests and results. The 44-second and
+72-second movie bytes remain unchanged. Two additional byte-identical raw
+camera copies now reference canonical results in the source manifest; all 727
+runtime media roles and their hashes remain, and legacy public URLs are kept.
+
 ## Agent generation joins native editing
 
 The local MCP now exposes sixteen typed tools. Agents can inspect the generation

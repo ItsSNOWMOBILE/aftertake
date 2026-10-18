@@ -61,6 +61,14 @@ def main():
         target=(output/name.removeprefix('docs/')).resolve()
         if output not in target.parents:raise ValueError('Castle alias path escapes output.')
         target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
+    # Raw camera outputs can be identical to their finished takes. Keep their
+    # legacy public URLs while storing one canonical copy in source packages.
+    example_aliases={'examples/crystal-transition/raw.mp4':'examples/crystal-transition/result.mp4',
+                     'examples/castle-pullback/raw.mp4':'examples/castle-pullback/result.mp4'}
+    for name,canonical in example_aliases.items():
+        target=(output/name).resolve()
+        if output not in target.parents:raise ValueError('Example alias path escapes output.')
+        target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(blobs[canonical])
     for prefix in archive_media_prefixes:
         loose_media = (output / prefix).resolve()
         if output not in loose_media.parents:
@@ -155,6 +163,7 @@ def main():
     (output / 'agent/guide.txt').write_bytes(blobs['docs/mcp.md'])
     (output / 'ads/narrated-cut-guide.txt').write_bytes(blobs['docs/narrated-cut.md'])
     (output / 'cast/focus-guide.txt').write_bytes(blobs['docs/performer-focus.md'])
+    (output / 'ads/script-guide.txt').write_bytes(blobs['docs/script-draft.md'])
     (output / 'agent/evidence.json').write_bytes(blobs['docs/agent-edit-evidence.json'])
     (output / 'judges/evidence.json').write_bytes(blobs['docs/judges-film-evidence.json'])
     (output / 'index.html').write_text(page.replace('</main>', section + '</main>'), encoding='utf-8')
@@ -174,7 +183,7 @@ def main():
              'portraitSHA256': hashlib.sha256(blobs['docs/assets/aftertake-portrait-teaser.mp4']).hexdigest(),
              'socialAdPackage': {'files': len(ad_files), 'bytes': ad_package.stat().st_size,
                                  'sha256': hashlib.sha256(ad_package.read_bytes()).hexdigest(), 'allSourceFilesVerified': True},
-             'castleHostedAliases':castle_aliases}
+             'castleHostedAliases':castle_aliases,'exampleHostedAliases':example_aliases}
     (output / 'showcase.json').write_text(json.dumps(proof, indent=2) + '\n', encoding='utf-8')
     for path in output.rglob('*'):
         if path.is_file() and path.stat().st_size >= 25 * 1024 * 1024:

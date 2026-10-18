@@ -57,6 +57,16 @@ test('film restore preserves timed voice provenance, reuses audio without a voic
  }finally{await api.close();}
 }));
 
+test('older failed timing receipts can be regenerated after a mapper upgrade, while current failures remain cached',async()=>workspace(async directory=>{
+ const file=path.join(directory,'films/assets',voiceId+'.json');
+ const narration={...voice.narration!,wordTiming:undefined,wordTimingError:'Written words could not be mapped.'};
+ await writeFile(file,JSON.stringify({...voice,narration}));let api=await service(directory);
+ const input={text:'Hello world.',voice:'af_heart',speed:1.05,timedWords:true};
+ try{assert.equal((await api.post('/narration',input)).status,409);}finally{await api.close();}
+ await writeFile(file,JSON.stringify({...voice,narration:{...narration,wordTimingMapper:'phoneme-boundaries/2'}}));api=await service(directory);
+ try{const response=await api.post('/narration',input);assert.equal(response.status,200);const cached=await response.json();assert.equal(cached.id,voiceId);assert.equal(cached.narration.wordTimingMapper,'phoneme-boundaries/2');assert.equal((await api.assets()).length,2);}finally{await api.close();}
+}));
+
 test('receipt import rejects changed identities, durations and word timing before changing saved metadata',async()=>workspace(async directory=>{
  const api=await service(directory);
  try{

@@ -3081,7 +3081,7 @@
       "size": 1494639
     },
     {
-      "source": "crystal-transition/raw.mp4",
+      "source": "crystal-transition/result.mp4",
       "target": "outputs/373aeb55-1569-411f-a541-7a7367617ec3-raw.mp4",
       "sha256": "d5bf0fcb795381dc58c5eadb5119d149e80db8b36e30da39e1dd4a584ce4f0a3",
       "size": 1494639
@@ -3783,7 +3783,7 @@
       "size": 1486252
     },
     {
-      "source": "castle-pullback/raw.mp4",
+      "source": "castle-pullback/result.mp4",
       "target": "outputs/f15f0f87-510a-4ecb-9ef5-393fec7ea8e8-raw.mp4",
       "sha256": "0082a7102a54f6419c76c8af860a3e9525beb267036a44239022948eba65ee96",
       "size": 1486252
