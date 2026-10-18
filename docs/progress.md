@@ -827,6 +827,42 @@ download hit `ERR_BLOCKED_BY_CLIENT`; the user completed the ordinary download.
 
 ## Remaining work
 
+### Generation quality takes priority — user review, October 17, 2026
+
+Jay judged the demo's generation quality poor. The current examples establish
+working inference and reproducible provenance; they do not establish visual
+quality suitable for the final entry. Prioritize controlled quality comparisons
+and stronger replacement shots before expanding feature breadth or editing
+another complete submission film.
+
+An audit of the actual bundled graphs confirms:
+
+- LTX examples use the distilled Q4_K_M backbone and the lighter Conv VAE.
+  Quantization is a possible contributor, not an isolated or measured cause yet.
+- Masked edits start at 512 × 288, resize/re-encode and refine to 768-pixel
+  output. The 720p film then enlarges those results. This limits native detail.
+- Cinema examples use a single sampling stage, without the publisher's learned
+  latent upscaler and second refinement stage. Official two-stage I2V is the
+  relevant higher-detail comparison; simply increasing the distilled step count
+  does not reproduce that workflow.
+- Wan character transfer is a separate model path. Its finished configuration
+  uses an int4 motion cache; compare that against int8 without changing the
+  appearance, driver, prompt or seed before attributing quality loss to caching.
+- The pinned official LTX-2.5 inpaint and motion-track templates themselves use
+  the same 2.3-named adapters. Their filenames alone are not evidence of an
+  incompatible model stack. The current publisher model card also describes
+  broad 2.3 adapter compatibility, with individual exceptions to validate.
+
+The local baseline inventory is `.runtime/quality-audit/current-examples.json`.
+Next comparisons should keep source, prompt, seed, duration and output geometry
+fixed while changing one factor: decoder, sampling/refinement path, model
+precision or tracking/composite. Inspect raw generation separately from the
+composite and film export so edge drift, identity/geometry drift and softness
+are not conflated. No quality improvement from these changes is established yet.
+
+Primary references: [official workflow comparison](https://github.com/Lightricks/ComfyUI-LTXVideo/tree/master/example_workflows/2.5)
+and [LTX-2.5 model card](https://huggingface.co/Lightricks/LTX-2.5).
+
 ### Original image creation and narrated review film — October 17, 2026
 
 - Added a native text-to-image studio with Z-Image Turbo: three aspect ratios,
