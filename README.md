@@ -2,7 +2,7 @@
 
 [Try the browser editor](https://aftertake-studio.right-bard-9761.chatgpt.site/studio/) ·
 [Review the 44-second ads + VFX demo](https://aftertake-studio.right-bard-9761.chatgpt.site/) ·
-[Watch the 81-second tools + workflow review](https://aftertake-studio.right-bard-9761.chatgpt.site/judges/) ·
+[Watch the 72-second tools + workflow review](https://aftertake-studio.right-bard-9761.chatgpt.site/judges/) ·
 [Review the new focused character take](https://aftertake-studio.right-bard-9761.chatgpt.site/cast/focus.html) ·
 [Watch the narrated-cut workflow](https://aftertake-studio.right-bard-9761.chatgpt.site/ads/workflow.html) ·
 [Build evidence](docs/progress.md)
@@ -332,7 +332,8 @@ python scripts/import-film-project.py examples/judges-film/project.json --url ht
 In Film assembly choose **Import film project** and select that `project.json`.
 The helper verifies and imports its original media and voices by content hash;
 the editor resolves completed takes from the bundled examples. The project
-retains all 34 cuts, 36 titles and 26 whole voices. Exporting it uses the local
+retains all 29 cuts, 44 titles and 21 whole outer narration clips, plus the
+three voices in its opening ad. Exporting it uses the local
 CPU film runtime; revoicing is optional. The 44-second creative review has a
 separate project under `examples/submission-film/`.
 

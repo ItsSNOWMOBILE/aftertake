@@ -61,8 +61,9 @@ unverified industry first or full Higgsfield feature parity.
 ## Current review links and evidence
 
 - Main showcase: https://aftertake-studio.right-bard-9761.chatgpt.site/
-- Narrated tools/workflow review: `/judges/`, 81.42 seconds, 34 cuts, 36 titles
-  and 26 whole voices. Explains the model roles, cue/composite combination,
+- Narrated tools/workflow review: `/judges/`, 71.67 seconds, 29 cuts, 44 titles,
+  21 complete outer voices and three voices in the opening ad. Explains the
+  model roles, cue/composite combination,
   tracked subject protection, MCP editing, implementation tools and contribution.
   Retains the ads opening and authentic made-in-Aftertake reveal. Awaiting review.
 - Repaired 44-second review cut: `/?review=10#demo`. Includes ads and hooks,
@@ -99,7 +100,7 @@ The official requirements were rechecked October 18: a runnable licensed GitHub
 repository, a demo of at most two minutes, and a demo-linked social post with
 the competition hashtag. The final video must explain the combined techniques;
 Most Innovative additionally needs a clear novelty explanation. The separate
-81-second judges’ review now narrates both explanations; Jay must review and
+72-second judges’ review now narrates both explanations; Jay must review and
 choose the final video. The original 44-second creative cut remains unchanged.
 
 Jay must review the final entry, synchronize the GitHub source, publish the

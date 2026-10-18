@@ -1,5 +1,28 @@
 # Build evidence — October 18, 2026
 
+## Consolidated entry candidate
+
+The new 71.67-second narrated candidate is available at `/judges/`. It starts
+with the finished Follow voice coffee ad, then records the real narrated-cut
+builder, manual word timing, an alternate hook and a verified MCP edit. Image
+creation, LTX animation, camera controls, ending-frame guidance, Qwen reference
+editing and the timed castle cue follow. The human section uses the stronger
+focused take with reviewed arm and foreground protection. The final chapters
+explain the implementation and contribution, then reveal this exact project
+playing in the native editor. Jay has not approved or submitted it.
+
+It has 29 cuts, 44 editable titles, 21 complete outer narration clips and the
+three complete voices in its embedded opening ad. All 1,720 frames have correct
+24 fps timestamps. Complete voice correlations exceed .9998 after the measured
+239-sample (about 5 ms) mixer delay; the complete opening ad audio exceeds .9999.
+The embedded project and every source hash match. Actual UI captures use one
+1280 × 720 viewport. Castle and character comparisons retain the same source
+clock and geometry, with three-frame blends and no added zoom. The 44-second
+creative cut is unchanged. Character head turn and mouth performance remain
+imperfect; selected-frame and technical checks do not establish general quality.
+The prior 81-second candidate remains recoverable in Git history.
+
+
 ## Speech-following typography
 
 The narrated-cut builder now offers **Follow voice**: fixed-layout phrases with
@@ -116,7 +139,7 @@ receipts are retained under `examples/performer-focus/`; research media is in
 the complete source archives. The 44-second and 81-second films retain their
 previous takes pending this separate review. No submission was sent.
 
-## Narrated tools and workflow review
+## Earlier narrated tools and workflow review (superseded)
 
 A separate 81.42-second judges’ candidate now explains the actual model roles,
 cue-guided compositing, annotated subject protection, local MCP editing and

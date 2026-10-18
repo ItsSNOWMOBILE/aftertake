@@ -1,48 +1,129 @@
 {
-  "agent": {
-    "source": "Actual native Film editor, verified MCP project with three cuts/titles/voices; real playback followed by its automatic pause at the end.",
-    "screenshots": 296,
-    "recordedSeconds": 8.079,
-    "encodedFrames": 194,
-    "fps": 24,
-    "duration": 8.083333333333334,
-    "file": "media/ui-agent.mp4",
-    "sha256": "0cef44818bed59b2b64753317c6e1717576bbad038e0e42ad064733492931326",
+  "builder-lines": {
+    "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
+    "file": "examples/judges-film/media/entry-ui-builder-lines.mp4",
+    "sha256": "509a00e7440fb8f726b6c395a00ae4a656d2dacdf4f996d26123c1d67a1a0aa6",
+    "screenshots": 232,
+    "lastScreenshotMilliseconds": 4491,
     "uiValuesInjected": false,
-    "coldPlaybackCheck": {
-      "samples": 296,
-      "samplesWhilePlaying": 217,
-      "unreadyVisiblePictures": 0,
-      "endingPlayhead": 6.5,
-      "source": "Previously unvisited native asset URLs, first and upcoming pictures prepared before playback; both actual dissolves inspected."
-    }
+    "visibleFilmPicturesSampled": 29,
+    "unreadyVisibleFilmPictures": 0
+  },
+  "builder": {
+    "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
+    "file": "examples/judges-film/media/entry-ui-builder.mp4",
+    "sha256": "75eb0846ca30d2128ba64337dd64c345e6062483a60fb6aceb3593f5cd41b794",
+    "screenshots": 249,
+    "lastScreenshotMilliseconds": 6488,
+    "uiValuesInjected": false,
+    "visibleFilmPicturesSampled": 33,
+    "unreadyVisibleFilmPictures": 0
+  },
+  "words": {
+    "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
+    "file": "examples/judges-film/media/entry-ui-words.mp4",
+    "sha256": "0b85989a6357e5ee89a1791a6d5c67e3863c5922d046ce699399117ecd83182e",
+    "screenshots": 222,
+    "lastScreenshotMilliseconds": 4498,
+    "uiValuesInjected": false,
+    "visibleFilmPicturesSampled": 27,
+    "unreadyVisibleFilmPictures": 0
+  },
+  "hook": {
+    "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
+    "file": "examples/judges-film/media/entry-ui-hook.mp4",
+    "sha256": "746be361f83ef5e0cfd3e1125d39faae09e6bf7284f074c825e714c42ed75e27",
+    "screenshots": 373,
+    "lastScreenshotMilliseconds": 8991,
+    "uiValuesInjected": false,
+    "visibleFilmPicturesSampled": 47,
+    "unreadyVisibleFilmPictures": 0
+  },
+  "agent": {
+    "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
+    "file": "examples/judges-film/media/entry-ui-agent.mp4",
+    "sha256": "a76176a81206d5286569547da57951301e5565d44d4ec7d36ba8be425691003f",
+    "screenshots": 256,
+    "lastScreenshotMilliseconds": 6480,
+    "uiValuesInjected": false,
+    "visibleFilmPicturesSampled": 32,
+    "unreadyVisibleFilmPictures": 0
+  },
+  "camera-controls": {
+    "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
+    "file": "examples/judges-film/media/entry-ui-camera.mp4",
+    "sha256": "acf81564a94ed42ee3f0f5e84c9d2d91b204a012131e3bb45c2ddf5984b2d19d",
+    "screenshots": 117,
+    "lastScreenshotMilliseconds": 2490,
+    "uiValuesInjected": false,
+    "visibleFilmPicturesSampled": 14,
+    "unreadyVisibleFilmPictures": 0
+  },
+  "ending-controls": {
+    "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
+    "file": "examples/judges-film/media/entry-ui-ending.mp4",
+    "sha256": "af17dc2ab5dce172658bd506ee2d6fe362572b7c66fe075fefc516bd50707858",
+    "screenshots": 136,
+    "lastScreenshotMilliseconds": 2988,
+    "uiValuesInjected": false,
+    "visibleFilmPicturesSampled": 17,
+    "unreadyVisibleFilmPictures": 0
+  },
+  "reference": {
+    "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
+    "file": "examples/judges-film/media/entry-ui-reference.mp4",
+    "sha256": "b65819302ec2ad740def73adc999bdd72821ba43f578a177a58ba33be0eae42f",
+    "screenshots": 164,
+    "lastScreenshotMilliseconds": 3488,
+    "uiValuesInjected": false,
+    "visibleFilmPicturesSampled": 20,
+    "unreadyVisibleFilmPictures": 0
   },
   "cue": {
-    "source": "Actual native castle recipe at source time 1.5s, active painted cue, original timing and boundary-color setting.",
-    "file": "media/ui-cue.jpg"
+    "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
+    "file": "examples/judges-film/media/entry-ui-cue.mp4",
+    "sha256": "d053e8498738017b7cfda7f7b9b54a9145284d22bcac3bef24be59027fb1d0e5",
+    "screenshots": 122,
+    "lastScreenshotMilliseconds": 4497,
+    "uiValuesInjected": false,
+    "visibleFilmPicturesSampled": 15,
+    "unreadyVisibleFilmPictures": 0
   },
-  "compare": {
-    "source": "Actual native source/result compare view of render 1139ebf1-6af1-475b-9a92-1e7d8f407f13 at 1.5s.",
-    "file": "media/ui-compare.jpg"
-  },
-  "matte": {
-    "source": "Unmodified first decoded frame of the reviewed SAM 2.1 tracked subject matte.",
-    "file": "media/subject-matte-frame.png"
+  "library": {
+    "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
+    "file": "examples/judges-film/media/entry-ui-library.mp4",
+    "sha256": "16c73b24bdbd8da49ae7912c018dea81388b5995bf1305e240db2dc1930d3cb7",
+    "screenshots": 117,
+    "lastScreenshotMilliseconds": 2473,
+    "uiValuesInjected": false,
+    "visibleFilmPicturesSampled": 14,
+    "unreadyVisibleFilmPictures": 0
   },
   "reveal": {
-    "source": "Actual native judges-review project; real draft playback with decoded first and upcoming pictures verified before recording.",
-    "projectName": "Aftertake \u2014 how it works / judges review 1",
-    "projectDuration": 81.41666666666667,
-    "shots": 34,
-    "titles": 36,
-    "voices": 26,
-    "screenshots": 97,
-    "recordedSeconds": 5.375,
-    "encodedFrames": 129,
-    "fps": 24,
-    "duration": 5.375,
-    "sha256": "db90187a6c831ee5f1fa6228ae189ab336649fe5076e755a925c59cde77eb8aa",
-    "file": "media/ui-reveal.mp4",
-    "uiValuesInjected": false
+    "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
+    "file": "examples/judges-film/media/entry-ui-reveal.mp4",
+    "sha256": "bae652326002899f2010eabe073b3186c291c807476d5d270f0ab49bb1d0a5a8",
+    "screenshots": 70,
+    "lastScreenshotMilliseconds": 4223,
+    "uiValuesInjected": false,
+    "visibleFilmPicturesSampled": 8,
+    "unreadyVisibleFilmPictures": 0,
+    "projectName": "Aftertake / an open creative chain",
+    "projectDuration": 71.66666666666667,
+    "shots": 29,
+    "titles": 44,
+    "voices": 21,
+    "capturePassReveal": "Static canvas replaced by this recording; same project geometry and duration."
+  },
+  "executedAgentEdit": {
+    "planId": "67a65ef869321fa97edf99b43c1f21afe17f45e54170652f31296d41162b36c6",
+    "filmId": "9fb63236-6622-4973-a532-a675e653257d",
+    "sha256": "9bcdd917ccce7fb7c18f6ffbfde50a78ee8ff07e8552076529dd7a6f3fe6ca3a",
+    "embeddedProjectMatches": true,
+    "repeatExportReturnedSameFilm": true,
+    "inspectionSourceSHA256": [
+      "b3c109ce61d1232263d6cc8dfaa9c5319104ead2de21b951cdeb5d53068ef0a7",
+      "dab9e9c00d04452151729afb659df56baf2651c94b28cfd53279192deaa13e32"
+    ]
   }
 }

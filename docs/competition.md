@@ -44,7 +44,7 @@ remain the source, rather than relying on a text model to preserve them.
 - [x] Fresh Windows runtime install, actual import/render, UI import/export and source-hash matching exercised. Other hardware/OS combinations remain unverified.
 - [ ] [Public GitHub repository](https://github.com/ItsSNOWMOBILE/aftertake) synchronized to the final reviewed source. An older MIT snapshot is public; the current source, workflows and media are in the showcase ZIPs. Connector and noninteractive Git authentication still fail on October 18.
 - [ ] Demo approved by Jay. The [44-second review cut](https://aftertake-studio.right-bard-9761.chatgpt.site/?review=10#demo) contains the repaired composites, broader creation workflow and authentic editor reveal. New MCP functionality has a separate proof clip.
-- [x] A separate [81-second narrated judges’ review](https://aftertake-studio.right-bard-9761.chatgpt.site/judges/) explains the model roles, combined techniques and contribution. Exported through the actual Film editor with a fresh editor reveal; see `judges-film-evidence.json`. Jay's approval remains a separate gate.
+- [x] A separate [72-second narrated judges’ review](https://aftertake-studio.right-bard-9761.chatgpt.site/judges/) explains the model roles, combined techniques and contribution. Exported through the actual Film editor with a fresh editor reveal; see `judges-film-evidence.json`. Jay's approval remains a separate gate.
 - [ ] Required social post linking the demo with #OpenSourceHiggsfield published.
 - [ ] Registration and submission completed with the correct category and links.
 - [ ] Award decision checked when published (official page currently says November 6).

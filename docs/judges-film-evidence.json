@@ -1,203 +1,480 @@
 {
-  "format": "aftertake-judges-review/1",
+  "format": "aftertake-judges-review/2",
   "status": "Awaiting Jay review; not submitted",
-  "filmId": "0e768292-b363-4a52-a1f5-823b933ab328",
+  "filmId": "062ec251-7a1c-425a-a18f-e7fb1b422e44",
   "source": "Actual native Film editor Export film button",
-  "sha256": "0059c655b78202113683e601c01654637d8a3e669fd5f02087fe60d24d880d9f",
-  "bytes": 10442636,
-  "duration": 81.41666666666667,
-  "frames": 1954,
+  "sha256": "b20cfbc6c4304b54fd272285fe3a106013075ec1068ef425303f8763ea015aa0",
+  "bytes": 9812518,
+  "duration": 71.66666666666667,
+  "frames": 1720,
   "fps": 24,
   "width": 1280,
   "height": 720,
-  "shots": 34,
-  "titleLayers": 36,
-  "completeVoiceClips": 26,
+  "shots": 29,
+  "titleLayers": 44,
+  "completeOuterVoiceClips": 21,
+  "embeddedAdVoiceClips": 3,
   "embeddedProjectMatches": true,
   "frameTimestampMaxDeviationSeconds": 0,
   "audioTimestampMaxGapSeconds": 1.4210854715202004e-14,
   "wholeVoiceAlignment": [
     {
-      "beat": "ad-1",
-      "completeVoiceCorrelation": 0.9990875124931335,
-      "offsetMs": 5
-    },
-    {
-      "beat": "ad-2",
-      "completeVoiceCorrelation": 0.9986189007759094,
-      "offsetMs": 5
-    },
-    {
-      "beat": "ad-3",
-      "completeVoiceCorrelation": 0.9996702671051025,
-      "offsetMs": 5
-    },
-    {
-      "beat": "ad-4",
-      "completeVoiceCorrelation": 0.9985753893852234,
-      "offsetMs": 5
-    },
-    {
-      "beat": "ad-5",
-      "completeVoiceCorrelation": 0.9985027313232422,
-      "offsetMs": 5
-    },
-    {
       "beat": "brand",
-      "completeVoiceCorrelation": 0.9981335997581482,
-      "offsetMs": 5
+      "completeVoiceCorrelation": 0.99998939037323,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
     },
     {
-      "beat": "social",
-      "completeVoiceCorrelation": 0.9964151382446289,
-      "offsetMs": 5
+      "beat": "builder",
+      "completeVoiceCorrelation": 0.9999645948410034,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
+    },
+    {
+      "beat": "words",
+      "completeVoiceCorrelation": 0.9999604225158691,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
     },
     {
       "beat": "hook",
-      "completeVoiceCorrelation": 0.9994426965713501,
-      "offsetMs": 5
-    },
-    {
-      "beat": "editable",
-      "completeVoiceCorrelation": 0.9984959959983826,
-      "offsetMs": 5
-    },
-    {
-      "beat": "image",
-      "completeVoiceCorrelation": 0.9995114803314209,
-      "offsetMs": 5
-    },
-    {
-      "beat": "animation",
-      "completeVoiceCorrelation": 0.9992387294769287,
-      "offsetMs": 5
-    },
-    {
-      "beat": "paint",
-      "completeVoiceCorrelation": 0.9990131855010986,
-      "offsetMs": 5
-    },
-    {
-      "beat": "vfx",
-      "completeVoiceCorrelation": 0.9991441369056702,
-      "offsetMs": 5
-    },
-    {
-      "beat": "character-prompt",
-      "completeVoiceCorrelation": 0.9986758828163147,
-      "offsetMs": 5
-    },
-    {
-      "beat": "character-result",
-      "completeVoiceCorrelation": 0.9986571669578552,
-      "offsetMs": 5
-    },
-    {
-      "beat": "recipes",
-      "completeVoiceCorrelation": 0.9963431358337402,
-      "offsetMs": 5
-    },
-    {
-      "beat": "cue-system",
-      "completeVoiceCorrelation": 0.9978718757629395,
-      "offsetMs": 5
-    },
-    {
-      "beat": "ltx-composite",
-      "completeVoiceCorrelation": 0.998832106590271,
-      "offsetMs": 5
-    },
-    {
-      "beat": "reference-models",
-      "completeVoiceCorrelation": 0.9989494681358337,
-      "offsetMs": 5
-    },
-    {
-      "beat": "subject-matte",
-      "completeVoiceCorrelation": 0.998843252658844,
-      "offsetMs": 5
+      "completeVoiceCorrelation": 0.9999667406082153,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
     },
     {
       "beat": "agent-editing",
-      "completeVoiceCorrelation": 0.9986562132835388,
-      "offsetMs": 5
+      "completeVoiceCorrelation": 0.9999352097511292,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
+    },
+    {
+      "beat": "image",
+      "completeVoiceCorrelation": 0.9999678730964661,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
+    },
+    {
+      "beat": "animation",
+      "completeVoiceCorrelation": 0.9999755024909973,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
+    },
+    {
+      "beat": "camera",
+      "completeVoiceCorrelation": 0.9999755620956421,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
+    },
+    {
+      "beat": "ending",
+      "completeVoiceCorrelation": 0.999953031539917,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
+    },
+    {
+      "beat": "reference",
+      "completeVoiceCorrelation": 0.9999261498451233,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
+    },
+    {
+      "beat": "paint",
+      "completeVoiceCorrelation": 0.9999731183052063,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
+    },
+    {
+      "beat": "vfx",
+      "completeVoiceCorrelation": 0.9999029636383057,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
+    },
+    {
+      "beat": "character-prompt",
+      "completeVoiceCorrelation": 0.9999696612358093,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
+    },
+    {
+      "beat": "character-result",
+      "completeVoiceCorrelation": 0.9999148845672607,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
+    },
+    {
+      "beat": "recipes",
+      "completeVoiceCorrelation": 0.9999900460243225,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
+    },
+    {
+      "beat": "subject-matte",
+      "completeVoiceCorrelation": 0.9999796748161316,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
     },
     {
       "beat": "build-stack",
-      "completeVoiceCorrelation": 0.9987977743148804,
-      "offsetMs": 5
+      "completeVoiceCorrelation": 0.9999253749847412,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
     },
     {
       "beat": "contribution",
-      "completeVoiceCorrelation": 0.997992753982544,
-      "offsetMs": 5
+      "completeVoiceCorrelation": 0.9998986721038818,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
     },
     {
       "beat": "twist",
-      "completeVoiceCorrelation": 0.9988775849342346,
-      "offsetMs": 5
+      "completeVoiceCorrelation": 0.9999883770942688,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
     },
     {
       "beat": "reveal",
-      "completeVoiceCorrelation": 0.9987227916717529,
-      "offsetMs": 5
+      "completeVoiceCorrelation": 0.9999677538871765,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
     },
     {
       "beat": "yours",
-      "completeVoiceCorrelation": 0.9991932511329651,
-      "offsetMs": 5
+      "completeVoiceCorrelation": 0.9999560713768005,
+      "offsetSamples48k": 239,
+      "offsetMs": 4.979166666666667
     }
   ],
+  "completeIntroAudioCorrelation": 0.9999480247497559,
+  "sourceHashes": [
+    {
+      "file": "examples/spoken-type/result.mp4",
+      "sha256": "fdac1b08cd4fa4d49d32f0019ecfb1c1f87c5a3b47e454f5f1da5c22a1da74e1"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-brand.wav",
+      "sha256": "ba5c1c92d671601a9f2871beba8a14461fa9312acb85974f9fe9ad0033da2763"
+    },
+    {
+      "file": "examples/submission-film/media/type-canvas.png",
+      "sha256": "7eefc1c4d3324c090b2084f924e91e5b72ebcc6e1fe35dae0d74d13a76544e77"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-builder.wav",
+      "sha256": "fa561ca2bc93fc80b4d389328f15b5968a470e1b09efe93601bcc87410262b9f"
+    },
+    {
+      "file": "examples/judges-film/media/entry-ui-builder-lines.mp4",
+      "sha256": "509a00e7440fb8f726b6c395a00ae4a656d2dacdf4f996d26123c1d67a1a0aa6"
+    },
+    {
+      "file": "examples/judges-film/media/entry-ui-builder.mp4",
+      "sha256": "75eb0846ca30d2128ba64337dd64c345e6062483a60fb6aceb3593f5cd41b794"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-words.wav",
+      "sha256": "23ae23e1a0ff7740fda6e6e59a945cfd35076259c007f78599bcd2216422bf94"
+    },
+    {
+      "file": "examples/judges-film/media/entry-ui-words.mp4",
+      "sha256": "0b85989a6357e5ee89a1791a6d5c67e3863c5922d046ce699399117ecd83182e"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-hook.wav",
+      "sha256": "41998c94055dbaef70ea9442ac784e626cd0298a526400f2d58b1e31fbc2a197"
+    },
+    {
+      "file": "examples/judges-film/media/entry-ui-hook.mp4",
+      "sha256": "746be361f83ef5e0cfd3e1125d39faae09e6bf7284f074c825e714c42ed75e27"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-agent-editing.wav",
+      "sha256": "f68c8d0f75d908cab7e5947eae6bc429de27ec53b27117e6fa643ae5896f9171"
+    },
+    {
+      "file": "examples/judges-film/media/entry-ui-agent.mp4",
+      "sha256": "a76176a81206d5286569547da57951301e5565d44d4ec7d36ba8be425691003f"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-image.wav",
+      "sha256": "65ca04c484e3353b705d9523a5e1188074aa6e94b008dd5adacadca94e82ec23"
+    },
+    {
+      "file": "examples/submission-film/media/ui-image.png",
+      "sha256": "30e5cb13228dd5d30fa9cf533b70462be26f4f9db1a3058645d8ce8bffc5525b"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-animation.wav",
+      "sha256": "1dd6329d96a3384387b6db39f89c84de79f3d88f64ac03872d5877cf2e124baf"
+    },
+    {
+      "file": "examples/observatory/result.mp4",
+      "sha256": "087e24783cc8ab0dc37bb2ce40858e3e6e66d005a2e8b24cacb54ec5f91baec7"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-camera.wav",
+      "sha256": "6100e2ac141314b7793b225730ed68602e9610103b78df6555d9707c567ab032"
+    },
+    {
+      "file": "examples/judges-film/media/entry-ui-camera.mp4",
+      "sha256": "acf81564a94ed42ee3f0f5e84c9d2d91b204a012131e3bb45c2ddf5984b2d19d"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-ending.wav",
+      "sha256": "6572cfcbb8f8c2bce7059c0a8b5c13097fb4f5f83c2459e9425ef47a384eddec"
+    },
+    {
+      "file": "examples/judges-film/media/entry-ui-ending.mp4",
+      "sha256": "af17dc2ab5dce172658bd506ee2d6fe362572b7c66fe075fefc516bd50707858"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-reference.wav",
+      "sha256": "73e388311eaa8d10df3200ef9cfddd8a65810c98e1a7d0680d6b6f77cc5ec438"
+    },
+    {
+      "file": "examples/judges-film/media/entry-ui-reference.mp4",
+      "sha256": "b65819302ec2ad740def73adc999bdd72821ba43f578a177a58ba33be0eae42f"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-paint.wav",
+      "sha256": "00efc214e20accf974c4486ccdd4a73def897110969defccb69320625e0e8ec2"
+    },
+    {
+      "file": "examples/judges-film/media/entry-ui-cue.mp4",
+      "sha256": "d053e8498738017b7cfda7f7b9b54a9145284d22bcac3bef24be59027fb1d0e5"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-vfx.wav",
+      "sha256": "8c377c03ec250b40ac26d58431945c1cce3a605b54457f264d22f1a6c17283f0"
+    },
+    {
+      "file": "examples/coastal-kingdom/source.mp4",
+      "sha256": "5029ea3c92f7fd79fe154116804bb12c76b7b88669d40980443813ac62f2b88b"
+    },
+    {
+      "file": "examples/coastal-kingdom/result.mp4",
+      "sha256": "e3373be04dce7bb375284939bd12a06d07e8033732c41f5c80c73d154425fb99"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-character-prompt.wav",
+      "sha256": "8eb20c946893a1520ff2ffbbd3b9da33ee39a246c79a304f7796739c3ab8c50b"
+    },
+    {
+      "file": "examples/submission-film/media/ui-character-prompt.mp4",
+      "sha256": "41de7863bd935a145cad87b1f1849c0e4f6761260b5cfab33ab599b64e4fb3bf"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-character-result.wav",
+      "sha256": "bb782b175f51160c9285823a45aa4346dc62324ec393d4896f8e9c04d37f9645"
+    },
+    {
+      "file": "examples/character-replacement/source.mp4",
+      "sha256": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19"
+    },
+    {
+      "file": "examples/performer-focus/result.mp4",
+      "sha256": "619e6e44b7c4d1632de970791859c44c97289f32045073cc3f49fa75c2d076e2"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-recipes.wav",
+      "sha256": "e296547db20b0839136d79b26978ae1bf147dbb9317d7d1d33a58134ad85aa18"
+    },
+    {
+      "file": "examples/judges-film/media/entry-ui-library.mp4",
+      "sha256": "16c73b24bdbd8da49ae7912c018dea81388b5995bf1305e240db2dc1930d3cb7"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-subject-matte.wav",
+      "sha256": "26a6e617c36deb96a0fa327ed6b3a5e8745496a81a7764c10ee86b92cdb74af9"
+    },
+    {
+      "file": "examples/performer-focus/subject-matte.mp4",
+      "sha256": "016d27683ef0a81af7772c9325436c0038466c2a025e6dd2c373f2fb421c3382"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-build-stack.wav",
+      "sha256": "e867cccb7bbb204d3d428ac5dd41ba8403b261a3c1600c501124792080fe6d30"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-contribution.wav",
+      "sha256": "61bbcd3a1ca2fc9dac374f0f1f26e9b95ffaba0a1287b83ead660b82e38469af"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-twist.wav",
+      "sha256": "06e7d3b9a6d2f93ca37eedce546113046b136e31ece24ad6c93a4c959417adeb"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-reveal.wav",
+      "sha256": "5eed58d106d2dead15c0a78b635802def0e62f9aef2e64dbd2fbb69a7292eebc"
+    },
+    {
+      "file": "examples/judges-film/media/entry-ui-reveal.mp4",
+      "sha256": "bae652326002899f2010eabe073b3186c291c807476d5d270f0ab49bb1d0a5a8"
+    },
+    {
+      "file": "examples/judges-film/media/entry-voice-yours.wav",
+      "sha256": "604d31295f8c88de72c6924b70670c6a54123d45e25289481ebc8536ca08f241"
+    }
+  ],
+  "noAddedCameraZoom": true,
+  "comparisonClocks": "Castle and human comparisons crossfade on identical source times and geometry; no repeated source lead or unmatched zoom.",
+  "captureReceipts": {
+    "builder-lines": {
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "file": "examples/judges-film/media/entry-ui-builder-lines.mp4",
+      "sha256": "509a00e7440fb8f726b6c395a00ae4a656d2dacdf4f996d26123c1d67a1a0aa6",
+      "screenshots": 232,
+      "lastScreenshotMilliseconds": 4491,
+      "uiValuesInjected": false,
+      "visibleFilmPicturesSampled": 29,
+      "unreadyVisibleFilmPictures": 0
+    },
+    "builder": {
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "file": "examples/judges-film/media/entry-ui-builder.mp4",
+      "sha256": "75eb0846ca30d2128ba64337dd64c345e6062483a60fb6aceb3593f5cd41b794",
+      "screenshots": 249,
+      "lastScreenshotMilliseconds": 6488,
+      "uiValuesInjected": false,
+      "visibleFilmPicturesSampled": 33,
+      "unreadyVisibleFilmPictures": 0
+    },
+    "words": {
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "file": "examples/judges-film/media/entry-ui-words.mp4",
+      "sha256": "0b85989a6357e5ee89a1791a6d5c67e3863c5922d046ce699399117ecd83182e",
+      "screenshots": 222,
+      "lastScreenshotMilliseconds": 4498,
+      "uiValuesInjected": false,
+      "visibleFilmPicturesSampled": 27,
+      "unreadyVisibleFilmPictures": 0
+    },
+    "hook": {
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "file": "examples/judges-film/media/entry-ui-hook.mp4",
+      "sha256": "746be361f83ef5e0cfd3e1125d39faae09e6bf7284f074c825e714c42ed75e27",
+      "screenshots": 373,
+      "lastScreenshotMilliseconds": 8991,
+      "uiValuesInjected": false,
+      "visibleFilmPicturesSampled": 47,
+      "unreadyVisibleFilmPictures": 0
+    },
+    "agent": {
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "file": "examples/judges-film/media/entry-ui-agent.mp4",
+      "sha256": "a76176a81206d5286569547da57951301e5565d44d4ec7d36ba8be425691003f",
+      "screenshots": 256,
+      "lastScreenshotMilliseconds": 6480,
+      "uiValuesInjected": false,
+      "visibleFilmPicturesSampled": 32,
+      "unreadyVisibleFilmPictures": 0
+    },
+    "camera-controls": {
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "file": "examples/judges-film/media/entry-ui-camera.mp4",
+      "sha256": "acf81564a94ed42ee3f0f5e84c9d2d91b204a012131e3bb45c2ddf5984b2d19d",
+      "screenshots": 117,
+      "lastScreenshotMilliseconds": 2490,
+      "uiValuesInjected": false,
+      "visibleFilmPicturesSampled": 14,
+      "unreadyVisibleFilmPictures": 0
+    },
+    "ending-controls": {
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "file": "examples/judges-film/media/entry-ui-ending.mp4",
+      "sha256": "af17dc2ab5dce172658bd506ee2d6fe362572b7c66fe075fefc516bd50707858",
+      "screenshots": 136,
+      "lastScreenshotMilliseconds": 2988,
+      "uiValuesInjected": false,
+      "visibleFilmPicturesSampled": 17,
+      "unreadyVisibleFilmPictures": 0
+    },
+    "reference": {
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "file": "examples/judges-film/media/entry-ui-reference.mp4",
+      "sha256": "b65819302ec2ad740def73adc999bdd72821ba43f578a177a58ba33be0eae42f",
+      "screenshots": 164,
+      "lastScreenshotMilliseconds": 3488,
+      "uiValuesInjected": false,
+      "visibleFilmPicturesSampled": 20,
+      "unreadyVisibleFilmPictures": 0
+    },
+    "cue": {
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "file": "examples/judges-film/media/entry-ui-cue.mp4",
+      "sha256": "d053e8498738017b7cfda7f7b9b54a9145284d22bcac3bef24be59027fb1d0e5",
+      "screenshots": 122,
+      "lastScreenshotMilliseconds": 4497,
+      "uiValuesInjected": false,
+      "visibleFilmPicturesSampled": 15,
+      "unreadyVisibleFilmPictures": 0
+    },
+    "library": {
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "file": "examples/judges-film/media/entry-ui-library.mp4",
+      "sha256": "16c73b24bdbd8da49ae7912c018dea81388b5995bf1305e240db2dc1930d3cb7",
+      "screenshots": 117,
+      "lastScreenshotMilliseconds": 2473,
+      "uiValuesInjected": false,
+      "visibleFilmPicturesSampled": 14,
+      "unreadyVisibleFilmPictures": 0
+    },
+    "reveal": {
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "file": "examples/judges-film/media/entry-ui-reveal.mp4",
+      "sha256": "bae652326002899f2010eabe073b3186c291c807476d5d270f0ab49bb1d0a5a8",
+      "screenshots": 70,
+      "lastScreenshotMilliseconds": 4223,
+      "uiValuesInjected": false,
+      "visibleFilmPicturesSampled": 8,
+      "unreadyVisibleFilmPictures": 0,
+      "projectName": "Aftertake / an open creative chain",
+      "projectDuration": 71.66666666666667,
+      "shots": 29,
+      "titles": 44,
+      "voices": 21,
+      "capturePassReveal": "Static canvas replaced by this recording; same project geometry and duration."
+    },
+    "executedAgentEdit": {
+      "planId": "67a65ef869321fa97edf99b43c1f21afe17f45e54170652f31296d41162b36c6",
+      "filmId": "9fb63236-6622-4973-a532-a675e653257d",
+      "sha256": "9bcdd917ccce7fb7c18f6ffbfde50a78ee8ff07e8552076529dd7a6f3fe6ca3a",
+      "embeddedProjectMatches": true,
+      "repeatExportReturnedSameFilm": true,
+      "inspectionSourceSHA256": [
+        "b3c109ce61d1232263d6cc8dfaa9c5319104ead2de21b951cdeb5d53068ef0a7",
+        "dab9e9c00d04452151729afb659df56baf2651c94b28cfd53279192deaa13e32"
+      ]
+    }
+  },
   "coverage": [
-    "short-form ad and editable hooks",
-    "text-to-image",
-    "image animation",
-    "region control and source compositing",
-    "natural character replacement",
-    "tracked matte and foreground protection",
-    "recipe reuse and executed graphs",
-    "local MCP editing",
-    "React/TypeScript, Comfy SDK, PyAV/FFmpeg roles",
-    "explicit contribution explanation",
-    "authentic native-editor reveal"
+    "Complete short-form ad",
+    "Narrated-cut builder",
+    "Speech-following typography and editable word times",
+    "Alternate hook",
+    "Executed MCP editing/export/review",
+    "Z-Image creation",
+    "LTX animation",
+    "Camera controls",
+    "Ending-frame guidance",
+    "Qwen reference editing",
+    "Spatial/temporal cue and source-matched composite",
+    "Focused natural human replacement",
+    "Reusable recipes",
+    "Reviewed SAM 2.1 matte",
+    "Implementation and contribution explanation",
+    "Native project reveal"
   ],
   "limits": [
-    "Not approved or submitted.",
-    "The replacement head turn remains under-followed.",
-    "Agent tools edit existing footage and completed takes; this is not a general video-generation agent.",
-    "Selected-frame and technical checks do not certify general perceptual quality."
+    "Awaiting Jay review; no submission or social post.",
+    "Character head turn and mouth performance still imperfect.",
+    "UI captures omit generation waits.",
+    "Camera and ending-frame adherence vary.",
+    "No claim of complete Higgsfield parity.",
+    "Selected frames and technical checks do not certify general perceptual quality."
   ],
-  "creativeCutUnchanged": {
-    "file": "assets/aftertake-demo.mp4",
-    "sha256": "d724bd6b5739862e4ebadaca558193dad271da02671b08a87e99a6e7be1c91e5",
-    "duration": 44.416666666666664
-  },
-  "modelClauseTiming": {
-    "name": "reference-models",
-    "start": 40.791666666666664,
-    "end": 47.25,
-    "spokenText": "Z Image creates. Qwen Image Edit prepares the reference. Wan Animate transfers motion.",
-    "voiceStart": 40.91166666666666,
-    "voiceEnd": 46.95833333333333,
-    "caption": "Z-Image creates. Qwen Image Edit prepares the reference. Wan Animate transfers motion.",
-    "shotNumbers": [
-      23,
-      24,
-      25
-    ],
-    "visual": "reference-models",
-    "placeholder": false,
-    "visualCuts": {
-      "voiceSHA256": "cb71a7890455432189aaa30242ed187eefb165d57e8878393a9a5feb2f712692",
-      "times": [
-        1.5833333333333333,
-        4.041666666666667
-      ]
-    },
-    "measurement": "Unbiased offline Whisper base.en word times inspected against the source voice; visual cuts placed on the nearest 24 fps frame. Qwen and Wan have ambiguous ASR spellings. Timing is bound to the actual voice SHA-256."
-  },
   "voiceTranscription": {
-    "model": "faster-whisper base.en CPU int8; offline, no reference script or initial prompt",
+    "model": "faster-whisper base.en CPU int8; offline; no reference script or initial prompt",
     "review": [
       {
         "beat": "ad-1",
@@ -206,23 +483,13 @@
       },
       {
         "beat": "ad-2",
-        "expected": "Ground.",
-        "transcript": "Ground"
+        "expected": "Start with fresh grounds.",
+        "transcript": "Start with fresh grounds."
       },
       {
         "beat": "ad-3",
-        "expected": "Pour.",
-        "transcript": "Poor."
-      },
-      {
-        "beat": "ad-4",
-        "expected": "Pause.",
-        "transcript": "Pause."
-      },
-      {
-        "beat": "ad-5",
-        "expected": "Slow mornings. Find your next cup.",
-        "transcript": "Slow mornings, find your next cup."
+        "expected": "Pour slowly. Savor the moment.",
+        "transcript": "Pour slowly, savor the moment."
       },
       {
         "beat": "brand",
@@ -230,39 +497,59 @@
         "transcript": "This is after take."
       },
       {
-        "beat": "social",
-        "expected": "Make ads and reels.",
-        "transcript": "Make ads and reels."
+        "beat": "builder",
+        "expected": "Write a line for each picture. Kokoro voices it locally.",
+        "transcript": "Write a line for each picture. Kakoro voices it locally."
+      },
+      {
+        "beat": "words",
+        "expected": "Highlight the spoken words. Adjust any word.",
+        "transcript": "Highlight the spoken words, adjust any word. You"
       },
       {
         "beat": "hook",
-        "expected": "Try another hook.",
-        "transcript": "Try another hook."
+        "expected": "Change the hook. Keep the edit.",
+        "transcript": "Change the hook, keep the edit."
       },
       {
-        "beat": "editable",
-        "expected": "Change the words, voice, and timing.",
-        "transcript": "Change the words, voice and timing."
+        "beat": "agent-editing",
+        "expected": "Agents inspect footage, pair whole lines, and rejoin exports.",
+        "transcript": "Agents inspect footage, pair whole lines, and rejoin exports."
       },
       {
         "beat": "image",
-        "expected": "Generate an image.",
-        "transcript": "Generate an image."
+        "expected": "Create an image with Z Image.",
+        "transcript": "Create an image with Z image."
       },
       {
         "beat": "animation",
-        "expected": "Bring it into motion.",
-        "transcript": "Bring it into motion."
+        "expected": "Animate it with L T X.",
+        "transcript": "Animate it with LTX."
+      },
+      {
+        "beat": "camera",
+        "expected": "Direct the camera.",
+        "transcript": "Direct the camera."
+      },
+      {
+        "beat": "ending",
+        "expected": "Or set the ending frame.",
+        "transcript": "or set the ending frame."
+      },
+      {
+        "beat": "reference",
+        "expected": "Qwen prepares your reference.",
+        "transcript": "QN prepares your reference."
       },
       {
         "beat": "paint",
-        "expected": "Choose what changes.",
-        "transcript": "Choose what changes."
+        "expected": "Paint where and when the scene changes.",
+        "transcript": "Paint where and when the scene changes."
       },
       {
         "beat": "vfx",
-        "expected": "Or change reality.",
-        "transcript": "or change reality."
+        "expected": "The same cue guides generation and the blend.",
+        "transcript": "the same cue guide's generation and the blend."
       },
       {
         "beat": "character-prompt",
@@ -271,8 +558,8 @@
       },
       {
         "beat": "character-result",
-        "expected": "New character. Same scene.",
-        "transcript": "New character, same scene."
+        "expected": "Wan Animate transfers the performance.",
+        "transcript": "When Animate transfers the performance."
       },
       {
         "beat": "recipes",
@@ -280,49 +567,29 @@
         "transcript": "Reuse the recipe."
       },
       {
-        "beat": "cue-system",
-        "expected": "One cue combines paint, timing, and protected detail.",
-        "transcript": "1Q combines paint, timing, and protected detail."
-      },
-      {
-        "beat": "ltx-composite",
-        "expected": "It guides L T X, then blends the change into the source.",
-        "transcript": "It guides LTX, then blends the change into the source."
-      },
-      {
-        "beat": "reference-models",
-        "expected": "Z Image creates. Qwen Image Edit prepares the reference. Wan Animate transfers motion.",
-        "transcript": "Z image creates, Q1 image edit prepares the reference, when animate transfers motion."
-      },
-      {
         "beat": "subject-matte",
-        "expected": "Sam two tracks the subject and protects the person in front.",
-        "transcript": "Sam 2 tracks the subject and protects the person in front."
-      },
-      {
-        "beat": "agent-editing",
-        "expected": "Kokoro voices locally. Agents pair whole lines with pictures and rejoin the export.",
-        "transcript": "Kakaro voices locally. Agents pair whole lines with pictures and rejoin the export."
+        "expected": "Sam two tracks the reviewed mask.",
+        "transcript": "SAM-2 tracks the reviewed mask."
       },
       {
         "beat": "build-stack",
-        "expected": "React and TypeScript drive Comfy's S D K. Py A V and F F mpeg finish the film.",
-        "transcript": "React and TypeScript drive Comfy's SDK. Paya V and FFmpeg finish the film."
+        "expected": "React and TypeScript, Comfy's S D K, and Py A V with F F mpeg.",
+        "transcript": "React and TypeScript, Comfe's SDK, and PiAV with FFmpeg."
       },
       {
         "beat": "contribution",
-        "expected": "The innovation is one local, open-weight chain: protected pixels, inspectable workflows, and agent edits you can reopen.",
-        "transcript": "The innovation is one local open-weight chain, protected pixels, inspectable workflows, and agent edits you can reopen."
+        "expected": "One open chain: protected scenes, inspectable workflows, and agent edits you can reopen.",
+        "transcript": "One open chain, protected scenes, inspectable workflows, and agent edits you can reopen."
       },
       {
         "beat": "twist",
         "expected": "The twist?",
-        "transcript": "The Twist"
+        "transcript": "The twist."
       },
       {
         "beat": "reveal",
         "expected": "Even this demo was made in Aftertake.",
-        "transcript": "Even this demo was made an after-take."
+        "transcript": "Even this demo was made an after take."
       },
       {
         "beat": "yours",
@@ -330,80 +597,16 @@
         "transcript": "Make the next take yours."
       }
     ],
-    "limitations": "Brand names, isolated Ground/Pour homophones and One cue are transcribed ambiguously. ASR is a separate content check, not a perfect agreement or creative-quality score."
-  },
-  "captureReceipts": {
-    "agent": {
-      "source": "Actual native Film editor, verified MCP project with three cuts/titles/voices; real playback followed by its automatic pause at the end.",
-      "screenshots": 296,
-      "recordedSeconds": 8.079,
-      "encodedFrames": 194,
-      "fps": 24,
-      "duration": 8.083333333333334,
-      "file": "media/ui-agent.mp4",
-      "sha256": "0cef44818bed59b2b64753317c6e1717576bbad038e0e42ad064733492931326",
-      "uiValuesInjected": false,
-      "coldPlaybackCheck": {
-        "samples": 296,
-        "samplesWhilePlaying": 217,
-        "unreadyVisiblePictures": 0,
-        "endingPlayhead": 6.5,
-        "source": "Previously unvisited native asset URLs, first and upcoming pictures prepared before playback; both actual dissolves inspected."
-      }
-    },
-    "cue": {
-      "source": "Actual native castle recipe at source time 1.5s, active painted cue, original timing and boundary-color setting.",
-      "file": "media/ui-cue.jpg"
-    },
-    "compare": {
-      "source": "Actual native source/result compare view of render 1139ebf1-6af1-475b-9a92-1e7d8f407f13 at 1.5s.",
-      "file": "media/ui-compare.jpg"
-    },
-    "matte": {
-      "source": "Unmodified first decoded frame of the reviewed SAM 2.1 tracked subject matte.",
-      "file": "media/subject-matte-frame.png"
-    },
-    "reveal": {
-      "source": "Actual native judges-review project; real draft playback with decoded first and upcoming pictures verified before recording.",
-      "projectName": "Aftertake — how it works / judges review 1",
-      "projectDuration": 81.41666666666667,
-      "shots": 34,
-      "titles": 36,
-      "voices": 26,
-      "screenshots": 97,
-      "recordedSeconds": 5.375,
-      "encodedFrames": 129,
-      "fps": 24,
-      "duration": 5.375,
-      "sha256": "db90187a6c831ee5f1fa6228ae189ab336649fe5076e755a925c59cde77eb8aa",
-      "file": "media/ui-reveal.mp4",
-      "uiValuesInjected": false
-    }
+    "limitations": "Brand/model names are ambiguous in ASR (Aftertake, Kokoro, Qwen, Wan, Comfy and PyAV). The short words segment adds a spurious You. Audio is also bound by complete-source waveform comparison; ASR is not a creative-quality score."
   },
   "selectedFrameReview": {
-    "beatFrames": 27,
-    "criticalFramesSeconds": [
-      42.5,
-      44.2,
-      45.2,
-      49.5,
-      51.2,
-      53,
-      55.5,
-      75.5
-    ],
-    "findings": "Model-clause pictures show the matching tool/result. Native MCP and editor-reveal video pictures are visible. Character arm and protected foreground retained in selected frames. The head turn remains under-followed. No general quality certification."
+    "beatFrames": 23,
+    "findings": "Real authored scripts and word adjustment visible; hook changes to A slower start. Camera and ending-frame panels use steady complete views. Qwen source/result reference matches the castle. Natural focused take keeps both arms and protected foreground in the reviewed frames; head turn and mouth performance remain imperfect. Source/result clocks and geometry match; three-frame blends do not introduce additional zoom.",
+    "scope": "Selected-frame review plus complete frame/audio clock checks; not general perceptual-quality certification."
   },
-  "checks": {
-    "typescriptTests": 57,
-    "pythonTests": 29,
-    "productionBuild": "passed",
-    "coldNativePreview": {
-      "samples": 296,
-      "samplesWhilePlaying": 217,
-      "unreadyVisiblePictures": 0,
-      "endingPlayhead": 6.5,
-      "source": "Previously unvisited native asset URLs, first and upcoming pictures prepared before playback; both actual dissolves inspected."
-    }
+  "creativeCutUnchanged": {
+    "file": "assets/aftertake-demo.mp4",
+    "sha256": "d724bd6b5739862e4ebadaca558193dad271da02671b08a87e99a6e7be1c91e5",
+    "duration": 44.416666666666664
   }
 }
