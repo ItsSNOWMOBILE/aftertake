@@ -9,7 +9,6 @@ import hashlib
 import json
 import math
 from pathlib import Path
-import shutil
 import urllib.request
 import uuid
 from urllib.parse import quote, urlsplit
@@ -49,7 +48,12 @@ def import_asset(source, public_name):
         return imported[public_name]
     target = MEDIA / public_name
     if Path(source).resolve() != target.resolve():
-        shutil.copyfile(source, target)
+        incoming = Path(source).read_bytes()
+        # Keep unchanged media in place while the native editor is open.
+        if not target.exists() or hashlib.sha256(target.read_bytes()).digest() != hashlib.sha256(incoming).digest():
+            temporary = target.with_name(target.name + '.tmp')
+            temporary.write_bytes(incoming)
+            temporary.replace(target)
     digest = hashlib.sha256(target.read_bytes()).hexdigest()
     asset = next((item for item in assets if item['sha256'] == digest), None)
     if not asset:
@@ -225,12 +229,12 @@ for beat in voices:
 
 image_shot(canvas,3.0)
 title('AFTERTAKE',clock+.08,clock+2.9,'headline','center','#d5e991')
-title('FOOTAGE · MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nQWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · KOKORO\nFictional coffee concept · Generation waits omitted',clock+.08,clock+2.9,'kicker','bottom')
+title('FOOTAGE · MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nZ-IMAGE · QWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · KOKORO\nFictional coffee concept · Generation waits omitted',clock+.08,clock+2.9,'kicker','bottom')
 clock += 3.0
 if any(row['voiceEnd'] > row['end']-.15 for row in ledger):
     raise ValueError('A voice recording spills into the next visual beat.')
 
-project = {'format':'aftertake-film/2', 'name':'Aftertake — ads, reels and impossible takes / review 7', 'aspect':'landscape',
+project = {'format':'aftertake-film/2', 'name':'Aftertake — ads, reels and impossible takes / review 8', 'aspect':'landscape',
     'shots':shots,'titles':titles,'audio':audio,'sourceVolume':0,'normalizeAudio':True,'sourceFiles':files,
     'notes':'Narration-first paired beats. Opens with an actual native 9:16 concept ad using Michael Burrows / Pexels footage, generic local Kokoro voices and editable companion projects for two manually prepared hooks. Licensed Dean Diemert / Pexels coast and silent Tears of Steel / Blender Foundation CC BY 3.0 excerpt with generated VFX. Actual local outputs and real UI captures. Generation waits omitted. Review cut; not a contest submission.'}
 (OUT/'project.json').write_text(json.dumps(project,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

@@ -1,9 +1,9 @@
 {
-  "filmId": "20abdcd4-3722-43dd-83e1-487a53fbc225",
+  "filmId": "cb9d4cf7-495d-4491-917a-d3b954107987",
   "status": "review cut; awaiting Jay",
   "source": "Actual Film editor / Export film button",
-  "sha256": "58dd6780c3ba1a0d2f08a3b4a8949f6a6bb861764f588407a3ee716f746fbf85",
-  "bytes": 8176090,
+  "sha256": "63aa2b00e575b4e617186a059e0b7049d06cf4038630fcfd6c53e7b37d76617b",
+  "bytes": 8138316,
   "duration": 57.291666666666664,
   "frames": 1375,
   "fps": 24,
@@ -119,7 +119,8 @@
     "limitations": [
       "Not yet approved by Jay.",
       "Coffee footage is licensed stock, edited in Aftertake; it is not AI-generated. Broader VFX generation quality remains experimental.",
-      "Some UI shots are still captures with gentle framing."
+      "Some UI shots are still captures with gentle framing.",
+      "The natural human replacement still under-follows the source head turn."
     ]
   },
   "perBeatTranscripts": [
@@ -218,5 +219,6 @@
       "expected": "Make the next take yours.",
       "transcript": "Make the next take yours."
     }
-  ]
+  ],
+  "decodedAudioIdenticalToPreviouslyTranscribedCut": true
 }

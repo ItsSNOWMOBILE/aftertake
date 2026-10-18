@@ -1,40 +1,33 @@
 {
-  "id": "0cd5b712-10da-4cf9-9d64-d326abf5c334",
+  "id": "73bec5bb-bcf1-4ca1-91a5-1cd0ec6501ce",
   "request": {
-    "format": "aftertake-frame-edit/1",
-    "clip": {
-      "id": "00d3c2d1-1716-441f-9a71-0cf288030e2d",
-      "name": "Bridge - Blender Foundation research.mp4",
-      "sha256": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19",
-      "width": 768,
-      "height": 432,
-      "duration": 3.125,
-      "url": "/media/00d3c2d1-1716-441f-9a71-0cf288030e2d.mp4"
-    },
-    "trimStart": 0,
-    "prompt": "Replace only the man standing on the left with a photorealistic silver humanoid android. His face, neck and hands are brushed metal with subtle mechanical seams; he wears the same dark casual jacket and gray shirt. Keep his exact starting pose, body proportions, position and hands on the railing. Keep the woman on the right, the railings, canal, trees, buildings, daylight, camera framing and all other details unchanged. The android has an expressive, friendly mechanical face. No text or logos.",
-    "seed": 5090,
-    "mode": "fast"
+    "format": "aftertake-image/1",
+    "name": "Natural character — brown field jacket",
+    "prompt": "A natural unretouched photograph of a fictional adult man in his early thirties. Short wavy dark brown hair, warm medium skin, light beard stubble, ordinary lean build. He wears an unbuttoned matte brown cotton field jacket over a plain oatmeal crew-neck sweater and dark charcoal trousers. Relaxed upright standing pose, both hands visible, framed from head to mid-thigh. Soft overcast daylight from the front and left, subtle warm green reflected light, realistic skin pores and fabric folds. An ordinary person in a real photograph. Simple softly blurred gray-green park background. Eye-level camera, natural 50mm perspective, restrained contrast, realistic proportions, no glossy fashion retouching.",
+    "seed": 5091,
+    "aspect": "portrait",
+    "style": "photo"
   },
   "workflow": {
     "1": {
-      "class_type": "UnetLoaderGGUF",
+      "class_type": "UNETLoader",
       "inputs": {
-        "unet_name": "qwen-image-edit-2511-Q4_K_M.gguf"
+        "unet_name": "z_image_turbo_bf16.safetensors",
+        "weight_dtype": "default"
       }
     },
     "2": {
       "class_type": "CLIPLoader",
       "inputs": {
-        "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
-        "type": "qwen_image",
+        "clip_name": "qwen_3_4b.safetensors",
+        "type": "lumina2",
         "device": "default"
       }
     },
     "3": {
       "class_type": "VAELoader",
       "inputs": {
-        "vae_name": "qwen_image_vae.safetensors"
+        "vae_name": "ae.safetensors"
       }
     },
     "4": {
@@ -44,145 +37,58 @@
           "1",
           0
         ],
-        "shift": 3.1
+        "shift": 3
       }
     },
     "5": {
-      "class_type": "CFGNorm",
+      "class_type": "CLIPTextEncode",
       "inputs": {
-        "model": [
-          "4",
+        "clip": [
+          "2",
           0
         ],
-        "strength": 1,
-        "pre_cfg": false
+        "text": "A natural unretouched photograph of a fictional adult man in his early thirties. Short wavy dark brown hair, warm medium skin, light beard stubble, ordinary lean build. He wears an unbuttoned matte brown cotton field jacket over a plain oatmeal crew-neck sweater and dark charcoal trousers. Relaxed upright standing pose, both hands visible, framed from head to mid-thigh. Soft overcast daylight from the front and left, subtle warm green reflected light, realistic skin pores and fabric folds. An ordinary person in a real photograph. Simple softly blurred gray-green park background. Eye-level camera, natural 50mm perspective, restrained contrast, realistic proportions, no glossy fashion retouching.\n\nPhotographic image, natural material detail, believable lighting and coherent perspective."
       }
     },
     "6": {
-      "class_type": "LoraLoaderModelOnly",
+      "class_type": "ConditioningZeroOut",
       "inputs": {
-        "model": [
+        "conditioning": [
           "5",
           0
-        ],
-        "lora_name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
-        "strength_model": 1
+        ]
       }
     },
-    "8": {
-      "class_type": "AftertakeLoadClip",
+    "7": {
+      "class_type": "EmptySD3LatentImage",
       "inputs": {
-        "filename": "00d3c2d1-1716-441f-9a71-0cf288030e2d.mp4",
         "width": 768,
-        "height": 432,
-        "frames": 1,
-        "fps": 1,
-        "trim_start": 0
-      },
-      "is_changed": [
-        "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19"
-      ]
-    },
-    "9": {
-      "class_type": "FluxKontextImageScale",
-      "inputs": {
-        "image": [
-          "8",
-          0
-        ]
-      }
-    },
-    "10": {
-      "class_type": "TextEncodeQwenImageEditPlus",
-      "inputs": {
-        "clip": [
-          "2",
-          0
-        ],
-        "vae": [
-          "3",
-          0
-        ],
-        "image1": [
-          "9",
-          0
-        ],
-        "prompt": "Replace only the man standing on the left with a photorealistic silver humanoid android. His face, neck and hands are brushed metal with subtle mechanical seams; he wears the same dark casual jacket and gray shirt. Keep his exact starting pose, body proportions, position and hands on the railing. Keep the woman on the right, the railings, canal, trees, buildings, daylight, camera framing and all other details unchanged. The android has an expressive, friendly mechanical face. No text or logos."
-      }
-    },
-    "11": {
-      "class_type": "TextEncodeQwenImageEditPlus",
-      "inputs": {
-        "clip": [
-          "2",
-          0
-        ],
-        "vae": [
-          "3",
-          0
-        ],
-        "image1": [
-          "9",
-          0
-        ],
-        "prompt": ""
-      }
-    },
-    "12": {
-      "class_type": "FluxKontextMultiReferenceLatentMethod",
-      "inputs": {
-        "conditioning": [
-          "10",
-          0
-        ],
-        "reference_latents_method": "index_timestep_zero"
-      }
-    },
-    "13": {
-      "class_type": "FluxKontextMultiReferenceLatentMethod",
-      "inputs": {
-        "conditioning": [
-          "11",
-          0
-        ],
-        "reference_latents_method": "index_timestep_zero"
-      }
-    },
-    "14": {
-      "class_type": "VAEEncode",
-      "inputs": {
-        "pixels": [
-          "9",
-          0
-        ],
-        "vae": [
-          "3",
-          0
-        ]
+        "height": 1152,
+        "batch_size": 1
       }
     },
     "17": {
       "class_type": "KSampler",
       "inputs": {
         "model": [
-          "6",
+          "4",
           0
         ],
-        "seed": 5090,
-        "steps": 4,
+        "seed": 5091,
+        "steps": 8,
         "cfg": 1,
-        "sampler_name": "euler",
+        "sampler_name": "res_multistep",
         "scheduler": "simple",
         "positive": [
-          "12",
+          "5",
           0
         ],
         "negative": [
-          "13",
+          "6",
           0
         ],
         "latent_image": [
-          "14",
+          "7",
           0
         ],
         "denoise": 1
@@ -201,45 +107,32 @@
         ]
       }
     },
-    "20": {
-      "class_type": "ImageScale",
-      "inputs": {
-        "image": [
-          "19",
-          0
-        ],
-        "upscale_method": "lanczos",
-        "width": 768,
-        "height": 432,
-        "crop": "disabled"
-      }
-    },
     "21": {
       "class_type": "SaveImage",
       "inputs": {
         "images": [
-          "20",
+          "19",
           0
         ],
-        "filename_prefix": "aftertake/frame-edit"
+        "filename_prefix": "aftertake/imagine"
       }
     }
   },
   "state": "succeeded",
   "progress": 1,
-  "createdAt": "2026-10-17T21:54:46.907Z",
-  "updatedAt": "2026-10-17T21:55:27.480Z",
-  "jobId": "1a920b61-5a23-4caa-863b-a19ad7be381a",
-  "stage": "Ready to review",
+  "createdAt": "2026-10-18T04:39:02.497Z",
+  "updatedAt": "2026-10-18T04:39:12.674Z",
+  "jobId": "aaee6b63-7a02-4e11-9c8f-99896ed6dad9",
+  "stage": "Ready to edit or animate",
   "clip": {
-    "id": "0cd5b712-10da-4cf9-9d64-d326abf5c334",
-    "name": "Edited frame · Replace only the man standing on the left with a photorealistic silver",
+    "id": "73bec5bb-bcf1-4ca1-91a5-1cd0ec6501ce",
+    "name": "Natural character — brown field jacket",
     "kind": "image",
     "width": 768,
-    "height": 432,
+    "height": 1152,
     "duration": 1,
     "hasAudio": false,
-    "sha256": "c09067a12c90569e122e224f163b3dc1ee2ffc7dfd4c64d9d4ee427bd9c942ef",
-    "url": "/media/0cd5b712-10da-4cf9-9d64-d326abf5c334.png"
+    "sha256": "226a4418213dc0a5c8ff810a5e9482f9d9af1db6ffa2fb2ea354bac3bcff27f9",
+    "url": "/media/73bec5bb-bcf1-4ca1-91a5-1cd0ec6501ce.png"
   }
 }

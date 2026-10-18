@@ -1,6 +1,6 @@
 {
   "format": "aftertake/1",
-  "name": "Cast your own character \u2014 silver android",
+  "name": "Cast your own character / natural motion",
   "clip": {
     "id": "00d3c2d1-1716-441f-9a71-0cf288030e2d",
     "name": "Bridge - Blender Foundation research.mp4",
@@ -10,7 +10,7 @@
     "duration": 3.125,
     "url": "/media/00d3c2d1-1716-441f-9a71-0cf288030e2d.mp4"
   },
-  "prompt": "A polished silver humanoid android with an exposed metal torso and limbs stands on the left of a bridge railing beside a woman in a blue jacket. The android follows the left performer\u2019s speaking and head gestures from the driving video. Preserve the android design and proportions from the appearance image. Keep the woman, canal, railings, trees, buildings, daylight and camera framing coherent. One continuous shot.",
+  "prompt": "A natural-looking man with short wavy dark hair and light stubble, wearing a matte brown field jacket over an oatmeal sweater and charcoal trousers, stands on the left beside a woman at a canal bridge railing. He follows the left performer's head turns, speaking gestures and hand movements from the driving video. Preserve his identity, jacket and realistic proportions from the appearance image. Match the soft daylight and natural contrast of the original scene. Keep the woman, railing, buildings, trees and camera unchanged. One continuous realistic shot.",
   "cue": {
     "start": 0,
     "end": 3.05,
@@ -42,24 +42,24 @@
       }
     ]
   },
-  "seed": 5090,
+  "seed": 5091,
   "quality": "final",
   "trimStart": 0,
   "pipeline": "motion-transfer",
   "transfer": {
     "reference": {
-      "id": "2ba0e9eb-6adc-4f97-b42a-121826e59681",
-      "name": "Edited frame \u00b7 Replace the man on the left with the android in Picture 2. Keep the wo",
-      "sha256": "52ece29d2ef536b2de71f2e3f1aa49c41c637a8151d41597771e422b30a54e4f",
+      "id": "deaafec5-fcb8-421e-9c8e-fffc07252d22",
+      "name": "Edited frame · Replace the man on the left with the man in Picture 2. Match the light",
+      "sha256": "35ddc77f6a18e1f6170be1e8ed6893bae155772e60ad4c75d3d8fda73afcaff7",
       "width": 768,
       "height": 432,
       "duration": 1,
-      "url": "/media/2ba0e9eb-6adc-4f97-b42a-121826e59681.png",
+      "url": "/media/deaafec5-fcb8-421e-9c8e-fffc07252d22.png",
       "kind": "image",
       "hasAudio": false
     },
     "motionCaption": "Two people stand at a bridge railing in a medium-wide shot. The man on the left speaks, opens his mouth, lifts and turns his head, then turns toward the woman on the right. His hands rest near the railing. The woman turns toward him and gestures. The camera remains almost stationary.",
-    "poseStrength": 1,
+    "poseStrength": 1.4,
     "scope": "cue"
   }
 }

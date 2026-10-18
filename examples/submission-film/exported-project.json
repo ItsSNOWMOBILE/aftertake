@@ -1,7 +1,7 @@
 {
   "format": "aftertake-film/2",
-  "id": "20abdcd4-3722-43dd-83e1-487a53fbc225",
-  "name": "Aftertake — ads, reels and impossible takes / review 7",
+  "id": "cb9d4cf7-495d-4491-917a-d3b954107987",
+  "name": "Aftertake — ads, reels and impossible takes / review 8",
   "aspect": "landscape",
   "shots": [
     {
@@ -777,7 +777,7 @@
       }
     },
     {
-      "assetId": "459c9807-b59d-48c2-ac7d-a0e4854bf15f",
+      "assetId": "ab605568-2454-4403-88fd-08898764431f",
       "framing": {
         "zoom": 1,
         "endZoom": 1.04,
@@ -787,18 +787,18 @@
       "start": 0,
       "end": 4.25,
       "title": "ui-character-prompt.mp4",
-      "sha256": "0755fe5e3aad0526074f9ec84b5f6852203ebf959c6e6dfaab3f116fa30193f2",
+      "sha256": "41de7863bd935a145cad87b1f1849c0e4f6761260b5cfab33ab599b64e4fb3bf",
       "asset": {
         "kind": "video",
         "duration": 4.25,
         "width": 1280,
         "height": 720,
-        "id": "459c9807-b59d-48c2-ac7d-a0e4854bf15f",
+        "id": "ab605568-2454-4403-88fd-08898764431f",
         "name": "ui-character-prompt.mp4",
         "extension": ".mp4",
-        "sha256": "0755fe5e3aad0526074f9ec84b5f6852203ebf959c6e6dfaab3f116fa30193f2",
-        "url": "/api/films/assets/459c9807-b59d-48c2-ac7d-a0e4854bf15f/media",
-        "createdAt": "2026-10-18T03:55:11.627Z"
+        "sha256": "41de7863bd935a145cad87b1f1849c0e4f6761260b5cfab33ab599b64e4fb3bf",
+        "url": "/api/films/assets/ab605568-2454-4403-88fd-08898764431f/media",
+        "createdAt": "2026-10-18T04:48:45.824Z"
       }
     },
     {
@@ -821,22 +821,22 @@
       }
     },
     {
-      "assetId": "5f095529-da89-4dff-88a9-b49e6aa0ec62",
+      "assetId": "cc567426-ea0c-4b43-8ecf-e0e087ea53f4",
       "start": 0,
       "end": 3.0416666666666665,
       "title": "character-result.mp4",
-      "sha256": "5d1281038dcf4e60273db201751923c42e9e275b1300cf2be3f9f45fba9e05e3",
+      "sha256": "fafc80e615184a6da078bf35d45124d8fc2a6c282ff57aa1144bdeae50c2c95f",
       "asset": {
         "kind": "video",
         "duration": 3.0416666666666665,
         "width": 768,
         "height": 448,
-        "id": "5f095529-da89-4dff-88a9-b49e6aa0ec62",
+        "id": "cc567426-ea0c-4b43-8ecf-e0e087ea53f4",
         "name": "character-result.mp4",
         "extension": ".mp4",
-        "sha256": "5d1281038dcf4e60273db201751923c42e9e275b1300cf2be3f9f45fba9e05e3",
-        "url": "/api/films/assets/5f095529-da89-4dff-88a9-b49e6aa0ec62/media",
-        "createdAt": "2026-10-18T03:54:17.118Z"
+        "sha256": "fafc80e615184a6da078bf35d45124d8fc2a6c282ff57aa1144bdeae50c2c95f",
+        "url": "/api/films/assets/cc567426-ea0c-4b43-8ecf-e0e087ea53f4/media",
+        "createdAt": "2026-10-18T04:51:52.419Z"
       }
     },
     {
@@ -859,7 +859,7 @@
       }
     },
     {
-      "assetId": "5cd19ae5-4108-4960-af35-dedb6fc61719",
+      "assetId": "3e997398-39ff-4f06-9b30-491a8d1050f6",
       "framing": {
         "zoom": 1.15,
         "endZoom": 1,
@@ -869,22 +869,22 @@
       "start": 0,
       "end": 4.833333333333333,
       "title": "ui-reveal.mp4",
-      "sha256": "a46a55eea8e7ef41f2e534a398fe3578cb1b9dc76d01e653829a4f5ad31f4283",
+      "sha256": "b2787b760975a15ca432510db5ba85228cfb70e95a467317452c798e371e44ad",
       "asset": {
         "kind": "video",
         "duration": 8.791666666666666,
         "width": 1280,
         "height": 720,
-        "id": "5cd19ae5-4108-4960-af35-dedb6fc61719",
+        "id": "3e997398-39ff-4f06-9b30-491a8d1050f6",
         "name": "ui-reveal.mp4",
         "extension": ".mp4",
-        "sha256": "a46a55eea8e7ef41f2e534a398fe3578cb1b9dc76d01e653829a4f5ad31f4283",
-        "url": "/api/films/assets/5cd19ae5-4108-4960-af35-dedb6fc61719/media",
-        "createdAt": "2026-10-18T04:20:56.365Z"
+        "sha256": "b2787b760975a15ca432510db5ba85228cfb70e95a467317452c798e371e44ad",
+        "url": "/api/films/assets/3e997398-39ff-4f06-9b30-491a8d1050f6/media",
+        "createdAt": "2026-10-18T04:52:37.199Z"
       }
     },
     {
-      "assetId": "5cd19ae5-4108-4960-af35-dedb6fc61719",
+      "assetId": "3e997398-39ff-4f06-9b30-491a8d1050f6",
       "framing": {
         "zoom": 1,
         "endZoom": 1.04,
@@ -894,18 +894,18 @@
       "start": 4.791666666666667,
       "end": 7.416666666666667,
       "title": "ui-reveal.mp4",
-      "sha256": "a46a55eea8e7ef41f2e534a398fe3578cb1b9dc76d01e653829a4f5ad31f4283",
+      "sha256": "b2787b760975a15ca432510db5ba85228cfb70e95a467317452c798e371e44ad",
       "asset": {
         "kind": "video",
         "duration": 8.791666666666666,
         "width": 1280,
         "height": 720,
-        "id": "5cd19ae5-4108-4960-af35-dedb6fc61719",
+        "id": "3e997398-39ff-4f06-9b30-491a8d1050f6",
         "name": "ui-reveal.mp4",
         "extension": ".mp4",
-        "sha256": "a46a55eea8e7ef41f2e534a398fe3578cb1b9dc76d01e653829a4f5ad31f4283",
-        "url": "/api/films/assets/5cd19ae5-4108-4960-af35-dedb6fc61719/media",
-        "createdAt": "2026-10-18T04:20:56.365Z"
+        "sha256": "b2787b760975a15ca432510db5ba85228cfb70e95a467317452c798e371e44ad",
+        "url": "/api/films/assets/3e997398-39ff-4f06-9b30-491a8d1050f6/media",
+        "createdAt": "2026-10-18T04:52:37.199Z"
       }
     },
     {
@@ -1196,8 +1196,8 @@
       "color": "#d5e991"
     },
     {
-      "id": "4a0c7bfc-7d03-56cf-bbfb-aa8b834e9370",
-      "text": "FOOTAGE · MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nQWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · KOKORO\nFictional coffee concept · Generation waits omitted",
+      "id": "4c4cf096-74ca-5a75-9c9a-bcd434615a8d",
+      "text": "FOOTAGE · MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nZ-IMAGE · QWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · KOKORO\nFictional coffee concept · Generation waits omitted",
       "start": 54.37166666666666,
       "end": 57.19166666666666,
       "style": "kicker",
@@ -1725,6 +1725,6 @@
   "normalizeAudio": true,
   "state": "ready",
   "duration": 57.291666666666664,
-  "createdAt": "2026-10-18T04:26:01.102Z",
-  "output": "/api/films/20abdcd4-3722-43dd-83e1-487a53fbc225/video"
+  "createdAt": "2026-10-18T04:52:46.870Z",
+  "output": "/api/films/cb9d4cf7-495d-4491-917a-d3b954107987/video"
 }

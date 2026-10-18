@@ -148,3 +148,11 @@ original and prepared checksums, editable projects and local narration remain
 in `examples/social-ad/`. Slow Mornings is a fictional concept with no real
 commercial offer or creator endorsement. Its two hooks are manually prepared
 creative variants, not measured ad-performance results.
+
+The current left-character replacement uses an original fictional human
+reference generated locally with Z-Image Turbo, a detailed Qwen frame edit,
+and Wan Animate 2 motion transfer. It replaces the earlier silver-character
+demonstration. The reference generation and normalized import are included in
+`examples/character-replacement/character-reference-origin.json` and
+`character-reference-import.json`. The original film's CC BY 3.0 attribution
+still applies to the resulting scene.

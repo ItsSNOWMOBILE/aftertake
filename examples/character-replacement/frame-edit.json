@@ -1,5 +1,5 @@
 {
-  "id": "2ba0e9eb-6adc-4f97-b42a-121826e59681",
+  "id": "deaafec5-fcb8-421e-9c8e-fffc07252d22",
   "request": {
     "format": "aftertake-frame-edit/1",
     "clip": {
@@ -13,19 +13,19 @@
     },
     "trimStart": 0,
     "subject": {
-      "id": "b4ec9ac4-4a30-4933-8199-0cb835dffbc1",
-      "name": "Silver android - character reference.png",
-      "sha256": "c4253fd42907b3335de278a2f5e720d431a9ce0a4ebc0a672550d38ee542bf84",
-      "originalSha256": "c4253fd42907b3335de278a2f5e720d431a9ce0a4ebc0a672550d38ee542bf84",
-      "width": 256,
-      "height": 432,
+      "id": "80f5fd3d-9656-4e77-ab3b-9ae22c9bcbe0",
+      "name": "Natural-human-reference.png",
+      "sha256": "2246e339a602bd225113795eefa3a5603ea840f138eb4dcf0e8ff01122832052",
+      "originalSha256": "226a4418213dc0a5c8ff810a5e9482f9d9af1db6ffa2fb2ea354bac3bcff27f9",
+      "width": 768,
+      "height": 1152,
       "duration": 1,
-      "url": "/media/b4ec9ac4-4a30-4933-8199-0cb835dffbc1.png",
+      "url": "/media/80f5fd3d-9656-4e77-ab3b-9ae22c9bcbe0.png",
       "kind": "image"
     },
-    "prompt": "Replace the man on the left with the android in Picture 2. Keep the woman, poses and scene unchanged.",
-    "seed": 5090,
-    "mode": "fast"
+    "prompt": "Replace the man on the left with the man in Picture 2. Match the light. Keep the scene.",
+    "seed": 5091,
+    "mode": "detail"
   },
   "workflow": {
     "1": {
@@ -69,17 +69,6 @@
         "pre_cfg": false
       }
     },
-    "6": {
-      "class_type": "LoraLoaderModelOnly",
-      "inputs": {
-        "model": [
-          "5",
-          0
-        ],
-        "lora_name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
-        "strength_model": 1
-      }
-    },
     "8": {
       "class_type": "AftertakeLoadClip",
       "inputs": {
@@ -118,7 +107,7 @@
           "9",
           0
         ],
-        "prompt": "Replace the man on the left with the android in Picture 2. Keep the woman, poses and scene unchanged.",
+        "prompt": "Replace the man on the left with the man in Picture 2. Match the light. Keep the scene.",
         "image2": [
           "23",
           0
@@ -184,12 +173,12 @@
       "class_type": "KSampler",
       "inputs": {
         "model": [
-          "6",
+          "5",
           0
         ],
-        "seed": 5090,
-        "steps": 4,
-        "cfg": 1,
+        "seed": 5091,
+        "steps": 20,
+        "cfg": 4,
         "sampler_name": "euler",
         "scheduler": "simple",
         "positive": [
@@ -246,33 +235,33 @@
     "23": {
       "class_type": "AftertakeLoadClip",
       "inputs": {
-        "filename": "3d66b0d4-08d0-405a-8065-6fb33dfa4ebc.png",
-        "width": 256,
-        "height": 432,
+        "filename": "80f5fd3d-9656-4e77-ab3b-9ae22c9bcbe0.png",
+        "width": 768,
+        "height": 1152,
         "frames": 1,
         "fps": 1,
         "trim_start": 0
       },
       "is_changed": [
-        "c4253fd42907b3335de278a2f5e720d431a9ce0a4ebc0a672550d38ee542bf84"
+        "2246e339a602bd225113795eefa3a5603ea840f138eb4dcf0e8ff01122832052"
       ]
     }
   },
   "state": "succeeded",
   "progress": 1,
-  "createdAt": "2026-10-18T03:49:24.688Z",
-  "updatedAt": "2026-10-18T03:50:19.924Z",
-  "jobId": "e14bb85b-a23e-400e-9871-6d2803021044",
+  "createdAt": "2026-10-18T04:40:45.441Z",
+  "updatedAt": "2026-10-18T04:44:04.528Z",
+  "jobId": "51c95960-fb5d-4f07-8c58-467248e1552e",
   "stage": "Ready to review",
   "clip": {
-    "id": "2ba0e9eb-6adc-4f97-b42a-121826e59681",
-    "name": "Edited frame \u00b7 Replace the man on the left with the android in Picture 2. Keep the wo",
+    "id": "deaafec5-fcb8-421e-9c8e-fffc07252d22",
+    "name": "Edited frame · Replace the man on the left with the man in Picture 2. Match the light",
     "kind": "image",
     "width": 768,
     "height": 432,
     "duration": 1,
     "hasAudio": false,
-    "sha256": "52ece29d2ef536b2de71f2e3f1aa49c41c637a8151d41597771e422b30a54e4f",
-    "url": "/media/2ba0e9eb-6adc-4f97-b42a-121826e59681.png"
+    "sha256": "35ddc77f6a18e1f6170be1e8ed6893bae155772e60ad4c75d3d8fda73afcaff7",
+    "url": "/media/deaafec5-fcb8-421e-9c8e-fffc07252d22.png"
   }
 }

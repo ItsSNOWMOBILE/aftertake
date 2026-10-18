@@ -1,6 +1,6 @@
 {
   "format": "aftertake-film/2",
-  "name": "Aftertake — ads, reels and impossible takes / review 7",
+  "name": "Aftertake — ads, reels and impossible takes / review 8",
   "aspect": "landscape",
   "shots": [
     {
@@ -64,10 +64,10 @@
       "sha256": "5e0f02c4878781df0af2aaee002b0c6bbed3ebad84fe1b33cc549b662df5af0b"
     },
     {
-      "assetId": "459c9807-b59d-48c2-ac7d-a0e4854bf15f",
+      "assetId": "ab605568-2454-4403-88fd-08898764431f",
       "start": 0,
       "end": 4.25,
-      "sha256": "0755fe5e3aad0526074f9ec84b5f6852203ebf959c6e6dfaab3f116fa30193f2",
+      "sha256": "41de7863bd935a145cad87b1f1849c0e4f6761260b5cfab33ab599b64e4fb3bf",
       "framing": {
         "zoom": 1,
         "endZoom": 1.04,
@@ -82,10 +82,10 @@
       "sha256": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19"
     },
     {
-      "assetId": "5f095529-da89-4dff-88a9-b49e6aa0ec62",
+      "assetId": "cc567426-ea0c-4b43-8ecf-e0e087ea53f4",
       "start": 0,
       "end": 3.0416666666666665,
-      "sha256": "5d1281038dcf4e60273db201751923c42e9e275b1300cf2be3f9f45fba9e05e3"
+      "sha256": "fafc80e615184a6da078bf35d45124d8fc2a6c282ff57aa1144bdeae50c2c95f"
     },
     {
       "assetId": "c0d171d7-aa74-49d3-a02d-9d40bf3bbb3f",
@@ -94,10 +94,10 @@
       "sha256": "7eefc1c4d3324c090b2084f924e91e5b72ebcc6e1fe35dae0d74d13a76544e77"
     },
     {
-      "assetId": "5cd19ae5-4108-4960-af35-dedb6fc61719",
+      "assetId": "3e997398-39ff-4f06-9b30-491a8d1050f6",
       "start": 0,
       "end": 4.833333333333333,
-      "sha256": "a46a55eea8e7ef41f2e534a398fe3578cb1b9dc76d01e653829a4f5ad31f4283",
+      "sha256": "b2787b760975a15ca432510db5ba85228cfb70e95a467317452c798e371e44ad",
       "framing": {
         "zoom": 1.15,
         "endZoom": 1,
@@ -106,10 +106,10 @@
       }
     },
     {
-      "assetId": "5cd19ae5-4108-4960-af35-dedb6fc61719",
+      "assetId": "3e997398-39ff-4f06-9b30-491a8d1050f6",
       "start": 4.8,
       "end": 7.425,
-      "sha256": "a46a55eea8e7ef41f2e534a398fe3578cb1b9dc76d01e653829a4f5ad31f4283",
+      "sha256": "b2787b760975a15ca432510db5ba85228cfb70e95a467317452c798e371e44ad",
       "framing": {
         "zoom": 1,
         "endZoom": 1.04,
@@ -340,8 +340,8 @@
       "color": "#d5e991"
     },
     {
-      "id": "4a0c7bfc-7d03-56cf-bbfb-aa8b834e9370",
-      "text": "FOOTAGE · MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nQWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · KOKORO\nFictional coffee concept · Generation waits omitted",
+      "id": "4c4cf096-74ca-5a75-9c9a-bcd434615a8d",
+      "text": "FOOTAGE · MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nZ-IMAGE · QWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · KOKORO\nFictional coffee concept · Generation waits omitted",
       "start": 54.37166666666666,
       "end": 57.19166666666666,
       "style": "kicker",
@@ -527,21 +527,21 @@
       "path": "examples/submission-film/media/ui-social-hook.mp4",
       "sha256": "b443b12befe67143e68f37779b61ab3f474da098e43b9b1a4cb0274cc84582d5"
     },
-    "459c9807-b59d-48c2-ac7d-a0e4854bf15f": {
+    "ab605568-2454-4403-88fd-08898764431f": {
       "path": "examples/submission-film/media/ui-character-prompt.mp4",
-      "sha256": "0755fe5e3aad0526074f9ec84b5f6852203ebf959c6e6dfaab3f116fa30193f2"
+      "sha256": "41de7863bd935a145cad87b1f1849c0e4f6761260b5cfab33ab599b64e4fb3bf"
     },
-    "5cd19ae5-4108-4960-af35-dedb6fc61719": {
+    "3e997398-39ff-4f06-9b30-491a8d1050f6": {
       "path": "examples/submission-film/media/ui-reveal.mp4",
-      "sha256": "a46a55eea8e7ef41f2e534a398fe3578cb1b9dc76d01e653829a4f5ad31f4283"
+      "sha256": "b2787b760975a15ca432510db5ba85228cfb70e95a467317452c798e371e44ad"
     },
     "a42d673d-0e5c-407f-93c4-f3267729e997": {
       "path": "examples/submission-film/media/character-source.mp4",
       "sha256": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19"
     },
-    "5f095529-da89-4dff-88a9-b49e6aa0ec62": {
+    "cc567426-ea0c-4b43-8ecf-e0e087ea53f4": {
       "path": "examples/submission-film/media/character-result.mp4",
-      "sha256": "5d1281038dcf4e60273db201751923c42e9e275b1300cf2be3f9f45fba9e05e3"
+      "sha256": "fafc80e615184a6da078bf35d45124d8fc2a6c282ff57aa1144bdeae50c2c95f"
     },
     "a19dcac8-6a1e-4fc7-9704-c020de9e967f": {
       "path": "examples/submission-film/media/social-ad-a.mp4",
