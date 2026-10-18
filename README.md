@@ -3,7 +3,7 @@
 [Try the browser editor](https://aftertake-studio.right-bard-9761.chatgpt.site/studio/) ·
 [Review the 44-second ads + VFX demo](https://aftertake-studio.right-bard-9761.chatgpt.site/) ·
 [Watch the 72-second tools + workflow review](https://aftertake-studio.right-bard-9761.chatgpt.site/judges/) ·
-[Review the stable-portrait character finish](https://aftertake-studio.right-bard-9761.chatgpt.site/cast/head.html) ·
+[Review the native H3 character replacement](https://aftertake-studio.right-bard-9761.chatgpt.site/cast/h3.html) ·
 [Watch the narrated-cut workflow](https://aftertake-studio.right-bard-9761.chatgpt.site/ads/workflow.html) ·
 [Build evidence](docs/progress.md)
 

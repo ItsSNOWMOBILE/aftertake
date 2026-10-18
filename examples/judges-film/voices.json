@@ -756,9 +756,9 @@
   "character-result": {
     "asset": {
       "kind": "audio",
-      "duration": 2.316,
+      "duration": 1.932,
       "narration": {
-        "text": "Wan Animate transfers the performance.",
+        "text": "H3 keeps the performance.",
         "voice": "af_heart",
         "speed": 1.05,
         "timedWords": true,
@@ -766,43 +766,39 @@
         "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
         "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
         "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider",
+        "wordTimingMapper": "phoneme-boundaries/2",
         "wordTiming": {
           "method": "kokoro-phoneme-durations/1",
           "words": [
             {
-              "text": "Wan",
-              "start": 0.094,
-              "end": 0.344
+              "text": "H3",
+              "start": 0.11533333333333333,
+              "end": 0.6903333333333334
             },
             {
-              "text": "Animate",
-              "start": 0.419,
-              "end": 0.794
-            },
-            {
-              "text": "transfers",
-              "start": 0.844,
-              "end": 1.369
+              "text": "keeps",
+              "start": 0.7403333333333333,
+              "end": 0.9653333333333334
             },
             {
               "text": "the",
-              "start": 1.394,
-              "end": 1.444
+              "start": 0.9903333333333333,
+              "end": 1.0403333333333333
             },
             {
               "text": "performance.",
-              "start": 1.494,
-              "end": 2.176
+              "start": 1.0903333333333334,
+              "end": 1.792
             }
           ]
         }
       },
-      "id": "f512b466-32af-4733-8fa1-964ea9e06833",
-      "name": "Narration · Wan Animate transfers the performance.",
+      "id": "59c5d4db-e273-42f8-b0ad-70e41b2ead5d",
+      "name": "Narration · H3 keeps the performance.",
       "extension": ".wav",
-      "sha256": "bb782b175f51160c9285823a45aa4346dc62324ec393d4896f8e9c04d37f9645",
-      "url": "/api/films/assets/f512b466-32af-4733-8fa1-964ea9e06833/media",
-      "createdAt": "2026-10-18T11:20:50.362Z"
+      "sha256": "5117fb1096cc7911c0352be8e126bcfe0bb997126af2e5ef051dbfe9ce99d797",
+      "url": "/api/films/assets/59c5d4db-e273-42f8-b0ad-70e41b2ead5d/media",
+      "createdAt": "2026-10-18T19:30:31.377Z"
     },
     "file": "examples/judges-film/media/entry-voice-character-result.wav"
   },

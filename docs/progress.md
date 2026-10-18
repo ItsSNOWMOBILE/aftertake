@@ -41,8 +41,27 @@ An HTTP regression covers review media stored under a hidden workspace directory
 
 Validation: 81 TypeScript tests, 49 Python tests, the production build and 27 live
 Comfy graph input/output-link contracts pass. No competition entry was submitted.
-The public demonstration's older character shot is being regenerated with this
-H3 path; public demo replacement remains pending until its own visual review.
+The demonstration's older character shots have been replaced in fresh native
+Film exports: 44.42 seconds / 1,066 frames and 71.67 seconds / 1,720 frames.
+Both use the same reviewed H3 bridge take, tracked by SAM3 and rendered across
+two native windows. All 73 face frames and the continuation boundary were
+reviewed. The raw case, mask, photo, source, recipes and executed graphs live in
+`examples/character-h3/`; no private user test media is included.
+
+The longer cut now says "H3 keeps the performance," with a matching new 1.932s
+local voice and editable caption. Independent transcription matches that line.
+Every whole voice waveform was aligned in both final exports; decoded frame
+clocks and continuous audio timestamps pass. The critical 44–46s interval has
+49 regular frames and no identical adjacent frames. Before/after shots use the
+same prepared canvas and source clock. Native H3 prompt reconstruction and
+paused project reveals replace the earlier UI recordings. Capture receipts
+describe their edited timing and the finite self-reveal capture pass.
+
+The native Film export SHAs are
+`45eceb3f9b049bafd92300e6d1983bd7427df65160ff1d61290084344bdc639b`
+and `f2b4cbd46bcbada52e36d1d5c80f0bf47ca24e3eded3393c9ce8313b18ee3a93`.
+Jay retains final review and submission. The older portrait utilities remain
+separate historical comparisons.
 
 ## Stable-portrait head candidate and image shot direction
 

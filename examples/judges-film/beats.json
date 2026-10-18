@@ -104,10 +104,11 @@
     },
     {
       "name": "character-result",
-      "text": "Wan Animate transfers the performance.",
+      "text": "H3 keeps the performance.",
       "visual": "focused-character",
       "minimum": 3.0416666666666665,
-      "duration": 3.0416666666666665
+      "duration": 3.0416666666666665,
+      "caption": "H3 keeps the performance."
     },
     {
       "name": "recipes",

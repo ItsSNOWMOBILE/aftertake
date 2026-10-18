@@ -1,11 +1,11 @@
 {
   "format": "aftertake-film/2",
-  "id": "bae8c6e4-faf2-428f-84ce-a8067bda331a",
+  "id": "53050dc2-a8e7-4944-bb6d-e827ce6c7ccd",
   "name": "Aftertake / an open creative chain",
   "aspect": "landscape",
   "shots": [
     {
-      "assetId": "c940294b-3c87-46e3-b378-9c2c6b1b7e54",
+      "assetId": "58f52b23-f5c8-446c-b4c6-428d07df4805",
       "dissolve": 0,
       "start": 0,
       "end": 5.958333333333333,
@@ -16,16 +16,16 @@
         "duration": 5.958333333333333,
         "width": 720,
         "height": 1280,
-        "id": "c940294b-3c87-46e3-b378-9c2c6b1b7e54",
+        "id": "58f52b23-f5c8-446c-b4c6-428d07df4805",
         "name": "result.mp4",
         "extension": ".mp4",
         "sha256": "fdac1b08cd4fa4d49d32f0019ecfb1c1f87c5a3b47e454f5f1da5c22a1da74e1",
-        "url": "/api/films/assets/c940294b-3c87-46e3-b378-9c2c6b1b7e54/media",
-        "createdAt": "2026-10-18T11:37:48.770Z"
+        "url": "/api/films/assets/58f52b23-f5c8-446c-b4c6-428d07df4805/media",
+        "createdAt": "2026-10-18T19:47:42.562Z"
       }
     },
     {
-      "assetId": "c19a8600-f982-4dce-bf17-20547d30f5c4",
+      "assetId": "ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6",
       "dissolve": 0.125,
       "start": 0,
       "end": 1.7083333333333333,
@@ -36,16 +36,16 @@
         "width": 1280,
         "height": 720,
         "duration": 30,
-        "id": "c19a8600-f982-4dce-bf17-20547d30f5c4",
+        "id": "ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6",
         "name": "type-canvas.png",
         "extension": ".png",
         "sha256": "7eefc1c4d3324c090b2084f924e91e5b72ebcc6e1fe35dae0d74d13a76544e77",
-        "url": "/api/films/assets/c19a8600-f982-4dce-bf17-20547d30f5c4/media",
-        "createdAt": "2026-10-18T05:55:24.053Z"
+        "url": "/api/films/assets/ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6/media",
+        "createdAt": "2026-10-18T19:47:37.792Z"
       }
     },
     {
-      "assetId": "832af141-a044-4a4d-95f8-5a8896001da9",
+      "assetId": "52e027dc-4cc0-4a98-b4ec-fd6a66f3d537",
       "dissolve": 0.125,
       "start": 0,
       "end": 1.5,
@@ -56,16 +56,16 @@
         "duration": 4.5,
         "width": 1280,
         "height": 720,
-        "id": "832af141-a044-4a4d-95f8-5a8896001da9",
+        "id": "52e027dc-4cc0-4a98-b4ec-fd6a66f3d537",
         "name": "entry-ui-builder-lines.mp4",
         "extension": ".mp4",
         "sha256": "509a00e7440fb8f726b6c395a00ae4a656d2dacdf4f996d26123c1d67a1a0aa6",
-        "url": "/api/films/assets/832af141-a044-4a4d-95f8-5a8896001da9/media",
-        "createdAt": "2026-10-18T11:37:48.922Z"
+        "url": "/api/films/assets/52e027dc-4cc0-4a98-b4ec-fd6a66f3d537/media",
+        "createdAt": "2026-10-18T19:47:42.715Z"
       }
     },
     {
-      "assetId": "d56deccc-256e-4dc2-89c5-84f99ca6f2a1",
+      "assetId": "5aeec28a-e889-4381-bdc0-491b2bb328f4",
       "dissolve": 0.125,
       "start": 0.5,
       "end": 3.0416666666666665,
@@ -76,16 +76,16 @@
         "duration": 6.5,
         "width": 1280,
         "height": 720,
-        "id": "d56deccc-256e-4dc2-89c5-84f99ca6f2a1",
+        "id": "5aeec28a-e889-4381-bdc0-491b2bb328f4",
         "name": "entry-ui-builder.mp4",
         "extension": ".mp4",
         "sha256": "75eb0846ca30d2128ba64337dd64c345e6062483a60fb6aceb3593f5cd41b794",
-        "url": "/api/films/assets/d56deccc-256e-4dc2-89c5-84f99ca6f2a1/media",
-        "createdAt": "2026-10-18T11:37:49.060Z"
+        "url": "/api/films/assets/5aeec28a-e889-4381-bdc0-491b2bb328f4/media",
+        "createdAt": "2026-10-18T19:47:42.860Z"
       }
     },
     {
-      "assetId": "aeec0e2d-1efb-453d-9c90-fdd17134856b",
+      "assetId": "de292f34-d13c-4a51-b729-4fd00a1a41d3",
       "dissolve": 0.125,
       "start": 0.25,
       "end": 3.4166666666666665,
@@ -96,16 +96,16 @@
         "duration": 4.5,
         "width": 1280,
         "height": 720,
-        "id": "aeec0e2d-1efb-453d-9c90-fdd17134856b",
+        "id": "de292f34-d13c-4a51-b729-4fd00a1a41d3",
         "name": "entry-ui-words.mp4",
         "extension": ".mp4",
         "sha256": "0b85989a6357e5ee89a1791a6d5c67e3863c5922d046ce699399117ecd83182e",
-        "url": "/api/films/assets/aeec0e2d-1efb-453d-9c90-fdd17134856b/media",
-        "createdAt": "2026-10-18T11:37:49.219Z"
+        "url": "/api/films/assets/de292f34-d13c-4a51-b729-4fd00a1a41d3/media",
+        "createdAt": "2026-10-18T19:47:43.007Z"
       }
     },
     {
-      "assetId": "ae80b9d3-a096-4861-ba6f-8b00371a13bb",
+      "assetId": "c0b31756-6e8c-4cc1-8bed-ab0ad356b25d",
       "dissolve": 0.125,
       "start": 0,
       "end": 1.25,
@@ -116,16 +116,16 @@
         "duration": 9,
         "width": 1280,
         "height": 720,
-        "id": "ae80b9d3-a096-4861-ba6f-8b00371a13bb",
+        "id": "c0b31756-6e8c-4cc1-8bed-ab0ad356b25d",
         "name": "entry-ui-hook.mp4",
         "extension": ".mp4",
         "sha256": "746be361f83ef5e0cfd3e1125d39faae09e6bf7284f074c825e714c42ed75e27",
-        "url": "/api/films/assets/ae80b9d3-a096-4861-ba6f-8b00371a13bb/media",
-        "createdAt": "2026-10-18T11:37:49.357Z"
+        "url": "/api/films/assets/c0b31756-6e8c-4cc1-8bed-ab0ad356b25d/media",
+        "createdAt": "2026-10-18T19:47:43.142Z"
       }
     },
     {
-      "assetId": "ae80b9d3-a096-4861-ba6f-8b00371a13bb",
+      "assetId": "c0b31756-6e8c-4cc1-8bed-ab0ad356b25d",
       "dissolve": 0.125,
       "start": 3.25,
       "end": 4.541666666666667,
@@ -136,16 +136,16 @@
         "duration": 9,
         "width": 1280,
         "height": 720,
-        "id": "ae80b9d3-a096-4861-ba6f-8b00371a13bb",
+        "id": "c0b31756-6e8c-4cc1-8bed-ab0ad356b25d",
         "name": "entry-ui-hook.mp4",
         "extension": ".mp4",
         "sha256": "746be361f83ef5e0cfd3e1125d39faae09e6bf7284f074c825e714c42ed75e27",
-        "url": "/api/films/assets/ae80b9d3-a096-4861-ba6f-8b00371a13bb/media",
-        "createdAt": "2026-10-18T11:37:49.357Z"
+        "url": "/api/films/assets/c0b31756-6e8c-4cc1-8bed-ab0ad356b25d/media",
+        "createdAt": "2026-10-18T19:47:43.142Z"
       }
     },
     {
-      "assetId": "a109d8d9-4965-4a23-add7-7e5ed5a4e9e6",
+      "assetId": "20e84d3a-4ca6-47b2-ad87-145b92e7226b",
       "dissolve": 0.125,
       "start": 0.5,
       "end": 5,
@@ -156,16 +156,16 @@
         "duration": 6.5,
         "width": 1280,
         "height": 720,
-        "id": "a109d8d9-4965-4a23-add7-7e5ed5a4e9e6",
+        "id": "20e84d3a-4ca6-47b2-ad87-145b92e7226b",
         "name": "entry-ui-agent.mp4",
         "extension": ".mp4",
         "sha256": "a76176a81206d5286569547da57951301e5565d44d4ec7d36ba8be425691003f",
-        "url": "/api/films/assets/a109d8d9-4965-4a23-add7-7e5ed5a4e9e6/media",
-        "createdAt": "2026-10-18T11:37:49.536Z"
+        "url": "/api/films/assets/20e84d3a-4ca6-47b2-ad87-145b92e7226b/media",
+        "createdAt": "2026-10-18T19:47:43.276Z"
       }
     },
     {
-      "assetId": "fab15498-6abf-48e3-8288-c41eb32ab57d",
+      "assetId": "5f6644b6-116a-4273-9841-d2e9d31c102e",
       "dissolve": 0.125,
       "start": 0,
       "end": 2.5,
@@ -176,16 +176,16 @@
         "width": 1280,
         "height": 720,
         "duration": 30,
-        "id": "fab15498-6abf-48e3-8288-c41eb32ab57d",
+        "id": "5f6644b6-116a-4273-9841-d2e9d31c102e",
         "name": "ui-image.png",
         "extension": ".png",
         "sha256": "30e5cb13228dd5d30fa9cf533b70462be26f4f9db1a3058645d8ce8bffc5525b",
-        "url": "/api/films/assets/fab15498-6abf-48e3-8288-c41eb32ab57d/media",
-        "createdAt": "2026-10-18T05:55:25.272Z"
+        "url": "/api/films/assets/5f6644b6-116a-4273-9841-d2e9d31c102e/media",
+        "createdAt": "2026-10-18T19:47:38.263Z"
       }
     },
     {
-      "assetId": "ea0f7b1c-8a28-4869-895d-c93a61fb8501",
+      "assetId": "5bb90d7d-d618-4874-8035-8a3679a043ad",
       "dissolve": 0.125,
       "start": 0.25,
       "end": 2.75,
@@ -196,16 +196,16 @@
         "duration": 4.041666666666667,
         "width": 768,
         "height": 512,
-        "id": "ea0f7b1c-8a28-4869-895d-c93a61fb8501",
+        "id": "5bb90d7d-d618-4874-8035-8a3679a043ad",
         "name": "result.mp4",
         "extension": ".mp4",
         "sha256": "087e24783cc8ab0dc37bb2ce40858e3e6e66d005a2e8b24cacb54ec5f91baec7",
-        "url": "/api/films/assets/ea0f7b1c-8a28-4869-895d-c93a61fb8501/media",
-        "createdAt": "2026-10-18T11:37:49.687Z"
+        "url": "/api/films/assets/5bb90d7d-d618-4874-8035-8a3679a043ad/media",
+        "createdAt": "2026-10-18T19:47:38.548Z"
       }
     },
     {
-      "assetId": "1e760e1b-dc1c-4a74-9b4f-367d7393cc0d",
+      "assetId": "04e7feab-83ee-4509-9b1c-3450bd7913da",
       "dissolve": 0.125,
       "start": 0,
       "end": 2,
@@ -216,16 +216,16 @@
         "duration": 2.5,
         "width": 1280,
         "height": 720,
-        "id": "1e760e1b-dc1c-4a74-9b4f-367d7393cc0d",
+        "id": "04e7feab-83ee-4509-9b1c-3450bd7913da",
         "name": "entry-ui-camera.mp4",
         "extension": ".mp4",
         "sha256": "acf81564a94ed42ee3f0f5e84c9d2d91b204a012131e3bb45c2ddf5984b2d19d",
-        "url": "/api/films/assets/1e760e1b-dc1c-4a74-9b4f-367d7393cc0d/media",
-        "createdAt": "2026-10-18T11:37:49.848Z"
+        "url": "/api/films/assets/04e7feab-83ee-4509-9b1c-3450bd7913da/media",
+        "createdAt": "2026-10-18T19:47:43.416Z"
       }
     },
     {
-      "assetId": "be06b6e8-5456-4347-a9ae-319051c3f88c",
+      "assetId": "34795b3f-19e2-4523-b733-75735368976a",
       "dissolve": 0.125,
       "start": 0.25,
       "end": 2.75,
@@ -236,16 +236,16 @@
         "duration": 3,
         "width": 1280,
         "height": 720,
-        "id": "be06b6e8-5456-4347-a9ae-319051c3f88c",
+        "id": "34795b3f-19e2-4523-b733-75735368976a",
         "name": "entry-ui-ending.mp4",
         "extension": ".mp4",
         "sha256": "af17dc2ab5dce172658bd506ee2d6fe362572b7c66fe075fefc516bd50707858",
-        "url": "/api/films/assets/be06b6e8-5456-4347-a9ae-319051c3f88c/media",
-        "createdAt": "2026-10-18T11:37:49.996Z"
+        "url": "/api/films/assets/34795b3f-19e2-4523-b733-75735368976a/media",
+        "createdAt": "2026-10-18T19:47:43.580Z"
       }
     },
     {
-      "assetId": "30fd8fdb-c6d2-4e77-9972-b3092a2e43c0",
+      "assetId": "678cc792-b4af-44cc-b00f-c0dc595711ad",
       "dissolve": 0.125,
       "start": 0.25,
       "end": 2.75,
@@ -256,16 +256,16 @@
         "duration": 3.5,
         "width": 1280,
         "height": 720,
-        "id": "30fd8fdb-c6d2-4e77-9972-b3092a2e43c0",
+        "id": "678cc792-b4af-44cc-b00f-c0dc595711ad",
         "name": "entry-ui-reference.mp4",
         "extension": ".mp4",
         "sha256": "b65819302ec2ad740def73adc999bdd72821ba43f578a177a58ba33be0eae42f",
-        "url": "/api/films/assets/30fd8fdb-c6d2-4e77-9972-b3092a2e43c0/media",
-        "createdAt": "2026-10-18T11:37:50.135Z"
+        "url": "/api/films/assets/678cc792-b4af-44cc-b00f-c0dc595711ad/media",
+        "createdAt": "2026-10-18T19:47:43.722Z"
       }
     },
     {
-      "assetId": "56bc6222-dcf1-46d8-84e8-7e1e933ba89d",
+      "assetId": "19a3790f-a43f-4dbb-866b-4df7902ee9aa",
       "dissolve": 0.125,
       "start": 0.25,
       "end": 3.75,
@@ -276,36 +276,36 @@
         "duration": 4.5,
         "width": 1280,
         "height": 720,
-        "id": "56bc6222-dcf1-46d8-84e8-7e1e933ba89d",
+        "id": "19a3790f-a43f-4dbb-866b-4df7902ee9aa",
         "name": "entry-ui-cue.mp4",
         "extension": ".mp4",
         "sha256": "d053e8498738017b7cfda7f7b9b54a9145284d22bcac3bef24be59027fb1d0e5",
-        "url": "/api/films/assets/56bc6222-dcf1-46d8-84e8-7e1e933ba89d/media",
-        "createdAt": "2026-10-18T11:37:50.275Z"
+        "url": "/api/films/assets/19a3790f-a43f-4dbb-866b-4df7902ee9aa/media",
+        "createdAt": "2026-10-18T19:47:43.872Z"
       }
     },
     {
-      "assetId": "76b741dc-e2ee-40a6-acca-30abffcaf448",
+      "assetId": "6e94257f-10e5-4965-8274-2b405bd67f1d",
       "dissolve": 0.125,
       "start": 0,
       "end": 0.75,
-      "title": "castle-source.mp4",
+      "title": "source.mp4",
       "sha256": "5029ea3c92f7fd79fe154116804bb12c76b7b88669d40980443813ac62f2b88b",
       "asset": {
         "kind": "video",
         "duration": 4.208333333333333,
         "width": 768,
         "height": 432,
-        "id": "76b741dc-e2ee-40a6-acca-30abffcaf448",
-        "name": "castle-source.mp4",
+        "id": "6e94257f-10e5-4965-8274-2b405bd67f1d",
+        "name": "source.mp4",
         "extension": ".mp4",
         "sha256": "5029ea3c92f7fd79fe154116804bb12c76b7b88669d40980443813ac62f2b88b",
-        "url": "/api/films/assets/76b741dc-e2ee-40a6-acca-30abffcaf448/media",
-        "createdAt": "2026-10-18T05:55:43.648Z"
+        "url": "/api/films/assets/6e94257f-10e5-4965-8274-2b405bd67f1d/media",
+        "createdAt": "2026-10-18T19:47:38.883Z"
       }
     },
     {
-      "assetId": "6cd1fe24-1d80-4a9b-a018-084ffcc896de",
+      "assetId": "ad61d7c9-7d81-4549-9a0c-0e7682403b5d",
       "dissolve": 0.125,
       "start": 0.625,
       "end": 4.041666666666667,
@@ -316,76 +316,76 @@
         "duration": 4.041666666666667,
         "width": 768,
         "height": 432,
-        "id": "6cd1fe24-1d80-4a9b-a018-084ffcc896de",
+        "id": "ad61d7c9-7d81-4549-9a0c-0e7682403b5d",
         "name": "result.mp4",
         "extension": ".mp4",
         "sha256": "e3373be04dce7bb375284939bd12a06d07e8033732c41f5c80c73d154425fb99",
-        "url": "/api/films/assets/6cd1fe24-1d80-4a9b-a018-084ffcc896de/media",
-        "createdAt": "2026-10-18T11:37:50.409Z"
+        "url": "/api/films/assets/ad61d7c9-7d81-4549-9a0c-0e7682403b5d/media",
+        "createdAt": "2026-10-18T19:47:39.034Z"
       }
     },
     {
-      "assetId": "db31a9c9-4682-4d06-b0ed-6cb362250ef3",
+      "assetId": "30f6faac-c674-4d5a-8106-5da8764c908b",
       "dissolve": 0.125,
       "start": 0,
       "end": 4.25,
       "title": "ui-character-prompt.mp4",
-      "sha256": "41de7863bd935a145cad87b1f1849c0e4f6761260b5cfab33ab599b64e4fb3bf",
+      "sha256": "bf1124b7a4fe87f239fcbc55ea526b8f1c07528ab382ae622e59a70760c8bf74",
       "asset": {
         "kind": "video",
         "duration": 4.25,
         "width": 1280,
         "height": 720,
-        "id": "db31a9c9-4682-4d06-b0ed-6cb362250ef3",
+        "id": "30f6faac-c674-4d5a-8106-5da8764c908b",
         "name": "ui-character-prompt.mp4",
         "extension": ".mp4",
-        "sha256": "41de7863bd935a145cad87b1f1849c0e4f6761260b5cfab33ab599b64e4fb3bf",
-        "url": "/api/films/assets/db31a9c9-4682-4d06-b0ed-6cb362250ef3/media",
-        "createdAt": "2026-10-18T05:55:24.983Z"
+        "sha256": "bf1124b7a4fe87f239fcbc55ea526b8f1c07528ab382ae622e59a70760c8bf74",
+        "url": "/api/films/assets/30f6faac-c674-4d5a-8106-5da8764c908b/media",
+        "createdAt": "2026-10-18T19:47:39.170Z"
       }
     },
     {
-      "assetId": "6834bc7c-8fad-4788-b597-46cb4bd6c837",
+      "assetId": "790d6610-acd3-4332-8c50-0eaa1635194b",
       "dissolve": 0.125,
       "start": 0,
       "end": 0.75,
-      "title": "character-source.mp4",
-      "sha256": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19",
-      "asset": {
-        "kind": "video",
-        "duration": 3.125,
-        "width": 768,
-        "height": 432,
-        "id": "6834bc7c-8fad-4788-b597-46cb4bd6c837",
-        "name": "character-source.mp4",
-        "extension": ".mp4",
-        "sha256": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19",
-        "url": "/api/films/assets/6834bc7c-8fad-4788-b597-46cb4bd6c837/media",
-        "createdAt": "2026-10-18T05:55:25.724Z"
-      }
-    },
-    {
-      "assetId": "139dcc83-53ff-447f-b59e-efc073ce4f0b",
-      "dissolve": 0.125,
-      "start": 0.625,
-      "end": 3.0416666666666665,
-      "title": "result.mp4",
-      "sha256": "5492bafb10ebc0044f4277e5996e40ecac53f6f328caa26d8aff6d185ec9db68",
+      "title": "prepared-source.mp4",
+      "sha256": "be7b92b9fa173d498ee372dda5f7e0a2082c5349d242fb276dfc356b8237d42e",
       "asset": {
         "kind": "video",
         "duration": 3.0416666666666665,
-        "width": 768,
-        "height": 432,
-        "id": "139dcc83-53ff-447f-b59e-efc073ce4f0b",
-        "name": "result.mp4",
+        "width": 928,
+        "height": 512,
+        "id": "790d6610-acd3-4332-8c50-0eaa1635194b",
+        "name": "prepared-source.mp4",
         "extension": ".mp4",
-        "sha256": "5492bafb10ebc0044f4277e5996e40ecac53f6f328caa26d8aff6d185ec9db68",
-        "url": "/api/films/assets/139dcc83-53ff-447f-b59e-efc073ce4f0b/media",
-        "createdAt": "2026-10-18T16:08:29.820Z"
+        "sha256": "be7b92b9fa173d498ee372dda5f7e0a2082c5349d242fb276dfc356b8237d42e",
+        "url": "/api/films/assets/790d6610-acd3-4332-8c50-0eaa1635194b/media",
+        "createdAt": "2026-10-18T19:47:39.310Z"
       }
     },
     {
-      "assetId": "436ac729-30bb-48f1-8f5b-901455bd0baa",
+      "assetId": "f9f9a3f7-126d-4187-b13c-e1c4bf4c26df",
+      "dissolve": 0.125,
+      "start": 0.625,
+      "end": 3.0416666666666665,
+      "title": " same performance, new character.mp4",
+      "sha256": "127518cc682b27c15f36438b9866a7b399c20ea913733add8a1ad89ebe9df03e",
+      "asset": {
+        "kind": "video",
+        "duration": 3.0416666666666665,
+        "width": 928,
+        "height": 512,
+        "id": "f9f9a3f7-126d-4187-b13c-e1c4bf4c26df",
+        "name": " same performance, new character.mp4",
+        "extension": ".mp4",
+        "sha256": "127518cc682b27c15f36438b9866a7b399c20ea913733add8a1ad89ebe9df03e",
+        "url": "/api/films/assets/f9f9a3f7-126d-4187-b13c-e1c4bf4c26df/media",
+        "createdAt": "2026-10-18T19:43:13.185Z"
+      }
+    },
+    {
+      "assetId": "8699c6ff-0741-4167-874e-c6de6593e3be",
       "dissolve": 0.125,
       "start": 0.25,
       "end": 2.125,
@@ -396,16 +396,16 @@
         "duration": 2.5,
         "width": 1280,
         "height": 720,
-        "id": "436ac729-30bb-48f1-8f5b-901455bd0baa",
+        "id": "8699c6ff-0741-4167-874e-c6de6593e3be",
         "name": "entry-ui-library.mp4",
         "extension": ".mp4",
         "sha256": "16c73b24bdbd8da49ae7912c018dea81388b5995bf1305e240db2dc1930d3cb7",
-        "url": "/api/films/assets/436ac729-30bb-48f1-8f5b-901455bd0baa/media",
-        "createdAt": "2026-10-18T11:37:50.699Z"
+        "url": "/api/films/assets/8699c6ff-0741-4167-874e-c6de6593e3be/media",
+        "createdAt": "2026-10-18T19:47:44.016Z"
       }
     },
     {
-      "assetId": "89b05aa0-edfd-4c29-8440-39fede1c8179",
+      "assetId": "ed68019b-4846-45bb-9064-8126a98545ea",
       "dissolve": 0.125,
       "start": 0,
       "end": 3.0416666666666665,
@@ -416,16 +416,16 @@
         "duration": 3.0416666666666665,
         "width": 768,
         "height": 432,
-        "id": "89b05aa0-edfd-4c29-8440-39fede1c8179",
+        "id": "ed68019b-4846-45bb-9064-8126a98545ea",
         "name": "subject-matte.mp4",
         "extension": ".mp4",
         "sha256": "016d27683ef0a81af7772c9325436c0038466c2a025e6dd2c373f2fb421c3382",
-        "url": "/api/films/assets/89b05aa0-edfd-4c29-8440-39fede1c8179/media",
-        "createdAt": "2026-10-18T11:37:50.848Z"
+        "url": "/api/films/assets/ed68019b-4846-45bb-9064-8126a98545ea/media",
+        "createdAt": "2026-10-18T19:47:44.172Z"
       }
     },
     {
-      "assetId": "c19a8600-f982-4dce-bf17-20547d30f5c4",
+      "assetId": "ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6",
       "dissolve": 0.125,
       "start": 0,
       "end": 5.5,
@@ -436,16 +436,16 @@
         "width": 1280,
         "height": 720,
         "duration": 30,
-        "id": "c19a8600-f982-4dce-bf17-20547d30f5c4",
+        "id": "ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6",
         "name": "type-canvas.png",
         "extension": ".png",
         "sha256": "7eefc1c4d3324c090b2084f924e91e5b72ebcc6e1fe35dae0d74d13a76544e77",
-        "url": "/api/films/assets/c19a8600-f982-4dce-bf17-20547d30f5c4/media",
-        "createdAt": "2026-10-18T05:55:24.053Z"
+        "url": "/api/films/assets/ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6/media",
+        "createdAt": "2026-10-18T19:47:37.792Z"
       }
     },
     {
-      "assetId": "6cd1fe24-1d80-4a9b-a018-084ffcc896de",
+      "assetId": "ad61d7c9-7d81-4549-9a0c-0e7682403b5d",
       "dissolve": 0.125,
       "start": 0,
       "end": 2,
@@ -456,16 +456,16 @@
         "duration": 4.041666666666667,
         "width": 768,
         "height": 432,
-        "id": "6cd1fe24-1d80-4a9b-a018-084ffcc896de",
+        "id": "ad61d7c9-7d81-4549-9a0c-0e7682403b5d",
         "name": "result.mp4",
         "extension": ".mp4",
         "sha256": "e3373be04dce7bb375284939bd12a06d07e8033732c41f5c80c73d154425fb99",
-        "url": "/api/films/assets/6cd1fe24-1d80-4a9b-a018-084ffcc896de/media",
-        "createdAt": "2026-10-18T11:37:50.409Z"
+        "url": "/api/films/assets/ad61d7c9-7d81-4549-9a0c-0e7682403b5d/media",
+        "createdAt": "2026-10-18T19:47:39.034Z"
       }
     },
     {
-      "assetId": "30fd8fdb-c6d2-4e77-9972-b3092a2e43c0",
+      "assetId": "678cc792-b4af-44cc-b00f-c0dc595711ad",
       "dissolve": 0.125,
       "start": 0.75,
       "end": 2.75,
@@ -476,16 +476,16 @@
         "duration": 3.5,
         "width": 1280,
         "height": 720,
-        "id": "30fd8fdb-c6d2-4e77-9972-b3092a2e43c0",
+        "id": "678cc792-b4af-44cc-b00f-c0dc595711ad",
         "name": "entry-ui-reference.mp4",
         "extension": ".mp4",
         "sha256": "b65819302ec2ad740def73adc999bdd72821ba43f578a177a58ba33be0eae42f",
-        "url": "/api/films/assets/30fd8fdb-c6d2-4e77-9972-b3092a2e43c0/media",
-        "createdAt": "2026-10-18T11:37:50.135Z"
+        "url": "/api/films/assets/678cc792-b4af-44cc-b00f-c0dc595711ad/media",
+        "createdAt": "2026-10-18T19:47:43.722Z"
       }
     },
     {
-      "assetId": "a109d8d9-4965-4a23-add7-7e5ed5a4e9e6",
+      "assetId": "20e84d3a-4ca6-47b2-ad87-145b92e7226b",
       "dissolve": 0.125,
       "start": 2,
       "end": 4.666666666666667,
@@ -496,16 +496,16 @@
         "duration": 6.5,
         "width": 1280,
         "height": 720,
-        "id": "a109d8d9-4965-4a23-add7-7e5ed5a4e9e6",
+        "id": "20e84d3a-4ca6-47b2-ad87-145b92e7226b",
         "name": "entry-ui-agent.mp4",
         "extension": ".mp4",
         "sha256": "a76176a81206d5286569547da57951301e5565d44d4ec7d36ba8be425691003f",
-        "url": "/api/films/assets/a109d8d9-4965-4a23-add7-7e5ed5a4e9e6/media",
-        "createdAt": "2026-10-18T11:37:49.536Z"
+        "url": "/api/films/assets/20e84d3a-4ca6-47b2-ad87-145b92e7226b/media",
+        "createdAt": "2026-10-18T19:47:43.276Z"
       }
     },
     {
-      "assetId": "c19a8600-f982-4dce-bf17-20547d30f5c4",
+      "assetId": "ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6",
       "dissolve": 0.125,
       "start": 0,
       "end": 1.3333333333333333,
@@ -516,36 +516,36 @@
         "width": 1280,
         "height": 720,
         "duration": 30,
-        "id": "c19a8600-f982-4dce-bf17-20547d30f5c4",
+        "id": "ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6",
         "name": "type-canvas.png",
         "extension": ".png",
         "sha256": "7eefc1c4d3324c090b2084f924e91e5b72ebcc6e1fe35dae0d74d13a76544e77",
-        "url": "/api/films/assets/c19a8600-f982-4dce-bf17-20547d30f5c4/media",
-        "createdAt": "2026-10-18T05:55:24.053Z"
+        "url": "/api/films/assets/ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6/media",
+        "createdAt": "2026-10-18T19:47:37.792Z"
       }
     },
     {
-      "assetId": "11da034f-9044-4afd-a49f-5793073b1c1f",
+      "assetId": "de34a594-3ece-4f32-b410-459405ba6617",
       "dissolve": 0.125,
       "start": 0.25,
       "end": 3.5,
       "title": "entry-ui-reveal.mp4",
-      "sha256": "18f7e3bfe8b86786867b5378cbb3bf771d971e393b3bd9be1bcca13c15f09b55",
+      "sha256": "fe0fe2d916459e806890b970cc53826dcc0bcbd7b46cb2345e5d26aaf6b84e97",
       "asset": {
         "kind": "video",
         "duration": 4.25,
         "width": 1280,
         "height": 720,
-        "id": "11da034f-9044-4afd-a49f-5793073b1c1f",
+        "id": "de34a594-3ece-4f32-b410-459405ba6617",
         "name": "entry-ui-reveal.mp4",
         "extension": ".mp4",
-        "sha256": "18f7e3bfe8b86786867b5378cbb3bf771d971e393b3bd9be1bcca13c15f09b55",
-        "url": "/api/films/assets/11da034f-9044-4afd-a49f-5793073b1c1f/media",
-        "createdAt": "2026-10-18T16:17:53.207Z"
+        "sha256": "fe0fe2d916459e806890b970cc53826dcc0bcbd7b46cb2345e5d26aaf6b84e97",
+        "url": "/api/films/assets/de34a594-3ece-4f32-b410-459405ba6617/media",
+        "createdAt": "2026-10-18T19:54:54.159Z"
       }
     },
     {
-      "assetId": "c19a8600-f982-4dce-bf17-20547d30f5c4",
+      "assetId": "ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6",
       "dissolve": 0.125,
       "start": 0,
       "end": 2,
@@ -556,16 +556,16 @@
         "width": 1280,
         "height": 720,
         "duration": 30,
-        "id": "c19a8600-f982-4dce-bf17-20547d30f5c4",
+        "id": "ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6",
         "name": "type-canvas.png",
         "extension": ".png",
         "sha256": "7eefc1c4d3324c090b2084f924e91e5b72ebcc6e1fe35dae0d74d13a76544e77",
-        "url": "/api/films/assets/c19a8600-f982-4dce-bf17-20547d30f5c4/media",
-        "createdAt": "2026-10-18T05:55:24.053Z"
+        "url": "/api/films/assets/ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6/media",
+        "createdAt": "2026-10-18T19:47:37.792Z"
       }
     },
     {
-      "assetId": "c19a8600-f982-4dce-bf17-20547d30f5c4",
+      "assetId": "ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6",
       "dissolve": 0.125,
       "start": 0,
       "end": 2.5,
@@ -576,17 +576,17 @@
         "width": 1280,
         "height": 720,
         "duration": 30,
-        "id": "c19a8600-f982-4dce-bf17-20547d30f5c4",
+        "id": "ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6",
         "name": "type-canvas.png",
         "extension": ".png",
         "sha256": "7eefc1c4d3324c090b2084f924e91e5b72ebcc6e1fe35dae0d74d13a76544e77",
-        "url": "/api/films/assets/c19a8600-f982-4dce-bf17-20547d30f5c4/media",
-        "createdAt": "2026-10-18T05:55:24.053Z"
+        "url": "/api/films/assets/ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6/media",
+        "createdAt": "2026-10-18T19:47:37.792Z"
       }
     }
   ],
-  "requestKey": "film-r3-19637fd1fc5722fda011783229a741a6c6f0935267ab08aa1866e9493eab8fee",
-  "requestDigest": "19637fd1fc5722fda011783229a741a6c6f0935267ab08aa1866e9493eab8fee",
+  "requestKey": "film-r3-aa162a52713ffc8255994d3bc25550b8eae52b8c7a62945222ef719bbce28b7f",
+  "requestDigest": "aa162a52713ffc8255994d3bc25550b8eae52b8c7a62945222ef719bbce28b7f",
   "titles": [
     {
       "id": "b37906db-90b7-5f68-94c1-df79b9067776",
@@ -626,7 +626,7 @@
     },
     {
       "id": "c196dc47-145b-5805-ac4b-ae06f18ff6c5",
-      "text": "WRITE \u2192 LOCAL VOICE \u2192 EDITABLE CUT",
+      "text": "WRITE → LOCAL VOICE → EDITABLE CUT",
       "start": 7.541666666666667,
       "end": 11.253333333333334,
       "style": "kicker",
@@ -650,7 +650,7 @@
     },
     {
       "id": "78c572a5-35d8-5ddb-a8f8-6432bba8f830",
-      "text": "FOLLOW VOICE \u00b7 EDITABLE WORD TIMES",
+      "text": "FOLLOW VOICE · EDITABLE WORD TIMES",
       "start": 11.333333333333334,
       "end": 14.295,
       "style": "kicker",
@@ -674,7 +674,7 @@
     },
     {
       "id": "e3a6889c-84ce-5c02-b85e-0d4cfc31d893",
-      "text": "ONE NEW HOOK \u00b7 SAME BODY & FOOTAGE",
+      "text": "ONE NEW HOOK · SAME BODY & FOOTAGE",
       "start": 14.375,
       "end": 16.58666666666667,
       "style": "kicker",
@@ -698,7 +698,7 @@
     },
     {
       "id": "c57de990-7788-543a-985c-98af1ddfcda4",
-      "text": "LOCAL MCP \u00b7 INSPECT / PLAN / EXPORT / REVIEW",
+      "text": "LOCAL MCP · INSPECT / PLAN / EXPORT / REVIEW",
       "start": 16.666666666666668,
       "end": 20.96166666666667,
       "style": "kicker",
@@ -722,7 +722,7 @@
     },
     {
       "id": "8cc58250-ae29-5557-b09e-83c4a8547b1a",
-      "text": "Z-IMAGE TURBO \u00b7 TEXT TO IMAGE",
+      "text": "Z-IMAGE TURBO · TEXT TO IMAGE",
       "start": 21.041666666666668,
       "end": 23.33666666666667,
       "style": "kicker",
@@ -746,7 +746,7 @@
     },
     {
       "id": "cc10ea34-581b-5e57-b268-231c330dd569",
-      "text": "LTX \u00b7 IMAGE TO VIDEO",
+      "text": "LTX · IMAGE TO VIDEO",
       "start": 23.416666666666668,
       "end": 25.71166666666667,
       "style": "kicker",
@@ -770,7 +770,7 @@
     },
     {
       "id": "d4de5ad3-d996-5d04-a7fc-9dfe71ab9a50",
-      "text": "CAMERA \u00b7 FRAMING GUIDANCE",
+      "text": "CAMERA · FRAMING GUIDANCE",
       "start": 25.791666666666668,
       "end": 27.58666666666667,
       "style": "kicker",
@@ -818,7 +818,7 @@
     },
     {
       "id": "a5165cb7-53d1-57a3-82f4-65a7d499657b",
-      "text": "QWEN IMAGE EDIT \u00b7 SAME COMPOSITION",
+      "text": "QWEN IMAGE EDIT · SAME COMPOSITION",
       "start": 30.041666666666668,
       "end": 32.336666666666666,
       "style": "kicker",
@@ -842,7 +842,7 @@
     },
     {
       "id": "73cffb90-1bfe-5979-9969-0a463cc67c8d",
-      "text": "ONE CUE \u00b7 SPACE + TIME",
+      "text": "ONE CUE · SPACE + TIME",
       "start": 32.416666666666664,
       "end": 35.711666666666666,
       "style": "kicker",
@@ -902,7 +902,7 @@
     },
     {
       "id": "5358691e-3794-5bb6-9c39-f447b662daca",
-      "text": "Wan Animate transfers the performance.",
+      "text": "H3 keeps the performance.",
       "start": 43.833333333333336,
       "end": 46.67,
       "style": "caption",
@@ -914,7 +914,7 @@
     },
     {
       "id": "fe3b26a2-fd10-51d9-a3a5-857fdbca47c2",
-      "text": "LIVEPORTRAIT",
+      "text": "H3 CHARACTER SWAP",
       "start": 43.833333333333336,
       "end": 46.67,
       "style": "kicker",
@@ -962,7 +962,7 @@
     },
     {
       "id": "823d7078-a301-57de-901b-224f66dab4ec",
-      "text": "SAM 2.1 \u00b7 REVIEWED SUBJECT MATTE",
+      "text": "SAM 2.1 · REVIEWED SUBJECT MATTE",
       "start": 48.5,
       "end": 51.336666666666666,
       "style": "kicker",
@@ -974,7 +974,7 @@
     },
     {
       "id": "685ff4ed-0bfe-5e39-9e8a-68589823717a",
-      "text": "OPEN CODE \u00b7 LOCAL OPEN-WEIGHT WORKFLOWS",
+      "text": "OPEN CODE · LOCAL OPEN-WEIGHT WORKFLOWS",
       "start": 51.416666666666664,
       "end": 56.711666666666666,
       "style": "kicker",
@@ -1106,7 +1106,7 @@
     },
     {
       "id": "810f45e9-a428-5135-8823-0cf2f67acaf0",
-      "text": "MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL \u00b7 BLENDER FOUNDATION \u00b7 CC BY 3.0\nFictional coffee concept \u00b7 Generation waits omitted",
+      "text": "MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nFictional coffee concept · Generation waits omitted",
       "start": 69.29166666666667,
       "end": 71.58666666666667,
       "style": "kicker",
@@ -1119,7 +1119,7 @@
   ],
   "audio": [
     {
-      "assetId": "47ed4ae2-6c7f-4b65-b242-31973600d2e5",
+      "assetId": "f5fc625a-3553-4644-8ab6-4c99151c5047",
       "start": 5.958333333333333,
       "sourceStart": 0,
       "sourceEnd": 1.3186666666666667,
@@ -1128,6 +1128,12 @@
       "asset": {
         "kind": "audio",
         "duration": 1.3186666666666667,
+        "id": "f5fc625a-3553-4644-8ab6-4c99151c5047",
+        "name": "entry-voice-brand.wav",
+        "extension": ".wav",
+        "sha256": "ba5c1c92d671601a9f2871beba8a14461fa9312acb85974f9fe9ad0033da2763",
+        "url": "/api/films/assets/f5fc625a-3553-4644-8ab6-4c99151c5047/media",
+        "createdAt": "2026-10-18T19:47:44.460Z",
         "narration": {
           "text": "This is Aftertake.",
           "voice": "af_heart",
@@ -1158,16 +1164,11 @@
             ]
           }
         },
-        "id": "47ed4ae2-6c7f-4b65-b242-31973600d2e5",
-        "name": "Narration \u00b7 This is Aftertake.",
-        "extension": ".wav",
-        "sha256": "ba5c1c92d671601a9f2871beba8a14461fa9312acb85974f9fe9ad0033da2763",
-        "url": "/api/films/assets/47ed4ae2-6c7f-4b65-b242-31973600d2e5/media",
-        "createdAt": "2026-10-18T11:14:04.612Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "25697c8a-2346-43c3-8402-7bf032aa37c0",
+      "assetId": "cab7f6f8-3bf2-4845-b42c-3ac9c5371537",
       "start": 7.541666666666667,
       "sourceStart": 0,
       "sourceEnd": 3.532,
@@ -1176,6 +1177,12 @@
       "asset": {
         "kind": "audio",
         "duration": 3.532,
+        "id": "cab7f6f8-3bf2-4845-b42c-3ac9c5371537",
+        "name": "entry-voice-builder.wav",
+        "extension": ".wav",
+        "sha256": "fa561ca2bc93fc80b4d389328f15b5968a470e1b09efe93601bcc87410262b9f",
+        "url": "/api/films/assets/cab7f6f8-3bf2-4845-b42c-3ac9c5371537/media",
+        "createdAt": "2026-10-18T19:47:44.611Z",
         "narration": {
           "text": "Write a line for each picture. Kokoro voices it locally.",
           "voice": "af_heart",
@@ -1241,16 +1248,11 @@
             ]
           }
         },
-        "id": "25697c8a-2346-43c3-8402-7bf032aa37c0",
-        "name": "Narration \u00b7 Write a line for each picture. Kokoro voices it locally.",
-        "extension": ".wav",
-        "sha256": "fa561ca2bc93fc80b4d389328f15b5968a470e1b09efe93601bcc87410262b9f",
-        "url": "/api/films/assets/25697c8a-2346-43c3-8402-7bf032aa37c0/media",
-        "createdAt": "2026-10-18T11:14:07.258Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "48521552-479e-4e93-be6b-2c87eeffa1d5",
+      "assetId": "bdd959ac-a0b7-423b-ada1-4912dd978311",
       "start": 11.333333333333334,
       "sourceStart": 0,
       "sourceEnd": 2.752666666666667,
@@ -1259,6 +1261,12 @@
       "asset": {
         "kind": "audio",
         "duration": 2.752666666666667,
+        "id": "bdd959ac-a0b7-423b-ada1-4912dd978311",
+        "name": "entry-voice-words.wav",
+        "extension": ".wav",
+        "sha256": "23ae23e1a0ff7740fda6e6e59a945cfd35076259c007f78599bcd2216422bf94",
+        "url": "/api/films/assets/bdd959ac-a0b7-423b-ada1-4912dd978311/media",
+        "createdAt": "2026-10-18T19:47:44.748Z",
         "narration": {
           "text": "Highlight the spoken words. Adjust any word.",
           "voice": "af_heart",
@@ -1309,16 +1317,11 @@
             ]
           }
         },
-        "id": "48521552-479e-4e93-be6b-2c87eeffa1d5",
-        "name": "Narration \u00b7 Highlight the spoken words. Adjust any word.",
-        "extension": ".wav",
-        "sha256": "23ae23e1a0ff7740fda6e6e59a945cfd35076259c007f78599bcd2216422bf94",
-        "url": "/api/films/assets/48521552-479e-4e93-be6b-2c87eeffa1d5/media",
-        "createdAt": "2026-10-18T11:14:09.688Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "603bf66c-a0be-4305-a38e-98a2b3cee487",
+      "assetId": "05b29523-6e19-438b-97ed-94da56b989d3",
       "start": 14.375,
       "sourceStart": 0,
       "sourceEnd": 2.028,
@@ -1327,6 +1330,12 @@
       "asset": {
         "kind": "audio",
         "duration": 2.028,
+        "id": "05b29523-6e19-438b-97ed-94da56b989d3",
+        "name": "entry-voice-hook.wav",
+        "extension": ".wav",
+        "sha256": "41998c94055dbaef70ea9442ac784e626cd0298a526400f2d58b1e31fbc2a197",
+        "url": "/api/films/assets/05b29523-6e19-438b-97ed-94da56b989d3/media",
+        "createdAt": "2026-10-18T19:47:44.878Z",
         "narration": {
           "text": "Change the hook. Keep the edit.",
           "voice": "af_heart",
@@ -1372,16 +1381,11 @@
             ]
           }
         },
-        "id": "603bf66c-a0be-4305-a38e-98a2b3cee487",
-        "name": "Narration \u00b7 Change the hook. Keep the edit.",
-        "extension": ".wav",
-        "sha256": "41998c94055dbaef70ea9442ac784e626cd0298a526400f2d58b1e31fbc2a197",
-        "url": "/api/films/assets/603bf66c-a0be-4305-a38e-98a2b3cee487/media",
-        "createdAt": "2026-10-18T11:14:11.807Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "ad19cefb-f6fd-4538-8ce0-f6e60494cf75",
+      "assetId": "58262d4b-15a7-419b-8201-954d5c7ca136",
       "start": 16.666666666666668,
       "sourceStart": 0,
       "sourceEnd": 4.059958333333333,
@@ -1390,6 +1394,12 @@
       "asset": {
         "kind": "audio",
         "duration": 4.059958333333333,
+        "id": "58262d4b-15a7-419b-8201-954d5c7ca136",
+        "name": "entry-voice-agent-editing.wav",
+        "extension": ".wav",
+        "sha256": "f68c8d0f75d908cab7e5947eae6bc429de27ec53b27117e6fa643ae5896f9171",
+        "url": "/api/films/assets/58262d4b-15a7-419b-8201-954d5c7ca136/media",
+        "createdAt": "2026-10-18T19:47:45.023Z",
         "narration": {
           "text": "Agents inspect footage, pair whole lines, and rejoin exports.",
           "voice": "af_heart",
@@ -1450,16 +1460,11 @@
             ]
           }
         },
-        "id": "ad19cefb-f6fd-4538-8ce0-f6e60494cf75",
-        "name": "Narration \u00b7 Agents inspect footage, pair whole lines, and rejoin exports",
-        "extension": ".wav",
-        "sha256": "f68c8d0f75d908cab7e5947eae6bc429de27ec53b27117e6fa643ae5896f9171",
-        "url": "/api/films/assets/ad19cefb-f6fd-4538-8ce0-f6e60494cf75/media",
-        "createdAt": "2026-10-18T11:14:44.222Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "b81a0de1-3a9d-4178-8ba7-7fe93dd4e1a0",
+      "assetId": "d5a9cb5c-93a9-411a-b538-ac5f67cd3a15",
       "start": 21.041666666666668,
       "sourceStart": 0,
       "sourceEnd": 1.922,
@@ -1468,6 +1473,12 @@
       "asset": {
         "kind": "audio",
         "duration": 1.922,
+        "id": "d5a9cb5c-93a9-411a-b538-ac5f67cd3a15",
+        "name": "entry-voice-image.wav",
+        "extension": ".wav",
+        "sha256": "65ca04c484e3353b705d9523a5e1188074aa6e94b008dd5adacadca94e82ec23",
+        "url": "/api/films/assets/d5a9cb5c-93a9-411a-b538-ac5f67cd3a15/media",
+        "createdAt": "2026-10-18T19:47:45.150Z",
         "narration": {
           "text": "Create an image with Z Image.",
           "voice": "af_heart",
@@ -1513,16 +1524,11 @@
             ]
           }
         },
-        "id": "b81a0de1-3a9d-4178-8ba7-7fe93dd4e1a0",
-        "name": "Narration \u00b7 Create an image with Z Image.",
-        "extension": ".wav",
-        "sha256": "65ca04c484e3353b705d9523a5e1188074aa6e94b008dd5adacadca94e82ec23",
-        "url": "/api/films/assets/b81a0de1-3a9d-4178-8ba7-7fe93dd4e1a0/media",
-        "createdAt": "2026-10-18T11:20:39.135Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "8a01cfa4-6d3f-4018-bb2d-2655f59c0ce5",
+      "assetId": "9f34f735-5680-4261-8ce2-526e076e7f2d",
       "start": 23.416666666666668,
       "sourceStart": 0,
       "sourceEnd": 1.804,
@@ -1531,6 +1537,12 @@
       "asset": {
         "kind": "audio",
         "duration": 1.804,
+        "id": "9f34f735-5680-4261-8ce2-526e076e7f2d",
+        "name": "entry-voice-animation.wav",
+        "extension": ".wav",
+        "sha256": "1dd6329d96a3384387b6db39f89c84de79f3d88f64ac03872d5877cf2e124baf",
+        "url": "/api/films/assets/9f34f735-5680-4261-8ce2-526e076e7f2d/media",
+        "createdAt": "2026-10-18T19:47:45.275Z",
         "narration": {
           "text": "Animate it with L T X.",
           "voice": "af_heart",
@@ -1576,16 +1588,11 @@
             ]
           }
         },
-        "id": "8a01cfa4-6d3f-4018-bb2d-2655f59c0ce5",
-        "name": "Narration \u00b7 Animate it with L T X.",
-        "extension": ".wav",
-        "sha256": "1dd6329d96a3384387b6db39f89c84de79f3d88f64ac03872d5877cf2e124baf",
-        "url": "/api/films/assets/8a01cfa4-6d3f-4018-bb2d-2655f59c0ce5/media",
-        "createdAt": "2026-10-18T11:20:41.265Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "2e2188b0-3f1b-4d2e-af0e-8a52180d81db",
+      "assetId": "82f6b014-a2be-4d9a-9161-aa4330b1a441",
       "start": 25.791666666666668,
       "sourceStart": 0,
       "sourceEnd": 1.212,
@@ -1594,6 +1601,12 @@
       "asset": {
         "kind": "audio",
         "duration": 1.212,
+        "id": "82f6b014-a2be-4d9a-9161-aa4330b1a441",
+        "name": "entry-voice-camera.wav",
+        "extension": ".wav",
+        "sha256": "6100e2ac141314b7793b225730ed68602e9610103b78df6555d9707c567ab032",
+        "url": "/api/films/assets/82f6b014-a2be-4d9a-9161-aa4330b1a441/media",
+        "createdAt": "2026-10-18T19:47:45.410Z",
         "narration": {
           "text": "Direct the camera.",
           "voice": "af_heart",
@@ -1624,16 +1637,11 @@
             ]
           }
         },
-        "id": "2e2188b0-3f1b-4d2e-af0e-8a52180d81db",
-        "name": "Narration \u00b7 Direct the camera.",
-        "extension": ".wav",
-        "sha256": "6100e2ac141314b7793b225730ed68602e9610103b78df6555d9707c567ab032",
-        "url": "/api/films/assets/2e2188b0-3f1b-4d2e-af0e-8a52180d81db/media",
-        "createdAt": "2026-10-18T11:14:17.900Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "47389d06-d773-44af-be79-e2d906457e70",
+      "assetId": "cbbd1e7b-5a43-4550-b8dc-ae9b652e2918",
       "start": 27.666666666666668,
       "sourceStart": 0,
       "sourceEnd": 1.5819583333333334,
@@ -1642,6 +1650,12 @@
       "asset": {
         "kind": "audio",
         "duration": 1.5819583333333334,
+        "id": "cbbd1e7b-5a43-4550-b8dc-ae9b652e2918",
+        "name": "entry-voice-ending.wav",
+        "extension": ".wav",
+        "sha256": "6572cfcbb8f8c2bce7059c0a8b5c13097fb4f5f83c2459e9425ef47a384eddec",
+        "url": "/api/films/assets/cbbd1e7b-5a43-4550-b8dc-ae9b652e2918/media",
+        "createdAt": "2026-10-18T19:47:45.533Z",
         "narration": {
           "text": "Or set the ending frame.",
           "voice": "af_heart",
@@ -1682,16 +1696,11 @@
             ]
           }
         },
-        "id": "47389d06-d773-44af-be79-e2d906457e70",
-        "name": "Narration \u00b7 Or set the ending frame.",
-        "extension": ".wav",
-        "sha256": "6572cfcbb8f8c2bce7059c0a8b5c13097fb4f5f83c2459e9425ef47a384eddec",
-        "url": "/api/films/assets/47389d06-d773-44af-be79-e2d906457e70/media",
-        "createdAt": "2026-10-18T11:14:19.961Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "3193aaa8-59b2-48a8-b97d-6aa51239bb35",
+      "assetId": "206a29fa-096e-4909-bbbd-480e3dddaca9",
       "start": 30.041666666666668,
       "sourceStart": 0,
       "sourceEnd": 1.7713333333333334,
@@ -1700,6 +1709,12 @@
       "asset": {
         "kind": "audio",
         "duration": 1.7713333333333334,
+        "id": "206a29fa-096e-4909-bbbd-480e3dddaca9",
+        "name": "entry-voice-reference.wav",
+        "extension": ".wav",
+        "sha256": "73e388311eaa8d10df3200ef9cfddd8a65810c98e1a7d0680d6b6f77cc5ec438",
+        "url": "/api/films/assets/206a29fa-096e-4909-bbbd-480e3dddaca9/media",
+        "createdAt": "2026-10-18T19:47:45.673Z",
         "narration": {
           "text": "Qwen prepares your reference.",
           "voice": "af_heart",
@@ -1735,16 +1750,11 @@
             ]
           }
         },
-        "id": "3193aaa8-59b2-48a8-b97d-6aa51239bb35",
-        "name": "Narration \u00b7 Qwen prepares your reference.",
-        "extension": ".wav",
-        "sha256": "73e388311eaa8d10df3200ef9cfddd8a65810c98e1a7d0680d6b6f77cc5ec438",
-        "url": "/api/films/assets/3193aaa8-59b2-48a8-b97d-6aa51239bb35/media",
-        "createdAt": "2026-10-18T11:20:43.420Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "9f63d30e-fb62-41c5-88bc-6d9a011fa748",
+      "assetId": "d32c57d4-08aa-4e49-b2dd-b274381d04b2",
       "start": 32.416666666666664,
       "sourceStart": 0,
       "sourceEnd": 2.220666666666667,
@@ -1753,6 +1763,12 @@
       "asset": {
         "kind": "audio",
         "duration": 2.220666666666667,
+        "id": "d32c57d4-08aa-4e49-b2dd-b274381d04b2",
+        "name": "entry-voice-paint.wav",
+        "extension": ".wav",
+        "sha256": "00efc214e20accf974c4486ccdd4a73def897110969defccb69320625e0e8ec2",
+        "url": "/api/films/assets/d32c57d4-08aa-4e49-b2dd-b274381d04b2/media",
+        "createdAt": "2026-10-18T19:47:45.812Z",
         "narration": {
           "text": "Paint where and when the scene changes.",
           "voice": "af_heart",
@@ -1803,16 +1819,11 @@
             ]
           }
         },
-        "id": "9f63d30e-fb62-41c5-88bc-6d9a011fa748",
-        "name": "Narration \u00b7 Paint where and when the scene changes.",
-        "extension": ".wav",
-        "sha256": "00efc214e20accf974c4486ccdd4a73def897110969defccb69320625e0e8ec2",
-        "url": "/api/films/assets/9f63d30e-fb62-41c5-88bc-6d9a011fa748/media",
-        "createdAt": "2026-10-18T11:20:45.650Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "8d378e3a-c258-4d46-aa92-79daa1ea0d39",
+      "assetId": "1549acb8-0ec3-4faf-a7ae-6aae9713488c",
       "start": 35.791666666666664,
       "sourceStart": 0,
       "sourceEnd": 2.774,
@@ -1821,6 +1832,12 @@
       "asset": {
         "kind": "audio",
         "duration": 2.774,
+        "id": "1549acb8-0ec3-4faf-a7ae-6aae9713488c",
+        "name": "entry-voice-vfx.wav",
+        "extension": ".wav",
+        "sha256": "8c377c03ec250b40ac26d58431945c1cce3a605b54457f264d22f1a6c17283f0",
+        "url": "/api/films/assets/1549acb8-0ec3-4faf-a7ae-6aae9713488c/media",
+        "createdAt": "2026-10-18T19:47:45.951Z",
         "narration": {
           "text": "The same cue guides generation and the blend.",
           "voice": "af_heart",
@@ -1876,16 +1893,11 @@
             ]
           }
         },
-        "id": "8d378e3a-c258-4d46-aa92-79daa1ea0d39",
-        "name": "Narration \u00b7 The same cue guides generation and the blend.",
-        "extension": ".wav",
-        "sha256": "8c377c03ec250b40ac26d58431945c1cce3a605b54457f264d22f1a6c17283f0",
-        "url": "/api/films/assets/8d378e3a-c258-4d46-aa92-79daa1ea0d39/media",
-        "createdAt": "2026-10-18T11:20:48.073Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "6869ab19-b2ed-4c94-a9c6-b4f3333dddcf",
+      "assetId": "f3cacffb-9736-49a0-986c-13f1083d46be",
       "start": 39.708333333333336,
       "sourceStart": 0,
       "sourceEnd": 1.4539583333333332,
@@ -1894,6 +1906,12 @@
       "asset": {
         "kind": "audio",
         "duration": 1.4539583333333332,
+        "id": "f3cacffb-9736-49a0-986c-13f1083d46be",
+        "name": "entry-voice-character-prompt.wav",
+        "extension": ".wav",
+        "sha256": "8eb20c946893a1520ff2ffbbd3b9da33ee39a246c79a304f7796739c3ab8c50b",
+        "url": "/api/films/assets/f3cacffb-9736-49a0-986c-13f1083d46be/media",
+        "createdAt": "2026-10-18T19:47:46.091Z",
         "narration": {
           "text": "Cast your own character.",
           "voice": "af_heart",
@@ -1929,26 +1947,21 @@
             ]
           }
         },
-        "id": "6869ab19-b2ed-4c94-a9c6-b4f3333dddcf",
-        "name": "Narration \u00b7 Cast your own character.",
-        "extension": ".wav",
-        "sha256": "8eb20c946893a1520ff2ffbbd3b9da33ee39a246c79a304f7796739c3ab8c50b",
-        "url": "/api/films/assets/6869ab19-b2ed-4c94-a9c6-b4f3333dddcf/media",
-        "createdAt": "2026-10-18T11:14:26.067Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "f512b466-32af-4733-8fa1-964ea9e06833",
+      "assetId": "59c5d4db-e273-42f8-b0ad-70e41b2ead5d",
       "start": 43.833333333333336,
       "sourceStart": 0,
-      "sourceEnd": 2.316,
+      "sourceEnd": 1.932,
       "volume": 1,
-      "sha256": "bb782b175f51160c9285823a45aa4346dc62324ec393d4896f8e9c04d37f9645",
+      "sha256": "5117fb1096cc7911c0352be8e126bcfe0bb997126af2e5ef051dbfe9ce99d797",
       "asset": {
         "kind": "audio",
-        "duration": 2.316,
+        "duration": 1.932,
         "narration": {
-          "text": "Wan Animate transfers the performance.",
+          "text": "H3 keeps the performance.",
           "voice": "af_heart",
           "speed": 1.05,
           "timedWords": true,
@@ -1956,47 +1969,43 @@
           "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
           "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
           "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider",
+          "wordTimingMapper": "phoneme-boundaries/2",
           "wordTiming": {
             "method": "kokoro-phoneme-durations/1",
             "words": [
               {
-                "text": "Wan",
-                "start": 0.094,
-                "end": 0.344
+                "text": "H3",
+                "start": 0.11533333333333333,
+                "end": 0.6903333333333334
               },
               {
-                "text": "Animate",
-                "start": 0.419,
-                "end": 0.794
-              },
-              {
-                "text": "transfers",
-                "start": 0.844,
-                "end": 1.369
+                "text": "keeps",
+                "start": 0.7403333333333333,
+                "end": 0.9653333333333334
               },
               {
                 "text": "the",
-                "start": 1.394,
-                "end": 1.444
+                "start": 0.9903333333333333,
+                "end": 1.0403333333333333
               },
               {
                 "text": "performance.",
-                "start": 1.494,
-                "end": 2.176
+                "start": 1.0903333333333334,
+                "end": 1.792
               }
             ]
           }
         },
-        "id": "f512b466-32af-4733-8fa1-964ea9e06833",
-        "name": "Narration \u00b7 Wan Animate transfers the performance.",
+        "id": "59c5d4db-e273-42f8-b0ad-70e41b2ead5d",
+        "name": "Narration · H3 keeps the performance.",
         "extension": ".wav",
-        "sha256": "bb782b175f51160c9285823a45aa4346dc62324ec393d4896f8e9c04d37f9645",
-        "url": "/api/films/assets/f512b466-32af-4733-8fa1-964ea9e06833/media",
-        "createdAt": "2026-10-18T11:20:50.362Z"
+        "sha256": "5117fb1096cc7911c0352be8e126bcfe0bb997126af2e5ef051dbfe9ce99d797",
+        "url": "/api/films/assets/59c5d4db-e273-42f8-b0ad-70e41b2ead5d/media",
+        "createdAt": "2026-10-18T19:30:31.377Z"
       }
     },
     {
-      "assetId": "bade859d-913b-4582-9867-64e276232a7d",
+      "assetId": "f1660552-d78c-4d4e-9e13-1e6669f4bfef",
       "start": 46.75,
       "sourceStart": 0,
       "sourceEnd": 1.496625,
@@ -2005,6 +2014,12 @@
       "asset": {
         "kind": "audio",
         "duration": 1.496625,
+        "id": "f1660552-d78c-4d4e-9e13-1e6669f4bfef",
+        "name": "entry-voice-recipes.wav",
+        "extension": ".wav",
+        "sha256": "e296547db20b0839136d79b26978ae1bf147dbb9317d7d1d33a58134ad85aa18",
+        "url": "/api/films/assets/f1660552-d78c-4d4e-9e13-1e6669f4bfef/media",
+        "createdAt": "2026-10-18T19:47:46.230Z",
         "narration": {
           "text": "Reuse the recipe.",
           "voice": "af_heart",
@@ -2035,16 +2050,11 @@
             ]
           }
         },
-        "id": "bade859d-913b-4582-9867-64e276232a7d",
-        "name": "Narration \u00b7 Reuse the recipe.",
-        "extension": ".wav",
-        "sha256": "e296547db20b0839136d79b26978ae1bf147dbb9317d7d1d33a58134ad85aa18",
-        "url": "/api/films/assets/bade859d-913b-4582-9867-64e276232a7d/media",
-        "createdAt": "2026-10-18T11:14:30.298Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "639792c0-a32f-4b56-ac19-0cf114de70d9",
+      "assetId": "e601297e-cb58-42f4-bd98-17a81bac11f3",
       "start": 48.5,
       "sourceStart": 0,
       "sourceEnd": 2.134,
@@ -2053,6 +2063,12 @@
       "asset": {
         "kind": "audio",
         "duration": 2.134,
+        "id": "e601297e-cb58-42f4-bd98-17a81bac11f3",
+        "name": "entry-voice-subject-matte.wav",
+        "extension": ".wav",
+        "sha256": "26a6e617c36deb96a0fa327ed6b3a5e8745496a81a7764c10ee86b92cdb74af9",
+        "url": "/api/films/assets/e601297e-cb58-42f4-bd98-17a81bac11f3/media",
+        "createdAt": "2026-10-18T19:47:46.370Z",
         "narration": {
           "text": "Sam two tracks the reviewed mask.",
           "voice": "af_heart",
@@ -2098,16 +2114,11 @@
             ]
           }
         },
-        "id": "639792c0-a32f-4b56-ac19-0cf114de70d9",
-        "name": "Narration \u00b7 Sam two tracks the reviewed mask.",
-        "extension": ".wav",
-        "sha256": "26a6e617c36deb96a0fa327ed6b3a5e8745496a81a7764c10ee86b92cdb74af9",
-        "url": "/api/films/assets/639792c0-a32f-4b56-ac19-0cf114de70d9/media",
-        "createdAt": "2026-10-18T11:14:41.407Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "61ff8368-8366-47f4-9a53-4c67ea577b44",
+      "assetId": "8db833b7-3b2c-4acf-99ad-ef3a1ddca007",
       "start": 51.416666666666664,
       "sourceStart": 0,
       "sourceEnd": 4.810666666666667,
@@ -2116,6 +2127,12 @@
       "asset": {
         "kind": "audio",
         "duration": 4.810666666666667,
+        "id": "8db833b7-3b2c-4acf-99ad-ef3a1ddca007",
+        "name": "entry-voice-build-stack.wav",
+        "extension": ".wav",
+        "sha256": "e867cccb7bbb204d3d428ac5dd41ba8403b261a3c1600c501124792080fe6d30",
+        "url": "/api/films/assets/8db833b7-3b2c-4acf-99ad-ef3a1ddca007/media",
+        "createdAt": "2026-10-18T19:47:46.510Z",
         "narration": {
           "text": "React and TypeScript, Comfy's S D K, and Py A V with F F mpeg.",
           "voice": "af_heart",
@@ -2206,16 +2223,11 @@
             ]
           }
         },
-        "id": "61ff8368-8366-47f4-9a53-4c67ea577b44",
-        "name": "Narration \u00b7 React and TypeScript, Comfy's S D K, and Py A V with F F mpe",
-        "extension": ".wav",
-        "sha256": "e867cccb7bbb204d3d428ac5dd41ba8403b261a3c1600c501124792080fe6d30",
-        "url": "/api/films/assets/61ff8368-8366-47f4-9a53-4c67ea577b44/media",
-        "createdAt": "2026-10-18T11:14:47.250Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "bd8c301a-4718-47f0-a5b5-5d02aed8b274",
+      "assetId": "ebda60ac-dc39-4abb-9e5c-834846d40f96",
       "start": 56.791666666666664,
       "sourceStart": 0,
       "sourceEnd": 6.032666666666667,
@@ -2224,6 +2236,12 @@
       "asset": {
         "kind": "audio",
         "duration": 6.032666666666667,
+        "id": "ebda60ac-dc39-4abb-9e5c-834846d40f96",
+        "name": "entry-voice-contribution.wav",
+        "extension": ".wav",
+        "sha256": "61bbcd3a1ca2fc9dac374f0f1f26e9b95ffaba0a1287b83ead660b82e38469af",
+        "url": "/api/films/assets/ebda60ac-dc39-4abb-9e5c-834846d40f96/media",
+        "createdAt": "2026-10-18T19:47:46.649Z",
         "narration": {
           "text": "One open chain: protected scenes, inspectable workflows, and agent edits you can reopen.",
           "voice": "af_heart",
@@ -2304,16 +2322,11 @@
             ]
           }
         },
-        "id": "bd8c301a-4718-47f0-a5b5-5d02aed8b274",
-        "name": "Narration \u00b7 One open chain: protected scenes, inspectable workflows, and",
-        "extension": ".wav",
-        "sha256": "61bbcd3a1ca2fc9dac374f0f1f26e9b95ffaba0a1287b83ead660b82e38469af",
-        "url": "/api/films/assets/bd8c301a-4718-47f0-a5b5-5d02aed8b274/media",
-        "createdAt": "2026-10-18T11:14:50.674Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "f43c890f-56c9-4e9c-8afc-88902d3bcc60",
+      "assetId": "2d330aee-c01d-463d-96e5-c720b8682952",
       "start": 63.083333333333336,
       "sourceStart": 0,
       "sourceEnd": 0.9346666666666666,
@@ -2322,6 +2335,12 @@
       "asset": {
         "kind": "audio",
         "duration": 0.9346666666666666,
+        "id": "2d330aee-c01d-463d-96e5-c720b8682952",
+        "name": "entry-voice-twist.wav",
+        "extension": ".wav",
+        "sha256": "06e7d3b9a6d2f93ca37eedce546113046b136e31ece24ad6c93a4c959417adeb",
+        "url": "/api/films/assets/2d330aee-c01d-463d-96e5-c720b8682952/media",
+        "createdAt": "2026-10-18T19:47:46.790Z",
         "narration": {
           "text": "The twist?",
           "voice": "af_heart",
@@ -2347,16 +2366,11 @@
             ]
           }
         },
-        "id": "f43c890f-56c9-4e9c-8afc-88902d3bcc60",
-        "name": "Narration \u00b7 The twist?",
-        "extension": ".wav",
-        "sha256": "06e7d3b9a6d2f93ca37eedce546113046b136e31ece24ad6c93a4c959417adeb",
-        "url": "/api/films/assets/f43c890f-56c9-4e9c-8afc-88902d3bcc60/media",
-        "createdAt": "2026-10-18T11:14:52.631Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "b8ec1e45-44ee-45f2-8ece-fee43a7fc1e9",
+      "assetId": "881e02b2-0901-4e4c-9841-301b66a0b7fa",
       "start": 64.29166666666667,
       "sourceStart": 0,
       "sourceEnd": 2.3586666666666667,
@@ -2365,6 +2379,12 @@
       "asset": {
         "kind": "audio",
         "duration": 2.3586666666666667,
+        "id": "881e02b2-0901-4e4c-9841-301b66a0b7fa",
+        "name": "entry-voice-reveal.wav",
+        "extension": ".wav",
+        "sha256": "5eed58d106d2dead15c0a78b635802def0e62f9aef2e64dbd2fbb69a7292eebc",
+        "url": "/api/films/assets/881e02b2-0901-4e4c-9841-301b66a0b7fa/media",
+        "createdAt": "2026-10-18T19:47:46.957Z",
         "narration": {
           "text": "Even this demo was made in Aftertake.",
           "voice": "af_heart",
@@ -2415,16 +2435,11 @@
             ]
           }
         },
-        "id": "b8ec1e45-44ee-45f2-8ece-fee43a7fc1e9",
-        "name": "Narration \u00b7 Even this demo was made in Aftertake.",
-        "extension": ".wav",
-        "sha256": "5eed58d106d2dead15c0a78b635802def0e62f9aef2e64dbd2fbb69a7292eebc",
-        "url": "/api/films/assets/b8ec1e45-44ee-45f2-8ece-fee43a7fc1e9/media",
-        "createdAt": "2026-10-18T11:14:54.920Z"
+        "narrationOrigin": "imported"
       }
     },
     {
-      "assetId": "f75c9baa-0883-4ffc-9a4d-f6d7e28ca17f",
+      "assetId": "9c6d6464-7cf0-4c27-889b-391d2cfa9c0a",
       "start": 67.41666666666667,
       "sourceStart": 0,
       "sourceEnd": 1.602,
@@ -2433,6 +2448,12 @@
       "asset": {
         "kind": "audio",
         "duration": 1.602,
+        "id": "9c6d6464-7cf0-4c27-889b-391d2cfa9c0a",
+        "name": "entry-voice-yours.wav",
+        "extension": ".wav",
+        "sha256": "604d31295f8c88de72c6924b70670c6a54123d45e25289481ebc8536ca08f241",
+        "url": "/api/films/assets/9c6d6464-7cf0-4c27-889b-391d2cfa9c0a/media",
+        "createdAt": "2026-10-18T19:47:47.102Z",
         "narration": {
           "text": "Make the next take yours.",
           "voice": "af_heart",
@@ -2473,12 +2494,7 @@
             ]
           }
         },
-        "id": "f75c9baa-0883-4ffc-9a4d-f6d7e28ca17f",
-        "name": "Narration \u00b7 Make the next take yours.",
-        "extension": ".wav",
-        "sha256": "604d31295f8c88de72c6924b70670c6a54123d45e25289481ebc8536ca08f241",
-        "url": "/api/films/assets/f75c9baa-0883-4ffc-9a4d-f6d7e28ca17f/media",
-        "createdAt": "2026-10-18T11:14:56.941Z"
+        "narrationOrigin": "imported"
       }
     }
   ],
@@ -2486,6 +2502,176 @@
   "normalizeAudio": true,
   "state": "ready",
   "duration": 71.66666666666667,
-  "createdAt": "2026-10-18T16:17:59.566Z",
-  "output": "/api/films/bae8c6e4-faf2-428f-84ce-a8067bda331a/video"
+  "createdAt": "2026-10-18T19:55:21.689Z",
+  "output": "/api/films/53050dc2-a8e7-4944-bb6d-e827ce6c7ccd/video",
+  "sourceFiles": {
+    "58f52b23-f5c8-446c-b4c6-428d07df4805": {
+      "path": "examples/spoken-type/result.mp4",
+      "sha256": "fdac1b08cd4fa4d49d32f0019ecfb1c1f87c5a3b47e454f5f1da5c22a1da74e1"
+    },
+    "ac1f5640-59cb-4d2e-87fd-e56be1c4bfe6": {
+      "path": "examples/submission-film/media/type-canvas.png",
+      "sha256": "7eefc1c4d3324c090b2084f924e91e5b72ebcc6e1fe35dae0d74d13a76544e77"
+    },
+    "52e027dc-4cc0-4a98-b4ec-fd6a66f3d537": {
+      "path": "examples/judges-film/media/entry-ui-builder-lines.mp4",
+      "sha256": "509a00e7440fb8f726b6c395a00ae4a656d2dacdf4f996d26123c1d67a1a0aa6"
+    },
+    "5aeec28a-e889-4381-bdc0-491b2bb328f4": {
+      "path": "examples/judges-film/media/entry-ui-builder.mp4",
+      "sha256": "75eb0846ca30d2128ba64337dd64c345e6062483a60fb6aceb3593f5cd41b794"
+    },
+    "de292f34-d13c-4a51-b729-4fd00a1a41d3": {
+      "path": "examples/judges-film/media/entry-ui-words.mp4",
+      "sha256": "0b85989a6357e5ee89a1791a6d5c67e3863c5922d046ce699399117ecd83182e"
+    },
+    "c0b31756-6e8c-4cc1-8bed-ab0ad356b25d": {
+      "path": "examples/judges-film/media/entry-ui-hook.mp4",
+      "sha256": "746be361f83ef5e0cfd3e1125d39faae09e6bf7284f074c825e714c42ed75e27"
+    },
+    "20e84d3a-4ca6-47b2-ad87-145b92e7226b": {
+      "path": "examples/judges-film/media/entry-ui-agent.mp4",
+      "sha256": "a76176a81206d5286569547da57951301e5565d44d4ec7d36ba8be425691003f"
+    },
+    "5f6644b6-116a-4273-9841-d2e9d31c102e": {
+      "path": "examples/submission-film/media/ui-image.png",
+      "sha256": "30e5cb13228dd5d30fa9cf533b70462be26f4f9db1a3058645d8ce8bffc5525b"
+    },
+    "5bb90d7d-d618-4874-8035-8a3679a043ad": {
+      "path": "examples/observatory/result.mp4",
+      "sha256": "087e24783cc8ab0dc37bb2ce40858e3e6e66d005a2e8b24cacb54ec5f91baec7"
+    },
+    "04e7feab-83ee-4509-9b1c-3450bd7913da": {
+      "path": "examples/judges-film/media/entry-ui-camera.mp4",
+      "sha256": "acf81564a94ed42ee3f0f5e84c9d2d91b204a012131e3bb45c2ddf5984b2d19d"
+    },
+    "34795b3f-19e2-4523-b733-75735368976a": {
+      "path": "examples/judges-film/media/entry-ui-ending.mp4",
+      "sha256": "af17dc2ab5dce172658bd506ee2d6fe362572b7c66fe075fefc516bd50707858"
+    },
+    "678cc792-b4af-44cc-b00f-c0dc595711ad": {
+      "path": "examples/judges-film/media/entry-ui-reference.mp4",
+      "sha256": "b65819302ec2ad740def73adc999bdd72821ba43f578a177a58ba33be0eae42f"
+    },
+    "19a3790f-a43f-4dbb-866b-4df7902ee9aa": {
+      "path": "examples/judges-film/media/entry-ui-cue.mp4",
+      "sha256": "d053e8498738017b7cfda7f7b9b54a9145284d22bcac3bef24be59027fb1d0e5"
+    },
+    "6e94257f-10e5-4965-8274-2b405bd67f1d": {
+      "path": "examples/coastal-kingdom/source.mp4",
+      "sha256": "5029ea3c92f7fd79fe154116804bb12c76b7b88669d40980443813ac62f2b88b"
+    },
+    "ad61d7c9-7d81-4549-9a0c-0e7682403b5d": {
+      "path": "examples/coastal-kingdom/result.mp4",
+      "sha256": "e3373be04dce7bb375284939bd12a06d07e8033732c41f5c80c73d154425fb99"
+    },
+    "30f6faac-c674-4d5a-8106-5da8764c908b": {
+      "path": "examples/submission-film/media/ui-character-prompt.mp4",
+      "sha256": "bf1124b7a4fe87f239fcbc55ea526b8f1c07528ab382ae622e59a70760c8bf74"
+    },
+    "790d6610-acd3-4332-8c50-0eaa1635194b": {
+      "path": "examples/character-h3/prepared-source.mp4",
+      "sha256": "be7b92b9fa173d498ee372dda5f7e0a2082c5349d242fb276dfc356b8237d42e"
+    },
+    "f9f9a3f7-126d-4187-b13c-e1c4bf4c26df": {
+      "path": "examples/character-h3/result.mp4",
+      "sha256": "127518cc682b27c15f36438b9866a7b399c20ea913733add8a1ad89ebe9df03e"
+    },
+    "8699c6ff-0741-4167-874e-c6de6593e3be": {
+      "path": "examples/judges-film/media/entry-ui-library.mp4",
+      "sha256": "16c73b24bdbd8da49ae7912c018dea81388b5995bf1305e240db2dc1930d3cb7"
+    },
+    "ed68019b-4846-45bb-9064-8126a98545ea": {
+      "path": "examples/performer-focus/subject-matte.mp4",
+      "sha256": "016d27683ef0a81af7772c9325436c0038466c2a025e6dd2c373f2fb421c3382"
+    },
+    "de34a594-3ece-4f32-b410-459405ba6617": {
+      "path": "examples/judges-film/media/entry-ui-reveal.mp4",
+      "sha256": "fe0fe2d916459e806890b970cc53826dcc0bcbd7b46cb2345e5d26aaf6b84e97"
+    },
+    "f5fc625a-3553-4644-8ab6-4c99151c5047": {
+      "path": "examples/judges-film/media/entry-voice-brand.wav",
+      "sha256": "ba5c1c92d671601a9f2871beba8a14461fa9312acb85974f9fe9ad0033da2763"
+    },
+    "cab7f6f8-3bf2-4845-b42c-3ac9c5371537": {
+      "path": "examples/judges-film/media/entry-voice-builder.wav",
+      "sha256": "fa561ca2bc93fc80b4d389328f15b5968a470e1b09efe93601bcc87410262b9f"
+    },
+    "bdd959ac-a0b7-423b-ada1-4912dd978311": {
+      "path": "examples/judges-film/media/entry-voice-words.wav",
+      "sha256": "23ae23e1a0ff7740fda6e6e59a945cfd35076259c007f78599bcd2216422bf94"
+    },
+    "05b29523-6e19-438b-97ed-94da56b989d3": {
+      "path": "examples/judges-film/media/entry-voice-hook.wav",
+      "sha256": "41998c94055dbaef70ea9442ac784e626cd0298a526400f2d58b1e31fbc2a197"
+    },
+    "58262d4b-15a7-419b-8201-954d5c7ca136": {
+      "path": "examples/judges-film/media/entry-voice-agent-editing.wav",
+      "sha256": "f68c8d0f75d908cab7e5947eae6bc429de27ec53b27117e6fa643ae5896f9171"
+    },
+    "d5a9cb5c-93a9-411a-b538-ac5f67cd3a15": {
+      "path": "examples/judges-film/media/entry-voice-image.wav",
+      "sha256": "65ca04c484e3353b705d9523a5e1188074aa6e94b008dd5adacadca94e82ec23"
+    },
+    "9f34f735-5680-4261-8ce2-526e076e7f2d": {
+      "path": "examples/judges-film/media/entry-voice-animation.wav",
+      "sha256": "1dd6329d96a3384387b6db39f89c84de79f3d88f64ac03872d5877cf2e124baf"
+    },
+    "82f6b014-a2be-4d9a-9161-aa4330b1a441": {
+      "path": "examples/judges-film/media/entry-voice-camera.wav",
+      "sha256": "6100e2ac141314b7793b225730ed68602e9610103b78df6555d9707c567ab032"
+    },
+    "cbbd1e7b-5a43-4550-b8dc-ae9b652e2918": {
+      "path": "examples/judges-film/media/entry-voice-ending.wav",
+      "sha256": "6572cfcbb8f8c2bce7059c0a8b5c13097fb4f5f83c2459e9425ef47a384eddec"
+    },
+    "206a29fa-096e-4909-bbbd-480e3dddaca9": {
+      "path": "examples/judges-film/media/entry-voice-reference.wav",
+      "sha256": "73e388311eaa8d10df3200ef9cfddd8a65810c98e1a7d0680d6b6f77cc5ec438"
+    },
+    "d32c57d4-08aa-4e49-b2dd-b274381d04b2": {
+      "path": "examples/judges-film/media/entry-voice-paint.wav",
+      "sha256": "00efc214e20accf974c4486ccdd4a73def897110969defccb69320625e0e8ec2"
+    },
+    "1549acb8-0ec3-4faf-a7ae-6aae9713488c": {
+      "path": "examples/judges-film/media/entry-voice-vfx.wav",
+      "sha256": "8c377c03ec250b40ac26d58431945c1cce3a605b54457f264d22f1a6c17283f0"
+    },
+    "f3cacffb-9736-49a0-986c-13f1083d46be": {
+      "path": "examples/judges-film/media/entry-voice-character-prompt.wav",
+      "sha256": "8eb20c946893a1520ff2ffbbd3b9da33ee39a246c79a304f7796739c3ab8c50b"
+    },
+    "59c5d4db-e273-42f8-b0ad-70e41b2ead5d": {
+      "path": "examples/judges-film/media/entry-voice-character-result.wav",
+      "sha256": "5117fb1096cc7911c0352be8e126bcfe0bb997126af2e5ef051dbfe9ce99d797"
+    },
+    "f1660552-d78c-4d4e-9e13-1e6669f4bfef": {
+      "path": "examples/judges-film/media/entry-voice-recipes.wav",
+      "sha256": "e296547db20b0839136d79b26978ae1bf147dbb9317d7d1d33a58134ad85aa18"
+    },
+    "e601297e-cb58-42f4-bd98-17a81bac11f3": {
+      "path": "examples/judges-film/media/entry-voice-subject-matte.wav",
+      "sha256": "26a6e617c36deb96a0fa327ed6b3a5e8745496a81a7764c10ee86b92cdb74af9"
+    },
+    "8db833b7-3b2c-4acf-99ad-ef3a1ddca007": {
+      "path": "examples/judges-film/media/entry-voice-build-stack.wav",
+      "sha256": "e867cccb7bbb204d3d428ac5dd41ba8403b261a3c1600c501124792080fe6d30"
+    },
+    "ebda60ac-dc39-4abb-9e5c-834846d40f96": {
+      "path": "examples/judges-film/media/entry-voice-contribution.wav",
+      "sha256": "61bbcd3a1ca2fc9dac374f0f1f26e9b95ffaba0a1287b83ead660b82e38469af"
+    },
+    "2d330aee-c01d-463d-96e5-c720b8682952": {
+      "path": "examples/judges-film/media/entry-voice-twist.wav",
+      "sha256": "06e7d3b9a6d2f93ca37eedce546113046b136e31ece24ad6c93a4c959417adeb"
+    },
+    "881e02b2-0901-4e4c-9841-301b66a0b7fa": {
+      "path": "examples/judges-film/media/entry-voice-reveal.wav",
+      "sha256": "5eed58d106d2dead15c0a78b635802def0e62f9aef2e64dbd2fbb69a7292eebc"
+    },
+    "9c6d6464-7cf0-4c27-889b-391d2cfa9c0a": {
+      "path": "examples/judges-film/media/entry-voice-yours.wav",
+      "sha256": "604d31295f8c88de72c6924b70670c6a54123d45e25289481ebc8536ca08f241"
+    }
+  }
 }

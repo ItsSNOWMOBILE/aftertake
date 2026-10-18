@@ -88,8 +88,8 @@ for name in ['social-editor', 'social-hook', 'character-prompt', 'reveal','image
         source = MEDIA / 'type-canvas.png'
     screens[name] = import_asset(source, f'ui-{name}{source.suffix}')
 
-character_source = import_asset(ROOT / 'examples/character-replacement/source.mp4', 'character-source.mp4')
-character_result = import_asset(ROOT / 'examples/character-replacement/result.mp4', 'character-result.mp4')
+character_source = import_asset(ROOT / 'examples/character-h3/prepared-source.mp4', 'character-source.mp4')
+character_result = import_asset(ROOT / 'examples/character-h3/result.mp4', 'character-result.mp4')
 social_a = import_asset(ROOT / 'examples/social-ad/ad-a.mp4', 'social-ad-a.mp4')
 social_b = import_asset(ROOT / 'examples/social-ad/ad-b.mp4', 'social-ad-b.mp4')
 
@@ -235,7 +235,8 @@ for beat in voices:
     if name == 'reveal':
         title('CUT · TITLED · VOICED · EXPORTED HERE',clock+.12,clock+length-.08,'kicker','top','#d5e991')
     if name == 'character-result':
-        title('TEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0',clock+.12,clock+length-.08,'kicker','top','#d5e991')
+        title('H3 CHARACTER SWAP',clock+.12,clock+length-.08,'kicker','top','#d5e991')
+        titles[-1]['fontSize']=18
     ledger.append({'name':name,'start':clock,'end':clock+length,'spokenText':text,
         'voiceStart':voice_start,'voiceEnd':voice_start+asset['duration'],
         'caption':captions[name],'shotNumbers':list(range(first_shot+1,len(shots)+1)),
@@ -247,7 +248,7 @@ clock -= 4/24
 image_shot(canvas,2.5)
 shots[-1]['dissolve'] = 4/24
 title('AFTERTAKE',clock+.08,clock+2.4,'headline','center','#d5e991')
-title('FOOTAGE · MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nZ-IMAGE · QWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · SAM 2.1 · KOKORO\nFictional coffee concept · Generation waits omitted',clock+.08,clock+2.4,'kicker','bottom')
+title('FOOTAGE · MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nZ-IMAGE · QWEN IMAGE EDIT · H3 CHARACTER SWAP · LTX-2.5 · SAM3 · KOKORO\nFictional coffee concept · Generation waits omitted',clock+.08,clock+2.4,'kicker','bottom')
 clock += 2.5
 if any(row['voiceEnd'] > row['end']-(.1 if row['name'].startswith('ad-') else .15) for row in ledger):
     raise ValueError('A voice recording spills into the next visual beat.')

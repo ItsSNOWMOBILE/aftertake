@@ -33,8 +33,9 @@ def asset(file,receipt=None):
  if receipt and receipt['sha256']!=digest:raise ValueError('Voice bytes changed.')
  item=next((a for a in assets if a['sha256']==digest),None)
  if not item:item=api('/api/films/assets',p.read_bytes(),p.name);assets.append(item)
- # Raw media imports can omit provenance; the shipped voices.json retains it.
- if receipt and item.get('narration') and item['narration']!=receipt.get('narration'):raise ValueError('A saved voice receipt changed.')
+ # Restore the byte-verified shipped voice receipt through the portable project.
+ # /resolve preserves any other receipt on identical audio and forks if needed.
+ if receipt and receipt.get('narration'):item={**item,'narration':receipt['narration']}
  files[item['id']]={'path':p.relative_to(ROOT).as_posix(),'sha256':digest}
  return item
 def picture(file,length,start=0,dissolve=0):
@@ -56,7 +57,7 @@ tags={'builder':'WRITE → LOCAL VOICE → EDITABLE CUT','words':'FOLLOW VOICE �
  'agent-editing':'LOCAL MCP · INSPECT / PLAN / EXPORT / REVIEW','image':'Z-IMAGE TURBO · TEXT TO IMAGE','animation':'LTX · IMAGE TO VIDEO',
  'camera':'CAMERA · FRAMING GUIDANCE','ending':'START + END IMAGE GUIDES','reference':'QWEN IMAGE EDIT · SAME COMPOSITION',
  'paint':'ONE CUE · SPACE + TIME','vfx':'LTX MASK GUIDANCE + SOURCE COMPOSITE','character-prompt':'NATURAL FICTIONAL APPEARANCE',
- 'character-result':'WAN ANIMATE · REVIEWED SUBJECT FINISH','recipes':'RECIPES + EXECUTED WORKFLOWS','subject-matte':'SAM 2.1 · REVIEWED SUBJECT MATTE',
+ 'character-result':'H3 CHARACTER SWAP V1.5','recipes':'RECIPES + EXECUTED WORKFLOWS','subject-matte':'SAM 2.1 · REVIEWED SUBJECT MATTE',
  'build-stack':'OPEN CODE · LOCAL OPEN-WEIGHT WORKFLOWS','contribution':'ONE EDITABLE CREATIVE CHAIN'}
 for beat in spec['beats']:
  name=beat['name'];voice_row=voices.get(name);voice=asset(voice_row['file'],voice_row['asset'])if voice_row else None
@@ -73,7 +74,7 @@ for beat in spec['beats']:
   cuts=[picture('examples/judges-film/media/entry-ui-'+ui+'.mp4',length,.25 if name not in ['camera']else 0)]
  elif name=='vfx':cuts=[picture('examples/coastal-kingdom/source.mp4',.75),picture('examples/coastal-kingdom/result.mp4',length-.625,.625,.125)]
  elif name=='character-prompt':cuts=[picture(source+'ui-character-prompt.mp4',length)]
- elif name=='character-result':cuts=[picture('examples/character-replacement/source.mp4',.75),picture('examples/head-performance/result.mp4',length-.625,.625,.125)]
+ elif name=='character-result':cuts=[picture('examples/character-h3/prepared-source.mp4',.75),picture('examples/character-h3/result.mp4',length-.625,.625,.125)]
  elif name=='subject-matte':cuts=[picture('examples/performer-focus/subject-matte.mp4',length)]
  elif name=='contribution':
   cuts=[picture('examples/coastal-kingdom/result.mp4',2),picture('examples/judges-film/media/entry-ui-reference.mp4',2,.75,.125),picture('examples/judges-film/media/entry-ui-agent.mp4',length-3.75,2,.125)]
@@ -98,7 +99,7 @@ for beat in spec['beats']:
    cut=rows[first+at];title(text,cut['start']+.125,cut['end']-.125,'headline','center',64,'rise',color='#d5e991')
  if name=='twist':title('THE TWIST?',vs,end-.08,'headline','center',118,'impact',color='#d5e991')
  if name=='yours':title('MAKE THE NEXT TAKE\nYOURS.',vs,end-.08,'headline','center',92,'build',color='#d5e991',motion=.65)
- if name=='character-result':title('LIVEPORTRAIT',start+.125,end-.08,'kicker','top',18,color='#d5e991')
+ if name=='character-result':title('H3 CHARACTER SWAP',start+.125,end-.08,'kicker','top',18,color='#d5e991')
  if name=='credits':
   title('OPEN CODE. OPEN WEIGHTS.',start+.125,end-.08,'headline','center',76,'fade',color='#d5e991')
   title('MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nFictional coffee concept · Generation waits omitted',start+.125,end-.08,'kicker','bottom',20)
