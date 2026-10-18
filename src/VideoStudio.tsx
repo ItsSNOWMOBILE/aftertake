@@ -43,12 +43,13 @@ export default function VideoStudio({videos,otherBusy,onUpdate,onUse,onClose,onF
     const check=()=>api<Engine>('/api/engine?pipeline=text-video').then(v=>{if(live)setEngine(v);}).catch(e=>{if(live)setError(e.message);});
     void check();const timer=setInterval(check,5000);return()=>{live=false;clearInterval(timer);if(previous?.isConnected)previous.focus();};},[]);
   function change(value:Partial<VideoRequest>){setRequest(r=>({...r,...value}));setNotice('');}
+  function reviewTop(){dialog.current?.querySelector('.image-picture-column')?.scrollTo({top:0});}
   async function generate(){setError('');setNotice('');setSending(true);
     let operation=admission;
     try{operation=operation||{key:crypto.randomUUID(),request:videoRequestSchema.parse(request)};setAdmission(operation);save('aftertake-video-admission',operation);
       const video=await api<VideoGeneration>('/api/videos',operation.request,operation.key);
       if(video.requestKey!==operation.key)throw Error('The studio did not retain the original request key. Keep this request and rejoin it.');
-      onUpdate(video);setSelected(video.id);setAdmission(undefined);
+      onUpdate(video);setSelected(video.id);setAdmission(undefined);reviewTop();
     }catch(e){const failure=e as Error&{video?:VideoGeneration;status?:number};
       if(failure.video&&failure.video.requestKey===operation?.key){onUpdate(failure.video);setSelected(failure.video.id);setAdmission(undefined);}
       else if([400,409,422].includes(failure.status||0))setAdmission(undefined);
@@ -56,7 +57,7 @@ export default function VideoStudio({videos,otherBusy,onUpdate,onUse,onClose,onF
     }finally{setSending(false);}
   }
   async function act(video:VideoGeneration,action:'cancel'|'reconcile'){setSending(true);setError('');try{onUpdate(await api<VideoGeneration>(`/api/videos/${video.id}/${action}`,{}));}catch(e){setError((e as Error).message);}finally{setSending(false);}}
-  async function importRecipe(file?:File){if(!file)return;setError('');try{if(file.size>2*1024*1024)throw Error('Use a video recipe under 2 MB.');const value=JSON.parse(await file.text());setRequest(videoRequestSchema.parse(value.request||value));setNotice('Settings imported. Creating a video starts a new deliberate take.');}catch(e){setError((e as Error).message);}}
+  async function importRecipe(file?:File){if(!file)return;setError('');try{if(file.size>2*1024*1024)throw Error('Use a video recipe under 2 MB.');const value=JSON.parse(await file.text());setRequest(videoRequestSchema.parse(value.request||value));reviewTop();setNotice('Settings imported. Creating a video starts a new deliberate take.');}catch(e){setError((e as Error).message);}}
   async function addToFilm(clip:Clip){setSending(true);setError('');try{const media=await apiFetch(clip.url);if(!media.ok)throw Error('The video is unavailable.');
     const bytes=await media.arrayBuffer(),hash=async(value:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',value)),b=>b.toString(16).padStart(2,'0')).join('');
     if(await hash(bytes)!==clip.sha256)throw Error('The generated video changed. Reopen its original completed take before adding it to Film.');
@@ -83,9 +84,9 @@ export default function VideoStudio({videos,otherBusy,onUpdate,onUse,onClose,onF
         <button className="button" onClick={()=>download({format:'aftertake-text-video/1',request:viewed.request,workflow:viewed.workflow,output:viewed.clip,jobId:viewed.jobId})}>Video recipe ↗</button>
         <button className="button" onClick={()=>download(viewed.workflow,'aftertake-text-video-workflow-api.json')}>ComfyUI graph ↗</button>
       </div><small>{viewed.clip.width} × {viewed.clip.height} · {viewed.clip.duration.toFixed(2)}s · 24 fps · {viewed.clip.hasAudio?'generated sound':'silent'} · seed {viewed.request.seed}</small></>}
-      {viewed&&<div className="image-receipt"><p>{viewed.request.prompt}</p><button className="button" disabled={locked} onClick={()=>{setRequest(viewed.request);setNotice('Original settings restored.');}}><RotateCcw size={13}/>Reuse settings</button>
+      {viewed&&<div className="image-receipt"><p>{viewed.request.prompt}</p><button className="button" disabled={locked} onClick={()=>{setRequest(viewed.request);reviewTop();setNotice('Original settings restored.');}}><RotateCcw size={13}/>Reuse settings</button>
         {viewed.error&&<p role="alert">{viewed.error}</p>}{['submission_unknown','connection_lost','output_error'].includes(viewed.state)&&<button className="button" disabled={sending} onClick={()=>void act(viewed,'reconcile')}>Check submitted video</button>}</div>}
-      {videos.length>0&&<div className="video-history" aria-label="Video generation history">{videos.map(v=><button key={v.id} className={viewed?.id===v.id?'active':''} onClick={()=>setSelected(v.id)}><strong>{v.request.name}</strong><small>{v.state.replaceAll('_',' ')} · {v.request.aspect} · seed {v.request.seed}</small></button>)}</div>}
+      {videos.length>0&&<div className="video-history" aria-label="Video generation history">{videos.map(v=><button key={v.id} className={viewed?.id===v.id?'active':''} onClick={()=>{setSelected(v.id);reviewTop();}}><strong>{v.request.name}</strong><small>{v.state.replaceAll('_',' ')} · {v.request.aspect} · seed {v.request.seed}</small></button>)}</div>}
     </div><div className="image-controls">
       <button className="image-recipe-import" disabled={locked} onClick={()=>input.current?.click()}><Upload size={12}/>Import video recipe</button>
       <label>VIDEO NAME<input aria-label="Video name" value={request.name} disabled={locked} maxLength={100} onChange={e=>change({name:e.target.value})}/></label>
