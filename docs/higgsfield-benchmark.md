@@ -5,6 +5,50 @@ Higgsfield workflows. Competition readiness and full feature parity are
 different milestones. A control is counted as implemented only when it changes
 the executed workflow; generative quality still needs visual review.
 
+**Current answer: full Higgsfield feature parity has not been achieved.**
+Aftertake currently implements a subset of the editing, motion and cinema
+workflows. Its open-weight implementation and its demonstrated output quality
+must be assessed separately. The public hosted trial also has fewer capabilities
+than the local studio: it reviews recorded outputs and exports settings, while
+new generation, media import, narration and film export require the local app.
+
+## Whole-suite inventory
+
+Checked against the [official product catalog](https://higgsfield.ai/Apps),
+[current homepage](https://higgsfield.ai/),
+[Cinema Studio guide](https://higgsfield.ai/blog/cinema-studio-4-0),
+[AI Influencer guide](https://higgsfield.ai/blog/new-ai-influencer) and
+[official API catalog](https://open.higgsfield.ai/models/higgsfield/cinema-studio/4.0/playground).
+This is a coverage inventory, not a claim that every option or private backend
+behavior has been inspected.
+
+| Feature family | Aftertake status |
+| --- | --- |
+| Local image editing with a subject reference | Implemented with Qwen; broader identity consistency needs evaluation |
+| Standalone text-to-image studio and broad model selector | Missing |
+| Painted video edits / object replacement | Implemented; broad identity replacement remains partial |
+| Motion transfer | Implemented with Wan; live-action/facial quality remains partial |
+| Reference-to-video and first/last-frame generation | Implemented; soft endpoint constraints |
+| Standalone text-to-video | Missing |
+| Camera, lens, lighting and grade direction | Partial: five moves, four lens characters, five lighting choices, four grades; experimental track guidance |
+| Full film-stock/camera/lens catalogs and multi-shot cinematic direction | Missing / partial compared with the existing small look library |
+| Soul ID / persistent character identity across projects and scenes | Missing |
+| AI Influencer structured character builder | Missing |
+| Broad effects/preset marketplace | Partial: nine bundled reviewed recipes, plus new local cinematic studies |
+| Ads Studio and Marketing Studio | Missing |
+| Canvas, workflow chaining and team collaboration | Missing |
+| Dedicated 3D Jutsu workflows | Missing |
+| Dedicated upscaling/restoration delivery workflow | Missing |
+| Bulk variations, batch grids and collections | Missing |
+| Long continuous generation and native 1080p/4K delivery | Missing; current finished generation is short and film export is 720p |
+| Film cuts, imported footage/stills, typography and voiceover | Implemented locally; 48 cuts, timed type, generic local Kokoro voices and editable projects |
+| Full character/avatar audio performance workflows | Missing; local narration and audio mixing alone do not establish this capability |
+| Managed cloud rendering, accounts, billing, shared projects and public generation API | Missing; current hosted site reviews recorded examples |
+
+The latest narrated review draft was cut, titled, voiced and exported through
+Aftertake itself. It is 116 seconds with 22 cuts, 24 title layers and nine voice
+clips. This demonstrates the local film workflow, not full suite parity.
+
 ## What was observed
 
 Higgsfield's public [Genjutsu page](https://higgsfield.ai/genjutsu) distinguishes
@@ -36,7 +80,7 @@ and repeatable starting points a major part of the experience.
 | Keep a film look across sources | Named local look library, built-in looks, settings preserved in recipes and MP4 metadata | No multi-user collaboration or identity lock |
 | Start from an effect | Searchable library of nine reviewed effects, camera and motion recipes with actual source/result previews; inspect/import recorded takes or apply direction to your source and cue | More varied scenes and effects needed |
 | Iterate and remix | Durable takes, source/result/compare, seeds, editable recipes, exact executed graph export | Batch variation grid and collections needed |
-| Finish a longer film | Trim and join up to eight finished takes; three 720p canvas shapes, source audio, portable hash-bound shot manifest | Longer continuous generation, transitions and 1080p delivery remain open |
+| Finish a longer film | Trim and join up to 48 takes, imported videos or stills; timed typography, local narration, audio mixing and optional normalization; three 720p canvas shapes; hash-bound version-2 editable project | Longer continuous generation, advanced transitions and native 1080p delivery remain open |
 
 The frame-animation path loads the same public LTX-2.5 backbone, text encoder
 and VAE as masked editing, with **no inpainting adapter**. Camera and look
@@ -97,7 +141,7 @@ targets LTX-2.3 reference sheets and has a separate publisher access gate; it
 has not been downloaded or represented as an installed capability.
 
 First-frame animation, saved film looks and guided framing have completed real
-SDK renders. The film desk now trims and orders up to eight completed takes,
-exports 720p MP4s with original audio or silence, and saves a hash-bound shot
-manifest. Upright phone-video handling and trimmed source sound also passed a
+SDK renders. The film desk now trims and orders up to 48 takes or imported media,
+adds timed type and voiceover, exports 720p MP4s and saves a hash-bound editable
+project. Upright phone-video handling and trimmed source sound also passed a
 native masked-edit render on the local RTX 5080.
