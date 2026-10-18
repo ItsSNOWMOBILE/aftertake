@@ -4,7 +4,7 @@ Aftertake exposes its real local film workflow through a stdio MCP server.
 An MCP client chooses the edit using the user's brief and selected assets.
 The server supplies media inspection, measured local narration, a persistent
 beat plan, native export and decoded review frames. It contains no LLM and
-requires no hosted inference service. Twenty-six typed tools cover native image
+requires no hosted inference service. Twenty-seven typed tools cover native image
 creation, reference editing, video generation and narration-first Film editing.
 New generation requires the configured local Comfy engine and its model profile.
 
