@@ -62,7 +62,7 @@ unverified industry first or full Higgsfield feature parity.
 - Local MCP proof: `examples/agent-edit/result.mp4`, 6.5 seconds at
   720 × 1280 / 24 fps. Its plan, complete voices and editable project are
   bundled. The public companion page is `/agent/` after publication.
-- Current complete source, workflows and media: seven matching showcase ZIPs
+- Current complete source, workflows and media: matching showcase ZIPs
   with SHA-256 receipts. Model weights are downloaded separately.
 - Public GitHub: https://github.com/ItsSNOWMOBILE/aftertake . Its branch is
   stale; synchronization remains required before entry. Connector and Git
