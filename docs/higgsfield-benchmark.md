@@ -26,10 +26,10 @@ behavior has been inspected.
 | --- | --- |
 | Local image editing with a subject reference | Implemented with Qwen; broader identity consistency needs evaluation |
 | Standalone text-to-image studio and broad model selector | Local Z-Image Turbo implemented and natively verified; shot/lens/light prompt direction and exact preview available; broader model selection missing |
-| Painted video edits / object replacement | Implemented; broad identity replacement remains partial |
+| Painted video edits / object replacement | Implemented; native SAM3/H3 whole-person replacement is available, while broad identity/occlusion quality still requires review |
 | Motion transfer | Implemented with Wan; live-action/facial quality remains partial |
 | Reference-to-video and first/last-frame generation | Implemented; soft endpoint constraints |
-| Standalone text-to-video | Missing |
+| Standalone text-to-video | Native LTX-2.5 joint AV sampling, draft/final and three canvas shapes, optional sound, recipes/history/MCP/Film handoff; short portrait and silent square outputs verified |
 | Camera, lens, lighting and grade direction | Partial: five moves, four lens characters, five lighting choices, four grades; experimental track guidance |
 | Full film-stock/camera/lens catalogs and multi-shot cinematic direction | Missing / partial compared with the existing small look library |
 | Soul ID / persistent character identity across projects and scenes | Missing |
@@ -44,7 +44,7 @@ behavior has been inspected.
 | Film cuts, imported footage/stills, typography and voiceover | Implemented locally; 48 cuts, timed type, generic local Kokoro voices, a measured narrated-cut builder and editable projects |
 | Prompt-driven motion design and kinetic typography | Partial: editable entrances plus Follow voice word highlights using Kokoro timing estimates, with manual word adjustment; freeform generative motion graphics remain missing |
 | Full character/avatar audio performance workflows | Missing; narration and mixing do not establish this capability. Separate experimental LivePortrait utilities refine the lower face or reconstruct a head from an aligned portrait and original video motion with SAM contours. One bridge candidate is verified; these CLI passes do not establish general head fidelity or audio-driven dialogue |
-| Agent generation and editing via MCP | Implemented locally: nineteen typed tools cover native image/frame/video generation, optional local script drafts, inspection, measured narration, persistent beat plans and native exports; the product-shot chain is verified live, while broad automated creative direction remains unproven |
+| Agent generation and editing via MCP | Implemented locally: twenty-seven typed tools cover native image/frame/video generation, direct text-to-video with sound, native SAM3/H3 character selection/replacement, optional local script drafts, inspection, measured narration, persistent beat plans and native exports; the product-shot chain is verified live, while broad automated creative direction remains unproven |
 | Managed cloud rendering, accounts, billing, shared projects and public generation API | Missing; current hosted site reviews recorded examples |
 
 The latest narrated review draft was cut, titled, voiced and exported through
@@ -122,7 +122,7 @@ No Comfield code or media has been copied into Aftertake.
 
 | Area | What Comfield does better | Implication for Aftertake |
 | --- | --- | --- |
-| Generation breadth | Separate text-to-image and video studios; five local model families in the registry, plus Router adapters | Real text-to-image and text-to-video remain important missing replacement functions |
+| Generation breadth | Separate text-to-image and video studios; five local model families in the registry, plus Router adapters | Native Z-Image text-to-image and LTX-2.5 text-to-video are now verified; the model-selector breadth remains smaller |
 | Camera discoverability | 27 named movements with animated viewfinder tiles; shot size, angle and depth-of-field controls | Replace text-only discovery with previews, while distinguishing prompt guidance from actual geometric controls |
 | First run | Engine onboarding, explicit ready/missing states and an in-app template-based downloader with resume and disk-space checks | Make the current verified, pinned setup reachable from the app; preserve model hashes and license gates |
 | Iteration | Up to four takes from one request; separate searchable library and favorites | Search, filters and favorites are being added; a real sequential variant queue remains open |

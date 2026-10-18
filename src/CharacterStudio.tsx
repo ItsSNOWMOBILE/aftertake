@@ -14,9 +14,9 @@ function download(value:unknown,filename='aftertake-character-recipe.json'){cons
   const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 type Point={x:number;y:number};
 type FaceBox=NonNullable<CharacterRequest['faceBox']>;
-export default function CharacterStudio({clips,jobs,initialSource,otherBusy,onUpdate,onImport,onUse,onClose}:{
+export default function CharacterStudio({clips,jobs,initialSource,otherBusy,onUpdate,onImport,onUse,onClose,onFilmAdded}:{
   clips:Clip[];jobs:CharacterJob[];initialSource?:Clip;otherBusy:boolean;onUpdate:(job:CharacterJob)=>void;
-  onImport:(clip:Clip)=>void;onUse:(clip:Clip)=>void;onClose:()=>void;
+  onImport:(clip:Clip)=>void;onUse:(clip:Clip)=>void;onClose:()=>void;onFilmAdded?:()=>void;
 }){
   const videos=clips.filter(c=>c.kind!=='image'),photos=clips.filter(c=>c.kind==='image');
   const [sourceId,setSourceId]=useState(initialSource?.kind!=='image'?initialSource?.id||videos[0]?.id||'':videos[0]?.id||'');
@@ -94,7 +94,7 @@ export default function CharacterStudio({clips,jobs,initialSource,otherBusy,onUp
     if(value.replacement){const r=characterRequestSchema.parse(value.replacement),photo=findImportedClip(clips,r.reference);setName(r.name);setPrompt(r.prompt);setSeed(r.seed);setFaceBox(r.faceBox);setWardrobe(r.wardrobe||'reference');setReferenceId(photo?.id||'');if(!photo)setNotice(`Import the matching character photo: ${r.reference.name}`);}
   }catch(e){setError((e as Error).message);}}
   async function addToFilm(clip:Clip){setSending(true);setError('');try{const response=await apiFetch(clip.url);if(!response.ok)throw Error('The character video is unavailable.');
-    await api(`/api/films/assets?name=${encodeURIComponent(clip.name+'.mp4')}`,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:await response.blob()});setNotice('Added to film media. Open Film editing to place it in your cut.');
+    await api(`/api/films/assets?name=${encodeURIComponent(clip.name+'.mp4')}`,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:await response.blob()});onFilmAdded?.();setNotice('Added to film media. Open Film editing to place it in your cut.');
   }catch(e){setError((e as Error).message);}finally{setSending(false);}}
   const focusedFace=faceDraft||faceBox;
   const status=view==='result'?viewed:view==='selection'?selection:pending;

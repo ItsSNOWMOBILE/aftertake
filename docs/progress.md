@@ -1,5 +1,41 @@
 # Build evidence — October 18, 2026
 
+## Native text-to-video and generated sound
+
+**Create video** now samples empty LTX-2.5 video/audio latents directly from
+text. It exposes 2–5 second shots, landscape/portrait/square canvases,
+draft/final resolution, optional generated sound, prompt-based camera/lens/light
+direction and native grading. This closes the previous source-free video gap;
+it does not establish long-form generation or geometric camera control.
+
+Three actual native jobs completed on the 16 GB RTX 5080 / 32 GB Windows host:
+73-frame landscape draft with sound (79.92 s engine time), 73-frame final
+portrait with sound (82.68 s), and 49-frame silent square draft (61.13 s).
+The portrait was started from the actual UI. Native MCP stdio created the
+square job, rejoined its exact job ID after reconnect, rejected changed inputs
+under that same key, returned three decoded inspection images and imported the
+verified clip into Film with content reuse. These are individual measurements.
+
+Before a completed video becomes a source clip, the server verifies the
+embedded request/graph and actual decoded dimensions, frame count, zero-origin
+24 fps clock and selected sound. Generated audio uses the shared AAC finishing
+path with full-duration padding/cropping, continuous audio timestamps and
+preserved encoded video pixels. A stereo-frequency/padding fixture verifies
+channel order, retained video frames/metadata and cleanup of temporary data.
+
+The UI has persisted history, exact settings reuse, recipe import/export and
+raw Comfy graph download, original-operation recovery, Film import and source
+handoff. An actual recipe download/reimport restored portrait/final/sound/seed;
+repeated UI Film import reused the existing verified bytes. Recorded public
+examples remain read-only; new generation and Film export require the local app.
+
+The preferred portrait and separate silent draft, graphs, model manifest,
+native receipts and actual UI capture are in `examples/text-video/`. The square
+draft's bottle proportions and exposure drift; prompt camera guidance and
+general product identity still require review. Existing H3 demo exports remain
+the same reviewed bytes. No cloud credit, partner node or competition
+submission was used for this addition.
+
 ## Native H3 character replacement
 
 The local studio now has a dedicated character workspace and seven matching MCP
@@ -82,7 +118,8 @@ mean decoded protected RGB difference is 1.67/255. Hair annotation was corrected
 after a rejected mask dropped it. The relative full-expression and lip-normalized
 variants were rejected; direct lip expression followed the source more closely.
 Neck/background seams and portrait sharpness still need creative review.
-The current 71.67-second judge project now imports the stable-portrait head pass.
+The earlier 71.67-second judge revision imported the stable-portrait head pass;
+the current H3 export described above supersedes it.
 Its shortened model label clears the face. A fresh actual native editor reveal
 shows the paused character preview and a real timeline selection of the brand
 shot, avoiding low-rate screen recordings of moving footage. Voice requests,

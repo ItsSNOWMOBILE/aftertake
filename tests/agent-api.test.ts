@@ -52,7 +52,7 @@ test('the real MCP stdio server discovers typed editing tools and confines impor
   const client=new Client({name:'aftertake-regression',version:'1.0.0'});
   try{
     await client.connect(transport);
-    const list=await client.listTools();assert.equal(list.tools.length,26);
+    const list=await client.listTools();assert.equal(list.tools.length,27);
     for(const name of ['aftertake_character_workspace','aftertake_track_character','aftertake_replace_character',
       'aftertake_character_status','aftertake_character_action','aftertake_inspect_character','aftertake_character_recipe'])
       assert.ok(list.tools.some(tool=>tool.name===name),`Missing ${name}`);

@@ -5,10 +5,12 @@ import { templateNotes, type Template } from '../src/templates.js';
 import { clipSchema, recipeSchema, type Clip, type Render } from '../src/domain.js';
 import type { FrameEdit } from '../src/frame-edit.js';
 import { imageRequestSchema, type ImageGeneration } from '../src/image-generation.js';
+import {videoRequestSchema,videoDimensions,type VideoGeneration} from '../src/video-generation.js';
+import {buildVideoWorkflow} from '../server/video-workflow.js';
 import { inspectFramePng } from '../server/frame-edits.js';
 import { isDeepStrictEqual } from 'node:util';
 import type { DemoSnapshot } from '../src/demo-runtime.js';
-import { inspectVideoMetadata } from '../server/video-metadata.js';
+import { inspectVideoMetadata,readVideoMetadata } from '../server/video-metadata.js';
 
 export function buildDemoSnapshot(root: string, revision: string, options: { mediaBase?: string } = {}): DemoSnapshot {
   if (!/^[a-f0-9]{40,64}$/.test(revision)) throw Error('Choose a published immutable Git commit for example media.');
@@ -28,7 +30,7 @@ export function buildDemoSnapshot(root: string, revision: string, options: { med
     throw Error('Example media must use a relative path or a plain HTTP(S) base URL.');
   const base = selectedBase.endsWith('/') ? selectedBase : selectedBase + '/';
   const remote = (source: string) => base + source.split('/').map(encodeURIComponent).join('/');
-  const media: Record<string, string> = {}, clips: Clip[] = [], frameEdits: FrameEdit[] = [], images: ImageGeneration[] = [];
+  const media: Record<string, string> = {}, clips: Clip[] = [], frameEdits: FrameEdit[] = [], images: ImageGeneration[] = [],videos:VideoGeneration[]=[];
   const byTarget = new Map<string, { source: string; sha256: string; size: number }>();
   for (const item of manifest.files) {
     const bytes = file(item.source);
@@ -40,8 +42,22 @@ export function buildDemoSnapshot(root: string, revision: string, options: { med
       const image = JSON.parse(bytes.toString('utf8')) as ImageGeneration;
       image.request = imageRequestSchema.parse(image.request); images.push(image);
     }
+    if(item.target.startsWith('videos/')&&item.target.endsWith('.json')){
+      const video=JSON.parse(bytes.toString('utf8'))as VideoGeneration;video.request=videoRequestSchema.parse(video.request);
+      if(video.state!=='succeeded'||!video.clip)throw Error('Recorded text videos must have verified completed outputs.');
+      videos.push(video);
+    }
     if (item.target.startsWith('clips/') && !item.target.endsWith('.json')) media['/media/' + path.posix.basename(item.target)] = remote(item.source);
     if (item.target.startsWith('outputs/')) media['/' + item.target] = remote(item.source);
+  }
+  for(const video of videos){
+    const clip=clips.find(c=>c.id===video.clip!.id),entry=byTarget.get('clips/'+path.posix.basename(video.clip!.url));
+    if(!clip||!entry||!isDeepStrictEqual(clip,video.clip))throw Error('Recorded video has no matching source bytes.');
+    const actual=readVideoMetadata(file(entry.source)),expected=buildVideoWorkflow(video.request),d=videoDimensions(video.request);
+    if(!isDeepStrictEqual(actual.recipe,video.request)||!isDeepStrictEqual(actual.workflow,video.workflow)||
+      clip.width!==d.width||clip.height!==d.height||Math.abs(clip.duration-d.duration)>1e-6||clip.hasAudio!==video.request.sound)
+      throw Error('Recorded text video does not match its native request.');
+    for(const[id,node]of Object.entries(expected))if(actual.workflow[id]?.class_type!==node.class_type||!isDeepStrictEqual(actual.workflow[id]?.inputs,node.inputs))throw Error('Recorded text-video graph differs from its request.');
   }
   const renders: Render[] = [], templates: Template[] = [];
   for (const item of manifest.cases) {
@@ -80,6 +96,6 @@ export function buildDemoSnapshot(root: string, revision: string, options: { med
     thumbnails[clip.id] = choices;
   }
   renders.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  return { format: 'aftertake-browser-demo/1', mediaRevision: revision, clips, renders, frameEdits, images, templates, media, thumbnails,
+  return { format: 'aftertake-browser-demo/1', mediaRevision: revision, clips, renders, frameEdits, images,videos, templates, media, thumbnails,
     workspace: { examples: true, exampleCount: templates.length, exampleNames: Object.fromEntries(manifest.cases.map((item: { renderId: string; title: string }) => [item.renderId, item.title])), featuredRenderId: manifest.featuredRenderId } };
 }

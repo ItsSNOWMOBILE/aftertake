@@ -5,6 +5,7 @@ import { defaultCinema } from '../src/cinema.ts';
 import { buildFrameEditWorkflow } from '../server/frame-workflow.ts';
 import { buildCharacterWorkflow } from '../server/character-workflow.ts';
 import { characterRequirements } from '../server/character-profile.ts';
+import {buildVideoWorkflow,videoRequirements} from '../server/video-workflow.ts';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -41,6 +42,14 @@ for (const mode of ['fast', 'detail']) for (const subject of [undefined, { ...re
   check(`frame-edit/${mode}/${subject ? 'subject' : 'source-only'}`, buildFrameEditWorkflow({ format: 'aftertake-frame-edit/1', clip: sample.clip,
     trimStart: 0, prompt: 'Replace the selected object, preserving the surrounding scene.', seed: 731, mode, subject }));
 let characterVariants=0;
+let textVideoVariants=0;
+for(const aspect of ['landscape','portrait','square'])for(const quality of ['draft','final'])for(const sound of [false,true]){
+  const graph=buildVideoWorkflow({format:'aftertake-text-video/1',name:'Contract only',prompt:'Steam rises from a coffee cup.',seed:5090,aspect,quality,seconds:3,sound});
+  check(`text-video/${aspect}/${quality}/${sound}`,graph);
+  const required=new Set(videoRequirements().nodes);
+  for(const node of Object.values(graph))if(!required.has(node.class_type))failures.push(`Text video preflight omits ${node.class_type}`);
+  textVideoVariants++;
+}
 if(process.argv.includes('--character')){
   const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
   const python=process.env.AFTERTAKE_PYTHON||path.join(root,'.runtime/venv',process.platform==='win32'?'Scripts/python.exe':'bin/python');
@@ -57,4 +66,4 @@ if(process.argv.includes('--character')){
   }
 }
 if (failures.length) throw new Error(failures.join('\n'));
-console.log(`All ${22+characterVariants} workflow variants satisfy the live required-input and output-link contracts. No jobs submitted.`);
+console.log(`All ${22+characterVariants+textVideoVariants} workflow variants satisfy the live required-input and output-link contracts. No jobs submitted.`);

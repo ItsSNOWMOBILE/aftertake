@@ -17,7 +17,7 @@ character transformation with open-weight models through the official Comfy SDK.
 **Agent creation and editing:** the [local MCP interface](docs/mcp.md) generates
 images, edits reference frames, renders native video recipes, inspects actual
 results, and assembles measured narration and editable type through Film.
-Twenty-six typed tools retain native operation keys across reconnect and restart.
+Twenty-seven typed tools retain native operation keys across reconnect and restart.
 Editing existing footage works with the small CPU film runtime; new image/video
 generation uses the local Comfy engine. Complete recorded examples are in
 `examples/agent-edit/` and `examples/agent-generation/`.
@@ -29,6 +29,12 @@ show the short-form workflow using matching licensed coffee footage. Their
 editable projects, original voice clips and source receipts are included in
 `examples/social-ad/`. The opening hooks are manually prepared variants; no
 automatic ad optimization or campaign performance is claimed.
+
+**Create a video from words:** the [text-to-video studio](docs/text-video.md)
+uses native LTX-2.5 joint video/audio sampling, with 2–5 second shots, three
+canvas shapes, draft/final resolution and optional generated sound. Review the
+take, reuse its exact settings, export its native graph, or add it to Film.
+[See the recorded product shot](https://aftertake-studio.right-bard-9761.chatgpt.site/create/).
 
 **Draft from a brief:** the optional [local script model](docs/script-draft.md)
 suggests one short spoken line per described picture and retains an explicit

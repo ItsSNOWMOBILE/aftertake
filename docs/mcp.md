@@ -73,11 +73,12 @@ root, including resolved symbolic links; remote media URLs are not accepted.
 | `aftertake_review_film` | Returns decoded export frames, timestamps, sample audio diagnostics and embedded-project verification. |
 | `aftertake_generation_workspace` | Lists canonical studio sources and actual generation records; optionally checks a model profile without starting work. |
 | `aftertake_generate_image` | Starts or rejoins the native Z-Image Turbo workflow with a stable operation `requestId`. |
+| `aftertake_generate_video` | Starts or rejoins native LTX-2.5 text-to-video with optional generated sound; returns a completed source clip for Film. |
 | `aftertake_edit_frame` | Starts or rejoins native Qwen reference editing with its original source bytes. |
 | `aftertake_render_take` | Starts or rejoins the same video recipe and Comfy SDK workflow used by the UI. |
 | `aftertake_generation_status` | Finds an operation by kind and original request ID after reconnect; optionally returns its saved graph and actual output state. |
 | `aftertake_generation_action` | Cancels or reconciles that same native operation; no automatic new revision is created. |
-| `aftertake_use_source` | Hash-verifies and brings a canonical source or generated still into Film; reuses an existing verified copy. |
+| `aftertake_use_source` | Hash-verifies and brings a canonical source, generated still or text-video clip into Film; reuses an existing verified copy. |
 | `aftertake_draft_script` | Requests optional local Qwen3 copy suggestions for described pictures; identical requests rejoin their persisted draft. |
 | `aftertake_script_status` | Reads that same draft's actual proposal and model receipt without applying or voicing anything. |
 | `aftertake_rejoin_script` | Rejoins an interrupted native script job using its original request and result cache. |
@@ -92,7 +93,10 @@ root, including resolved symbolic links; remote media URLs are not accepted.
 `aftertake_import_media` defaults to Film. Set `destination: "studio"` to import
 a generation source through the native source normalizer. Inspect a canonical
 source or generated still with `aftertake_inspect_picture` using `clipId`;
-finished video takes use `renderId`. Exactly one media role must be selected.
+text-to-video results also use `clipId`, while finished reference/editing takes
+use `renderId`. Exactly one media role must be selected. Text-to-video status
+and actions use `kind: "video"`; check `profile: "text-video"` in the generation
+workspace first. New text videos need no source file. See `text-video.md`.
 
 ## Character replacement
 

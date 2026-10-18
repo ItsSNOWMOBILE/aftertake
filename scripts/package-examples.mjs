@@ -129,5 +129,9 @@ for (const item of cases) {
   const { workspace, studio, frameEditId, imageGenerationId, ...publicItem } = item;
   manifest.cases.push({ ...publicItem, source: `${item.slug}/${sourceName}`, result: `${item.slug}/result.mp4`, poster: `${item.slug}/poster.jpg`, ...(referenceName ? { reference: `${item.slug}/${referenceName}` } : {}), ...(frameRecipeName ? { frameRecipe: `${item.slug}/${frameRecipeName}` } : {}), ...(imageRecipeName ? { imageRecipe: `${item.slug}/${imageRecipeName}` } : {}), recipe: `${item.slug}/recipe.json`, workflow: `${item.slug}/workflow-api.json` });
 }
+// Separately reviewed native text-to-video fixtures keep their own request/job
+// records. Preserve their explicit manifest entries when repackaging the VFX set.
+for(const item of previous.files.filter(item=>item.source.startsWith('text-video/')))
+  await asset(path.join(examples,...item.source.split('/')),item.target);
 await json(path.join(examples, 'manifest.json'), manifest);
 console.log(`Packaged ${cases.length} reviewed examples: ${(manifest.files.reduce((sum, f) => sum + f.size, 0) / 2 ** 20).toFixed(1)} MiB.`);

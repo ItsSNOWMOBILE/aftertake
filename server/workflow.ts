@@ -4,6 +4,9 @@ import { frameEditRequirements } from './frame-workflow.js';
 import { buildMotionTransferWorkflow, motionTransferRequirements } from './motion-workflow.js';
 import { imageRequirements } from './image-workflow.js';
 import {characterRequirements} from './character-profile.js';
+import {videoRequirements} from './video-workflow.js';
+import {inpaintModelFiles} from './ltx-models.js';
+export {inpaintModelFiles} from './ltx-models.js';
 export const modelFiles = {
   diffusion: 'ltx-2-19b-distilled_Q4_K_M.gguf',
   encoder: 'gemma_3_12B_it_fp4_mixed.safetensors',
@@ -13,14 +16,9 @@ export const modelFiles = {
 };
 export const requiredNodes = ['UnetLoaderGGUF', 'DualCLIPLoader', 'VAELoader', 'VAEDecode', 'LTXICLoRALoaderModelOnly',
   'LTXAddVideoICLoRAGuideAdvanced', 'AftertakeLoadClip', 'AftertakeCueMask', 'AftertakeComposite', 'AftertakeSaveVideo'];
-export const inpaintModelFiles = {
-  diffusion: 'ltx-2.5-22b-distilled-Q4_K_M.gguf',
-  encoder: 'gemma4-12b-with-proj-ltx-2.5-bf16.safetensors',
-  vae: 'ltx-2.5-video-vae-conv-bf16.safetensors',
-  lora: 'ltx-2.3-22b-ic-lora-in-outpainting-0.9.safetensors',
-};
 export const motionModelFile = 'ltx-2.3-22b-ic-lora-motion-track-control-ref0.5.safetensors';
-export function requirements(pipeline: Recipe['pipeline'] | 'motion' | 'frame-edit' | 'image-gen' | 'character-selection' | 'character-swap' = 'structure'): { nodes: string[]; menus: [string, string, string][] } {
+export function requirements(pipeline: Recipe['pipeline'] | 'motion' | 'frame-edit' | 'image-gen' | 'text-video' | 'character-selection' | 'character-swap' = 'structure'): { nodes: string[]; menus: [string, string, string][] } {
+  if(pipeline==='text-video')return videoRequirements();
   if(pipeline==='character-selection'||pipeline==='character-swap')return characterRequirements(pipeline==='character-selection');
   if (pipeline === 'image-gen') return imageRequirements();
   if (pipeline === 'frame-edit') return frameEditRequirements();

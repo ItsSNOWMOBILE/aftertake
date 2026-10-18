@@ -92,7 +92,7 @@ def main():
     for name, data in blobs.items():
         if name.startswith(archive_media_prefixes) or name in castle_aliases or name in archive_only_files:
             continue
-        if name.startswith(('docs/assets/', 'docs/castle/', 'docs/type/', 'docs/cast/', 'docs/ads/', 'docs/agent/', 'docs/judges/', 'examples/')):
+        if name.startswith(('docs/assets/', 'docs/castle/', 'docs/type/', 'docs/cast/', 'docs/ads/', 'docs/agent/', 'docs/judges/','docs/create/', 'examples/')):
             relative = name.removeprefix('docs/') if name.startswith('docs/') else name
             destination = (output / relative).resolve()
             if output not in destination.parents:

@@ -9,7 +9,7 @@ import av
 import numpy as np
 import torch
 import torch.nn.functional as F
-from .media_utils import display_transform, oriented_image, mux_source_audio
+from .media_utils import display_transform, oriented_image, mux_source_audio, mux_generated_audio
 
 
 def smoothstep(x):
@@ -359,6 +359,7 @@ class AftertakeSaveVideo:
             'recipe_json': ('STRING', {'default': '{}', 'multiline': True}),
         }, 'optional': {
             'source_audio': ('STRING', {'default': ''}),
+            'generated_audio': ('AUDIO',),
             'audio_start': ('FLOAT', {'default': 0, 'min': 0, 'max': 3600}),
             'display_width': ('INT', {'default': 0, 'min': 0, 'max': 4096}),
             'display_height': ('INT', {'default': 0, 'min': 0, 'max': 4096}),
@@ -368,8 +369,10 @@ class AftertakeSaveVideo:
     CATEGORY = 'Aftertake'
     OUTPUT_NODE = True
 
-    def execute(self, images, fps, filename_prefix, recipe_json, prompt=None, source_audio='', audio_start=0, display_width=0, display_height=0):
+    def execute(self, images, fps, filename_prefix, recipe_json, prompt=None, source_audio='', audio_start=0, display_width=0, display_height=0, generated_audio=None):
         import folder_paths
+        if source_audio and generated_audio is not None:
+            raise ValueError('Choose either source sound or generated audio for this output.')
         if bool(display_width) != bool(display_height) or display_width%2 or display_height%2:
             raise ValueError('Display geometry needs two even dimensions')
         if display_width and (images.shape[2]!=display_width or images.shape[1]!=display_height):
@@ -394,6 +397,8 @@ class AftertakeSaveVideo:
             if os.path.commonpath([source, input_root]) != input_root:
                 raise ValueError('Audio source must be in the ComfyUI input directory')
             mux_source_audio(os.path.join(folder, filename), source, audio_start, len(images) / fps)
+        elif generated_audio is not None:
+            mux_generated_audio(os.path.join(folder, filename), generated_audio, len(images) / fps)
         # Comfy's v2 proxy recognizes video outputs under the established gifs key.
         return {'ui': {'gifs': [{'filename': filename, 'subfolder': subfolder, 'type': 'output', 'format': 'video/mp4'}]}}
 

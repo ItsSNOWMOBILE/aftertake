@@ -131,7 +131,7 @@ function DraftPlayer({ draft, assets, renders, time, setTime, playRequest }: { d
   </div>;
 }
 
-export default function FilmComposer({ renders, titles }: { renders: Render[]; titles: Record<string,string> }) {
+export default function FilmComposer({ renders, titles,mediaRevision=0 }: { renders: Render[]; titles: Record<string,string>;mediaRevision?:number }) {
   const [draft, setDraft] = useState<FilmDraft>(() => {
     try { return filmDraftSchema.parse(JSON.parse(localStorage.getItem('aftertake-film-draft') || 'null')); }
     catch { return { name: 'An ordinary place, otherwise', aspect: 'landscape', shots: [], titles: [], audio: [], sourceVolume: 1, normalizeAudio: true }; }
@@ -166,7 +166,7 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
     };
     refresh(); const interval = setInterval(refresh, pending ? 1500 : 10000);
     return () => { live = false; clearInterval(interval); };
-  }, [pending]);
+  }, [pending,mediaRevision]);
   function addShot(value: string) {
     const [kind, id] = value.split(':');
     const take = finished.find(take => take.id === id), asset = visualAssets.find(asset => asset.id === id);

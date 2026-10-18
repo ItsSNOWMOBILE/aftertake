@@ -39,11 +39,11 @@ remain the source, rather than relying on a text model to preserve them.
 
 - [x] Official Comfy SDK integration exercised against real ComfyUI, not a mock.
 - [x] Full generation graph uses only open-weight models, no partner nodes or closed inference APIs.
-- [x] Thirteen reviewed outputs with sources/recipes/graphs are bundled under `examples/`.
+- [x] Thirteen reviewed VFX/reference recipes plus native H3 and text-to-video cases, with applicable sources/recipes/graphs, are bundled under `examples/`.
 - [x] Spatial and temporal controls visibly affect the actual generation/composite.
 - [x] Fresh Windows runtime install, actual import/render, UI import/export and source-hash matching exercised. Other hardware/OS combinations remain unverified.
 - [ ] [Public GitHub repository](https://github.com/ItsSNOWMOBILE/aftertake) synchronized to the final reviewed source. An older MIT snapshot is public; the current source, workflows and media are in the showcase ZIPs. Connector and noninteractive Git authentication still fail on October 18.
-- [ ] Demo approved by Jay. The [44-second review cut](https://aftertake-studio.right-bard-9761.chatgpt.site/?review=10#demo) contains the repaired composites, broader creation workflow and authentic editor reveal. New MCP functionality has a separate proof clip.
+- [ ] Demo approved by Jay. The [44-second review cut](https://aftertake-studio.right-bard-9761.chatgpt.site/?review=h3-11#demo) contains the native H3 replacement, broader creation workflow and authentic editor reveal. The latest text-to-video addition has separate native examples and agent evidence; it is not yet part of this cut.
 - [x] A separate [72-second narrated judges’ review](https://aftertake-studio.right-bard-9761.chatgpt.site/judges/) explains the model roles, combined techniques and contribution. Exported through the actual Film editor with a fresh editor reveal; see `judges-film-evidence.json`. Jay's approval remains a separate gate.
 - [ ] Required social post linking the demo with #OpenSourceHiggsfield published.
 - [ ] Registration and submission completed with the correct category and links.
