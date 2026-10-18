@@ -827,6 +827,38 @@ download hit `ERR_BLOCKED_BY_CLIENT`; the user completed the ordinary download.
 
 ## Remaining work
 
+### Cinematic examples and comparison-driven iteration — October 17, 2026
+
+- The coastal transformation now has a public phone-friendly review page at
+  [the castle page](https://aftertake-studio.right-bard-9761.chatgpt.site/castle/),
+  with actual source, transformation and a separate camera take. Public media
+  matched local hashes; all three videos played through the hosted preview.
+- Three new reviewed cases expand the local library from nine to twelve:
+  coastal lighthouse-to-castle, the castle's guided camera pullback, and alpine
+  green-to-winter-to-green. The winter video is a real 97-frame, 24 fps, 768 × 448
+  local SDK output, rendered as `034b4b2f-2664-4636-8c17-44d64debe1c8` through
+  job `76ab3e38-e33a-4ddd-afa5-97ede5afb005`. Its edited frame, original excerpt,
+  executed graph, raw/coarse outputs and credits are packaged with the case.
+- The packager now decodes missing thumbnails directly from verified source
+  bytes and reuses only hash-verified prior thumbnails. Packaging no longer
+  depends on every historical local studio being online.
+- Reviewed Comfield and Kevin's OpenSourceHiggsfield source, then searched the
+  hashtag's Latest and Top views. Additional references include FXjutsu,
+  TakeLab, Landscape Time Machine and music-video/storyboard research posts.
+  Detailed evidence and the resulting priorities are in `higgsfield-benchmark.md`.
+- Added local take search across names, prompts, sources, seeds and pipeline;
+  type/state filters; and browser-persisted favorites. Browser QA verified
+  combined filters, empty-state recovery, stable take numbers, the selected
+  take's original settings, favorites after reload and a 375 px layout with
+  no horizontal overflow. No generation was requested by those checks.
+- All 43 TypeScript tests and the production build pass. Example-import checks
+  now cover the new tracked appearance edits and guided castle still, including
+  source/reference/output hashes and real frame-edit recipes.
+- The narrated-film preparer now selects the stronger coastal and winter
+  footage and a revised timed script. The stored 116-second film remains the
+  previous review draft; fresh UI captures, its final self-reveal and a new
+  normalized export are still pending. Nothing has been submitted to the contest.
+
 ### Narrated film editor and review draft — October 17, 2026
 
 - Film assembly now supports 48 cuts, imported footage/stills, timed typography,

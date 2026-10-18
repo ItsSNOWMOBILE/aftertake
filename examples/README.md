@@ -28,6 +28,9 @@ require the Python runtime. Rendering requires the model files and local engine.
 | The forest keeps a secret | Create the crystal appearance locally with Qwen, then carry it into the LTX masked video. |
 | Signal — a new character | Original procedural robot footage drives a locally created knitted character through Wan Animate 2. The appearance, Qwen recipe and actual graph are included. |
 | Between falling water and crystal | Starting and ending images condition a generated forest transition. Inspect both image guides and the Qwen ending-frame recipe. |
+| The coast becomes a kingdom | Real coastal drone footage gains a locally edited castle through a painted, timed, flow-tracked region; inspect the Qwen reference and actual native graph. |
+| The tide keeps a secret | The edited castle still becomes a new LTX shot guided by pullback framing tracks. |
+| A season in a moment | Green alpine slopes become snowy winter terrain and return to the original footage through a timed, tracked cue. |
 
 Each folder contains the source clip, editable recipe, API graph, original
 render record, final output and available raw/coarse outputs. MP4 metadata

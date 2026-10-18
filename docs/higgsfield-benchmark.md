@@ -90,6 +90,57 @@ inference nodes or closed model calls in this path.
 
 ## Open-source references
 
+### Comfield review — October 17, 2026
+
+Inspected [synthetic-ape/comfield at 3dbae267](https://github.com/synthetic-ape/comfield/tree/3dbae26715869bc0c35507eedf840682f50e7c09):
+README, checked-in interface screenshots, presets, model registry/workflow
+bindings, generation dispatch, library, onboarding, downloader and price helper.
+This is a source review, not an end-to-end certification of its cloud models.
+No Comfield code or media has been copied into Aftertake.
+
+| Area | What Comfield does better | Implication for Aftertake |
+| --- | --- | --- |
+| Generation breadth | Separate text-to-image and video studios; five local model families in the registry, plus Router adapters | Real text-to-image and text-to-video remain important missing replacement functions |
+| Camera discoverability | 27 named movements with animated viewfinder tiles; shot size, angle and depth-of-field controls | Replace text-only discovery with previews, while distinguishing prompt guidance from actual geometric controls |
+| First run | Engine onboarding, explicit ready/missing states and an in-app template-based downloader with resume and disk-space checks | Make the current verified, pinned setup reachable from the app; preserve model hashes and license gates |
+| Iteration | Up to four takes from one request; separate searchable library and favorites | Search, filters and favorites are being added; a real sequential variant queue remains open |
+| Cloud usability | Per-model native request builders, price-estimate helper and prompt enhancement | Useful for broader parity, but closed inference would change eligibility for the open-weights category |
+
+Important distinctions: the roughly 75 families listed by its model catalog
+are not 75 implemented studio-generation integrations. Its 27 movement presets
+mostly compile to prompt instructions, with additional native controls for
+selected cloud adapters. A preset preview is not evidence of model adherence.
+Its source is Node/TypeScript and React, so this comparison offers no evidence
+that a Rust rewrite would improve generation latency.
+
+Aftertake's concrete differentiators in this comparison are its painted, timed,
+flow-tracked video composite; appearance references coupled to those edits;
+motion-transfer mode; and an integrated cut/type/narrate/export film project.
+The inspected Comfield generation routes and workflow families do not implement
+those editing and finishing paths. Breadth and a good end-to-end workflow both
+matter; neither project establishes full Higgsfield parity.
+
+### Hashtag and additional entries — October 17, 2026
+
+Reviewed both Latest and Top results for `#OpenSourceHiggsfield` on X, then
+followed entry links to their public repositories. Promotional posts and
+work-in-progress announcements are not treated as completed submissions.
+
+| Reference | Useful idea | Evidence and limits |
+| --- | --- | --- |
+| [FXjutsu](https://github.com/audriu/fxjutsu/tree/cd333a4d15edc928060d27c2d0c14478ff7ac11e) ([entry post](https://x.com/Audrius1454663/status/2111177673842012349)) | Automatic subject mattes, empty-background plates, multiple adapter passes and painted fluid keyframes | Inspected `lib/comfy.ts`, presets, adapter notes and generated composite graph wiring. The SDK submission path binds actual uploaded assets and joins matte/restyle/plate passes. These features exceed Aftertake's current painted-region effect breadth. The advertised renders were not re-run on this workstation. |
+| [TakeLab](https://github.com/Bortlesboat/takelab/tree/ece3e856dde1685765c4dc39162af0d9e1dbeafd) ([entry post](https://x.com/BTCOrangeCoin/status/2111226936689037768)) | Two-take side-by-side review, a video/settings/workflow ZIP, and controlled camera comparisons | Read its contract, example notes and comparison UI. Useful next step beyond Aftertake's source-versus-result wipe. Its documented model timing belongs to its own hardware and individual runs. |
+| [Kevin's OpenSourceHiggsfield](https://github.com/kevin9327/OpenSourceHiggsfield/tree/9014e1e985a2bff0ee69e2ca0b27500d48ab17e8) | Interactive 3D camera sphere, timestamped camera keyframes, relight controls and graph inspection | Read frontend, normal backend routes and custom-node processing. `run_openjutsu_generate` uses bundled source/character paths, directly calls a procedural VFX node and can blend a bundled swapped reference. Its `build_sdk_workflow` constructs a graph, but this route does not submit that graph for model inference. The hard-coded competitive scores are self-assessments, not judge results. Treat its interface as inspiration and validate generation behavior independently. |
+| [Landscape Time Machine](https://github.com/rollon115/landscape-time-machine-api) ([entry post](https://x.com/Rollon115Rollon/status/2111441608986230968)) | A focused landscape time-shift flow and explicit job/API contracts | Reviewed the repository's current README. It explicitly leaves Director composition and durable production storage incomplete. No live deployment was exercised. |
+| [vveerrgg's music-video work](https://x.com/vveerrgg/status/2111487578285506641) and [viewer study](https://x.com/vveerrgg/status/2111031556798287948) | Storyboard-driven iteration and blind audience comparison of lip-sync outputs | Posts describe work in progress. These are research ideas, not evidence of a complete published replacement. |
+
+Resulting priorities: finish the stronger narrated film; add visual camera
+previews and a two-take comparator; add native open-weight text-to-image/video;
+improve first-run model setup; then expand into verified subject-matte/clean-plate
+effects. Search, type/state filters and browser-persisted take favorites have
+been implemented locally as the first iteration improvement. These directions
+are independent implementations; no competitor code or media is incorporated.
+
 - [Open Generative AI](https://github.com/Anil-matcha/Open-Generative-AI)
   (MIT): useful reference for separate creation surfaces and exposed camera
   modifiers. Its advertised model count includes API integrations; that is not

@@ -69,7 +69,8 @@ test('reviewed examples work from a hidden checkout and import real bytes withou
   const url = `http://127.0.0.1:${address.port}/templates`;
   try {
     const catalog = await fetch(url).then(r => r.json()) as Template[];
-    assert.equal(catalog.length, 9);
+    const manifest = JSON.parse(await readFile(path.join(root, 'examples/manifest.json'), 'utf8'));
+    assert.deepEqual(catalog.map(item => item.slug).sort(), manifest.cases.map((item: { slug: string }) => item.slug).sort());
     assert.equal((await fetch(url + '/portal/poster')).headers.get('content-type'), 'image/jpeg');
     assert.equal((await fetch(url + '/portal/private')).status, 404);
     assert.equal((await fetch(url + '/missing/open', { method: 'POST' })).status, 404);
@@ -126,6 +127,22 @@ test('reviewed examples work from a hidden checkout and import real bytes withou
     assert.equal(endingCreation.request.clip.sha256, transition.render.recipe.clip.sha256);
     assert.equal(endingCreation.output.sha256, ending.sha256);
     assert.equal(endingCreation.workflow['17'].inputs.steps, 4);
+    for (const slug of ['coastal-kingdom', 'winter-valley']) {
+      const opened = await fetch(url + '/' + slug + '/open', { method: 'POST' }).then(r => r.json()) as { render: Render };
+      assert.equal(opened.render.recipe.pipeline, 'inpaint');
+      assert.equal(opened.render.recipe.cue.tracking, 'flow');
+      const appearance = opened.render.recipe.editReference!;
+      assert.equal(createHash('sha256').update(await readFile(path.join(directory, 'clips', path.basename(appearance.url)))).digest('hex'), appearance.sha256);
+      const creation = await fetch(url + '/' + slug + '/frame-recipe').then(r => r.json());
+      assert.equal(creation.request.clip.sha256, opened.render.recipe.clip.sha256);
+      assert.equal(creation.output.sha256, appearance.sha256);
+      const expected = await readFile(path.join(root, 'examples', slug, 'result.mp4'));
+      assert.deepEqual(await readFile(path.join(directory, 'outputs', opened.render.id + '.mp4')), expected);
+    }
+    const castle = await fetch(url + '/castle-pullback/open', { method: 'POST' }).then(r => r.json()) as { render: Render };
+    assert.equal(castle.render.recipe.clip.kind, 'image');
+    assert.equal(castle.render.recipe.cinema?.guidance, 'tracks');
+    assert.equal(castle.render.recipe.cinema?.movement, 'pull');
   } finally {
     await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
     assert.equal(path.dirname(path.resolve(directory)), path.resolve(tmpdir()));

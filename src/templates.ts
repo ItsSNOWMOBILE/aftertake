@@ -15,6 +15,9 @@ export const templateNotes: Record<string, Pick<Template, 'description' | 'categ
   'crystal-forest': { description: 'Create a crystal appearance with local Qwen editing, then carry it into a timed forest transformation.', category: 'effects', tags: ['Crystal', 'Frame editor', 'Qwen', 'Edited frame', 'Inpainting'] },
   signal: { description: 'Create a knitted character with local Qwen editing, then transfer an original robot performance with Wan Animate 2.', category: 'motion', tags: ['Character', 'Motion transfer', 'Wan Animate 2', 'Qwen', 'Appearance'] },
   'crystal-transition': { description: 'Give a forest shot a crystalline destination with actual starting and ending image guides.', category: 'camera', tags: ['First and last', 'Ending frame', 'Transition', 'Crystal', 'LTX-2.5'] },
+  'coastal-kingdom': { description: 'Replace a coastal lighthouse with a fantasy castle using an edited frame and a timed, flow-tracked painted region.', category: 'effects', tags: ['Castle', 'Landscape', 'Frame editor', 'Qwen', 'Inpainting', 'Tracking'] },
+  'castle-pullback': { description: 'Generate a new coastal castle shot from a locally edited still, guided by explicit pullback framing tracks.', category: 'camera', tags: ['Castle', 'Pull back', 'Motion tracks', 'Still image', 'LTX-2.5'] },
+  'winter-valley': { description: 'Turn green alpine slopes into deep winter with a locally edited appearance and a timed, tracked cue.', category: 'effects', tags: ['Winter', 'Snow', 'Landscape', 'Qwen', 'Inpainting', 'Tracking'] },
 };
 
 export function applyTemplate(current: Recipe, template: Template): Recipe {

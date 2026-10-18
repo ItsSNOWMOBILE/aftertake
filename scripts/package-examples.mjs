@@ -20,11 +20,29 @@ const cases = [
 cases.push(
   { slug: 'signal', title: 'Signal — a new character', renderId: 'd18450f0-a9ca-4a2b-9d24-fd75d00664c6', frameEditId: '729c2e07-8881-4a36-8125-3f86ddd26efe', workspace: '.runtime/showcase-v4-data', studio: 'http://127.0.0.1:4314', credit: 'Original robot animation by Aftertake contributors; appearance created locally with Qwen-Image-Edit-2511', license: 'MIT source; Qwen and Wan model terms apply to generated results' },
   { slug: 'crystal-transition', title: 'Between falling water and crystal', renderId: '373aeb55-1569-411f-a541-7a7367617ec3', frameEditId: '5009120d-9816-41d2-9733-032b32541a1f', workspace: '.runtime/showcase-v4-data', studio: 'http://127.0.0.1:4314', credit: 'Mikhail Nilov / Pexels; ending image created locally with Qwen-Image-Edit-2511', sourceUrl: 'https://www.pexels.com/video/waterfall-in-the-middle-of-the-forest-6989026/', license: 'Pexels License; Qwen and LTX model terms apply to generated results' },
+  { slug: 'coastal-kingdom', title: 'The coast becomes a kingdom', renderId: '27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055', frameEditId: 'b1262e85-c2ba-4334-bc61-8faa573b106d', credit: 'Dean Diemert / Pexels; castle appearance edited locally with Qwen-Image-Edit-2511', sourceUrl: 'https://www.pexels.com/video/a-lighthouse-is-seen-from-above-on-the-coast-20730898/', license: 'Pexels License; Qwen and LTX model terms apply to generated results' },
+  { slug: 'castle-pullback', title: 'The tide keeps a secret', renderId: '39d6f902-440c-4dcf-921c-6e6392bd8695', credit: 'Dean Diemert / Pexels; castle starting frame edited locally with Qwen-Image-Edit-2511', sourceUrl: 'https://www.pexels.com/video/a-lighthouse-is-seen-from-above-on-the-coast-20730898/', license: 'Pexels License; Qwen and LTX model terms apply to generated results' },
+  { slug: 'winter-valley', title: 'A season in a moment', renderId: '034b4b2f-2664-4636-8c17-44d64debe1c8', frameEditId: '1d1ed4f9-60f9-4ddb-91e6-6ba718c93fab', credit: 'Florian Delée / Pexels; winter appearance edited locally with Qwen-Image-Edit-2511', sourceUrl: 'https://www.pexels.com/video/drone-captures-misty-mountains-in-france-at-sunrise-32651075/', license: 'Pexels License; Qwen and LTX model terms apply to generated results' },
 );
 const manifest = { format: 'aftertake-examples/1', featuredRenderId: cases[1].renderId, cases: [], files: [] };
 const seen = new Set();
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const json = async (file, value) => { await mkdir(path.dirname(file), { recursive: true }); await writeFile(file, JSON.stringify(value, null, 2) + '\n'); };
+const previous = JSON.parse(await readFile(path.join(examples, 'manifest.json'), 'utf8'));
+const priorHashes = new Map(previous.files.map(item => [item.source, item.sha256]));
+async function thumbnail(clip, time, data) {
+  const target = `previews/${digest(`thumbnail/1:${clip.sha256}:${time}`)}.jpg`;
+  if (seen.has(target)) return;
+  const file = path.join(examples, target);
+  const cached = await readFile(file).catch(() => null);
+  if (!cached || digest(cached) !== priorHashes.get(target)) {
+    const source = path.join(data, 'clips', path.basename(clip.url));
+    if (digest(await readFile(source)) !== clip.sha256) throw Error('Thumbnail source hash mismatch');
+    await mkdir(path.dirname(file), { recursive: true });
+    execFileSync(python, [path.join(root, 'scripts/thumbnail.py'), source, file, String(time)]);
+  }
+  await asset(file, target);
+}
 async function asset(file, target) {
   if (seen.has(target)) return;
   seen.add(target);
@@ -35,7 +53,6 @@ for (const item of cases) {
   const folder = path.join(examples, item.slug);
   await mkdir(folder, { recursive: true });
   const data = path.join(root, item.workspace || '.data');
-  const studioUrl = process.env.AFTERTAKE_STUDIO_URL || item.studio || 'http://127.0.0.1:4310';
   const render = JSON.parse(await readFile(path.join(data, 'renders', `${item.renderId}.json`), 'utf8'));
   if (render.state !== 'succeeded' || !render.output) throw new Error(`${item.slug} is not a completed render`);
   const clip = render.recipe.clip;
@@ -55,13 +72,7 @@ for (const item of cases) {
     await json(path.join(folder, 'reference.json'), reference);
     await asset(path.join(folder, referenceName), `clips/${path.basename(reference.url)}`);
     await asset(path.join(folder, 'reference.json'), `clips/${reference.id}.json`);
-    const key = digest(`thumbnail/1:${reference.sha256}:0`), target = `previews/${key}.jpg`;
-    if (!seen.has(target)) {
-      const response = await fetch(`${studioUrl}/api/thumbnails/${reference.id}?time=0`);
-      if (!response.ok || !response.headers.get('content-type')?.includes('image/jpeg')) throw new Error('Reference thumbnail generation failed');
-      const file = path.join(examples, target); await mkdir(path.dirname(file), { recursive: true });
-      await writeFile(file, Buffer.from(await response.arrayBuffer())); await asset(file, target);
-    }
+    await thumbnail(reference, 0, data);
   }
   if (item.frameEditId) {
     const edit = JSON.parse(await readFile(path.join(data, 'frame-edits', `${item.frameEditId}.json`), 'utf8'));
@@ -98,15 +109,7 @@ for (const item of cases) {
     ...Array.from({ length: Math.ceil(clip.duration * 24) }, (_, i) => i / 24)];
   for (const requested of times) {
     const time = clip.kind === 'image' ? 0 : Math.round(Math.max(0, Math.min(clip.duration - .05, requested)) * 24) / 24;
-    const key = digest(`thumbnail/1:${clip.sha256}:${time}`);
-    const target = `previews/${key}.jpg`;
-    if (seen.has(target)) continue;
-    const response = await fetch(`${studioUrl}/api/thumbnails/${clip.id}?time=${requested}`);
-    if (!response.ok || !response.headers.get('content-type')?.includes('image/jpeg')) throw new Error('Thumbnail generation failed');
-    const file = path.join(examples, target);
-    await mkdir(path.dirname(file), { recursive: true });
-    await writeFile(file, Buffer.from(await response.arrayBuffer()));
-    await asset(file, target);
+    await thumbnail(clip, time, data);
   }
   const { workspace, studio, frameEditId, ...publicItem } = item;
   manifest.cases.push({ ...publicItem, source: `${item.slug}/${sourceName}`, result: `${item.slug}/result.mp4`, poster: `${item.slug}/poster.jpg`, ...(referenceName ? { reference: `${item.slug}/${referenceName}` } : {}), ...(frameRecipeName ? { frameRecipe: `${item.slug}/${frameRecipeName}` } : {}), recipe: `${item.slug}/recipe.json`, workflow: `${item.slug}/workflow-api.json` });

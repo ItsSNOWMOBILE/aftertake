@@ -101,7 +101,7 @@ def main():
     if page.count('</main>') != 1:
         raise ValueError('Unexpected landing-page structure.')
     page = page.replace('Explore recorded sources, results, cues and frame-editing recipes without Python, model downloads or a GPU. New generation uses your connected local Comfy engine.',
-                        'Try nine examples here, or download the complete source below for the matching local workspace. New generation uses your connected local Comfy engine.')
+                        f'Try {len(manifest["cases"])} examples here, or download the complete source below for the matching local workspace. New generation uses your connected local Comfy engine.')
     page = page.replace('href="assets/aftertake-portrait-teaser.mp4"', 'href="portrait/"')
     page = page.replace('</body>', '<script type="module" src="assets/recorded-video-preview.js"></script>\n</body>')
     (output / 'assets/recorded-video-preview.js').write_bytes(blobs['public/recorded-video-preview.js'])

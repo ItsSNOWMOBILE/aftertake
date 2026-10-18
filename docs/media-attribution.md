@@ -94,6 +94,23 @@ Pexels and original-robot credits are retained in its closing card and metadata.
 
 ## Narrated submission film
 
+The refreshed cinematic candidates also use:
+
+- Dean Diemert, [A lighthouse is seen from above on the coast](https://www.pexels.com/video/a-lighthouse-is-seen-from-above-on-the-coast-20730898/).
+  A 4.208-second excerpt starting at three seconds, resized to 768 × 432,
+  supplies `coastal-kingdom`. Local Qwen editing creates its castle reference;
+  `castle-pullback` animates that edited reference with LTX-2.5 framing tracks.
+- Florian Delée, [Drone captures misty mountains in France at sunrise](https://www.pexels.com/video/drone-captures-misty-mountains-in-france-at-sunrise-32651075/).
+  A 4.208-second excerpt resized to 768 × 432 supplies `winter-valley`.
+  Qwen creates the winter reference; a native LTX masked edit and Aftertake's
+  tracked temporal composite produce the green-to-snow-to-green result.
+
+Both sources use the [Pexels License](https://www.pexels.com/license/).
+The app excerpts, appearance frames, source hashes, recipes and actual executed
+graphs are retained with their examples. Model terms apply separately. These
+are demonstrations using credited excerpts and generated derivatives; no
+creator endorsement is implied.
+
 The narrated film uses actual Aftertake UI captures, the same credited Pexels
 room/forest excerpts and the original procedural robot. Its titles, cuts and
 audio mix are exported by Aftertake's Film editor. The editable project and

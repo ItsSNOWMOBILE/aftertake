@@ -3,15 +3,23 @@
 Actual UI captures must already exist. This script never composes video frames;
 the Film editor renders the final movie when its Export button is pressed.
 """
+import argparse
 import hashlib
 import json
 from pathlib import Path
 import shutil
 import urllib.request
 import uuid
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = 'http://127.0.0.1:4319'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--url', default='http://127.0.0.1:4319')
+args = parser.parse_args()
+base = urlsplit(args.url)
+if base.scheme != 'http' or base.hostname not in ['localhost', '127.0.0.1'] or base.username or base.password or base.path not in ['', '/'] or base.query or base.fragment:
+    parser.error('Choose a local Aftertake studio URL.')
+BASE = args.url.rstrip('/')
 OUT = ROOT / 'examples/submission-film'
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / 'media').mkdir(exist_ok=True)
@@ -55,8 +63,9 @@ captures = {
     'reveal': ('.runtime/demo-captures/narrated-reveal.png', '08-project-reveal.png'),
 }
 imported = {key: import_asset(*source) for key, source in captures.items()}
-room = import_asset('examples/portal/source.mp4', 'room-source.mp4')
 robot = import_asset('examples/signal/source.mp4', 'robot-source.mp4')
+coast = import_asset('examples/coastal-kingdom/source.mp4', 'coast-source.mp4')
+castle = import_asset('examples/coastal-kingdom/edited-first-frame.png', 'castle-frame.png')
 examples = {case['slug']: case for case in json.loads((ROOT / 'examples/manifest.json').read_text())['cases']}
 shots = []
 
@@ -71,12 +80,12 @@ def footage(asset, length):
     shots.append({'assetId': asset['id'], 'start': 0, 'end': length, 'sha256': asset['sha256']})
 
 
-take('portal'); footage(room, 4); take('portal'); footage(imported['cue'], 8)
-take('golden-falls'); take('reclaimed'); footage(imported['frame'], 7)
+take('castle-pullback'); footage(coast, 4); take('coastal-kingdom'); footage(imported['cue'], 4); take('coastal-kingdom')
+take('winter-valley'); take('portal'); footage(imported['frame'], 4); footage(castle, 3)
 take('crystal-forest'); take('crystal-transition'); footage(imported['cinema'], 8)
 take('quiet-approach', 3); footage(imported['motion'], 7); footage(robot, 4); take('signal')
 footage(imported['recipes'], 7); footage(imported['film'], 7); footage(imported['voice'], 7)
-take('portal'); take('crystal-forest'); footage(imported['reveal'], 12); take('portal'); take('crystal-transition', 2)
+take('coastal-kingdom'); take('winter-valley'); footage(imported['reveal'], 12); take('castle-pullback'); take('winter-valley', 2)
 
 titles = []
 
@@ -90,7 +99,7 @@ title('Direct the impossible.', .4, 3.8, position='center')
 title('AFTERTAKE / OPEN SOURCE CREATIVE STUDIO', .4, 3.8, 'kicker', 'top', 'fade')
 title('Your footage.', 4.3, 7.8); title('Your direction.', 8.3, 11.8)
 title('Paint where. Set when.', 12.3, 19.8, 'caption')
-title('Liquid gold.', 20.3, 23.8); title('Nature takes over.', 24.3, 27.8)
+title('A season in a moment.', 20.3, 23.8); title('An opening elsewhere.', 24.3, 27.8)
 title('Create the look in Qwen Image Edit.', 28.3, 34.8, 'caption')
 title('Then bring it into motion.', 35.3, 38.8, 'caption')
 title('Give your shot an ending.', 39.3, 42.8, 'caption')
@@ -107,10 +116,11 @@ title('You have been watching\nan Aftertake project.', 101.7, 109.7, position='c
 title('CUT · TITLED · VOICED · EXPORTED IN AFTERTAKE', 102, 109.7, 'kicker', 'bottom', 'fade')
 title('Make the next take yours.', 110.3, 115.6, position='center')
 title('OPEN CODE / OPEN WEIGHTS / YOUR LOCAL ENGINE', 110.3, 115.6, 'kicker', 'top', 'fade')
+title('FOOTAGE / DEAN DIEMERT · FLORIAN DELÉE · CURTIS ADAMS · MIKHAIL NILOV / PEXELS', 110.3, 115.6, 'kicker', 'bottom', 'fade')
 
 narrations = [
     (.5, 11.8, 'Creative tools should let you direct the shot, and keep the work. Meet Aftertake, an open studio built with the Comfy Developer Platform.'),
-    (12.3, 27.7, 'Start with your own footage. Paint what changes. Protect what stays. Then shape when the transformation arrives. The same moment can become a portal, liquid gold, or a room reclaimed by nature.'),
+    (12.3, 27.7, 'Start with your own footage. Paint what changes. Protect what stays. Then choose when a new world arrives. A lighthouse becomes a kingdom. Summer gives way to winter. One shot, your direction.'),
     (28.3, 42.7, 'Create an edited frame with Qwen Image Edit, then use it to guide the video. Or give your shot a destination with starting and ending frames. The images guide generation; review the result.'),
     (43.3, 53.7, 'Direct a new shot from a still. Choose a camera move, lens character, lighting, and color. Your controls become the actual generation prompt.'),
     (54.3, 68.7, 'For character work, create an appearance, then transfer a performance with Wan Animate. This is our own robot driving a knitted bear. Adjust motion strength, or confine the change with a painted cue.'),
