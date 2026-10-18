@@ -1,0 +1,103 @@
+{
+  "filmId": "ad28c6e9-fdc8-4a64-92b1-e43d1a6d08f2",
+  "source": "Aftertake Film editor / Export film button",
+  "sha256": "4de6cf9af04d5c6f31489d1057f713d83aab927edf56bc9623cdce60e1d820a4",
+  "bytes": 22355055,
+  "duration": 116,
+  "frames": 2784,
+  "fps": 24,
+  "width": 1280,
+  "height": 720,
+  "normalizedAudio": true,
+  "audio": {
+    "rate": 48000,
+    "channels": 2,
+    "peak": 0.8414976000785828,
+    "voiceClipRms": [
+      0.12662997841835022,
+      0.12216190248727798,
+      0.12295409291982651,
+      0.12432868033647537,
+      0.12429879605770111,
+      0.12509307265281677,
+      0.12362789362668991,
+      0.1265835016965866,
+      0.12092016637325287
+    ],
+    "loudness": {
+      "input_i": "-16.15",
+      "input_tp": "-1.49",
+      "input_lra": "6.30",
+      "input_thresh": "-26.63",
+      "output_i": "-16.06",
+      "output_tp": "-1.50",
+      "output_lra": "5.20",
+      "output_thresh": "-26.53",
+      "normalization_type": "dynamic",
+      "target_offset": "0.06"
+    },
+    "timestampsContinuous": true,
+    "voiceAlignment": [
+      {
+        "clip": 1,
+        "requestedStart": 0.5,
+        "measuredStart": 0.505,
+        "waveformCorrelation": 0.9972528219223022
+      },
+      {
+        "clip": 2,
+        "requestedStart": 12.3,
+        "measuredStart": 12.305,
+        "waveformCorrelation": 0.9995257258415222
+      },
+      {
+        "clip": 3,
+        "requestedStart": 28.3,
+        "measuredStart": 28.305,
+        "waveformCorrelation": 0.9996681809425354
+      },
+      {
+        "clip": 4,
+        "requestedStart": 43.3,
+        "measuredStart": 43.305,
+        "waveformCorrelation": 0.9994994401931763
+      },
+      {
+        "clip": 5,
+        "requestedStart": 54.3,
+        "measuredStart": 54.305,
+        "waveformCorrelation": 0.9995530843734741
+      },
+      {
+        "clip": 6,
+        "requestedStart": 69.3,
+        "measuredStart": 69.305,
+        "waveformCorrelation": 0.9990497827529907
+      },
+      {
+        "clip": 7,
+        "requestedStart": 83.2,
+        "measuredStart": 83.205,
+        "waveformCorrelation": 0.9991183876991272
+      },
+      {
+        "clip": 8,
+        "requestedStart": 98.3,
+        "measuredStart": 98.305,
+        "waveformCorrelation": 0.9995941519737244
+      },
+      {
+        "clip": 9,
+        "requestedStart": 110.1,
+        "measuredStart": 110.105,
+        "waveformCorrelation": 0.999680757522583
+      }
+    ]
+  },
+  "shots": 25,
+  "titleLayers": 25,
+  "voiceClips": 9,
+  "embeddedProjectMatchesAppExport": true,
+  "sourceHashesMatchPreparedProject": true,
+  "closedVoiceApis": false
+}

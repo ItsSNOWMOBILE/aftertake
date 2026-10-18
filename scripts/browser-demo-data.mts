@@ -4,6 +4,9 @@ import path from 'node:path';
 import { templateNotes, type Template } from '../src/templates.js';
 import { clipSchema, recipeSchema, type Clip, type Render } from '../src/domain.js';
 import type { FrameEdit } from '../src/frame-edit.js';
+import { imageRequestSchema, type ImageGeneration } from '../src/image-generation.js';
+import { inspectFramePng } from '../server/frame-edits.js';
+import { isDeepStrictEqual } from 'node:util';
 import type { DemoSnapshot } from '../src/demo-runtime.js';
 import { inspectVideoMetadata } from '../server/video-metadata.js';
 
@@ -25,7 +28,7 @@ export function buildDemoSnapshot(root: string, revision: string, options: { med
     throw Error('Example media must use a relative path or a plain HTTP(S) base URL.');
   const base = selectedBase.endsWith('/') ? selectedBase : selectedBase + '/';
   const remote = (source: string) => base + source.split('/').map(encodeURIComponent).join('/');
-  const media: Record<string, string> = {}, clips: Clip[] = [], frameEdits: FrameEdit[] = [];
+  const media: Record<string, string> = {}, clips: Clip[] = [], frameEdits: FrameEdit[] = [], images: ImageGeneration[] = [];
   const byTarget = new Map<string, { source: string; sha256: string; size: number }>();
   for (const item of manifest.files) {
     const bytes = file(item.source);
@@ -33,6 +36,10 @@ export function buildDemoSnapshot(root: string, revision: string, options: { med
     byTarget.set(item.target, item);
     if (item.target.startsWith('clips/') && item.target.endsWith('.json')) clips.push(clipSchema.parse(JSON.parse(bytes.toString('utf8'))));
     if (item.target.startsWith('frame-edits/') && item.target.endsWith('.json')) frameEdits.push(JSON.parse(bytes.toString('utf8')));
+    if (item.target.startsWith('images/') && item.target.endsWith('.json')) {
+      const image = JSON.parse(bytes.toString('utf8')) as ImageGeneration;
+      image.request = imageRequestSchema.parse(image.request); images.push(image);
+    }
     if (item.target.startsWith('clips/') && !item.target.endsWith('.json')) media['/media/' + path.posix.basename(item.target)] = remote(item.source);
     if (item.target.startsWith('outputs/')) media['/' + item.target] = remote(item.source);
   }
@@ -46,9 +53,13 @@ export function buildDemoSnapshot(root: string, revision: string, options: { med
     if (!templateNotes[item.slug]) throw Error(`Missing example notes for ${item.slug}.`);
     templates.push({ ...item, ...templateNotes[item.slug], recipe: record.recipe,
       result: `/api/templates/${item.slug}/result`, source: `/api/templates/${item.slug}/source`, poster: `/api/templates/${item.slug}/poster`,
-      ...(item.reference ? { reference: `/api/templates/${item.slug}/reference` } : {}), ...(item.frameRecipe ? { frameRecipe: `/api/templates/${item.slug}/frame-recipe` } : {}) });
-    for (const key of ['result', 'source', 'poster', 'reference', 'frameRecipe']) if (item[key])
-      media[`/api/templates/${item.slug}/${key === 'frameRecipe' ? 'frame-recipe' : key}`] = remote(item[key]);
+      ...(item.reference ? { reference: `/api/templates/${item.slug}/reference` } : {}), ...(item.frameRecipe ? { frameRecipe: `/api/templates/${item.slug}/frame-recipe` } : {}), ...(item.imageRecipe ? { imageRecipe: `/api/templates/${item.slug}/image-recipe` } : {}) });
+    for (const key of ['result', 'source', 'poster', 'reference', 'frameRecipe', 'imageRecipe']) if (item[key])
+      media[`/api/templates/${item.slug}/${key === 'frameRecipe' ? 'frame-recipe' : key === 'imageRecipe' ? 'image-recipe' : key}`] = remote(item[key]);
+    if (item.imageRecipe) {
+      const image = images.find(image => image.clip?.sha256 === record.recipe.clip.sha256);
+      if (!image || !isDeepStrictEqual(inspectFramePng(file(item.source)).workflow, image.workflow)) throw Error('Image example must retain its executed PNG graph.');
+    }
     if (item.frameRecipe) {
       const creation = json(item.frameRecipe);
       const edit = frameEdits.find(edit => edit.clip?.sha256 === creation.output?.sha256 && edit.request.clip.sha256 === record.recipe.clip.sha256);
@@ -69,6 +80,6 @@ export function buildDemoSnapshot(root: string, revision: string, options: { med
     thumbnails[clip.id] = choices;
   }
   renders.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  return { format: 'aftertake-browser-demo/1', mediaRevision: revision, clips, renders, frameEdits, templates, media, thumbnails,
+  return { format: 'aftertake-browser-demo/1', mediaRevision: revision, clips, renders, frameEdits, images, templates, media, thumbnails,
     workspace: { examples: true, exampleCount: templates.length, exampleNames: Object.fromEntries(manifest.cases.map((item: { renderId: string; title: string }) => [item.renderId, item.title])), featuredRenderId: manifest.featuredRenderId } };
 }

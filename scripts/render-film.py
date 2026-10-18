@@ -80,25 +80,30 @@ def assemble(settings):
                 f'trim=end_frame={count},setpts=N/(24*TB)[v]']
             audio_input = '[0:a:0]aresample=48000,aformat=channel_layouts=stereo,apad' if audio else 'anullsrc=r=48000:cl=stereo'
             filters.append(f'{audio_input},atrim=duration={duration},asetpts=N/SR/TB[a]')
-            segment = folder / f'shot-{index:03d}.mp4'
+            # Intermediate AAC adds encoder priming and padding at every cut.
+            # Concatenating those packets can break the mix clock and truncate
+            # narration when loudnorm buffers its opening analysis window. PCM
+            # keeps each cut sample-exact; encode AAC only in the final movie.
+            segment = folder / f'shot-{index:03d}.mov'
             run([*args, '-filter_complex_threads', '2', '-filter_complex', ';'.join(filters), '-map', '[v]', '-map', '[a]',
                 '-c:v', 'libx264', '-threads', '2', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-r', '24',
-                '-fps_mode', 'cfr', '-c:a', 'aac', '-b:a', '192k', '-t', str(duration), str(segment)])
+                '-fps_mode', 'cfr', '-c:a', 'pcm_s16le', '-t', str(duration), str(segment)])
             segments.append((segment, duration))
-        # AAC packets can extend a container beyond its last picture frame.
         # Explicit cut durations keep every join on the 24 fps timeline.
         (folder / 'cuts.txt').write_text(''.join(f"file '{segment.name}'\nduration {duration:.9f}\n" for segment, duration in segments), encoding='utf-8')
-        base = folder / 'cuts.mp4'
+        base = folder / 'cuts.mov'
         run(['-f', 'concat', '-safe', '0', '-i', str(folder / 'cuts.txt'), '-c', 'copy', str(base)])
         duration = total_frames / 24
-        arguments = ['-i', str(base)]
+        # Disable the unused PCM stream during picture processing. FFmpeg's
+        # demux queue can otherwise stall behind timed overlays on long films.
+        arguments = ['-an', '-i', str(base)]
         filters = []
         previous = '[0:v:0]'
         for index, title in enumerate(settings.get('titles', [])):
             image = folder / f'title-{index}.png'
             title_image(title, width, height, settings['fonts']).save(image)
             length = title['end'] - title['start']
-            arguments += ['-loop', '1', '-framerate', '24', '-t', str(length), '-i', str(image)]
+            arguments += ['-loop', '1', '-framerate', '24', '-t', str(length), '-threads', '1', '-i', str(image)]
             fade = min(.25, (title['end'] - title['start']) / 3)
             chain = f'[{index+1}:v:0]format=rgba'
             if title.get('animation') != 'none':
@@ -108,27 +113,35 @@ def assemble(settings):
             filters.append(f"{previous}[title{index}]overlay=x=0:y={y}:eof_action=pass:repeatlast=0:enable='gte(t,{title['start']})*lt(t,{title['end']})'[v{index}]")
             previous = f'[v{index}]'
         filters.append(f'{previous}null[video]')
-        filters.append(f"[0:a:0]volume={settings.get('sourceVolume', 1)}[sourceaudio]")
+        # Master audio independently. Loudness analysis needs several seconds
+        # of lookahead; combining it with many timed overlay inputs can stall
+        # the video/audio demux queues before the first output frame.
+        audio_arguments = ['-i', str(base)]
+        audio_filters = [f"[0:a:0]aresample=48000,asetpts=N/SR/TB,volume={settings.get('sourceVolume', 1)}[sourceaudio]"]
         audio_links = ['[sourceaudio]']
         input_index = 1 + len(settings.get('titles', []))
         for index, audio in enumerate(settings.get('audio', [])):
-            arguments += ['-i', audio['source']]
+            audio_arguments += ['-i', audio['source']]
             delay = round(audio['start'] * 48000)
-            filters.append(f"[{input_index+index}:a:0]atrim=start={audio['sourceStart']}:end={audio['sourceEnd']},"
+            audio_filters.append(f"[{index+1}:a:0]atrim=start={audio['sourceStart']}:end={audio['sourceEnd']},"
                 f"asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={audio['volume']},adelay={delay}S:all=1[voice{index}]")
             audio_links.append(f'[voice{index}]')
         mastering = 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,' if settings.get('normalizeAudio') else ''
-        filters.append(''.join(audio_links) + f'amix=inputs={len(audio_links)}:duration=first:normalize=0,alimiter=limit=0.95:level=0,{mastering}atrim=duration={duration}[audio]')
+        audio_filters.append(''.join(audio_links) + f'amix=inputs={len(audio_links)}:duration=first:normalize=0,alimiter=limit=0.95:level=0,{mastering}atrim=duration={duration},asetpts=N/SR/TB[audio]')
+        master = folder / 'mix.wav'
+        run([*audio_arguments, '-filter_complex_threads', '2', '-filter_complex', ';'.join(audio_filters),
+            '-map', '[audio]', '-c:a', 'pcm_s16le', '-t', str(duration), str(master)])
+        arguments += ['-i', str(master)]
         (folder / 'filters.txt').write_text(';'.join(filters), encoding='utf-8')
         metadata = json.dumps(settings['manifest'], separators=(',', ':'))
         for character in ['\\', '=', ';', '#', '\n']:
             metadata = metadata.replace(character, '\\' + character)
         (folder / 'manifest.txt').write_text(';FFMETADATA1\ncomment=' + metadata + '\n', encoding='utf-8')
-        metadata_index = input_index + len(settings.get('audio', []))
+        metadata_index = input_index + 1
         target = folder / 'film.mp4'
         run([*arguments, '-f', 'ffmetadata', '-i', str(folder / 'manifest.txt'), '-filter_complex_threads', '2',
-            '-filter_complex_script', str(folder / 'filters.txt'), '-map', '[video]', '-map', '[audio]',
-            '-c:v', 'libx264', '-threads', '2', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p',
+            '-filter_complex_script', str(folder / 'filters.txt'), '-map', '[video]', '-map', f'{input_index}:a:0',
+            '-c:v', 'libx264', '-threads', '2', '-crf', '20', '-preset', 'fast', '-pix_fmt', 'yuv420p',
             '-r', '24', '-fps_mode', 'cfr', '-c:a', 'aac', '-b:a', '192k', '-t', str(duration),
             '-map_metadata', str(metadata_index), '-movflags', '+faststart', str(target)])
         os.replace(target, output)

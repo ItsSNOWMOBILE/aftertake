@@ -36,13 +36,14 @@ test('browser recipe edits export runnable portable graphs while generation neve
   assert.equal(graph['8'].inputs.filename, 'INPUT.mp4');
   assert.equal(JSON.parse(graph['9'].inputs.cue_json).start, .8);
   const count = (await demo.request('/api/renders').then(r => r.json())).length;
-  for (const endpoint of ['/api/renders', '/api/frame-edits', '/api/clips', '/api/films', '/api/cue-preview']) {
+  for (const endpoint of ['/api/renders', '/api/frame-edits', '/api/images', '/api/clips', '/api/films', '/api/cue-preview']) {
     const blocked = await demo.request(endpoint, { method: 'POST', body: JSON.stringify(recipe) });
     assert.equal(blocked.status, 409);
     assert.match((await blocked.json()).error, /local/i);
   }
   assert.equal((await demo.request('/api/renders').then(r => r.json())).length, count);
   assert.equal((await demo.request('/api/engine?pipeline=inpaint').then(r => r.json())).ready, false);
+  assert.deepEqual(await demo.request('/api/images').then(r => r.json()), []);
   assert.equal((await demo.request('/api/workflow', { method: 'POST', body: '{}' })).status, 422);
 });
 

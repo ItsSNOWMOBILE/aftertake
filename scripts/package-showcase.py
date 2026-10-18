@@ -51,17 +51,18 @@ def main():
                 raise ValueError('Asset path escapes output: ' + name)
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(data)
-    # Keep each independently extractable ZIP comfortably below the static host's
-    # per-file limit. All application code and JSON workflows go into part one.
+    # Target 20 MiB per independent ZIP. A larger individual film may occupy its
+    # own part, provided the resulting archive still passes the host's 25 MiB cap.
+    # All application code and JSON workflows go into part one.
     cap = 20 * 1024 * 1024
     groups = [[]]
     sizes = [0]
-    binary = {'.mp4', '.png', '.jpg', '.jpeg', '.ttf'}
+    binary = {'.mp4', '.png', '.jpg', '.jpeg', '.ttf', '.wav'}
     for name in sorted(blobs, key=lambda name: (Path(name).suffix.lower() in binary, name)):
         data = blobs[name]
-        if len(data) > cap:
-            raise ValueError('Source file exceeds package part size: ' + name)
-        if sizes[-1] + len(data) > cap:
+        if len(data) >= 25 * 1024 * 1024:
+            raise ValueError('Source file exceeds static host size limit: ' + name)
+        if sizes[-1] + len(data) > cap and groups[-1]:
             groups.append([])
             sizes.append(0)
         groups[-1].append(name)

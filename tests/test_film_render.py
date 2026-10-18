@@ -16,6 +16,38 @@ spec.loader.exec_module(renderer)
 
 
 class FilmRenderTest(unittest.TestCase):
+    def test_normalized_narration_keeps_every_opening_burst_across_many_cuts(self):
+        with tempfile.TemporaryDirectory(prefix='aftertake-film-clock-') as temporary:
+            folder = Path(temporary)
+            Image.new('RGB', (640, 360), '#123456').save(folder / 'picture.png')
+            rate = 24000
+            signal = np.zeros(8 * rate, dtype=np.float32)
+            for second in range(8):
+                n = np.arange(rate // 4)
+                signal[second*rate:second*rate+len(n)] = np.sin(n*2*np.pi*(300+second*70)/rate) * .1
+            with wave.open(str(folder / 'voice.wav'), 'wb') as audio:
+                audio.setparams((1, 2, rate, 0, 'NONE', 'not compressed'))
+                audio.writeframes((signal*32767).astype('<i2').tobytes())
+            target = folder / 'normalized.mp4'
+            renderer.assemble({'output': str(target), 'width': 640, 'height': 360,
+                'shots': [{'source': str(folder / 'picture.png'), 'kind': 'image', 'start': 0, 'end': 2} for _ in range(6)],
+                'titles': [{'text': 'Keep the whole voice.', 'start': .1+index*.4, 'end': .4+index*.4,
+                    'style': 'caption', 'position': 'bottom', 'animation': 'fade', 'color': '#d5e991'} for index in range(25)],
+                'fonts': str(ROOT / 'public/fonts'), 'sourceVolume': 0, 'normalizeAudio': True,
+                'audio': [{'source': str(folder / 'voice.wav'), 'start': .5, 'sourceStart': 0, 'sourceEnd': 8, 'volume': 1}],
+                'manifest': {'format': 'aftertake-film/2', 'normalizeAudio': True}})
+            with av.open(str(target)) as container:
+                frames = list(container.decode(audio=0))
+            for previous, current in zip(frames, frames[1:]):
+                self.assertAlmostEqual(current.time, previous.time + previous.samples/previous.sample_rate, delta=1/48000)
+            sound = np.concatenate([frame.to_ndarray() for frame in frames], axis=1)
+            self.assertLess(np.abs(sound[:,:int(.45*48000)]).max(), .001)
+            for second in range(8):
+                start = round((second+.55)*48000); end = round((second+.7)*48000)
+                self.assertGreater(float(np.sqrt(np.square(sound[:,start:end]).mean())), .04, f'Lost burst {second}')
+            self.assertLess(np.abs(sound[:,int(8.9*48000):]).max(), .001)
+            self.assertLess(abs(sound.shape[1]/48000-12), .025)
+
     def test_real_frames_audio_timing_and_embedded_project(self):
         with tempfile.TemporaryDirectory(prefix='aftertake-film-render-') as temporary:
             folder = Path(temporary)

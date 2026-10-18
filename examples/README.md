@@ -31,6 +31,7 @@ require the Python runtime. Rendering requires the model files and local engine.
 | The coast becomes a kingdom | Real coastal drone footage gains a locally edited castle through a painted, timed, flow-tracked region; inspect the Qwen reference and actual native graph. |
 | The tide keeps a secret | The edited castle still becomes a new LTX shot guided by pullback framing tracks. |
 | A season in a moment | Green alpine slopes become snowy winter terrain and return to the original footage through a timed, tracked cue. |
+| Above the clouds | Words create an original 1152 × 768 observatory with Z-Image Turbo. Its native PNG graph and image recipe are included; framing tracks guide the subsequent LTX camera shot. |
 
 Each folder contains the source clip, editable recipe, API graph, original
 render record, final output and available raw/coarse outputs. MP4 metadata

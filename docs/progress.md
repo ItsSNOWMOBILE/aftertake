@@ -827,6 +827,44 @@ download hit `ERR_BLOCKED_BY_CLIENT`; the user completed the ordinary download.
 
 ## Remaining work
 
+### Original image creation and narrated review film — October 17, 2026
+
+- Added a native text-to-image studio with Z-Image Turbo: three aspect ratios,
+  six prompt styles, seed, history, image recipe import/export and an explicit
+  handoff into Cinema. The public Apache-2.0 profile pins all three model files
+  by immutable revision, byte size and SHA-256; all downloads were verified.
+- Actual SDK image job `05add27e-bcfb-4d64-970a-f7f4e257a28b` produced the
+  1152 × 768 observatory from text alone. Its generated PNG then became the
+  source for SDK video job `0b6fb100-88d4-4133-9181-86a4016e60aa`: 97 frames,
+  768 × 512, 24 fps, with a coherent guided pullback. Both executed graphs,
+  native PNG metadata, recipes and original records are packaged as `observatory`.
+- The library now contains thirteen reviewed cases. The hosted runtime can
+  inspect the recorded image history and export its image recipe; new image
+  generation remains local. Native UI checks exercised generation and the
+  image-to-Cinema handoff. Phone-width QA caught and fixed dialog/grid overflow.
+- Re-exported the stronger 116-second review film through the actual Film editor:
+  25 cuts, 25 typography layers and nine local Kokoro narration clips. The coast
+  and winter results replace weaker opening footage. The ending reveals the
+  actual editing project that made the film. Editable sources remain included.
+- An audio transcription check exposed narration loss in the normalized export.
+  Intermediate AAC priming/padding disrupted timestamps across cuts. Intermediate
+  PCM, a separate mastering pass and continuous sample clocks fix it; unused PCM
+  is disabled during picture processing to avoid an FFmpeg demux stall with many
+  timed overlays. A regression with 25 title intervals, six cuts and eight
+  distinct audio bursts fails on the old renderer and passes after repair.
+- The final app export `ad28c6e9-fdc8-4a64-92b1-e43d1a6d08f2` decodes all
+  2,784 video frames and continuous stereo audio. All nine voice waveforms match
+  their source above 99.7% with a consistent 5 ms limiter delay. Measured loudness
+  is −16.15 LUFS and true peak −1.49 dBTP. The 22,355,055-byte sharing export
+  retains the exact editing project. See `narrated-film-evidence.json`.
+- Native text-to-video, automatic subject mattes/clean plates, a two-take
+  comparison view, broader camera discovery and easier setup remain priorities.
+  Full Higgsfield parity and an award are not established. Jay retains the final
+  competition submission and social post.
+- All 46 TypeScript checks, two real Python film-render checks and the production
+  build pass. Recipe import restored the native image seed, style and aspect
+  without creating another image job. The phone dialog fits a 375 px viewport.
+
 ### Cinematic examples and comparison-driven iteration — October 17, 2026
 
 - The coastal transformation now has a public phone-friendly review page at

@@ -166,6 +166,19 @@
       "frameRecipe": "winter-valley/frame-recipe.json",
       "recipe": "winter-valley/recipe.json",
       "workflow": "winter-valley/workflow-api.json"
+    },
+    {
+      "slug": "observatory",
+      "title": "Above the clouds",
+      "renderId": "fcb79688-67e8-4271-bbd0-2e44b1763c84",
+      "credit": "Original scene generated locally from text with Z-Image Turbo, then animated with LTX-2.5",
+      "license": "Z-Image Turbo Apache-2.0; LTX model terms apply to generated results",
+      "source": "observatory/source.png",
+      "result": "observatory/result.mp4",
+      "poster": "observatory/poster.jpg",
+      "imageRecipe": "observatory/image-recipe.json",
+      "recipe": "observatory/recipe.json",
+      "workflow": "observatory/workflow-api.json"
     }
   ],
   "files": [
@@ -4470,6 +4483,66 @@
       "target": "previews/7c406ee1b69df9c0766125b552ae98faf685824ba3853793271dfe9eca131298.jpg",
       "sha256": "10ce54e0a6d58b04912bd354dab72b2fc14e3eed0e16cab3f1fe90a3fe40810a",
       "size": 9662
+    },
+    {
+      "source": "observatory/image-generation.json",
+      "target": "images/3fe583c9-b872-4995-985e-39085d87ab80.json",
+      "sha256": "ae6cfb45c60059a974d63e71d6ab748db7e988ab145433a083e03c9a60f7794b",
+      "size": 3427
+    },
+    {
+      "source": "observatory/image-recipe.json",
+      "target": "image-recipes/fcb79688-67e8-4271-bbd0-2e44b1763c84.json",
+      "sha256": "74b47a509df682e7ee6c8428170c256ca9b2938b53ab22065ddd4ab161a34f87",
+      "size": 3248
+    },
+    {
+      "source": "observatory/result.mp4",
+      "target": "outputs/fcb79688-67e8-4271-bbd0-2e44b1763c84.mp4",
+      "sha256": "6faa8375edb827bf004f4a9081e27ece8c453fed27ec5548fcb88f427d3670d7",
+      "size": 1069393
+    },
+    {
+      "source": "observatory/raw.mp4",
+      "target": "outputs/fcb79688-67e8-4271-bbd0-2e44b1763c84-raw.mp4",
+      "sha256": "6faa8375edb827bf004f4a9081e27ece8c453fed27ec5548fcb88f427d3670d7",
+      "size": 1069393
+    },
+    {
+      "source": "observatory/guide.mp4",
+      "target": "outputs/fcb79688-67e8-4271-bbd0-2e44b1763c84-guide.mp4",
+      "sha256": "4854fca53d97c1a0f88bfff21be6ec3560cff7877825bc70dc03f3e98cfd9c15",
+      "size": 132001
+    },
+    {
+      "source": "observatory/poster.jpg",
+      "target": "posters/observatory.jpg",
+      "sha256": "e413a2b1f7a13f1734f370ecda61ee5b6b23e3835ace719c2ee41facbdeb444d",
+      "size": 34118
+    },
+    {
+      "source": "observatory/source.png",
+      "target": "clips/3fe583c9-b872-4995-985e-39085d87ab80.png",
+      "sha256": "d84ec8cc2db8a9589ce4e5247d4f7dcdc040fc248d1bec3144b4f4aebb73e4d5",
+      "size": 1124478
+    },
+    {
+      "source": "observatory/clip.json",
+      "target": "clips/3fe583c9-b872-4995-985e-39085d87ab80.json",
+      "sha256": "ad929147488ca1c88592dbc232ea3d5a457a15a57c309c706177ecd5231ce760",
+      "size": 312
+    },
+    {
+      "source": "observatory/render.json",
+      "target": "renders/fcb79688-67e8-4271-bbd0-2e44b1763c84.json",
+      "sha256": "5067b440c9bd672bb1c4ef3ab636d7cd0405b2ac86967aa234e7b7de94bd6c2b",
+      "size": 58097
+    },
+    {
+      "source": "previews/f97e1450ca77cd9a1e222167609ae08f2946a3b2fd3d9a1e22d9538b4165a239.jpg",
+      "target": "previews/f97e1450ca77cd9a1e222167609ae08f2946a3b2fd3d9a1e22d9538b4165a239.jpg",
+      "sha256": "007f6b0e515beaab746deb2ca4e8a062d9bb9c84ff696a13055e89f7f4bd4d4d",
+      "size": 10607
     }
   ]
 }

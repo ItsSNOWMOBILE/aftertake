@@ -54,7 +54,7 @@ def import_asset(relative, public_name):
 
 captures = {
     'cue': ('.runtime/demo-captures/narrated-cue.png', '01-cue-editor.png'),
-    'frame': ('.runtime/evidence/frame-editor-result.png', '02-frame-editor.png'),
+    'frame': ('.runtime/demo-captures/narrated-frame.png', '02-frame-editor.png'),
     'cinema': ('.runtime/demo-captures/narrated-cinema.png', '03-cinema.png'),
     'motion': ('.runtime/demo-captures/narrated-motion.png', '04-motion.png'),
     'recipes': ('.runtime/demo-captures/narrated-recipes.png', '05-recipes.png'),
@@ -82,7 +82,7 @@ def footage(asset, length):
 
 take('castle-pullback'); footage(coast, 4); take('coastal-kingdom'); footage(imported['cue'], 4); take('coastal-kingdom')
 take('winter-valley'); take('portal'); footage(imported['frame'], 4); footage(castle, 3)
-take('crystal-forest'); take('crystal-transition'); footage(imported['cinema'], 8)
+take('crystal-forest'); take('crystal-transition'); footage(imported['cinema'], 4); take('castle-pullback')
 take('quiet-approach', 3); footage(imported['motion'], 7); footage(robot, 4); take('signal')
 footage(imported['recipes'], 7); footage(imported['film'], 7); footage(imported['voice'], 7)
 take('coastal-kingdom'); take('winter-valley'); footage(imported['reveal'], 12); take('castle-pullback'); take('winter-valley', 2)
@@ -148,7 +148,7 @@ for index, (start, end, text) in enumerate(narrations):
         'sha256': asset['sha256'], 'asset': asset})
     print(f'Voice {index+1}: {asset["duration"]:.2f}s in {end-start:.2f}s scene', flush=True)
 
-project = {'format': 'aftertake-film/2', 'name': 'Aftertake — made in Aftertake', 'aspect': 'landscape',
+project = {'format': 'aftertake-film/2', 'name': "Aftertake — director's cut", 'aspect': 'landscape',
     'shots': shots, 'titles': titles, 'audio': audio, 'sourceVolume': .08, 'normalizeAudio': True, 'sourceFiles': files,
     'notes': 'Actual app captures and local outputs. Generation waits omitted. Generic synthetic narration from local Kokoro. Source footage and model credits: examples/manifest.json and docs/media-attribution.md.'}
 (OUT / 'project.json').write_text(json.dumps(project, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')

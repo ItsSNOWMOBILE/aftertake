@@ -15,6 +15,7 @@ import { filmRouter } from './films.js';
 import { templateRouter } from './templates.js';
 import { resolveRecipeAssets, RecipeAssetError } from './assets.js';
 import { frameEditorRouter } from './frame-edits.js';
+import { imageRouter } from './images.js';
 import { inspectVideoMetadata } from './video-metadata.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,6 +36,7 @@ const renders = new Map<string, Render>();
 const handles = new Map<string, Job>();
 const active = new Set<string>();
 let admittingRender = false;
+let imagesBusy = () => false;
 let previewBusy = false;
 let thumbnailQueue = Promise.resolve();
 const client = new Comfy();
@@ -58,7 +60,7 @@ for (const filename of await readdir(renderDir)) {
   } catch (error) { console.error(`Could not read saved render ${filename}:`, error); }
 }
 const healthCache = new Map<string, { until: number; value: Engine }>();
-async function engine(pipeline: 'structure' | 'inpaint' | 'cinema' | 'motion-transfer' | 'motion' | 'frame-edit' = 'structure'): Promise<Engine> {
+async function engine(pipeline: 'structure' | 'inpaint' | 'cinema' | 'motion-transfer' | 'motion' | 'frame-edit' | 'image-gen' = 'structure'): Promise<Engine> {
   const cached = healthCache.get(pipeline);
   if (cached && cached.until > Date.now()) return cached.value;
   let result: Engine;
@@ -178,7 +180,7 @@ app.get('/previews/:name', (req, res) => {
   if (!/^[a-f0-9]{64}\.png$/.test(req.params.name)) return void res.sendStatus(404);
   res.sendFile(req.params.name, { root: previewDir, dotfiles: 'deny' });
 });
-app.get('/api/engine', async (req, res) => { res.json(await engine(req.query.pipeline === 'frame-edit' ? 'frame-edit' : req.query.pipeline === 'motion-transfer' ? 'motion-transfer' : req.query.pipeline === 'motion' ? 'motion' : req.query.pipeline === 'cinema' ? 'cinema' : req.query.pipeline === 'inpaint' ? 'inpaint' : 'structure')); });
+app.get('/api/engine', async (req, res) => { res.json(await engine(req.query.pipeline === 'image-gen' ? 'image-gen' : req.query.pipeline === 'frame-edit' ? 'frame-edit' : req.query.pipeline === 'motion-transfer' ? 'motion-transfer' : req.query.pipeline === 'motion' ? 'motion' : req.query.pipeline === 'cinema' ? 'cinema' : req.query.pipeline === 'inpaint' ? 'inpaint' : 'structure')); });
 app.get('/api/workspace', (_req, res) => {
   res.json({ examples: process.env.AFTERTAKE_EXAMPLES === '1', exampleCount: Number(process.env.AFTERTAKE_EXAMPLE_COUNT || 3),
     exampleNames: { ...bundledTitles, ...JSON.parse(process.env.AFTERTAKE_EXAMPLE_TITLES || '{}') }, featuredRenderId: process.env.AFTERTAKE_FEATURED_RENDER || null });
@@ -253,9 +255,14 @@ app.post('/api/clips', express.raw({ type: 'application/octet-stream', limit: '1
 });
 app.use(express.json({ limit: '2mb' }));
 const frameEdits = await frameEditorRouter({ data, client, uiUrl, engine: () => engine('frame-edit'),
-  takeBusy: () => admittingRender || [...renders.values()].some(r => !terminal.has(r.state)),
+  takeBusy: () => admittingRender || imagesBusy() || [...renders.values()].some(r => !terminal.has(r.state)),
   setAdmitting: value => { admittingRender = value; } });
 app.use('/api/frame-edits', frameEdits.router);
+const images = await imageRouter({ data, client, uiUrl, engine: () => engine('image-gen'),
+  takeBusy: () => admittingRender || frameEdits.busy() || [...renders.values()].some(r => !terminal.has(r.state)),
+  setAdmitting: value => { admittingRender = value; } });
+imagesBusy = images.busy;
+app.use('/api/images', images.router);
 app.use('/api/templates', await templateRouter(root, data, renders));
 app.use('/api/films', await filmRouter(root, data, python, renders));
 app.post('/api/cue-preview', async (req, res) => {
@@ -293,7 +300,7 @@ app.post('/api/renders', async (req, res) => {
   try {
   let recipe = recipeSchema.parse(req.body);
   if (!(await engine(recipe.pipeline === 'cinema' && recipe.cinema?.guidance === 'tracks' ? 'motion' : recipe.pipeline)).ready) return void res.status(409).json({ error: 'The selected local workflow is not ready. Check the engine panel.' });
-  if ([...renders.values()].some(r => !terminal.has(r.state)) || frameEdits.busy()) return void res.status(409).json({ error: 'A generation is already active. Let it finish, cancel it, or reconcile its submission before starting another.' });
+  if ([...renders.values()].some(r => !terminal.has(r.state)) || frameEdits.busy() || images.busy()) return void res.status(409).json({ error: 'A generation is already active. Let it finish, cancel it, or reconcile its submission before starting another.' });
   try { recipe = await resolveRecipeAssets(recipe, clipDir); }
   catch (error) { if (error instanceof RecipeAssetError) return void res.status(409).json({ error: error.message }); throw error; }
   const storedClip = recipe.clip;

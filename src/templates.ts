@@ -2,7 +2,7 @@ import { renderDimensions, type Recipe } from './domain';
 
 export type Template = {
   slug: string; title: string; description: string; category: 'effects' | 'camera' | 'motion'; tags: string[];
-  poster: string; result: string; source: string; reference?: string; frameRecipe?: string; credit: string; sourceUrl?: string; license: string;
+  poster: string; result: string; source: string; reference?: string; frameRecipe?: string; imageRecipe?: string; credit: string; sourceUrl?: string; license: string;
   recipe: Recipe; renderId: string;
 };
 export const templateNotes: Record<string, Pick<Template, 'description' | 'category' | 'tags'>> = {
@@ -18,6 +18,7 @@ export const templateNotes: Record<string, Pick<Template, 'description' | 'categ
   'coastal-kingdom': { description: 'Replace a coastal lighthouse with a fantasy castle using an edited frame and a timed, flow-tracked painted region.', category: 'effects', tags: ['Castle', 'Landscape', 'Frame editor', 'Qwen', 'Inpainting', 'Tracking'] },
   'castle-pullback': { description: 'Generate a new coastal castle shot from a locally edited still, guided by explicit pullback framing tracks.', category: 'camera', tags: ['Castle', 'Pull back', 'Motion tracks', 'Still image', 'LTX-2.5'] },
   'winter-valley': { description: 'Turn green alpine slopes into deep winter with a locally edited appearance and a timed, tracked cue.', category: 'effects', tags: ['Winter', 'Snow', 'Landscape', 'Qwen', 'Inpainting', 'Tracking'] },
+  observatory: { description: 'Imagine an observatory from words with Z-Image Turbo, then animate the generated frame with local LTX and pullback tracks.', category: 'camera', tags: ['Text to image', 'Z-Image Turbo', 'Pull back', 'Motion tracks', 'LTX-2.5'] },
 };
 
 export function applyTemplate(current: Recipe, template: Template): Recipe {

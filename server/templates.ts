@@ -5,11 +5,14 @@ import path from 'node:path';
 import { templateNotes, type Template } from '../src/templates.js';
 import { bindRecipeReference, clipSchema, recipeReference, recipeSchema, type Clip, type Render } from '../src/domain.js';
 import { frameEditRequestSchema } from '../src/frame-edit.js';
+import { imageRequestSchema } from '../src/image-generation.js';
+import { inspectFramePng } from './frame-edits.js';
+import { isDeepStrictEqual } from 'node:util';
 
 export async function templateRouter(root: string, data: string, renders: Map<string, Render>) {
   const folder = path.join(root, 'examples'), router = Router();
   const manifest = JSON.parse(await readFile(path.join(folder, 'manifest.json'), 'utf8')) as {
-    format: string; cases: { slug: string; title: string; renderId: string; source: string; result: string; poster: string; reference?: string; frameRecipe?: string; credit: string; license: string; sourceUrl?: string }[];
+    format: string; cases: { slug: string; title: string; renderId: string; source: string; result: string; poster: string; reference?: string; frameRecipe?: string; imageRecipe?: string; credit: string; license: string; sourceUrl?: string }[];
     files: { source: string; size: number; sha256: string }[];
   };
   if (manifest.format !== 'aftertake-examples/1') throw Error('Unsupported recipe example manifest.');
@@ -42,19 +45,25 @@ export async function templateRouter(root: string, data: string, renders: Map<st
       const request = frameEditRequestSchema.parse(creation.request);
       if (creation.output?.sha256 !== reference?.sha256 || request.clip.sha256 !== record.recipe.clip.sha256 || request.trimStart !== record.recipe.trimStart) throw Error('The packaged appearance recipe does not match this video.');
     }
+    if (item.imageRecipe) {
+      const creation = JSON.parse((await verified(item.imageRecipe)).toString('utf8'));
+      imageRequestSchema.parse(creation.request);
+      if (creation.output?.sha256 !== record.recipe.clip.sha256 || !isDeepStrictEqual(inspectFramePng(await verified(item.source)).workflow, creation.workflow)) throw Error('The generated image recipe does not match this video.');
+    }
     bundled.set(item.slug, record);
     templates.push({ ...item, ...templateNotes[item.slug], recipe: record.recipe,
       poster: `/api/templates/${item.slug}/poster`, result: `/api/templates/${item.slug}/result`, source: `/api/templates/${item.slug}/source`,
       reference: item.reference ? `/api/templates/${item.slug}/reference` : undefined,
-      frameRecipe: item.frameRecipe ? `/api/templates/${item.slug}/frame-recipe` : undefined });
+      frameRecipe: item.frameRecipe ? `/api/templates/${item.slug}/frame-recipe` : undefined,
+      imageRecipe: item.imageRecipe ? `/api/templates/${item.slug}/image-recipe` : undefined });
   }
   const locks = new Set<string>();
   router.get('/', (_req, res) => { res.json(templates); });
   router.get('/:slug/:asset', (req, res) => {
     const item = manifest.cases.find(item => item.slug === req.params.slug);
     const asset = req.params.asset;
-    if (!item || !['poster', 'result', 'source', 'reference', 'frame-recipe'].includes(asset)) return void res.sendStatus(404);
-    const file = asset === 'frame-recipe' ? item.frameRecipe : item[asset as 'poster' | 'result' | 'source' | 'reference'];
+    if (!item || !['poster', 'result', 'source', 'reference', 'frame-recipe', 'image-recipe'].includes(asset)) return void res.sendStatus(404);
+    const file = asset === 'frame-recipe' ? item.frameRecipe : asset === 'image-recipe' ? item.imageRecipe : item[asset as 'poster' | 'result' | 'source' | 'reference'];
     if (!file) return void res.sendStatus(404);
     res.setHeader('Cache-Control', 'private, max-age=3600');
     res.sendFile(path.relative(folder, contained(file)), { root: folder, dotfiles: 'deny' });

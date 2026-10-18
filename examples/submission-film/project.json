@@ -1,49 +1,61 @@
 {
   "format": "aftertake-film/2",
-  "name": "Aftertake — made in Aftertake",
+  "name": "Aftertake — director's cut",
   "aspect": "landscape",
   "shots": [
     {
+      "renderId": "39d6f902-440c-4dcf-921c-6e6392bd8695",
+      "start": 0,
+      "end": 4,
+      "sha256": "3fa65a4ea337d68d920a22e79f836308b21d4cecf3d2f471870101271da441f4"
+    },
+    {
+      "assetId": "7393d1ae-e5e2-4bb3-bca0-5b4fcc76926f",
+      "start": 0,
+      "end": 4,
+      "sha256": "5029ea3c92f7fd79fe154116804bb12c76b7b88669d40980443813ac62f2b88b"
+    },
+    {
+      "renderId": "27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055",
+      "start": 0,
+      "end": 4,
+      "sha256": "c70e21ade9eb3214b2ea1d7e2fec08e638065257baf823ea74cf29cecd1e6711"
+    },
+    {
+      "assetId": "8c106ea3-87c6-4899-b9cf-5e0e54ab5020",
+      "start": 0,
+      "end": 4,
+      "sha256": "098746359cdec807edf64ca25725ea568d7a86e4f0c30f37c07c0502d11c7e2e"
+    },
+    {
+      "renderId": "27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055",
+      "start": 0,
+      "end": 4,
+      "sha256": "c70e21ade9eb3214b2ea1d7e2fec08e638065257baf823ea74cf29cecd1e6711"
+    },
+    {
+      "renderId": "034b4b2f-2664-4636-8c17-44d64debe1c8",
+      "start": 0,
+      "end": 4,
+      "sha256": "384b9f0bfc4312000ab4b7205db64fd002cf2c63d4bdd73428f069733190528e"
+    },
+    {
       "renderId": "2a7c74eb-8313-499e-8276-6d598b0ac6d1",
       "start": 0,
       "end": 4,
       "sha256": "c522c046b3182f1914680139a7778f8abc4704b16fd72f47daf70cc6d8fca360"
     },
     {
-      "assetId": "576ed10f-14dd-491d-9fb1-f6f0b867993d",
+      "assetId": "436ff385-c201-42f7-8997-9161538e6618",
       "start": 0,
       "end": 4,
-      "sha256": "f734904d279124904dcacb17a9879f3467302fd35a1df41ca9fa9303ce74bad2"
+      "sha256": "82bca44c90138ab9162b0a9a16fa0b4b3a45a397749a389feb80099ed150f0b6"
     },
     {
-      "renderId": "2a7c74eb-8313-499e-8276-6d598b0ac6d1",
+      "assetId": "0444536c-ce3a-4149-8bd5-bc4342ebefa7",
       "start": 0,
-      "end": 4,
-      "sha256": "c522c046b3182f1914680139a7778f8abc4704b16fd72f47daf70cc6d8fca360"
-    },
-    {
-      "assetId": "790e9b5f-ebe1-47e8-a537-193ffbac5947",
-      "start": 0,
-      "end": 8,
-      "sha256": "c3293e576a2a44ac4a8e7e73750b890b7b82d740eab7cba58b569103948ff8a7"
-    },
-    {
-      "renderId": "c729f8fb-5919-4152-be2c-8eeb56c3ffcf",
-      "start": 0,
-      "end": 4,
-      "sha256": "4a027cf853b0585fd98d9ad9d5c319761daab393518b32938d29e33325025b35"
-    },
-    {
-      "renderId": "ca56f918-ba61-4935-86ca-13814f22d56c",
-      "start": 0,
-      "end": 4,
-      "sha256": "dc0c4ca4bdf865935da142282b7f4522b0d9752c86aa96cdca7d5e98f46d1f5a"
-    },
-    {
-      "assetId": "b548b521-ea5b-414d-8583-f2bdfe668e78",
-      "start": 0,
-      "end": 7,
-      "sha256": "ab1965822260b321afe367473f00e55ae40ee4193106f2bf7774b41e48f0aa8d"
+      "end": 3,
+      "sha256": "43d829b7bcc252e0c4df8d4080065428534794c159ca7e680d2dc4f315a113fa"
     },
     {
       "renderId": "bbe90566-782e-49c2-b308-43a1643103d9",
@@ -58,10 +70,16 @@
       "sha256": "d5bf0fcb795381dc58c5eadb5119d149e80db8b36e30da39e1dd4a584ce4f0a3"
     },
     {
-      "assetId": "bf9636d5-c10d-4195-b821-f7b0f8a84ebe",
+      "assetId": "17ff6e2d-e5ce-44fd-97a9-258b19bcf6f1",
       "start": 0,
-      "end": 8,
-      "sha256": "443ee9198e6c026429b98b93d0967b8ed87246ac14d1ebac9ffdbbe8582c7f1c"
+      "end": 4,
+      "sha256": "69ea7ca59897d55193afb65de780a9d24d59df1748f15411f23626331323ab15"
+    },
+    {
+      "renderId": "39d6f902-440c-4dcf-921c-6e6392bd8695",
+      "start": 0,
+      "end": 4,
+      "sha256": "3fa65a4ea337d68d920a22e79f836308b21d4cecf3d2f471870101271da441f4"
     },
     {
       "renderId": "ade9d68a-6a3f-431d-8970-2b37f482aa4f",
@@ -70,13 +88,13 @@
       "sha256": "e5e00f151fdba5fd05da3d265fbc9e4655c4fe1ab956b529a9c1a8a6f441c8fc"
     },
     {
-      "assetId": "a86a8ace-b55f-475c-8963-36602500a73a",
+      "assetId": "c0a25c03-2c04-488c-8c49-dec6fb701b4b",
       "start": 0,
       "end": 7,
-      "sha256": "ede3cce8e0d16b084b283b97109caa9119da62aa001a7b204922446e0f83da19"
+      "sha256": "9c1705d5b5ccc72e07c2803982568cd7514dfd6fd6798af54a8fbdf78e3555d0"
     },
     {
-      "assetId": "6c61ad73-47fe-4a29-8ed7-08dcf932045a",
+      "assetId": "b310662f-e966-4380-bbd9-6385921f8366",
       "start": 0,
       "end": 4,
       "sha256": "f857a4da415aa7e860e2ae742f51ac40b1d62e5e854056f74c69960c92623647"
@@ -88,52 +106,52 @@
       "sha256": "28d501f57869ea4a9086e1d18b1bbd8233ac27c1f5336ac0252e0d991650a66c"
     },
     {
-      "assetId": "7c36d974-50c0-4c5f-90e8-7291e127cf9a",
+      "assetId": "408d3bf0-eb3e-4d71-81aa-00d21cbe98d6",
       "start": 0,
       "end": 7,
-      "sha256": "6dd00f54f085ba49a4c0f394431e40b3664d0f9e145b7dd29965df36d342f791"
+      "sha256": "1f3ed9dc61740465bbeb512a02a3312e96181b0019f5b5ba5e747628033d0233"
     },
     {
-      "assetId": "8a096bac-e9a0-46fe-9d83-bc3c04f895d7",
+      "assetId": "5be4d41d-ca7c-406d-a09f-679ee5ada5b6",
       "start": 0,
       "end": 7,
-      "sha256": "e06f9775d184b97417a9b18986807833ba55d4d0381ee5a6e215047a76f5d2ef"
+      "sha256": "4e9461de4eaba07de6163c096563734a56cc70b7d85d7987b1e9016b6f4d42e5"
     },
     {
-      "assetId": "86b7faed-a693-4b28-bf62-5e8dfb349b3f",
+      "assetId": "4ecc8273-8899-4c6e-bc40-787995be36e1",
       "start": 0,
       "end": 7,
-      "sha256": "d1c7ed8ca4c8a517c5db58157c99c71f8e66ae648e571555ceb9869b2fe42e91"
+      "sha256": "98a95da02be89e8d632ffe1d8acf7f23acaa844d130904f86700975218ff447e"
     },
     {
-      "renderId": "2a7c74eb-8313-499e-8276-6d598b0ac6d1",
+      "renderId": "27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055",
       "start": 0,
       "end": 4,
-      "sha256": "c522c046b3182f1914680139a7778f8abc4704b16fd72f47daf70cc6d8fca360"
+      "sha256": "c70e21ade9eb3214b2ea1d7e2fec08e638065257baf823ea74cf29cecd1e6711"
     },
     {
-      "renderId": "bbe90566-782e-49c2-b308-43a1643103d9",
+      "renderId": "034b4b2f-2664-4636-8c17-44d64debe1c8",
       "start": 0,
       "end": 4,
-      "sha256": "17a4173b0141878daf1c4540e39c4779add64ddde463dad86bc588bfcca8ef5f"
+      "sha256": "384b9f0bfc4312000ab4b7205db64fd002cf2c63d4bdd73428f069733190528e"
     },
     {
-      "assetId": "55bab4ba-f48a-4cfe-b827-68af69cbf5db",
+      "assetId": "5be4d41d-ca7c-406d-a09f-679ee5ada5b6",
       "start": 0,
       "end": 12,
-      "sha256": "9521b86e40ee2ec6388f3a9bd06fa9cc21bd82423dd7d0c00c4d3272a81d64a3"
+      "sha256": "4e9461de4eaba07de6163c096563734a56cc70b7d85d7987b1e9016b6f4d42e5"
     },
     {
-      "renderId": "2a7c74eb-8313-499e-8276-6d598b0ac6d1",
+      "renderId": "39d6f902-440c-4dcf-921c-6e6392bd8695",
       "start": 0,
       "end": 4,
-      "sha256": "c522c046b3182f1914680139a7778f8abc4704b16fd72f47daf70cc6d8fca360"
+      "sha256": "3fa65a4ea337d68d920a22e79f836308b21d4cecf3d2f471870101271da441f4"
     },
     {
-      "renderId": "373aeb55-1569-411f-a541-7a7367617ec3",
+      "renderId": "034b4b2f-2664-4636-8c17-44d64debe1c8",
       "start": 0,
       "end": 2,
-      "sha256": "d5bf0fcb795381dc58c5eadb5119d149e80db8b36e30da39e1dd4a584ce4f0a3"
+      "sha256": "384b9f0bfc4312000ab4b7205db64fd002cf2c63d4bdd73428f069733190528e"
     }
   ],
   "titles": [
@@ -188,8 +206,8 @@
       "color": "#d5e991"
     },
     {
-      "id": "570f2bec-3eb9-5a0d-84e8-b540e1aad45b",
-      "text": "Liquid gold.",
+      "id": "fb6381c6-34d4-5a1c-9cec-ed27730f84a5",
+      "text": "A season in a moment.",
       "start": 20.3,
       "end": 23.8,
       "style": "headline",
@@ -198,8 +216,8 @@
       "color": "#d5e991"
     },
     {
-      "id": "462ff6d0-3a24-5a43-be5c-7b46a57eed37",
-      "text": "Nature takes over.",
+      "id": "32309568-abce-59d2-8432-305499b0c267",
+      "text": "An opening elsewhere.",
       "start": 24.3,
       "end": 27.8,
       "style": "headline",
@@ -376,19 +394,29 @@
       "position": "top",
       "animation": "fade",
       "color": "#d5e991"
+    },
+    {
+      "id": "e92f4d3a-b4c7-5d0b-b6ef-f156e4ab430e",
+      "text": "FOOTAGE / DEAN DIEMERT · FLORIAN DELÉE · CURTIS ADAMS · MIKHAIL NILOV / PEXELS",
+      "start": 110.3,
+      "end": 115.6,
+      "style": "kicker",
+      "position": "bottom",
+      "animation": "fade",
+      "color": "#d5e991"
     }
   ],
   "audio": [
     {
-      "assetId": "f73ca7a0-a282-41fe-92b6-40e960fdd181",
+      "assetId": "05bf51bf-c46d-4ee1-99d0-fcf6b2d9b250",
       "start": 0.5,
       "sourceStart": 0,
-      "sourceEnd": 8.591291666666667,
+      "sourceEnd": 8.511291666666667,
       "volume": 1,
-      "sha256": "d5b57f9fb7807d4688708b30317d8edf1e6cca63e2d5c87935d44a3cde1d9fd7",
+      "sha256": "706590de3b09c6a52b134a45f9f9ed59acdcf1cd61064e91b0ca2bdb4cf5a3ad",
       "asset": {
         "kind": "audio",
-        "duration": 8.591291666666667,
+        "duration": 8.511291666666667,
         "narration": {
           "text": "Creative tools should let you direct the shot, and keep the work. Meet Aftertake, an open studio built with the Comfy Developer Platform.",
           "voice": "af_heart",
@@ -398,26 +426,26 @@
           "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
           "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
         },
-        "id": "f73ca7a0-a282-41fe-92b6-40e960fdd181",
+        "id": "05bf51bf-c46d-4ee1-99d0-fcf6b2d9b250",
         "name": "Narration · Creative tools should let you direct the shot, and keep the ",
         "extension": ".wav",
-        "sha256": "d5b57f9fb7807d4688708b30317d8edf1e6cca63e2d5c87935d44a3cde1d9fd7",
-        "url": "/api/films/assets/f73ca7a0-a282-41fe-92b6-40e960fdd181/media",
-        "createdAt": "2026-10-18T00:37:07.914Z"
+        "sha256": "706590de3b09c6a52b134a45f9f9ed59acdcf1cd61064e91b0ca2bdb4cf5a3ad",
+        "url": "/api/films/assets/05bf51bf-c46d-4ee1-99d0-fcf6b2d9b250/media",
+        "createdAt": "2026-10-18T01:23:32.552Z"
       }
     },
     {
-      "assetId": "9e549818-6196-4be8-8a1c-2bd1ceb46a20",
+      "assetId": "07c3862a-1fab-4c90-a692-7bf6f4d8fa72",
       "start": 12.3,
       "sourceStart": 0,
-      "sourceEnd": 12.729958333333334,
+      "sourceEnd": 12.401291666666667,
       "volume": 1,
-      "sha256": "20e4226d1a3a0ef0b9e81ec338379e1dac0ffa950dde8fa6bc59c68dc141d1b9",
+      "sha256": "7a4d5f14b9d2272f90c7d60c57676318c80568564cccb69281443516fc6574f5",
       "asset": {
         "kind": "audio",
-        "duration": 12.729958333333334,
+        "duration": 12.401291666666667,
         "narration": {
-          "text": "Start with your own footage. Paint what changes. Protect what stays. Then shape when the transformation arrives. The same moment can become a portal, liquid gold, or a room reclaimed by nature.",
+          "text": "Start with your own footage. Paint what changes. Protect what stays. Then choose when a new world arrives. A lighthouse becomes a kingdom. Summer gives way to winter. One shot, your direction.",
           "voice": "af_heart",
           "speed": 1,
           "model": "Kokoro-82M v1.0 (Apache-2.0)",
@@ -425,21 +453,21 @@
           "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
           "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
         },
-        "id": "9e549818-6196-4be8-8a1c-2bd1ceb46a20",
+        "id": "07c3862a-1fab-4c90-a692-7bf6f4d8fa72",
         "name": "Narration · Start with your own footage. Paint what changes. Protect wha",
         "extension": ".wav",
-        "sha256": "20e4226d1a3a0ef0b9e81ec338379e1dac0ffa950dde8fa6bc59c68dc141d1b9",
-        "url": "/api/films/assets/9e549818-6196-4be8-8a1c-2bd1ceb46a20/media",
-        "createdAt": "2026-10-18T00:37:13.336Z"
+        "sha256": "7a4d5f14b9d2272f90c7d60c57676318c80568564cccb69281443516fc6574f5",
+        "url": "/api/films/assets/07c3862a-1fab-4c90-a692-7bf6f4d8fa72/media",
+        "createdAt": "2026-10-18T01:23:37.915Z"
       }
     },
     {
-      "assetId": "ede47329-1803-4c23-aff0-e07bc2b84f34",
+      "assetId": "307116f9-b622-44ee-bb1b-2a9fd4f0f767",
       "start": 28.3,
       "sourceStart": 0,
       "sourceEnd": 12.254666666666667,
       "volume": 1,
-      "sha256": "1244fde0deee44a01cc727843dd75c75ae59ba45b93dfbce1b19c1d21f329804",
+      "sha256": "e58845c473f68fc346bf58f36abf69efcd9a974b8535e70bdc2da8151354f959",
       "asset": {
         "kind": "audio",
         "duration": 12.254666666666667,
@@ -452,24 +480,24 @@
           "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
           "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
         },
-        "id": "ede47329-1803-4c23-aff0-e07bc2b84f34",
+        "id": "307116f9-b622-44ee-bb1b-2a9fd4f0f767",
         "name": "Narration · Create an edited frame with Qwen Image Edit, then use it to ",
         "extension": ".wav",
-        "sha256": "1244fde0deee44a01cc727843dd75c75ae59ba45b93dfbce1b19c1d21f329804",
-        "url": "/api/films/assets/ede47329-1803-4c23-aff0-e07bc2b84f34/media",
-        "createdAt": "2026-10-18T00:37:18.579Z"
+        "sha256": "e58845c473f68fc346bf58f36abf69efcd9a974b8535e70bdc2da8151354f959",
+        "url": "/api/films/assets/307116f9-b622-44ee-bb1b-2a9fd4f0f767/media",
+        "createdAt": "2026-10-18T01:23:43.224Z"
       }
     },
     {
-      "assetId": "e52dcb45-ed2c-4989-976a-ffbe955eea9f",
+      "assetId": "47436b81-dade-48ba-a243-8cdc1e0fa3f0",
       "start": 43.3,
       "sourceStart": 0,
-      "sourceEnd": 8.965333333333334,
+      "sourceEnd": 8.975333333333333,
       "volume": 1,
-      "sha256": "baaa2cde6923430734816d97934155cb86e88ef8288e5a322d68edb4a6e8b087",
+      "sha256": "803ab62665060588611423281c6f01a8b5006dc673e1f7e653e0fd1f3d4971e9",
       "asset": {
         "kind": "audio",
-        "duration": 8.965333333333334,
+        "duration": 8.975333333333333,
         "narration": {
           "text": "Direct a new shot from a still. Choose a camera move, lens character, lighting, and color. Your controls become the actual generation prompt.",
           "voice": "af_heart",
@@ -479,21 +507,21 @@
           "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
           "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
         },
-        "id": "e52dcb45-ed2c-4989-976a-ffbe955eea9f",
+        "id": "47436b81-dade-48ba-a243-8cdc1e0fa3f0",
         "name": "Narration · Direct a new shot from a still. Choose a camera move, lens c",
         "extension": ".wav",
-        "sha256": "baaa2cde6923430734816d97934155cb86e88ef8288e5a322d68edb4a6e8b087",
-        "url": "/api/films/assets/e52dcb45-ed2c-4989-976a-ffbe955eea9f/media",
-        "createdAt": "2026-10-18T00:37:22.848Z"
+        "sha256": "803ab62665060588611423281c6f01a8b5006dc673e1f7e653e0fd1f3d4971e9",
+        "url": "/api/films/assets/47436b81-dade-48ba-a243-8cdc1e0fa3f0/media",
+        "createdAt": "2026-10-18T01:23:47.572Z"
       }
     },
     {
-      "assetId": "8d4f143d-dc98-4bdc-b5a7-30786c68d005",
+      "assetId": "ad07c1af-448a-4c88-ab60-6d0d0bc351e5",
       "start": 54.3,
       "sourceStart": 0,
       "sourceEnd": 12.697333333333333,
       "volume": 1,
-      "sha256": "3af18d48c925fbea848defb9caece2ad669f3a9e2ddffebe765180a5fd6f8f7e",
+      "sha256": "0840524d7620228c20124f6aa530bef7c4bab3f01a1ef2b0846e43eed61c968f",
       "asset": {
         "kind": "audio",
         "duration": 12.697333333333333,
@@ -506,21 +534,21 @@
           "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
           "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
         },
-        "id": "8d4f143d-dc98-4bdc-b5a7-30786c68d005",
+        "id": "ad07c1af-448a-4c88-ab60-6d0d0bc351e5",
         "name": "Narration · For character work, create an appearance, then transfer a pe",
         "extension": ".wav",
-        "sha256": "3af18d48c925fbea848defb9caece2ad669f3a9e2ddffebe765180a5fd6f8f7e",
-        "url": "/api/films/assets/8d4f143d-dc98-4bdc-b5a7-30786c68d005/media",
-        "createdAt": "2026-10-18T00:37:28.261Z"
+        "sha256": "0840524d7620228c20124f6aa530bef7c4bab3f01a1ef2b0846e43eed61c968f",
+        "url": "/api/films/assets/ad07c1af-448a-4c88-ab60-6d0d0bc351e5/media",
+        "createdAt": "2026-10-18T01:23:52.954Z"
       }
     },
     {
-      "assetId": "cfb49472-9ded-4449-b098-2b8680145c74",
+      "assetId": "c9a25b2c-385d-495f-aaf1-2a2475033819",
       "start": 69.3,
       "sourceStart": 0,
       "sourceEnd": 11.956,
       "volume": 1,
-      "sha256": "2c9fd189cca1df5421c8e89a535bd663ec639bcb7079c27d3ea47a416fa27b31",
+      "sha256": "93daecd15eac73a9d7b23ac88431e80a47d19d7316353c1638daba1a98cbda5b",
       "asset": {
         "kind": "audio",
         "duration": 11.956,
@@ -533,21 +561,21 @@
           "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
           "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
         },
-        "id": "cfb49472-9ded-4449-b098-2b8680145c74",
+        "id": "c9a25b2c-385d-495f-aaf1-2a2475033819",
         "name": "Narration · Every take keeps its recipe and executed workflow. The offic",
         "extension": ".wav",
-        "sha256": "2c9fd189cca1df5421c8e89a535bd663ec639bcb7079c27d3ea47a416fa27b31",
-        "url": "/api/films/assets/cfb49472-9ded-4449-b098-2b8680145c74/media",
-        "createdAt": "2026-10-18T00:37:33.450Z"
+        "sha256": "93daecd15eac73a9d7b23ac88431e80a47d19d7316353c1638daba1a98cbda5b",
+        "url": "/api/films/assets/c9a25b2c-385d-495f-aaf1-2a2475033819/media",
+        "createdAt": "2026-10-18T01:23:58.203Z"
       }
     },
     {
-      "assetId": "d8bb7047-8119-4ee6-8a3c-f1b03e348d14",
+      "assetId": "b31b3572-7659-45fa-aac8-83a70a097c0d",
       "start": 83.2,
       "sourceStart": 0,
       "sourceEnd": 12.547958333333334,
       "volume": 1,
-      "sha256": "06c9498d85f37139611b1486f8132b4f438ef5213eab2be74125b6883a18c265",
+      "sha256": "33cf35df19e6b70b8f67abf2ad4e4a41def74e72dfd4e58ffd1941f93b34e851",
       "asset": {
         "kind": "audio",
         "duration": 12.547958333333334,
@@ -560,21 +588,21 @@
           "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
           "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
         },
-        "id": "d8bb7047-8119-4ee6-8a3c-f1b03e348d14",
+        "id": "b31b3572-7659-45fa-aac8-83a70a097c0d",
         "name": "Narration · Then finish the story here. Arrange the cuts. Add animated t",
         "extension": ".wav",
-        "sha256": "06c9498d85f37139611b1486f8132b4f438ef5213eab2be74125b6883a18c265",
-        "url": "/api/films/assets/d8bb7047-8119-4ee6-8a3c-f1b03e348d14/media",
-        "createdAt": "2026-10-18T00:37:38.904Z"
+        "sha256": "33cf35df19e6b70b8f67abf2ad4e4a41def74e72dfd4e58ffd1941f93b34e851",
+        "url": "/api/films/assets/b31b3572-7659-45fa-aac8-83a70a097c0d/media",
+        "createdAt": "2026-10-18T01:24:03.583Z"
       }
     },
     {
-      "assetId": "fc2e6fb6-4255-443a-b1fc-be29ea4e20f0",
+      "assetId": "6b070627-4f0d-4adf-abb2-b83cc8994f4d",
       "start": 98.3,
       "sourceStart": 0,
       "sourceEnd": 7.793333333333333,
       "volume": 1,
-      "sha256": "d26eef0ea3433e5ca5863811f15a5b776796596b282b401ebf0d5d9401f405f5",
+      "sha256": "55b7a46cf4d72be0d6506f67650e51de57ee7890a40aff8ce72e3836f45b9bc0",
       "asset": {
         "kind": "audio",
         "duration": 7.793333333333333,
@@ -587,21 +615,21 @@
           "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
           "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
         },
-        "id": "fc2e6fb6-4255-443a-b1fc-be29ea4e20f0",
+        "id": "6b070627-4f0d-4adf-abb2-b83cc8994f4d",
         "name": "Narration · And one more thing. This demo was cut, titled, voiced, and e",
         "extension": ".wav",
-        "sha256": "d26eef0ea3433e5ca5863811f15a5b776796596b282b401ebf0d5d9401f405f5",
-        "url": "/api/films/assets/fc2e6fb6-4255-443a-b1fc-be29ea4e20f0/media",
-        "createdAt": "2026-10-18T00:37:42.821Z"
+        "sha256": "55b7a46cf4d72be0d6506f67650e51de57ee7890a40aff8ce72e3836f45b9bc0",
+        "url": "/api/films/assets/6b070627-4f0d-4adf-abb2-b83cc8994f4d/media",
+        "createdAt": "2026-10-18T01:24:07.504Z"
       }
     },
     {
-      "assetId": "c5b7aa08-0a01-4c54-a1c4-51c1d42a563f",
+      "assetId": "3df3e4b0-3a1a-4176-941d-ca7a967a4b1f",
       "start": 110.1,
       "sourceStart": 0,
       "sourceEnd": 3.5852916666666665,
       "volume": 1,
-      "sha256": "6b439a9d97030e769cc4b7c1203ff7ed06e1f423b321ea3726f36f50c00fa9b8",
+      "sha256": "e460977277093b73ab62e467cd6c663f84892a34cbaa80be8d139d567ae7d899",
       "asset": {
         "kind": "audio",
         "duration": 3.5852916666666665,
@@ -614,92 +642,93 @@
           "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
           "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
         },
-        "id": "c5b7aa08-0a01-4c54-a1c4-51c1d42a563f",
+        "id": "3df3e4b0-3a1a-4176-941d-ca7a967a4b1f",
         "name": "Narration · Open code. Open weights. Make the next take yours.",
         "extension": ".wav",
-        "sha256": "6b439a9d97030e769cc4b7c1203ff7ed06e1f423b321ea3726f36f50c00fa9b8",
-        "url": "/api/films/assets/c5b7aa08-0a01-4c54-a1c4-51c1d42a563f/media",
-        "createdAt": "2026-10-18T00:37:45.390Z"
+        "sha256": "e460977277093b73ab62e467cd6c663f84892a34cbaa80be8d139d567ae7d899",
+        "url": "/api/films/assets/3df3e4b0-3a1a-4176-941d-ca7a967a4b1f/media",
+        "createdAt": "2026-10-18T01:24:10.140Z"
       }
     }
   ],
   "sourceVolume": 0.08,
+  "normalizeAudio": true,
   "sourceFiles": {
-    "790e9b5f-ebe1-47e8-a537-193ffbac5947": {
+    "8c106ea3-87c6-4899-b9cf-5e0e54ab5020": {
       "path": "examples/submission-film/media/01-cue-editor.png",
-      "sha256": "c3293e576a2a44ac4a8e7e73750b890b7b82d740eab7cba58b569103948ff8a7"
+      "sha256": "098746359cdec807edf64ca25725ea568d7a86e4f0c30f37c07c0502d11c7e2e"
     },
-    "b548b521-ea5b-414d-8583-f2bdfe668e78": {
+    "436ff385-c201-42f7-8997-9161538e6618": {
       "path": "examples/submission-film/media/02-frame-editor.png",
-      "sha256": "ab1965822260b321afe367473f00e55ae40ee4193106f2bf7774b41e48f0aa8d"
+      "sha256": "82bca44c90138ab9162b0a9a16fa0b4b3a45a397749a389feb80099ed150f0b6"
     },
-    "bf9636d5-c10d-4195-b821-f7b0f8a84ebe": {
+    "17ff6e2d-e5ce-44fd-97a9-258b19bcf6f1": {
       "path": "examples/submission-film/media/03-cinema.png",
-      "sha256": "443ee9198e6c026429b98b93d0967b8ed87246ac14d1ebac9ffdbbe8582c7f1c"
+      "sha256": "69ea7ca59897d55193afb65de780a9d24d59df1748f15411f23626331323ab15"
     },
-    "a86a8ace-b55f-475c-8963-36602500a73a": {
+    "c0a25c03-2c04-488c-8c49-dec6fb701b4b": {
       "path": "examples/submission-film/media/04-motion.png",
-      "sha256": "ede3cce8e0d16b084b283b97109caa9119da62aa001a7b204922446e0f83da19"
+      "sha256": "9c1705d5b5ccc72e07c2803982568cd7514dfd6fd6798af54a8fbdf78e3555d0"
     },
-    "7c36d974-50c0-4c5f-90e8-7291e127cf9a": {
+    "408d3bf0-eb3e-4d71-81aa-00d21cbe98d6": {
       "path": "examples/submission-film/media/05-recipes.png",
-      "sha256": "6dd00f54f085ba49a4c0f394431e40b3664d0f9e145b7dd29965df36d342f791"
+      "sha256": "1f3ed9dc61740465bbeb512a02a3312e96181b0019f5b5ba5e747628033d0233"
     },
-    "8a096bac-e9a0-46fe-9d83-bc3c04f895d7": {
-      "path": "examples/submission-film/media/06-film-editor.png",
-      "sha256": "e06f9775d184b97417a9b18986807833ba55d4d0381ee5a6e215047a76f5d2ef"
-    },
-    "86b7faed-a693-4b28-bf62-5e8dfb349b3f": {
-      "path": "examples/submission-film/media/07-voice-editor.png",
-      "sha256": "d1c7ed8ca4c8a517c5db58157c99c71f8e66ae648e571555ceb9869b2fe42e91"
-    },
-    "55bab4ba-f48a-4cfe-b827-68af69cbf5db": {
+    "5be4d41d-ca7c-406d-a09f-679ee5ada5b6": {
       "path": "examples/submission-film/media/08-project-reveal.png",
-      "sha256": "9521b86e40ee2ec6388f3a9bd06fa9cc21bd82423dd7d0c00c4d3272a81d64a3"
+      "sha256": "4e9461de4eaba07de6163c096563734a56cc70b7d85d7987b1e9016b6f4d42e5"
     },
-    "576ed10f-14dd-491d-9fb1-f6f0b867993d": {
-      "path": "examples/submission-film/media/room-source.mp4",
-      "sha256": "f734904d279124904dcacb17a9879f3467302fd35a1df41ca9fa9303ce74bad2"
+    "4ecc8273-8899-4c6e-bc40-787995be36e1": {
+      "path": "examples/submission-film/media/07-voice-editor.png",
+      "sha256": "98a95da02be89e8d632ffe1d8acf7f23acaa844d130904f86700975218ff447e"
     },
-    "6c61ad73-47fe-4a29-8ed7-08dcf932045a": {
+    "b310662f-e966-4380-bbd9-6385921f8366": {
       "path": "examples/submission-film/media/robot-source.mp4",
       "sha256": "f857a4da415aa7e860e2ae742f51ac40b1d62e5e854056f74c69960c92623647"
     },
-    "f73ca7a0-a282-41fe-92b6-40e960fdd181": {
+    "7393d1ae-e5e2-4bb3-bca0-5b4fcc76926f": {
+      "path": "examples/submission-film/media/coast-source.mp4",
+      "sha256": "5029ea3c92f7fd79fe154116804bb12c76b7b88669d40980443813ac62f2b88b"
+    },
+    "0444536c-ce3a-4149-8bd5-bc4342ebefa7": {
+      "path": "examples/submission-film/media/castle-frame.png",
+      "sha256": "43d829b7bcc252e0c4df8d4080065428534794c159ca7e680d2dc4f315a113fa"
+    },
+    "05bf51bf-c46d-4ee1-99d0-fcf6b2d9b250": {
       "path": "examples/submission-film/media/voice-01.wav",
-      "sha256": "d5b57f9fb7807d4688708b30317d8edf1e6cca63e2d5c87935d44a3cde1d9fd7"
+      "sha256": "706590de3b09c6a52b134a45f9f9ed59acdcf1cd61064e91b0ca2bdb4cf5a3ad"
     },
-    "9e549818-6196-4be8-8a1c-2bd1ceb46a20": {
+    "07c3862a-1fab-4c90-a692-7bf6f4d8fa72": {
       "path": "examples/submission-film/media/voice-02.wav",
-      "sha256": "20e4226d1a3a0ef0b9e81ec338379e1dac0ffa950dde8fa6bc59c68dc141d1b9"
+      "sha256": "7a4d5f14b9d2272f90c7d60c57676318c80568564cccb69281443516fc6574f5"
     },
-    "ede47329-1803-4c23-aff0-e07bc2b84f34": {
+    "307116f9-b622-44ee-bb1b-2a9fd4f0f767": {
       "path": "examples/submission-film/media/voice-03.wav",
-      "sha256": "1244fde0deee44a01cc727843dd75c75ae59ba45b93dfbce1b19c1d21f329804"
+      "sha256": "e58845c473f68fc346bf58f36abf69efcd9a974b8535e70bdc2da8151354f959"
     },
-    "e52dcb45-ed2c-4989-976a-ffbe955eea9f": {
+    "47436b81-dade-48ba-a243-8cdc1e0fa3f0": {
       "path": "examples/submission-film/media/voice-04.wav",
-      "sha256": "baaa2cde6923430734816d97934155cb86e88ef8288e5a322d68edb4a6e8b087"
+      "sha256": "803ab62665060588611423281c6f01a8b5006dc673e1f7e653e0fd1f3d4971e9"
     },
-    "8d4f143d-dc98-4bdc-b5a7-30786c68d005": {
+    "ad07c1af-448a-4c88-ab60-6d0d0bc351e5": {
       "path": "examples/submission-film/media/voice-05.wav",
-      "sha256": "3af18d48c925fbea848defb9caece2ad669f3a9e2ddffebe765180a5fd6f8f7e"
+      "sha256": "0840524d7620228c20124f6aa530bef7c4bab3f01a1ef2b0846e43eed61c968f"
     },
-    "cfb49472-9ded-4449-b098-2b8680145c74": {
+    "c9a25b2c-385d-495f-aaf1-2a2475033819": {
       "path": "examples/submission-film/media/voice-06.wav",
-      "sha256": "2c9fd189cca1df5421c8e89a535bd663ec639bcb7079c27d3ea47a416fa27b31"
+      "sha256": "93daecd15eac73a9d7b23ac88431e80a47d19d7316353c1638daba1a98cbda5b"
     },
-    "d8bb7047-8119-4ee6-8a3c-f1b03e348d14": {
+    "b31b3572-7659-45fa-aac8-83a70a097c0d": {
       "path": "examples/submission-film/media/voice-07.wav",
-      "sha256": "06c9498d85f37139611b1486f8132b4f438ef5213eab2be74125b6883a18c265"
+      "sha256": "33cf35df19e6b70b8f67abf2ad4e4a41def74e72dfd4e58ffd1941f93b34e851"
     },
-    "fc2e6fb6-4255-443a-b1fc-be29ea4e20f0": {
+    "6b070627-4f0d-4adf-abb2-b83cc8994f4d": {
       "path": "examples/submission-film/media/voice-08.wav",
-      "sha256": "d26eef0ea3433e5ca5863811f15a5b776796596b282b401ebf0d5d9401f405f5"
+      "sha256": "55b7a46cf4d72be0d6506f67650e51de57ee7890a40aff8ce72e3836f45b9bc0"
     },
-    "c5b7aa08-0a01-4c54-a1c4-51c1d42a563f": {
+    "3df3e4b0-3a1a-4176-941d-ca7a967a4b1f": {
       "path": "examples/submission-film/media/voice-09.wav",
-      "sha256": "6b439a9d97030e769cc4b7c1203ff7ed06e1f423b321ea3726f36f50c00fa9b8"
+      "sha256": "e460977277093b73ab62e467cd6c663f84892a34cbaa80be8d139d567ae7d899"
     }
   },
   "notes": "Actual app captures and local outputs. Generation waits omitted. Generic synthetic narration from local Kokoro. Source footage and model credits: examples/manifest.json and docs/media-attribution.md."

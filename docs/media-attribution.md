@@ -112,7 +112,7 @@ are demonstrations using credited excerpts and generated derivatives; no
 creator endorsement is implied.
 
 The narrated film uses actual Aftertake UI captures, the same credited Pexels
-room/forest excerpts and the original procedural robot. Its titles, cuts and
+coastal, mountain, room and forest excerpts and the original procedural robot. Its titles, cuts and
 audio mix are exported by Aftertake's Film editor. The editable project and
 original voice clips are included under `examples/submission-film/`.
 
@@ -125,3 +125,9 @@ conversion release, checksums and runtime version are pinned in
 inference API or music track is used. The transcript and per-clip receipts
 remain with the project. Existing model/source terms still apply to the images
 and videos. App typography uses the bundled OFL fonts with their license files.
+
+`observatory/source.png` is an original scene generated locally from text with
+the public Apache-2.0 [Z-Image Turbo](https://huggingface.co/Comfy-Org/z_image_turbo)
+profile. Its prompt, seed 5090, image recipe, PNG metadata and actual SDK job
+record are included. LTX-2.5 then generates the guided camera video from that
+image; LTX's model terms remain applicable. No outside photograph supplies it.

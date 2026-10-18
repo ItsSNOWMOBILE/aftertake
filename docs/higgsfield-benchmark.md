@@ -25,7 +25,7 @@ behavior has been inspected.
 | Feature family | Aftertake status |
 | --- | --- |
 | Local image editing with a subject reference | Implemented with Qwen; broader identity consistency needs evaluation |
-| Standalone text-to-image studio and broad model selector | Missing |
+| Standalone text-to-image studio and broad model selector | Local Z-Image Turbo implemented and natively verified; broader model selection missing |
 | Painted video edits / object replacement | Implemented; broad identity replacement remains partial |
 | Motion transfer | Implemented with Wan; live-action/facial quality remains partial |
 | Reference-to-video and first/last-frame generation | Implemented; soft endpoint constraints |
@@ -34,7 +34,7 @@ behavior has been inspected.
 | Full film-stock/camera/lens catalogs and multi-shot cinematic direction | Missing / partial compared with the existing small look library |
 | Soul ID / persistent character identity across projects and scenes | Missing |
 | AI Influencer structured character builder | Missing |
-| Broad effects/preset marketplace | Partial: nine bundled reviewed recipes, plus new local cinematic studies |
+| Broad effects/preset marketplace | Partial: thirteen bundled reviewed recipes |
 | Ads Studio and Marketing Studio | Missing |
 | Canvas, workflow chaining and team collaboration | Missing |
 | Dedicated 3D Jutsu workflows | Missing |
@@ -46,7 +46,7 @@ behavior has been inspected.
 | Managed cloud rendering, accounts, billing, shared projects and public generation API | Missing; current hosted site reviews recorded examples |
 
 The latest narrated review draft was cut, titled, voiced and exported through
-Aftertake itself. It is 116 seconds with 22 cuts, 24 title layers and nine voice
+Aftertake itself. It is 116 seconds with 25 cuts, 25 title layers and nine voice
 clips. This demonstrates the local film workflow, not full suite parity.
 
 ## What was observed
@@ -78,8 +78,8 @@ and repeatable starting points a major part of the experience.
 | Animate a reference or connect two images | LTX-2.5 first-frame conditioning; optional ending image, upload/select/inspect or create with local Qwen; hash-bound recipe sharing; first/last guides with optional motion tracks | Real draft and finish transitions checked on the forest scene. Endpoints are soft constraints; broader scene and transition quality remain under evaluation |
 | Direct camera and look | Five movement suggestions, four lens characters, five lighting options; inspectable prompt; four output grades; optional motion-track conditioning | Prompt-only direction is unreliable. Guided pullback and static framing passed visual checks on one room; broader scene coverage and 3D camera reconstruction remain open |
 | Keep a film look across sources | Named local look library, built-in looks, settings preserved in recipes and MP4 metadata | No multi-user collaboration or identity lock |
-| Start from an effect | Searchable library of nine reviewed effects, camera and motion recipes with actual source/result previews; inspect/import recorded takes or apply direction to your source and cue | More varied scenes and effects needed |
-| Iterate and remix | Durable takes, source/result/compare, seeds, editable recipes, exact executed graph export | Batch variation grid and collections needed |
+| Start from an effect | Searchable library of thirteen reviewed effects, camera and motion recipes with actual source/result previews; inspect/import recorded takes or apply direction to your source and cue | More varied scenes and effects needed |
+| Iterate and remix | Durable takes, search/type/state filters, browser favorites, source/result/compare, seeds, editable recipes and executed graph export | Batch variation grid and collections needed |
 | Finish a longer film | Trim and join up to 48 takes, imported videos or stills; timed typography, local narration, audio mixing and optional normalization; three 720p canvas shapes; hash-bound version-2 editable project | Longer continuous generation, advanced transitions and native 1080p delivery remain open |
 
 The frame-animation path loads the same public LTX-2.5 backbone, text encoder
@@ -140,6 +140,13 @@ improve first-run model setup; then expand into verified subject-matte/clean-pla
 effects. Search, type/state filters and browser-persisted take favorites have
 been implemented locally as the first iteration improvement. These directions
 are independent implementations; no competitor code or media is incorporated.
+
+Follow-through: Aftertake now has a native Z-Image Turbo text-to-image mode,
+three frame shapes, six prompt styles, seed/history/recipe import and export,
+and an explicit handoff to Cinema. A real 1152 × 768 image and its subsequent
+768 × 512 / 97-frame guided video are packaged as **Above the clouds**. This
+closes the basic image-creation gap for one local model; native text-to-video,
+broader models, automated mattes and clean plates remain open.
 
 - [Open Generative AI](https://github.com/Anil-matcha/Open-Generative-AI)
   (MIT): useful reference for separate creation surfaces and exposed camera

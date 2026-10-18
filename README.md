@@ -1,7 +1,7 @@
 # Aftertake
 
 [Try the browser editor](https://aftertake-studio.right-bard-9761.chatgpt.site/studio/) ·
-[Watch the 106-second demo](https://aftertake-studio.right-bard-9761.chatgpt.site/) ·
+[Watch the narrated 116-second demo](https://aftertake-studio.right-bard-9761.chatgpt.site/) ·
 [Build evidence](docs/progress.md)
 
 **Direct where the impossible happens. And when.**
@@ -11,19 +11,41 @@ set a temporal cue, describe a transformation, and render a remixable take with
 open-weight models through the official Comfy SDK.
 
 The **[browser editor](https://aftertake-studio.right-bard-9761.chatgpt.site/studio/)** opens
-nine real, recorded examples without installation. Paint and erase cues,
+thirteen real, recorded examples without installation. Paint and erase cues,
 change their timing, compare source and result, review edited frames, and
 download recipes, portable workflows or the original recorded files. Changes
 affect the exported recipe; recorded results stay unchanged. Importing new media,
 generation, optical-flow tracking and film export require the local studio below.
 The public trial has no inference endpoint and uploads no user media.
 
-Open **Recipes** to browse nine reviewed effects, camera and motion examples. Search
+Open **Recipes** to browse thirteen reviewed effects, camera and motion examples. Search
 by direction or tag, play the original and result, inspect the actual settings,
 then explore the recorded take or apply its direction to your own source.
 Region effects keep your painted cue and timing. Camera recipes keep your scene
 description. Previews are actual renders; opening an example requires no Python,
 GPU or inference service. Applying a recipe prepares an editable new take.
+
+**Create image** starts from words with local Z-Image Turbo. Choose a landscape,
+square or portrait frame, a prompt style and a reproducible seed. The eight-step
+workflow uses an empty latent. Styles add inspectable wording to the actual
+prompt. Review the generated PNG, download its executed image recipe, or choose
+**Animate this image** to bring it into Cinema. That handoff restores the exact
+generated image and starts no video job. Import an image recipe to reuse its
+prompt, format, look and seed.
+
+The optional public Apache-2.0 profile adds 20.7 GB of pinned model weights:
+
+```sh
+python scripts/download-models.py --image-gen
+```
+
+For a fresh runtime, use `python scripts/setup.py --image-gen` instead. Model
+revisions, sizes and SHA-256 values are in [the image manifest](docs/models-image-generation.json).
+Image generation uses the official Comfy SDK and shares the video/frame-edit
+admission guard. Uncertain admissions retain their original idempotency key;
+output is published as a source clip only after its size and executed PNG graph
+match the request. **Above the clouds** includes a real text-generated scene,
+its image recipe and the subsequent guided LTX video.
 
 **Edited first frame** guides a masked edit with a full-frame appearance reference.
 Export the selected starting frame, edit it while keeping the shot's composition,
@@ -161,7 +183,7 @@ the final composite. Outside the cue, source pixels are preserved exactly
 **before lossy video encoding**. Paint adds to the region; erase protects detail.
 
 This is an early competition build. Native inpainting and structural guidance
-have completed real local renders, including 768-pixel takes. Nine examples
+have completed real local renders, including 768-pixel takes. Thirteen examples
 include source media, recipes and executed graphs. Visual quality remains
 experimental, and competition submission is still outstanding. See
 [build evidence](docs/progress.md) and the [Higgsfield feature benchmark](docs/higgsfield-benchmark.md).

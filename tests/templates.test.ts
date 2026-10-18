@@ -143,6 +143,15 @@ test('reviewed examples work from a hidden checkout and import real bytes withou
     assert.equal(castle.render.recipe.clip.kind, 'image');
     assert.equal(castle.render.recipe.cinema?.guidance, 'tracks');
     assert.equal(castle.render.recipe.cinema?.movement, 'pull');
+    const observatory = await fetch(url + '/observatory/open', { method: 'POST' }).then(r => r.json()) as { render: Render };
+    const imagined = await fetch(url + '/observatory/image-recipe').then(r => r.json());
+    assert.equal(imagined.format, 'aftertake-image/1');
+    assert.equal(imagined.request.seed, 5090); assert.equal(imagined.request.style, 'cinematic');
+    assert.equal(imagined.output.sha256, observatory.render.recipe.clip.sha256);
+    assert.equal(observatory.render.recipe.clip.width, 1152);
+    assert.equal(imagined.workflow['7'].class_type, 'EmptySD3LatentImage');
+    assert.equal(imagined.workflow['17'].inputs.steps, 8);
+    assert.equal(observatory.render.recipe.cinema?.guidance, 'tracks');
   } finally {
     await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
     assert.equal(path.dirname(path.resolve(directory)), path.resolve(tmpdir()));

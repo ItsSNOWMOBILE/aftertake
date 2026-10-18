@@ -2,7 +2,7 @@
 Creative tools should let you direct the shot, and keep the work. Meet Aftertake, an open studio built with the Comfy Developer Platform.
 
 12.3s — 27.7s
-Start with your own footage. Paint what changes. Protect what stays. Then shape when the transformation arrives. The same moment can become a portal, liquid gold, or a room reclaimed by nature.
+Start with your own footage. Paint what changes. Protect what stays. Then choose when a new world arrives. A lighthouse becomes a kingdom. Summer gives way to winter. One shot, your direction.
 
 28.3s — 42.7s
 Create an edited frame with Qwen Image Edit, then use it to guide the video. Or give your shot a destination with starting and ending frames. The images guide generation; review the result.
