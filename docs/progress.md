@@ -19,7 +19,11 @@ mean decoded protected RGB difference is 1.67/255. Hair annotation was corrected
 after a rejected mask dropped it. The relative full-expression and lip-normalized
 variants were rejected; direct lip expression followed the source more closely.
 Neck/background seams and portrait sharpness still need creative review.
-The current 71.67-second judge film retains the earlier lower-face pass.
+The current 71.67-second judge project now imports the stable-portrait head pass.
+Its shortened model label clears the face. A fresh actual native editor reveal
+shows the paused character preview and a real timeline selection of the brand
+shot, avoiding low-rate screen recordings of moving footage. Voice requests,
+source hashes and placements are unchanged. Final review remains Jay's.
 
 Comfy's cinematic-studio reference informed the local image studio's new shot,
 lens and lighting choices and its exact generation-prompt preview. Shared schema
@@ -62,7 +66,7 @@ encoding; the mean decoded RGB difference outside the matte is 1.69/255.
 Head-turn fidelity remains limited. The source's wide-open mouth is part of its
 original acting. See `/cast/performance.html` and `docs/face-performance.md`.
 
-The revised 71.67-second judge project retains its narration and cut clocks,
+The preceding 71.67-second judge project retained its narration and cut clocks,
 uses the refined lower-face footage and explicitly labels the pass. Its native
 editor reveal was freshly recorded at 1280 × 720 from the updated project.
 Forty-one Python tests pass, including rejection of a mismatched driver clock
@@ -75,7 +79,7 @@ the second changed only the motion caption to request the final profile turn.
 Both completed with 73 frames on the exact 24 fps clock. The closer view improved
 detail but weakened the turn and regenerated background inside the crop. Neither
 is an accepted composite or a published replacement. A stronger caption did not
-resolve those observed problems; the current judge movie remains unchanged.
+resolve those observed problems; neither crop movie replaced the judge footage.
 
 The performance page's phone download actions now use a two-column grid. At a
 390 × 844 viewport all four actions have equal widths and heights, with no

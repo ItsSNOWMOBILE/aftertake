@@ -3,7 +3,7 @@
 [Try the browser editor](https://aftertake-studio.right-bard-9761.chatgpt.site/studio/) ·
 [Review the 44-second ads + VFX demo](https://aftertake-studio.right-bard-9761.chatgpt.site/) ·
 [Watch the 72-second tools + workflow review](https://aftertake-studio.right-bard-9761.chatgpt.site/judges/) ·
-[Review the new focused character take](https://aftertake-studio.right-bard-9761.chatgpt.site/cast/focus.html) ·
+[Review the stable-portrait character finish](https://aftertake-studio.right-bard-9761.chatgpt.site/cast/head.html) ·
 [Watch the narrated-cut workflow](https://aftertake-studio.right-bard-9761.chatgpt.site/ads/workflow.html) ·
 [Build evidence](docs/progress.md)
 
@@ -389,7 +389,9 @@ pnpm build:browser-demo
 ```
 
 This writes the static editor into `docs/studio/`, alongside the existing
-GitHub Pages landing page. Its seven-example media snapshot is pinned to a
+landing page. Generated assets and snapshots are excluded from version control;
+the small checked-in entry redirects to the current hosted trial until rebuilt.
+Its default seven-example media snapshot is pinned to a
 published commit. The builder verifies every manifest asset and extracts each
 recorded take's executed graph from its MP4. Pass `--media-ref=<published SHA>`
 to use another published media revision. Publish that media first: the browser

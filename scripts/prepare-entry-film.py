@@ -73,7 +73,7 @@ for beat in spec['beats']:
   cuts=[picture('examples/judges-film/media/entry-ui-'+ui+'.mp4',length,.25 if name not in ['camera']else 0)]
  elif name=='vfx':cuts=[picture('examples/coastal-kingdom/source.mp4',.75),picture('examples/coastal-kingdom/result.mp4',length-.625,.625,.125)]
  elif name=='character-prompt':cuts=[picture(source+'ui-character-prompt.mp4',length)]
- elif name=='character-result':cuts=[picture('examples/character-replacement/source.mp4',.75),picture('examples/face-performance/result.mp4',length-.625,.625,.125)]
+ elif name=='character-result':cuts=[picture('examples/character-replacement/source.mp4',.75),picture('examples/head-performance/result.mp4',length-.625,.625,.125)]
  elif name=='subject-matte':cuts=[picture('examples/performer-focus/subject-matte.mp4',length)]
  elif name=='contribution':
   cuts=[picture('examples/coastal-kingdom/result.mp4',2),picture('examples/judges-film/media/entry-ui-reference.mp4',2,.75,.125),picture('examples/judges-film/media/entry-ui-agent.mp4',length-3.75,2,.125)]
@@ -98,7 +98,7 @@ for beat in spec['beats']:
    cut=rows[first+at];title(text,cut['start']+.125,cut['end']-.125,'headline','center',64,'rise',color='#d5e991')
  if name=='twist':title('THE TWIST?',vs,end-.08,'headline','center',118,'impact',color='#d5e991')
  if name=='yours':title('MAKE THE NEXT TAKE\nYOURS.',vs,end-.08,'headline','center',92,'build',color='#d5e991',motion=.65)
- if name=='character-result':title('LIVEPORTRAIT · LOWER-FACE PASS',start+.125,end-.08,'kicker','top',18,color='#d5e991')
+ if name=='character-result':title('LIVEPORTRAIT',start+.125,end-.08,'kicker','top',18,color='#d5e991')
  if name=='credits':
   title('OPEN CODE. OPEN WEIGHTS.',start+.125,end-.08,'headline','center',76,'fade',color='#d5e991')
   title('MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nFictional coffee concept · Generation waits omitted',start+.125,end-.08,'kicker','bottom',20)

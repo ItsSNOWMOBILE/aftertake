@@ -1,6 +1,6 @@
 {
   "format": "aftertake-film/2",
-  "id": "4b70810e-7589-459e-be18-42f19bf71ace",
+  "id": "bae8c6e4-faf2-428f-84ce-a8067bda331a",
   "name": "Aftertake / an open creative chain",
   "aspect": "landscape",
   "shots": [
@@ -365,23 +365,23 @@
       }
     },
     {
-      "assetId": "7b7ffb76-0df6-4e7f-87a5-4846f057e2e7",
+      "assetId": "139dcc83-53ff-447f-b59e-efc073ce4f0b",
       "dissolve": 0.125,
       "start": 0.625,
       "end": 3.0416666666666665,
       "title": "result.mp4",
-      "sha256": "7311d6f3fac791e49a2207baa430bf9fd8256cff5479d5d526f8081b8d6b5518",
+      "sha256": "5492bafb10ebc0044f4277e5996e40ecac53f6f328caa26d8aff6d185ec9db68",
       "asset": {
         "kind": "video",
         "duration": 3.0416666666666665,
         "width": 768,
         "height": 432,
-        "id": "7b7ffb76-0df6-4e7f-87a5-4846f057e2e7",
+        "id": "139dcc83-53ff-447f-b59e-efc073ce4f0b",
         "name": "result.mp4",
         "extension": ".mp4",
-        "sha256": "7311d6f3fac791e49a2207baa430bf9fd8256cff5479d5d526f8081b8d6b5518",
-        "url": "/api/films/assets/7b7ffb76-0df6-4e7f-87a5-4846f057e2e7/media",
-        "createdAt": "2026-10-18T14:23:09.509Z"
+        "sha256": "5492bafb10ebc0044f4277e5996e40ecac53f6f328caa26d8aff6d185ec9db68",
+        "url": "/api/films/assets/139dcc83-53ff-447f-b59e-efc073ce4f0b/media",
+        "createdAt": "2026-10-18T16:08:29.820Z"
       }
     },
     {
@@ -525,23 +525,23 @@
       }
     },
     {
-      "assetId": "1cc5edd1-e4e6-4d87-a88b-bb9a5f2d60d8",
+      "assetId": "11da034f-9044-4afd-a49f-5793073b1c1f",
       "dissolve": 0.125,
       "start": 0.25,
       "end": 3.5,
       "title": "entry-ui-reveal.mp4",
-      "sha256": "f2eef329a1c0f9d41719ff5562641cb91a841a021b6c677cff5fc665e07eedcb",
+      "sha256": "18f7e3bfe8b86786867b5378cbb3bf771d971e393b3bd9be1bcca13c15f09b55",
       "asset": {
         "kind": "video",
         "duration": 4.25,
         "width": 1280,
         "height": 720,
-        "id": "1cc5edd1-e4e6-4d87-a88b-bb9a5f2d60d8",
+        "id": "11da034f-9044-4afd-a49f-5793073b1c1f",
         "name": "entry-ui-reveal.mp4",
         "extension": ".mp4",
-        "sha256": "f2eef329a1c0f9d41719ff5562641cb91a841a021b6c677cff5fc665e07eedcb",
-        "url": "/api/films/assets/1cc5edd1-e4e6-4d87-a88b-bb9a5f2d60d8/media",
-        "createdAt": "2026-10-18T14:30:47.773Z"
+        "sha256": "18f7e3bfe8b86786867b5378cbb3bf771d971e393b3bd9be1bcca13c15f09b55",
+        "url": "/api/films/assets/11da034f-9044-4afd-a49f-5793073b1c1f/media",
+        "createdAt": "2026-10-18T16:17:53.207Z"
       }
     },
     {
@@ -585,8 +585,8 @@
       }
     }
   ],
-  "requestKey": "film-r3-536ae88a3d35537dc0ccfcb341e96444af0d926e45d66ede5ee1ac37e4058cda",
-  "requestDigest": "536ae88a3d35537dc0ccfcb341e96444af0d926e45d66ede5ee1ac37e4058cda",
+  "requestKey": "film-r3-19637fd1fc5722fda011783229a741a6c6f0935267ab08aa1866e9493eab8fee",
+  "requestDigest": "19637fd1fc5722fda011783229a741a6c6f0935267ab08aa1866e9493eab8fee",
   "titles": [
     {
       "id": "b37906db-90b7-5f68-94c1-df79b9067776",
@@ -913,8 +913,8 @@
       "color": "#ffffff"
     },
     {
-      "id": "e9a16dc1-84e5-5a7f-942b-e50707ff7d0e",
-      "text": "LIVEPORTRAIT \u00b7 LOWER-FACE PASS",
+      "id": "fe3b26a2-fd10-51d9-a3a5-857fdbca47c2",
+      "text": "LIVEPORTRAIT",
       "start": 43.833333333333336,
       "end": 46.67,
       "style": "kicker",
@@ -2486,6 +2486,6 @@
   "normalizeAudio": true,
   "state": "ready",
   "duration": 71.66666666666667,
-  "createdAt": "2026-10-18T14:30:54.151Z",
-  "output": "/api/films/4b70810e-7589-459e-be18-42f19bf71ace/video"
+  "createdAt": "2026-10-18T16:17:59.566Z",
+  "output": "/api/films/bae8c6e4-faf2-428f-84ce-a8067bda331a/video"
 }

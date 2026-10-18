@@ -9,8 +9,8 @@ body plate. A fixed aligned portrait supplies facial appearance; the original
 silent performance supplies relative head rotation and direct lip expression.
 Two explicit SAM 2.1 head annotations preserve the incoming head contour while
 limiting old-head removal to exposed pixels. Full-body gestures and the original
-woman remain in the base plate. This is a local finishing candidate, separate
-from the current 71.67-second judge movie.
+woman remain in the base plate. This local finishing candidate is imported
+as footage into the current 71.67-second judge movie.
 
 `request.json` binds all inputs. `portrait-provenance.json` records the actual
 native Comfy SDK study from which the aligned first-frame portrait was cropped.

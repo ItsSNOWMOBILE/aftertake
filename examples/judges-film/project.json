@@ -130,8 +130,8 @@
       "dissolve": 0.125
     },
     {
-      "assetId": "7b7ffb76-0df6-4e7f-87a5-4846f057e2e7",
-      "sha256": "7311d6f3fac791e49a2207baa430bf9fd8256cff5479d5d526f8081b8d6b5518",
+      "assetId": "139dcc83-53ff-447f-b59e-efc073ce4f0b",
+      "sha256": "5492bafb10ebc0044f4277e5996e40ecac53f6f328caa26d8aff6d185ec9db68",
       "start": 0.625,
       "end": 3.0416666666666665,
       "dissolve": 0.125
@@ -186,8 +186,8 @@
       "dissolve": 0.125
     },
     {
-      "assetId": "1cc5edd1-e4e6-4d87-a88b-bb9a5f2d60d8",
-      "sha256": "f2eef329a1c0f9d41719ff5562641cb91a841a021b6c677cff5fc665e07eedcb",
+      "assetId": "11da034f-9044-4afd-a49f-5793073b1c1f",
+      "sha256": "18f7e3bfe8b86786867b5378cbb3bf771d971e393b3bd9be1bcca13c15f09b55",
       "start": 0.25,
       "end": 3.5,
       "dissolve": 0.125
@@ -533,8 +533,8 @@
       "motionDuration": 0.3
     },
     {
-      "id": "e9a16dc1-84e5-5a7f-942b-e50707ff7d0e",
-      "text": "LIVEPORTRAIT · LOWER-FACE PASS",
+      "id": "fe3b26a2-fd10-51d9-a3a5-857fdbca47c2",
+      "text": "LIVEPORTRAIT",
       "start": 43.833333333333336,
       "end": 46.67,
       "style": "kicker",
@@ -2124,9 +2124,9 @@
       "path": "examples/character-replacement/source.mp4",
       "sha256": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19"
     },
-    "7b7ffb76-0df6-4e7f-87a5-4846f057e2e7": {
-      "path": "examples/face-performance/result.mp4",
-      "sha256": "7311d6f3fac791e49a2207baa430bf9fd8256cff5479d5d526f8081b8d6b5518"
+    "139dcc83-53ff-447f-b59e-efc073ce4f0b": {
+      "path": "examples/head-performance/result.mp4",
+      "sha256": "5492bafb10ebc0044f4277e5996e40ecac53f6f328caa26d8aff6d185ec9db68"
     },
     "bade859d-913b-4582-9867-64e276232a7d": {
       "path": "examples/judges-film/media/entry-voice-recipes.wav",
@@ -2160,9 +2160,9 @@
       "path": "examples/judges-film/media/entry-voice-reveal.wav",
       "sha256": "5eed58d106d2dead15c0a78b635802def0e62f9aef2e64dbd2fbb69a7292eebc"
     },
-    "1cc5edd1-e4e6-4d87-a88b-bb9a5f2d60d8": {
+    "11da034f-9044-4afd-a49f-5793073b1c1f": {
       "path": "examples/judges-film/media/entry-ui-reveal.mp4",
-      "sha256": "f2eef329a1c0f9d41719ff5562641cb91a841a021b6c677cff5fc665e07eedcb"
+      "sha256": "18f7e3bfe8b86786867b5378cbb3bf771d971e393b3bd9be1bcca13c15f09b55"
     },
     "f75c9baa-0883-4ffc-9a4d-f6d7e28ca17f": {
       "path": "examples/judges-film/media/entry-voice-yours.wav",
