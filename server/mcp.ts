@@ -11,6 +11,7 @@ import { compileEditPlan, contentDigest, editPlanSchema, type PlanPicture } from
 import { narrationSchema, portableVoiceSource, type Film, type FilmAsset } from '../src/film.js';
 import { displayDimensions, renderDimensions, type Render, type Clip } from '../src/domain.js';
 import {clipMediaRoute,registerGenerationTools}from'./generation-tools.js';
+import {registerCharacterTools}from'./character-tools.js';
 import {scriptRequestSchema}from'../src/script-draft.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -70,6 +71,12 @@ const guide={
   scriptDrafting:{setup:'Optional: python scripts/setup-script.py',workflow:'Describe inspected pictures, request aftertake_draft_script, then poll aftertake_script_status. Review and edit the proposed copy before voicing it. Keep the original request to rejoin it; use aftertake_rejoin_script for an interrupted native worker.',limits:'Local Qwen3 sees supplied descriptions, not video. Suggestions can invent details. Applying or voicing unreviewed copy is not automatic.'},
   planSchema:z.toJSONSchema(editPlanSchema,{unrepresentable:'any'}),
   reviewBoundary:'No social publishing or competition-submission tool is exposed. A user reviews the final film and submits it.',
+  characterReplacement:{setup:'python scripts/setup.py --character-swap',workflow:[
+    'Read aftertake_character_workspace. Use the original identity photo directly, with an optional crop of its actual head; do not redraw the face through the frame editor.',
+    'Track the person with aftertake_track_character, then inspect the real overlay with aftertake_inspect_character before accepting its mask.',
+    'Call aftertake_replace_character with that mask hash and a separate stable requestId. Reconcile uncertain submissions using their existing record.',
+    'Review the resulting identity, hands, occlusions and continuation boundaries. Promote its completed clipId into Film using aftertake_use_source.'
+  ]},
 };
 tool('aftertake_editing_guide','Discover the narration-first editing workflow, actual plan schema, constraints and review steps.',z.object({}),async()=>({data:guide}));
 tool('aftertake_workspace','List local film pictures, voice clips, finished takes and exports. IDs and hashes identify media roles; source clips must be imported as film media before use.',z.object({query:z.string().max(200).default(''),limit:z.number().int().min(1).max(50).default(25)}),async({query,limit})=>{
@@ -172,4 +179,5 @@ tool('aftertake_draft_script','Draft one short spoken line per described picture
 tool('aftertake_script_status','Observe the same native script draft by ID. Returns actual proposed lines and the local model receipt when complete; it does not apply text, voice it or start a new draft.',z.object({draftId:uuid}),async({draftId})=>({data:await api('/api/script-drafts/'+draftId)}));
 tool('aftertake_rejoin_script','Rejoin a script draft interrupted by studio restart, retaining its original request and result cache. The local worker lock prevents a second inference for that same draft if its original process is still finishing.',z.object({draftId:uuid}),async({draftId})=>({data:await api('/api/script-drafts/'+draftId+'/reconcile',{})}),false);
 registerGenerationTools({tool,api,bytes,base});
+registerCharacterTools({tool,api,bytes,root,python,state});
 await server.connect(new StdioServerTransport());

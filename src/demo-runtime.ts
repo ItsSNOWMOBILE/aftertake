@@ -41,6 +41,7 @@ export function createDemoRuntime(snapshot: DemoSnapshot) {
       if (path === '/api/templates') return json(data.templates);
       if (path === '/api/films') return json([]);
       if (path === '/api/images') return json(data.images || []);
+      if (path === '/api/characters') return json([]);
       const render = path.match(/^\/api\/renders\/([a-f0-9-]+)$/);
       if (render) return data.renders.some(item => item.id === render[1]) ? json(data.renders.find(item => item.id === render[1])) : json({ error: 'Recorded take not found.' }, 404);
     }

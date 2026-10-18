@@ -16,6 +16,17 @@ def smoothstep(x):
     return x.clamp(0, 1).square() * (3 - 2 * x.clamp(0, 1))
 
 
+def export_prompt(prompt):
+    """Comfy adds NaN cache sentinels beside node inputs during native loops.
+
+    Cache invalidation is not part of the executable recipe. Preserve the
+    actual class/inputs and other graph metadata; reject non-finite inputs.
+    """
+    if prompt is None:return None
+    return {key:{name:value for name,value in node.items() if name!='is_changed'}
+            for key,node in prompt.items()}
+
+
 def decode_clip(path, width, height, frames, fps, trim_start):
     def pixels(frame):
         if display_transform(frame) is None:
@@ -366,7 +377,7 @@ class AftertakeSaveVideo:
         folder, name, counter, subfolder, _ = folder_paths.get_save_image_path(filename_prefix, folder_paths.get_output_directory())
         filename = f'{name}_{counter:05}_.mp4'
         with av.open(os.path.join(folder, filename), 'w') as container:
-            container.metadata['comment'] = json.dumps({'recipe': json.loads(recipe_json), 'workflow': prompt})
+            container.metadata['comment'] = json.dumps({'recipe': json.loads(recipe_json), 'workflow': export_prompt(prompt)},allow_nan=False)
             stream = container.add_stream('libx264', rate=Fraction(str(fps)))
             stream.width, stream.height = images.shape[2], images.shape[1]
             stream.pix_fmt = 'yuv420p'
@@ -388,4 +399,8 @@ class AftertakeSaveVideo:
 
 
 NODE_CLASS_MAPPINGS = {cls.__name__: cls for cls in [AftertakeCueMask, AftertakeLoadClip, AftertakeCropRegion, AftertakeRestoreRegion, AftertakeComposite, AftertakeFilmGrade, AftertakeSaveVideo]}
+from .character_nodes import CHARACTER_NODES
+from .memory_compat import install as install_safe_weight_copies
+install_safe_weight_copies()
+NODE_CLASS_MAPPINGS.update(CHARACTER_NODES)
 NODE_DISPLAY_NAME_MAPPINGS = {key: key.replace('Aftertake', 'Aftertake · ') for key in NODE_CLASS_MAPPINGS}

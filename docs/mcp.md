@@ -4,7 +4,7 @@ Aftertake exposes its real local film workflow through a stdio MCP server.
 An MCP client chooses the edit using the user's brief and selected assets.
 The server supplies media inspection, measured local narration, a persistent
 beat plan, native export and decoded review frames. It contains no LLM and
-requires no hosted inference service. Nineteen typed tools cover native image
+requires no hosted inference service. Twenty-six typed tools cover native image
 creation, reference editing, video generation and narration-first Film editing.
 New generation requires the configured local Comfy engine and its model profile.
 
@@ -81,11 +81,43 @@ root, including resolved symbolic links; remote media URLs are not accepted.
 | `aftertake_draft_script` | Requests optional local Qwen3 copy suggestions for described pictures; identical requests rejoin their persisted draft. |
 | `aftertake_script_status` | Reads that same draft's actual proposal and model receipt without applying or voicing anything. |
 | `aftertake_rejoin_script` | Rejoins an interrupted native script job using its original request and result cache. |
+| `aftertake_character_workspace` | Lists actual character profiles, source clips/photos, tracked selections and character takes. |
+| `aftertake_track_character` | Starts or rejoins native whole-person SAM3 tracking with a stable `requestId`. |
+| `aftertake_replace_character` | Uses the inspected mask hash, original photo and optional real face crop in native H3 Character Swap V1.5. |
+| `aftertake_character_status` | Rejoins a persisted character selection or take by record ID or original request ID. |
+| `aftertake_character_action` | Cancels or reconciles that same character operation. |
+| `aftertake_inspect_character` | Decodes actual overlay/result frames for identity, limb, occlusion and continuation review. |
+| `aftertake_character_recipe` | Returns source-bound settings, mask provenance, executed graph, native job ID and completed output. |
 
 `aftertake_import_media` defaults to Film. Set `destination: "studio"` to import
 a generation source through the native source normalizer. Inspect a canonical
 source or generated still with `aftertake_inspect_picture` using `clipId`;
 finished video takes use `renderId`. Exactly one media role must be selected.
+
+## Character replacement
+
+Install the optional character profile using the setup commands in the README.
+Check `aftertake_character_workspace`, then track one continuous source shot
+(1–15 seconds). Positive points select a whole-person detection; exclusions
+disambiguate other people and are not a mask-erasing brush. Inspect multiple
+actual overlay frames with `aftertake_inspect_character`. Missing limbs, a
+second selected person or any lost frame require a corrected selection before
+generation. Technical success does not establish mask quality.
+
+Pass that selection's `maskSha256` to `aftertake_replace_character`, with a new
+stable `requestId` and the original imported reference photo. An optional
+normalized `faceBox` crops that same photo; `wardrobe: "reference"` uses its
+outfit, while `"source"` retains source clothing. The default is the reference
+outfit. H3 receives identity, source video, source audio, latent mask and
+continuation history. No preliminary Qwen appearance redraw is used.
+
+Poll the same record, inspect the resulting frames and continuation joins,
+then promote its completed `clipId` and inspected output hash into Film with
+`aftertake_use_source`. The Film asset can enter the normal measured voice,
+editable typography and export plan. Downloading or reconnecting never creates
+a new take. An uncertain submission retains its stored graph and SDK key.
+This remains generative editing; reliable articulation and perfect likeness
+are not guaranteed by the tool schema.
 
 ## Generate, inspect, then edit
 

@@ -1,5 +1,49 @@
 # Build evidence — October 18, 2026
 
+## Native H3 character replacement
+
+The local studio now has a dedicated character workspace and seven matching MCP
+tools. Native SAM3 detects whole people, click/exclusion points disambiguate the
+target, and native video tracking produces a lossless mask plus a moving review
+overlay. Changing the source range or selection points invalidates the old
+selection. Missing tracking frames block replacement.
+
+The installed, pinned H3 Relay recipe uses native model loading, H3 reference
+conditioning, source audio, latent edit masks, sampling and continuation loops.
+The original photo is the primary identity/outfit reference; an optional crop
+of its actual head supplies facial detail. A preliminary Qwen appearance redraw
+is no longer part of this path. Reference and source clothing are explicit
+policies. The existing Wan motion-transfer workflow remains available separately.
+
+A short native API render caught reference-order/wardrobe errors during visual
+review and was revised. The full qualification then completed 262 real frames
+at 24 fps across five native windows on the 16 GB RTX 5080 / 32 GB Windows host.
+All decoded timestamps match the frame grid and no adjacent frames are exactly
+duplicated. Source audio is trimmed/re-encoded by the shared AAC exporter;
+zero-lag waveform correlation was 0.99993, without claiming identical encoded
+audio bytes. Identity and window-boundary frames were visually reviewed. These
+few fixtures do not establish general likeness, articulation or occlusion quality.
+User-supplied test media and their outputs remain private and outside the repo.
+
+The first longer run exhausted host memory. Disabling intermediate node caching
+completed the same full range. The opt-in Windows weight-copy fallback preserves
+PyTorch copies for file-backed CPU/GPU transfers, avoiding the observed native
+host-buffer failure without changing weights or model math. Engine flags expose
+both policies and a process-local FFmpeg directory. Models can live on a separate
+disk. H3 inference uses CUDA; the NPU is not used by this workflow.
+
+The workspace includes history, original/result review on the matched prepared
+canvas, face focus by drag or keyboard-editable coordinates, recipes, native
+workflow/mask/source downloads and Film handoff. Real MCP stdio inspection
+returned mask and result frames, rejoined the exact SDK job after reconnect,
+and rejected stale mask hashes or changed inputs under the original key.
+An HTTP regression covers review media stored under a hidden workspace directory.
+
+Validation: 81 TypeScript tests, 49 Python tests, the production build and 27 live
+Comfy graph input/output-link contracts pass. No competition entry was submitted.
+The public demonstration's older character shot is being regenerated with this
+H3 path; public demo replacement remains pending until its own visual review.
+
 ## Stable-portrait head candidate and image shot direction
 
 A separate `create-head-performance.py` utility now animates one aligned portrait

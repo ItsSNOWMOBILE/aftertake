@@ -70,7 +70,7 @@ export function registerGenerationTools(context:{tool:Register;api:<T=any>(route
       const value=await api<Generation>(routes[input.kind as Kind]+'/'+uuid.parse(found.id)+'/'+input.action,{});
       return{data:{requestId:input.requestId,...summary(input.kind,value)}};
     },false);
-  tool('aftertake_use_source','Bring a canonical generation source or completed generated still into Film without changing its bytes. Requires the inspected source hash and reuses an existing verified film asset. Completed video takes can be used directly by renderId.',
+  tool('aftertake_use_source','Bring a canonical studio image or video, including a completed character take, into Film without changing its bytes. Requires the inspected source hash and reuses an existing verified film asset. Ordinary video takes can also be used directly by renderId.',
     z.object({clipId:uuid,sha256:sha}),async input=>{
       const source=(await api<Clip[]>('/api/clips')).find(clip=>clip.id===input.clipId);if(!source||source.sha256!==input.sha256)throw Error('The selected source is missing or its content changed. Inspect it again.');
       const data=await bytes(clipMediaRoute(source));if(hash(data)!==source.sha256)throw Error('The source bytes differ from their saved receipt.');

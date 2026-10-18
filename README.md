@@ -17,7 +17,7 @@ character transformation with open-weight models through the official Comfy SDK.
 **Agent creation and editing:** the [local MCP interface](docs/mcp.md) generates
 images, edits reference frames, renders native video recipes, inspects actual
 results, and assembles measured narration and editable type through Film.
-Nineteen typed tools retain native operation keys across reconnect and restart.
+Twenty-six typed tools retain native operation keys across reconnect and restart.
 Editing existing footage works with the small CPU film runtime; new image/video
 generation uses the local Comfy engine. Complete recorded examples are in
 `examples/agent-edit/` and `examples/agent-generation/`.
@@ -57,6 +57,44 @@ download recipes, portable workflows or the original recorded files. Changes
 affect the exported recipe; recorded results stay unchanged. Importing new media,
 generation, optical-flow tracking and film export require the local studio below.
 The public trial has no inference endpoint and uploads no user media.
+
+**Replace character** uses a separate native H3 workflow. Pick a person in a
+continuous source shot, track their whole body with SAM3, and inspect the moving
+selection before generating. Supply the original identity photo, optionally
+focus its real head, and choose whether to use its clothing or retain the source
+outfit. H3 Character Swap V1.5 receives that photo, the source performance,
+tracked latent edit mask and continuation history directly. The frame editor
+does not redraw the identity first. Source audio is retained at 24 fps.
+
+The character workspace includes take history, source/result review, reusable
+recipes, MP4 downloads and a Film handoff. **Continue in ComfyUI** exports the
+actual executed API graph, lossless tracked mask and prepared source; supply
+matching original photo/audio files when moving that graph to another engine.
+Likeness, fingers, overlapping people and articulation still require visual
+review. This feature runs in the local studio; public recorded examples retain
+the workflow identified in their receipts.
+
+Install the optional 43.9 GB profile with Python 3.12:
+
+```sh
+python scripts/setup.py --character-swap --models-dir /path/to/model-disk
+python scripts/engine.py --safe-weight-copies --no-node-cache --ffmpeg-bin /path/to/ffmpeg/bin
+```
+
+For an existing character runtime, `python scripts/download-models.py
+--character-swap` verifies or resumes just the model downloads. The pinned
+[character manifest](docs/models-character-swap.json) includes SAM3, H3, its
+encoder/VAEs and both adapters. FFmpeg and FFprobe must be available to the
+engine. `--ffmpeg-bin` is optional when both are already on PATH.
+`--safe-weight-copies` selects the PyTorch copy fallback for Windows file-backed
+host-buffer failures. `--no-node-cache` reduces host memory for native loop jobs;
+it can increase execution time. The H3 path is CUDA-based; no NPU inference is
+claimed. H3 Relay is installed separately at a pinned revision and retains its
+GPL-3.0/Apache notices. Model terms remain separate from Aftertake's MIT code:
+[H3](https://huggingface.co/Comfy-Org/MiniMax-H3),
+[Character Swap](https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA),
+[Turbo](https://huggingface.co/lightx2v/Minimax-h3-Turbo),
+[SAM3](https://huggingface.co/Comfy-Org/sam3.1).
 
 Open **Recipes** to browse thirteen reviewed effects, camera and motion examples. Search
 by direction or tag, play the original and result, inspect the actual settings,

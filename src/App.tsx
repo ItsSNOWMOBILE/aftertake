@@ -13,7 +13,9 @@ import MotionDirection from './MotionDirection';
 import { frameEditBusy, type FrameEdit } from './frame-edit';
 import { imageBusy, type ImageGeneration } from './image-generation';
 import ImageStudio from './ImageStudio';
-import { ImagePlus } from 'lucide-react';
+import CharacterStudio from './CharacterStudio';
+import {characterBusy,type CharacterJob} from './character';
+import { ImagePlus,ScanFace } from 'lucide-react';
 import { spatialMask } from './mask';
 import { cameraTracks, cinemaLooks, cinemaOptions, cinemaPrompt, defaultCinema, savedLookSchema, type Cinema, type SavedLook } from './cinema';
 
@@ -50,6 +52,8 @@ export default function App() {
   const [frameEdits, setFrameEdits] = useState<FrameEdit[]>([]);
   const [images, setImages] = useState<ImageGeneration[]>([]);
   const [imageStudioOpen, setImageStudioOpen] = useState(false);
+  const [characterStudioOpen,setCharacterStudioOpen]=useState(false);
+  const [characterJobs,setCharacterJobs]=useState<CharacterJob[]>([]);
   const [frameEditorSource, setFrameEditorSource] = useState<Recipe | null>(null);
   const [take, setTake] = useState<Render | null>(null);
   const [mode, setMode] = useState<'source' | 'cue' | 'result' | 'compare'>('cue');
@@ -135,6 +139,9 @@ export default function App() {
     void check(); const interval = setInterval(check, images.some(imageBusy) ? 1500 : 6000);
     return () => { live = false; clearInterval(interval); };
   }, [images.some(imageBusy)]);
+  useEffect(()=>{let live=true;const check=()=>api<CharacterJob[]>('/api/characters').then(found=>{if(live)setCharacterJobs(found);}).catch(()=>{});
+    void check();const timer=setInterval(check,characterJobs.some(characterBusy)?1500:6000);return()=>{live=false;clearInterval(timer);};},[characterJobs.some(characterBusy)]);
+  useEffect(()=>{if(characterStudioOpen){video.current?.pause();outputVideo.current?.pause();setPlaying(false);}},[characterStudioOpen]);
   useEffect(() => { if (toast) { const timeout = setTimeout(() => setToast(''), 6500); return () => clearTimeout(timeout); } }, [toast]);
   useEffect(() => { video.current?.pause(); outputVideo.current?.pause(); setPlaying(false); }, [mode]);
   useEffect(() => { if (libraryOpen) { video.current?.pause(); outputVideo.current?.pause(); setPlaying(false); } }, [libraryOpen]);
@@ -414,7 +421,7 @@ export default function App() {
   const activeTake = take && isBusy(take.state) ? take : renders.find(r => isBusy(r.state));
   const frameBusy = frameEdits.some(frameEditBusy);
   const imageGenBusy = images.some(imageBusy);
-  const busy = rendering || Boolean(activeTake) || frameBusy || imageGenBusy;
+  const busy = rendering || Boolean(activeTake) || frameBusy || imageGenBusy || characterJobs.some(characterBusy);
   function useTemplate(item: Template) {
     if (!recipe || busy) return;
     try {
@@ -472,6 +479,7 @@ export default function App() {
       {browserDemo && <section className="browser-demo-banner" aria-label="Browser demo"><div><strong>{exampleCount ? `Explore ${exampleCount} recorded examples.` : "Try the recorded examples."}</strong><p>Edit cues and export recipes. Recorded results stay unchanged. New generation, tracking and film export run in the local studio.</p></div><a href="https://github.com/ItsSNOWMOBILE/aftertake#run-locally" target="_blank" rel="noreferrer">Run locally ↗</a></section>}{exampleWorkspace && !browserDemo && <div className="example-note">{exampleCount} real, pre-rendered examples. Explore their settings and export recipes. A local engine generates new takes.</div>}
       <div className="creation-modes" aria-label="Creation mode">
         <button onClick={() => setImageStudioOpen(true)}><ImagePlus size={17}/><span><strong>Create image</strong><small>Start from words</small></span></button>
+        <button onClick={()=>setCharacterStudioOpen(true)}><ScanFace size={17}/><span><strong>Replace character</strong><small>Keep the performance</small></span></button>
         <button aria-pressed={!isCinema && !isTransfer} className={!isCinema && !isTransfer ? 'active' : ''} disabled={!recipe || busy || recipe.clip.kind === 'image'} onClick={() => { if (isCinema || isTransfer) changePipeline('inpaint'); }}><Brush size={17}/><span><strong>Transform a region</strong><small>Change part of a video</small></span></button>
         <button aria-pressed={isCinema} className={isCinema ? 'active' : ''} disabled={!recipe || busy} onClick={() => changePipeline('cinema')}><Clapperboard size={18}/><span><strong>Animate a frame</strong><small>Direct a new shot</small></span></button>
         <button aria-pressed={isTransfer} className={isTransfer ? 'active' : ''} disabled={!recipe || busy || recipe.clip.kind === 'image'} onClick={() => changePipeline('motion-transfer')}><ArrowLeftRight size={17}/><span><strong>Transfer motion</strong><small>Your character, their gesture</small></span></button>
@@ -508,7 +516,10 @@ export default function App() {
       </div><div className="render-footer"><button className="render-button" disabled={!recipe || busy || !engine.ready || browserDemo} onClick={() => void render()}>{busy ? <LoaderCircle size={17} className="spin"/> : <Sparkles size={17}/>} {imageGenBusy ? 'Creating an image…' : frameBusy ? 'Editing a frame…' : busy ? 'Making your take…' : recipe?.transfer?.finish ? 'Composite saved take' : 'Render take'}<ArrowUpRight size={18}/></button>{!engine.ready && <button className="setup-link" onClick={() => setEngineOpen(true)}>Connect your local engine <ArrowUpRight size={11}/></button>}{hasOutput && <a className="download-video" href={mediaUrl(take!.output!)} download onClick={browserDemo ? event => { event.preventDefault(); void saveMedia(take!.output!, "aftertake-take.mp4").catch(error => setToast(error.message)); } : undefined}><Download size={14}/>Download video</a>}{take?.rawOutput && !browserDemo && isTransfer && <a className="download-video" href={mediaUrl(take.rawOutput)} download><Download size={14}/>{take.recipe.transfer?.focus?'Placed generation for finishing':'Raw generation for finishing'}</a>}{take?.focusOutput && !browserDemo && <a className="download-video" href={mediaUrl(take.focusOutput)} download><Download size={14}/>Focused model output</a>}{take?.guideOutput && <a className="download-video" href={mediaUrl(take.guideOutput)} download onClick={browserDemo ? event => { event.preventDefault(); void saveMedia(take.guideOutput!, "aftertake-motion-guide.mp4").catch(error => setToast(error.message)); } : undefined}><Download size={14}/>Download motion guide</a>}<button className="export-workflow" disabled={!recipe || (hasCue && !recipe.cue.strokes.some(s => s.mode !== 'erase')) || (isTransfer && !recipe.transfer?.reference)} onClick={() => void exportWorkflow()}><ArrowDownToLine size={12}/>Export ComfyUI workflow</button></div></aside>
     <footer className="statusbar"><span><i className="dot ready"/> YOUR CLIP. YOUR MODELS. YOUR CALL.</span><span>Built with Comfy <b>↗</b><i/>AFTERTAKE 0.1</span></footer>
     <input type="file" ref={fileInput} hidden accept="video/mp4,video/quicktime,video/webm,video/x-matroska,.mkv,.m4v,image/png,image/jpeg,image/webp" onChange={e => { void upload(e.target.files?.[0]); e.target.value = ''; }}/><input type="file" ref={recipeInput} hidden accept="application/json,.json" onChange={e => { void importRecipe(e.target.files?.[0]); e.target.value = ''; }}/>
-    {imageStudioOpen && <ImageStudio images={images} otherBusy={rendering || Boolean(activeTake) || frameBusy} onClose={() => setImageStudioOpen(false)} onUpdate={image => setImages(all => [image, ...all.filter(item => item.id !== image.id)])} onUse={clip => {
+    {characterStudioOpen&&<CharacterStudio clips={clips} jobs={characterJobs} initialSource={recipe?.clip} otherBusy={rendering||Boolean(activeTake)||frameBusy||imageGenBusy}
+      onUpdate={job=>setCharacterJobs(all=>[job,...all.filter(item=>item.id!==job.id)])} onImport={clip=>setClips(all=>all.some(c=>c.id===clip.id)?all:[...all,clip])}
+      onClose={()=>setCharacterStudioOpen(false)} onUse={clip=>{video.current?.pause();outputVideo.current?.pause();setPlaying(false);setTake(null);setTime(0);setClips(all=>all.some(c=>c.id===clip.id)?all:[...all,clip]);setRecipe({...makeRecipe(clip),name:clip.name});setMode('source');setToast('Your character take is ready as source footage. You can also add it to film media from the character studio.');}}/>}
+    {imageStudioOpen && <ImageStudio images={images} otherBusy={rendering || Boolean(activeTake) || frameBusy || characterJobs.some(characterBusy)} onClose={() => setImageStudioOpen(false)} onUpdate={image => setImages(all => [image, ...all.filter(item => item.id !== image.id)])} onUse={clip => {
       video.current?.pause(); outputVideo.current?.pause(); setPlaying(false); setTake(null); setTime(0);
       setClips(all => all.some(item => item.id === clip.id) ? all : [...all, clip]);
       setRecipe({ ...makeRecipe(clip), name: clip.name }); setMode('source'); setToast('Your image is ready as a starting frame. Direct the shot, then render a take.');
