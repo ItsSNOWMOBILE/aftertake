@@ -29,6 +29,14 @@ graphs. `ATTRIBUTION.txt` identifies the film, license, edits and reference
 origin. The narrated film credits Blender Foundation and CC BY 3.0 both beside
 the scene and in its closing card. The film's original soundtrack is excluded.
 
+`examples/head-performance/` reuses the silent excerpt and brown-jacket base
+plate. Its aligned fictional portrait was cropped from frame zero of an actual
+Wan Animate focus study. The SDK job, recipe and executed graph are retained in
+`portrait-provenance.json`. LivePortrait adds relative head motion and lip
+expression, followed by SAM head contours and local fill where the old head is
+exposed. The source CC BY 3.0 attribution remains with the example. No original
+actor identity or creator endorsement is claimed.
+
 ## Licensed demo candidates
 
 Downloaded through Pexels' normal browser download on October 17, 2026.

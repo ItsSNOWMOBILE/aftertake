@@ -64,6 +64,18 @@ test('text-only generation uses an empty latent, the chosen format/style and the
     assert.equal(imageRequestSchema.safeParse({ ...request, ...change }).success, false);
 });
 
+test('image shot direction survives sharing and reaches the executed prompt without changing older recipes', () => {
+  const directed = imageRequestSchema.parse({ ...request, direction: { shot: 'close', lens: 'portrait', lighting: 'soft' } });
+  assert.deepEqual(imageRequestSchema.parse(JSON.parse(JSON.stringify(directed))), directed);
+  const prompt = imagePrompt(directed), graph = buildImageWorkflow(directed);
+  assert.match(prompt, /Close-up composition/); assert.match(prompt, /85 mm/); assert.match(prompt, /Soft, directional window light/);
+  assert.equal(graph['5'].inputs.text, prompt);
+  assert.notEqual(imagePrompt({ ...directed, direction: { ...directed.direction!, lighting: 'hard' } }), prompt);
+  assert.equal(imagePrompt({ ...request, direction: { shot: 'none', lens: 'none', lighting: 'none' } }), imagePrompt(request));
+  assert.equal(imageRequestSchema.parse(request).direction, undefined);
+  assert.equal(imageRequestSchema.safeParse({ ...request, direction: { shot: 'fake', lens: 'portrait', lighting: 'soft' } }).success, false);
+});
+
 test('ambiguous image admission keeps its key and rejects a mismatched output before publishing any canonical clip', async () => {
   const data = await mkdtemp(path.join(tmpdir(), 'aftertake-image-test-'));
   const wrong = buildImageWorkflow(request); wrong['17'].inputs.seed = 123;
@@ -91,6 +103,7 @@ test('ambiguous image admission keeps its key and rejects a mismatched output be
     assert.equal(admitting, false); assert.equal((await post('/api/images', request)).status, 409);
     const rejoined=await post('/api/images',request,'image-original');assert.equal(rejoined.status,202);assert.equal((await rejoined.json()).id,image.id);assert.equal(keys.length,1);
     assert.equal((await post('/api/images',{...request,seed:123},'image-original')).status,409);assert.equal(keys.length,1);
+    assert.equal((await post('/api/images',{...request,direction:{shot:'close',lens:'portrait',lighting:'soft'}},'image-original')).status,409);assert.equal(keys.length,1);
     admitting=true;assert.equal((await post(`/api/images/${image.id}/reconcile`)).status,409);assert.equal(keys.length,1);admitting=false;
     assert.equal((await post(`/api/images/${image.id}/reconcile`)).status, 200);
     assert.deepEqual(keys, [image.id, image.id]); assert.equal((await post('/api/images', request)).status, 409);

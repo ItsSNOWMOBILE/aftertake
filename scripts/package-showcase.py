@@ -38,6 +38,9 @@ def main():
         digest = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
         if expected[name] != digest:
             raise ValueError('Source archive blob mismatch: ' + name)
+    for font in snapshot.get('externalFonts',[]):
+        data=blobs['docs/assets/'+font['name']]
+        if hashlib.sha256(data).hexdigest()!=font['sha256']:raise ValueError('Shared browser font differs from the source snapshot.')
     manifest = json.loads(blobs['examples/manifest.json'])
     for item in manifest['files']:
         data = blobs['examples/' + item['source']]
@@ -48,6 +51,13 @@ def main():
     # exports, so another loose copy is unnecessary.
     archive_media_prefixes = ('examples/submission-film/media/', 'examples/judges-film/media/', 'examples/social-ad/media/', 'examples/performer-focus/research/',
                               'examples/narrated-cut/workflow-media/', 'examples/narrated-cut/variants/', 'examples/spoken-type/media/')
+    # Internal review sheets and raw subject arrays remain in the complete source
+    # downloads. Public players do not need duplicate loose copies of these files.
+    archive_only_files=('docs/assets/video-codec-comparison.jpg','docs/assets/film-review-contact.jpg','examples/head-performance/result-subjects.npz')
+    for name in archive_only_files:
+        loose=(output/name.removeprefix('docs/')).resolve()
+        if output not in loose.parents:raise ValueError('Archive-only cleanup escaped the showcase.')
+        loose.unlink(missing_ok=True)
     # Preserve legacy castle download URLs from the same verified example
     # files, without checking redundant copies into every source archive.
     castle_aliases={'docs/castle/source.mp4':'examples/coastal-kingdom/source.mp4',
@@ -80,7 +90,7 @@ def main():
                         raise ValueError('Unexpected loose media path.')
                     old.unlink()
     for name, data in blobs.items():
-        if name.startswith(archive_media_prefixes) or name in castle_aliases:
+        if name.startswith(archive_media_prefixes) or name in castle_aliases or name in archive_only_files:
             continue
         if name.startswith(('docs/assets/', 'docs/castle/', 'docs/type/', 'docs/cast/', 'docs/ads/', 'docs/agent/', 'docs/judges/', 'examples/')):
             relative = name.removeprefix('docs/') if name.startswith('docs/') else name
@@ -164,6 +174,7 @@ def main():
     (output / 'ads/narrated-cut-guide.txt').write_bytes(blobs['docs/narrated-cut.md'])
     (output / 'cast/focus-guide.txt').write_bytes(blobs['docs/performer-focus.md'])
     (output / 'cast/performance-guide.txt').write_bytes(blobs['docs/face-performance.md'])
+    (output / 'cast/head-guide.txt').write_bytes(blobs['docs/head-performance.md'])
     (output / 'ads/script-guide.txt').write_bytes(blobs['docs/script-draft.md'])
     (output / 'agent/evidence.json').write_bytes(blobs['docs/agent-edit-evidence.json'])
     (output / 'judges/evidence.json').write_bytes(blobs['docs/judges-film-evidence.json'])

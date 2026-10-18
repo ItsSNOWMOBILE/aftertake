@@ -1,5 +1,44 @@
 # Build evidence — October 18, 2026
 
+## Stable-portrait head candidate and image shot direction
+
+A separate `create-head-performance.py` utility now animates one aligned portrait
+with the original video's relative head pose and direct lip-expression components.
+It uses CPU landmarks for placement, separately annotated SAM head masks and
+local fill only where the old head is exposed. Six portrait files and all SAM
+files are pinned and verified. Inputs, annotations, coverage matte and separate
+subject arrays are bound by the output receipt. This remains an experimental
+CLI, separate from studio/MCP controls and audio-driven dialogue.
+
+The actual bridge candidate has 73 frames at 24 fps, 768 × 432, SHA-256
+`5492bafb10ebc0044f4277e5996e40ecac53f6f328caa26d8aff6d185ec9db68`.
+All decoded face frames and normal/half-speed playback were reviewed. A second
+run from the shipped relative request produced identical MP4 bytes and all
+73 identical decoded frames. Protected pixels remain exact before encoding;
+mean decoded protected RGB difference is 1.67/255. Hair annotation was corrected
+after a rejected mask dropped it. The relative full-expression and lip-normalized
+variants were rejected; direct lip expression followed the source more closely.
+Neck/background seams and portrait sharpness still need creative review.
+The current 71.67-second judge film retains the earlier lower-face pass.
+
+Comfy's cinematic-studio reference informed the local image studio's new shot,
+lens and lighting choices and its exact generation-prompt preview. Shared schema
+validation preserves settings through recipe export, reuse and MCP requests;
+older recipes keep their original prompt. Native UI generation produced a
+1024-square unbranded skincare still with close framing, portrait-lens wording
+and soft-window-light wording in the actual executed text node. SDK job
+`49b2856c-8faa-4187-9fa9-76e8ff58ad9a` succeeded; output SHA-256 is
+`49b6fb69b111f4dfa649027d3fd9af20208272fbcfc40342af9d984cd112ff50`.
+The PNG is retained locally. This single sample does not prove general prompt
+adherence or physically simulated optics. No Router or closed image model ran.
+
+Seventy-seven TypeScript tests, forty-four Python tests and the production build
+pass. The full checks caught an older example-import regression after identical
+raw/result files were consolidated. Import now resolves each output role through
+the verified manifest, preserving both files without requiring duplicate source
+blobs. The native hidden-checkout test now opens both affected examples and checks
+their raw bytes. Jay retains final review and competition submission.
+
 ## Local lower-face performance finish
 
 The character section's provenance is Wan Animate followed by a reviewed SAM

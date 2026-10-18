@@ -27,9 +27,12 @@ def main():
     parser.add_argument('request',type=Path)
     parser.add_argument('--output',required=True,type=Path)
     parser.add_argument('--model-dir',type=Path)
+    parser.add_argument('--subject-masks',type=Path,help='Also export the separate source/generation subject arrays for a reviewed compositor.')
     parser.add_argument('--overwrite',action='store_true')
     args=parser.parse_args()
     if args.output.exists() and not args.overwrite:parser.error('Choose a new output or explicitly use --overwrite.')
+    if args.subject_masks and args.subject_masks.exists() and not args.overwrite:parser.error('Choose a new subject-mask output or explicitly use --overwrite.')
+    if args.subject_masks and args.subject_masks.suffix!='.npz':parser.error('Subject masks use an NPZ file.')
     request=json.loads(args.request.read_text(encoding='utf-8'))
     request_sha=hashlib.sha256(json.dumps(request,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
     if request.get('format')!='aftertake-motion-matte/1':parser.error('Use an aftertake-motion-matte/1 annotation request.')
@@ -132,6 +135,10 @@ def main():
         'requestCanonicalSHA256':request_sha,'inputs':verified,'width':width,'height':height,'frames':count,'fps':fps,
         'outputSHA256':sha(args.output),'modelFilesVerified':True,'network':'Model download only; local segmentation.',
         'operation':'Union source and generated replacement subjects, dilate 2px and feather 0.8px; subtract protected subjects with a 1px guard.'}
+    if args.subject_masks:
+        args.subject_masks.parent.mkdir(parents=True,exist_ok=True)
+        np.savez_compressed(args.subject_masks,source=masks['source'],generation=masks['generation'])
+        receipt['subjectMasksSHA256']=sha(args.subject_masks)
     args.output.with_suffix('.receipt.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(receipt),flush=True)
 

@@ -2,6 +2,7 @@ import { readFile, writeFile, readdir, realpath, lstat } from 'node:fs/promises'
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { build } from 'vite';
 import { buildDemoSnapshot } from './browser-demo-data.mjs';
 
@@ -13,7 +14,13 @@ if (!resolvedParent.startsWith(resolvedRoot + path.sep) || (await lstat(output).
 const revision = process.argv.find(value => value.startsWith('--media-ref='))?.slice(12) || '38b0b339b1d5e8fe7b9360cf2af833e348ecea52';
 const mediaBase = process.argv.find(value => value.startsWith('--media-base='))?.slice(13);
 const snapshot = buildDemoSnapshot(root, revision, { mediaBase });
+const fontBase = process.argv.find(value => value.startsWith('--font-base='))?.slice(12);
+if (fontBase) {
+  const url = new URL(fontBase);
+  if (url.protocol !== 'https:' || url.search || url.hash || !fontBase.endsWith('/')) throw Error('Use an HTTPS font directory ending in / without a query or fragment.');
+}
 const fonts = Object.fromEntries(await Promise.all(['dm-sans.ttf', 'manrope.ttf'].map(async name => [name, (await readFile(path.join(root, 'public/fonts', name))).toString('base64')])));
+if (fontBase) snapshot.externalFonts = Object.entries(fonts).map(([name, bytes]) => ({ name, url: new URL(name, fontBase).href, sha256: createHash('sha256').update(Buffer.from(bytes, 'base64')).digest('hex') }));
 const require = createRequire(path.join(root, 'package.json'));
 const notices = ['Aftertake app code\n' + await readFile(path.join(root, 'LICENSE'), 'utf8')];
 for (const name of ['dmsans-OFL.txt', 'manrope-OFL.txt']) notices.push(name + '\n' + await readFile(path.join(root, 'public/fonts', name), 'utf8'));
@@ -33,7 +40,7 @@ const licenseText = notices.join('\n\n----------------------------------------\n
 await build({ root, base: './', publicDir: false, define: { 'import.meta.env.VITE_BROWSER_DEMO': JSON.stringify('1'), 'import.meta.env.VITE_BLOB_PREVIEWS': JSON.stringify(process.argv.includes('--blob-previews') ? '1' : '0') },
   plugins: [{ name: 'browser-demo-fonts', enforce: 'pre', transform(code, id) {
     if (!id.replaceAll('\\', '/').endsWith('/src/style.css')) return;
-    for (const [name, bytes] of Object.entries(fonts)) code = code.replaceAll(`/fonts/${name}`, `data:font/ttf;base64,${bytes}`);
+    for (const [name, bytes] of Object.entries(fonts)) code = code.replaceAll(`/fonts/${name}`, fontBase ? new URL(name, fontBase).href : `data:font/ttf;base64,${bytes}`);
     return code;
   } }],
   build: { outDir: output, emptyOutDir: true },

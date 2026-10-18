@@ -43,6 +43,13 @@ hash-bound receipt. [Compare the actual candidate](https://aftertake-studio.righ
 This experimental command-line pass is separate from the UI and MCP tools;
 head-turn repair and audio-driven dialogue remain incomplete.
 
+**Stable portrait candidate:** the separate [head-performance utility](docs/head-performance.md)
+uses a fixed aligned portrait, relative driving-video pose, direct lip expression
+and explicit SAM head masks. Its [bridge example](examples/head-performance/)
+retains the body plate and includes both subject arrays and a processing receipt.
+This is an experimental local finish requiring visual review, with no audio-driven
+dialogue or general head-turn guarantee. It is not yet in the judge-film export.
+
 The **[browser editor](https://aftertake-studio.right-bard-9761.chatgpt.site/studio/)** opens
 thirteen real, recorded examples without installation. Paint and erase cues,
 change their timing, compare source and result, review edited frames, and

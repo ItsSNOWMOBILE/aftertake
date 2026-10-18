@@ -25,7 +25,7 @@ behavior has been inspected.
 | Feature family | Aftertake status |
 | --- | --- |
 | Local image editing with a subject reference | Implemented with Qwen; broader identity consistency needs evaluation |
-| Standalone text-to-image studio and broad model selector | Local Z-Image Turbo implemented and natively verified; broader model selection missing |
+| Standalone text-to-image studio and broad model selector | Local Z-Image Turbo implemented and natively verified; shot/lens/light prompt direction and exact preview available; broader model selection missing |
 | Painted video edits / object replacement | Implemented; broad identity replacement remains partial |
 | Motion transfer | Implemented with Wan; live-action/facial quality remains partial |
 | Reference-to-video and first/last-frame generation | Implemented; soft endpoint constraints |
@@ -43,7 +43,7 @@ behavior has been inspected.
 | Long continuous generation and native 1080p/4K delivery | Missing; current finished generation is short and film export is 720p |
 | Film cuts, imported footage/stills, typography and voiceover | Implemented locally; 48 cuts, timed type, generic local Kokoro voices, a measured narrated-cut builder and editable projects |
 | Prompt-driven motion design and kinetic typography | Partial: editable entrances plus Follow voice word highlights using Kokoro timing estimates, with manual word adjustment; freeform generative motion graphics remain missing |
-| Full character/avatar audio performance workflows | Missing; local narration and audio mixing alone do not establish this capability. A separate experimental LivePortrait utility refines video-driven mouth expression in a tracked lower-face region; it does not implement audio-driven dialogue or head-turn repair |
+| Full character/avatar audio performance workflows | Missing; narration and mixing do not establish this capability. Separate experimental LivePortrait utilities refine the lower face or reconstruct a head from an aligned portrait and original video motion with SAM contours. One bridge candidate is verified; these CLI passes do not establish general head fidelity or audio-driven dialogue |
 | Agent generation and editing via MCP | Implemented locally: nineteen typed tools cover native image/frame/video generation, optional local script drafts, inspection, measured narration, persistent beat plans and native exports; the product-shot chain is verified live, while broad automated creative direction remains unproven |
 | Managed cloud rendering, accounts, billing, shared projects and public generation API | Missing; current hosted site reviews recorded examples |
 
@@ -100,6 +100,17 @@ also applied after generation. There are no partner
 inference nodes or closed model calls in this path.
 
 ## Open-source references
+
+### Comfy cinematic studio — October 18, 2026
+
+Inspected [Comfy-Org/comfy-cinematic-studio at f223ccf5](https://github.com/Comfy-Org/comfy-cinematic-studio/tree/f223ccf5b8561e9f44a4983c8ccb19c1ebe7cf6b):
+UI, prompt builder, request validation, Router route, response parser and tests.
+It is a focused still-image app calling FLUX 2 Pro through Router. Shot, camera,
+light and look choices compile to inspectable prompt text; it does not provide
+a video timeline or workflow-based motion inference. The MIT reference informed
+Aftertake's structured image direction and exact prompt preview. Aftertake's
+implementation uses the existing local Z-Image graph and shared typed schema.
+No reference code or paid model call was copied into the app.
 
 ### Comfield review — October 17, 2026
 
