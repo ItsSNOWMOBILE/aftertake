@@ -43,7 +43,22 @@ def main():
         data = blobs['examples/' + item['source']]
         if len(data) != item['size'] or hashlib.sha256(data).hexdigest() != item['sha256']:
             raise ValueError('Example checksum mismatch: ' + item['source'])
+    # The editable main-film source media is already complete in the source
+    # ZIPs. No public player requests these loose files. Avoid serving another
+    # copy of every capture and voice clip alongside the same archived bytes.
+    private_media_prefix = 'examples/submission-film/media/'
+    loose_media = (output / private_media_prefix).resolve()
+    if output not in loose_media.parents:
+        raise ValueError('Loose media cleanup escapes the showcase output.')
+    if loose_media.exists():
+        for old in loose_media.rglob('*'):
+            if old.is_file():
+                if loose_media not in old.resolve().parents:
+                    raise ValueError('Unexpected loose media path.')
+                old.unlink()
     for name, data in blobs.items():
+        if name.startswith(private_media_prefix):
+            continue
         if name.startswith(('docs/assets/', 'docs/castle/', 'docs/type/', 'docs/cast/', 'docs/ads/', 'examples/')):
             relative = name.removeprefix('docs/') if name.startswith('docs/') else name
             destination = (output / relative).resolve()
@@ -124,6 +139,8 @@ def main():
     for path in output.rglob('*'):
         if path.is_file() and path.stat().st_size >= 25 * 1024 * 1024:
             raise ValueError('Static asset exceeds host file size limit: ' + str(path))
+    if sum(path.stat().st_size for path in output.rglob('*') if path.is_file()) > 250 * 1024 * 1024:
+        raise ValueError('The expanded static package exceeds the showcase size budget.')
     print(json.dumps(proof, indent=2))
 
 
