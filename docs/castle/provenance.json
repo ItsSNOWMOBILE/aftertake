@@ -1,0 +1,61 @@
+{
+  "format": "aftertake-castle-review/1",
+  "files": {
+    "transformation.mp4": {
+      "bytes": 1164722,
+      "sha256": "c70e21ade9eb3214b2ea1d7e2fec08e638065257baf823ea74cf29cecd1e6711",
+      "frames": 97,
+      "fps": 24.0,
+      "width": 768,
+      "height": 448,
+      "duration": 4.041666666666667
+    },
+    "camera-take.mp4": {
+      "bytes": 1547344,
+      "sha256": "3fa65a4ea337d68d920a22e79f836308b21d4cecf3d2f471870101271da441f4",
+      "frames": 97,
+      "fps": 24.0,
+      "width": 768,
+      "height": 448,
+      "duration": 4.041666666666667
+    },
+    "source.mp4": {
+      "bytes": 1252907,
+      "sha256": "5029ea3c92f7fd79fe154116804bb12c76b7b88669d40980443813ac62f2b88b",
+      "frames": 101,
+      "fps": 24.0,
+      "width": 768,
+      "height": 432,
+      "duration": 4.208333333333333
+    },
+    "edited-frame.png": {
+      "bytes": 474967,
+      "sha256": "43d829b7bcc252e0c4df8d4080065428534794c159ca7e680d2dc4f315a113fa"
+    }
+  },
+  "transformation": {
+    "renderId": "27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055",
+    "sdkJobId": "d6cf5b91-1237-4c19-b795-9ccd1d968472",
+    "workflowSource": "Unmodified recipe and actual executed graph extracted from transformation.mp4 metadata.",
+    "inputFiles": {
+      "5699b7f7-a921-4311-8296-7e99a16ab544.mp4": "source.mp4",
+      "b1262e85-c2ba-4334-bc61-8faa573b106d.png": "edited-frame.png"
+    }
+  },
+  "cameraTake": {
+    "renderId": "39d6f902-440c-4dcf-921c-6e6392bd8695",
+    "sdkJobId": "43b6a06a-2bad-445f-8cb3-cd66f766f6e3"
+  },
+  "source": {
+    "author": "Dean Diemert",
+    "url": "https://www.pexels.com/video/a-lighthouse-is-seen-from-above-on-the-coast-20730898/",
+    "license": "https://www.pexels.com/license/",
+    "excerptStart": 3,
+    "originalWidth": 1920,
+    "originalHeight": 1080,
+    "originalSHA256": "dc60869a0327d078c8bc13762168365f141df267c0a4adbf3b9ad670027f83b5"
+  },
+  "models": "Local open-weight Qwen Image Edit followed by LTX-2.5 and LTX-2.3 IC in/outpainting adapter. Model licenses apply separately.",
+  "audio": "Silent",
+  "notice": "App demonstration excerpt and generated outputs. No creator endorsement implied."
+}

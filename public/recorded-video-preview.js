@@ -1,7 +1,6 @@
 // Static hosts may serve an MP4 without byte ranges. A local blob restores
 // normal seeking while preserving the recorded file's bytes.
-const video = document.querySelector('video');
-if (video) {
+for (const video of document.querySelectorAll('video')) {
   const status = document.createElement('p');
   status.setAttribute('role', 'status'); status.hidden = true;
   status.style.cssText = 'font-size:12px;line-height:1.6;color:#bfd19f;margin:10px 0';
