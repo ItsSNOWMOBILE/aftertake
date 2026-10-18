@@ -3,6 +3,24 @@
 Goal remains active: win at least an RTX 5090. No award or completed submission
 has been claimed. This is a working prototype with substantial quality work left.
 
+## Faster review cut and editable dissolves
+
+Review 9 is 41.79 seconds, down from 57.29 seconds (27% shorter). Shorter
+voice lines, a 1.05 Kokoro delivery and tighter holds remove repeated explanation.
+The complete coffee concept, actual prompt typing at recorded speed, natural
+human replacement and authentic Film editor reveal remain. Every voice clip is
+whole; speech is regenerated rather than stretched or cut off.
+
+The native Film editor now previews, saves, restores and exports per-shot
+dissolves. Overlap uses a shared 24 fps clock and is bounded to half of either
+trim. Eleven selected 3–4-frame dissolves connect chapters and UI shots. The
+source/result changes retain direct cuts. The 17-shot export has 18 title layers
+and 18 whole voice clips; all 1,003 frame timestamps, embedded project, source
+hashes, decoded join frames, audio continuity and complete voice alignment were
+checked. Per-beat ASR confirms the revised script. Fifty TypeScript checks,
+eight actual Python film-render checks and the production build pass. Nothing
+has been submitted; Jay reviews and submits the entry.
+
 ## Natural human character replacement
 
 Jay requested a natural-looking replacement for the silver character. Review 8

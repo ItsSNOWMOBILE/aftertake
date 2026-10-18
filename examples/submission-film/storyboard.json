@@ -1,6 +1,6 @@
 {
   "status": "review cut",
-  "duration": 57.291666666666664,
+  "duration": 41.79166666666667,
   "beats": [
     {
       "name": "ad-1",
@@ -74,200 +74,199 @@
     },
     {
       "name": "brand",
-      "start": 10.5,
-      "end": 12.333333333333334,
+      "start": 10.333333333333334,
+      "end": 11.958333333333334,
       "spokenText": "This is Aftertake.",
-      "voiceStart": 10.62,
-      "voiceEnd": 11.981333333333332,
+      "voiceStart": 10.453333333333333,
+      "voiceEnd": 11.772,
       "caption": "AFTERTAKE",
       "shotNumbers": [
         2
       ],
       "visual": "brand",
+      "dissolveInFrames": 4,
       "placeholder": false
     },
     {
       "name": "social",
-      "start": 12.333333333333334,
-      "end": 15.833333333333334,
-      "spokenText": "Make ads, reels, and product stories.",
-      "voiceStart": 12.453333333333333,
-      "voiceEnd": 15.110666666666667,
-      "caption": "Ads. Reels. Product stories.",
+      "start": 11.791666666666668,
+      "end": 13.791666666666668,
+      "spokenText": "Make ads and reels.",
+      "voiceStart": 11.911666666666667,
+      "voiceEnd": 13.341666666666667,
+      "caption": "Make ads and reels.",
       "shotNumbers": [
         3
       ],
       "visual": "social-editor",
+      "dissolveInFrames": 4,
       "placeholder": false
     },
     {
       "name": "hook",
-      "start": 15.833333333333334,
-      "end": 18.833333333333336,
+      "start": 13.666666666666668,
+      "end": 15.166666666666668,
       "spokenText": "Try another hook.",
-      "voiceStart": 15.953333333333333,
-      "voiceEnd": 17.250666666666667,
+      "voiceStart": 13.786666666666667,
+      "voiceEnd": 14.944666666666667,
       "caption": "Try another hook.",
       "shotNumbers": [
         4
       ],
       "visual": "social-hook",
+      "dissolveInFrames": 3,
       "placeholder": false
     },
     {
       "name": "editable",
-      "start": 18.833333333333336,
-      "end": 22.333333333333336,
+      "start": 15.041666666666668,
+      "end": 17.583333333333336,
       "spokenText": "Change the words, voice, and timing.",
-      "voiceStart": 18.953333333333337,
-      "voiceEnd": 21.302000000000003,
+      "voiceStart": 15.161666666666667,
+      "voiceEnd": 17.393666666666668,
       "caption": "Change the words, voice and timing.",
       "shotNumbers": [
         5
       ],
       "visual": "social-editor",
+      "dissolveInFrames": 3,
       "placeholder": false
     },
     {
       "name": "vfx",
-      "start": 22.333333333333336,
-      "end": 26.333333333333336,
-      "spokenText": "Or give your footage a different ending.",
-      "voiceStart": 22.453333333333337,
-      "voiceEnd": 24.65266666666667,
-      "caption": "Give your footage a different ending.",
+      "start": 17.416666666666668,
+      "end": 20.166666666666668,
+      "spokenText": "Or change reality.",
+      "voiceStart": 17.53666666666667,
+      "voiceEnd": 18.96929166666667,
+      "caption": "Change reality.",
       "shotNumbers": [
         6,
         7
       ],
       "visual": "vfx",
+      "dissolveInFrames": 4,
       "placeholder": false
     },
     {
       "name": "character-prompt",
-      "start": 26.333333333333336,
-      "end": 30.583333333333336,
+      "start": 20.0,
+      "end": 24.25,
       "spokenText": "Cast your own character.",
-      "voiceStart": 26.453333333333337,
-      "voiceEnd": 28.045333333333335,
+      "voiceStart": 20.12,
+      "voiceEnd": 21.573958333333334,
       "caption": "Cast your own character.",
       "shotNumbers": [
         8
       ],
       "visual": "character-prompt",
+      "dissolveInFrames": 4,
       "placeholder": false
     },
     {
       "name": "character-result",
-      "start": 30.583333333333336,
-      "end": 34.333333333333336,
-      "spokenText": "Replace the person on the left. Keep the scene.",
-      "voiceStart": 30.703333333333337,
-      "voiceEnd": 33.648,
-      "caption": "Your character. The same scene.",
+      "start": 24.25,
+      "end": 27.75,
+      "spokenText": "New character. Same scene.",
+      "voiceStart": 24.37,
+      "voiceEnd": 26.43929166666667,
+      "caption": "New character. Same scene.",
       "shotNumbers": [
         9,
         10
       ],
       "visual": "character-result",
+      "dissolveInFrames": 0,
       "placeholder": false
     },
     {
       "name": "twist",
-      "start": 34.333333333333336,
-      "end": 36.25,
-      "spokenText": "And here's the twist.",
-      "voiceStart": 34.45333333333333,
-      "voiceEnd": 35.90866666666667,
-      "caption": "And here's the twist.",
+      "start": 27.583333333333332,
+      "end": 28.833333333333332,
+      "spokenText": "The twist?",
+      "voiceStart": 27.703333333333333,
+      "voiceEnd": 28.62933333333333,
+      "caption": "The twist?",
       "shotNumbers": [
         11
       ],
       "visual": "twist",
+      "dissolveInFrames": 4,
       "placeholder": false
     },
     {
       "name": "reveal",
-      "start": 36.25,
-      "end": 41.083333333333336,
-      "spokenText": "This demo was cut, titled, voiced, and exported in Aftertake.",
-      "voiceStart": 36.37,
-      "voiceEnd": 40.51933333333333,
+      "start": 28.666666666666664,
+      "end": 31.916666666666664,
+      "spokenText": "Even this demo was made in Aftertake.",
+      "voiceStart": 28.786666666666665,
+      "voiceEnd": 31.145333333333333,
       "caption": "Made in Aftertake.",
       "shotNumbers": [
         12
       ],
       "visual": "reveal",
-      "placeholder": false
-    },
-    {
-      "name": "looking",
-      "start": 41.083333333333336,
-      "end": 43.708333333333336,
-      "spokenText": "You're looking at the project that made it.",
-      "voiceStart": 41.20333333333333,
-      "voiceEnd": 43.254625,
-      "caption": "The project that made it.",
-      "shotNumbers": [
-        13
-      ],
-      "visual": "reveal",
+      "dissolveInFrames": 4,
       "placeholder": false
     },
     {
       "name": "sdk",
-      "start": 43.708333333333336,
-      "end": 48.375,
-      "spokenText": "Built on the Comfy S D K, using local, open weight models.",
-      "voiceStart": 43.82833333333333,
-      "voiceEnd": 48.06166666666667,
+      "start": 31.749999999999996,
+      "end": 34.791666666666664,
+      "spokenText": "Comfy S D K. Local open weights.",
+      "voiceStart": 31.869999999999997,
+      "voiceEnd": 34.59995833333333,
       "caption": "Comfy SDK.\nLocal open weights.",
       "shotNumbers": [
-        14
+        13
       ],
       "visual": "sdk",
+      "dissolveInFrames": 4,
       "placeholder": false
     },
     {
       "name": "code",
-      "start": 48.375,
-      "end": 49.916666666666664,
+      "start": 34.791666666666664,
+      "end": 36.166666666666664,
       "spokenText": "Open code.",
-      "voiceStart": 48.495,
-      "voiceEnd": 49.62566666666667,
+      "voiceStart": 34.91166666666666,
+      "voiceEnd": 35.95433333333333,
       "caption": "Open code.",
       "shotNumbers": [
-        15
+        14
       ],
       "visual": "code",
+      "dissolveInFrames": 0,
       "placeholder": false
     },
     {
       "name": "weights",
-      "start": 49.916666666666664,
-      "end": 51.58333333333333,
+      "start": 36.166666666666664,
+      "end": 37.625,
       "spokenText": "Open weights.",
-      "voiceStart": 50.03666666666666,
-      "voiceEnd": 51.27133333333333,
+      "voiceStart": 36.28666666666666,
+      "voiceEnd": 37.42462499999999,
       "caption": "Open weights.",
       "shotNumbers": [
-        16
+        15
       ],
       "visual": "weights",
+      "dissolveInFrames": 0,
       "placeholder": false
     },
     {
       "name": "yours",
-      "start": 51.58333333333333,
-      "end": 54.291666666666664,
+      "start": 37.458333333333336,
+      "end": 39.458333333333336,
       "spokenText": "Make the next take yours.",
-      "voiceStart": 51.703333333333326,
-      "voiceEnd": 53.380666666666656,
+      "voiceStart": 37.57833333333333,
+      "voiceEnd": 39.18033333333333,
       "caption": "Make the next take yours.",
       "shotNumbers": [
-        17
+        16
       ],
       "visual": "yours",
+      "dissolveInFrames": 4,
       "placeholder": false
     }
   ]

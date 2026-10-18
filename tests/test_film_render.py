@@ -198,5 +198,46 @@ class FilmRenderTest(unittest.TestCase):
                 self.assertEqual(sum(1 for _ in container.decode(video=0)), 48)
 
 
+    def test_dissolves_preserve_frame_clock_narration_and_intervening_hard_cuts(self):
+        with tempfile.TemporaryDirectory(prefix='aftertake-dissolve-') as temporary:
+            folder=Path(temporary)
+            for name,color in [('red','#e02020'),('blue','#2020e0'),('green','#20e020')]:
+                Image.new('RGB',(320,180),color).save(folder/f'{name}.png')
+            rate=24000
+            signal=(np.sin(np.arange(rate)*2*np.pi*440/rate)*8000).astype('<i2')
+            with wave.open(str(folder/'voice.wav'),'wb') as audio:
+                audio.setparams((1,2,rate,0,'NONE','not compressed'));audio.writeframes(signal.tobytes())
+            target=folder/'dissolve.mp4'
+            shots=[{'source':str(folder/f'{name}.png'),'kind':'image','start':0,'end':1,
+                **({'dissolve':.25} if name=='blue' else {})} for name in ['red','blue','green']]
+            shots.append({'source':str(folder/'red.png'),'kind':'image','start':0,'end':1,'dissolve':.125})
+            renderer.assemble({'output':str(target),'width':320,'height':180,'shots':shots,'titles':[],
+                'fonts':str(ROOT/'public/fonts'),'sourceVolume':0,'audio':[{'source':str(folder/'voice.wav'),
+                    'start':.75,'sourceStart':0,'sourceEnd':1,'volume':.7}], 'manifest':{'shots':shots}})
+            with av.open(str(target)) as container:
+                frames=list(container.decode(video=0))
+                self.assertEqual(json.loads(container.metadata['comment'])['shots'],shots)
+            self.assertEqual(len(frames),87)
+            for index,frame in enumerate(frames):
+                self.assertAlmostEqual(frame.time,index/24,places=6)
+            colors=np.asarray([frame.to_ndarray(format='rgb24').mean(axis=(0,1)) for frame in frames])
+            # Six actual blended frames replace the outgoing tail, with clean
+            # endpoints and an ordinary cut into green at precisely 1.75s.
+            self.assertGreater(colors[17,0]-colors[17,2],150)
+            self.assertLess(abs(colors[21,0]-colors[21,2]),12)
+            self.assertGreater(colors[24,2]-colors[24,0],150)
+            self.assertGreater(colors[41,2]-colors[41,1],150)
+            self.assertGreater(colors[42,1]-colors[42,2],150)
+            self.assertGreater(colors[62,1]-colors[62,0],150)
+            self.assertGreater(colors[66,0]-colors[66,1],150)
+            with av.open(str(target)) as container:
+                decoded=list(container.decode(audio=0))
+            self.assertTrue(all(abs(b.time-a.time-a.samples/a.sample_rate)<1/48000 for a,b in zip(decoded,decoded[1:])))
+            sound=np.concatenate([frame.to_ndarray() for frame in decoded],axis=1)
+            self.assertLess(abs(sound[:,:int(.7*48000)]).max(),.001)
+            self.assertGreater(abs(sound[:,int(.8*48000):int(1.7*48000)]).mean(),.03)
+            self.assertLess(abs(sound[:,int(1.8*48000):]).max(),.001)
+
+
 if __name__ == '__main__':
     unittest.main()

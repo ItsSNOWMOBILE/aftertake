@@ -46,11 +46,11 @@
     }
   },
   "excerpt": {
-    "sourceFilmId": "cb9d4cf7-495d-4491-917a-d3b954107987",
-    "start": 26.333333333333336,
-    "end": 34.333333333333336,
-    "duration": 8,
-    "frames": 192,
-    "sha256": "20515e76f3f8d0705a2ef94ab9b0a96c30a3625e38bc4e5007fc7c81b422255b"
+    "sourceFilmId": "0b11060e-2cf9-4373-bad5-fed72a91cbed",
+    "start": 20.0,
+    "end": 27.75,
+    "duration": 7.75,
+    "frames": 186,
+    "sha256": "bbe1b90a5481bd59822bcb5c76cfbdb4144cf451a31b7bfca23e703739929ec2"
   }
 }

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { Recipe } from './domain';
 
 export const filmShotSchema = z.object({ renderId: z.string().uuid().optional(), assetId: z.string().uuid().optional(),
+  dissolve: z.number().min(0).max(1).optional(),
   framing: z.object({ zoom: z.number().min(1).max(3), endZoom: z.number().min(1).max(3),
     x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).optional(),
   start: z.number().min(0).max(600), end: z.number().positive().max(600) })
@@ -36,6 +37,18 @@ export type FilmAsset = { id: string; name: string; kind: 'video' | 'image' | 'a
   sha256: string; duration: number; width?: number; height?: number; createdAt: string;
   narration?: z.infer<typeof narrationSchema> & { model: string; modelSha256: string; voicesSha256: string; runner: string } };
 export type FilmDraft = z.infer<typeof filmDraftSchema>;
+// A dissolve overlaps the incoming shot with the outgoing tail. Keep a clean
+// half of each shot, even after the user shortens or reorders footage.
+export function filmTimeline(shots: { start: number; end: number; dissolve?: number }[]) {
+  let cursor = 0, previousCount = 0;
+  return shots.map((shot, index) => {
+    const count = Math.round(shot.end*24)-Math.round(shot.start*24);
+    const overlap = index ? Math.min(Math.round((shot.dissolve || 0)*24), Math.floor(count/2), Math.floor(previousCount/2)) : 0;
+    const start = cursor-overlap;
+    cursor = start+count; previousCount = count;
+    return { start:start/24, end:cursor/24, duration:count/24, overlap:overlap/24 };
+  });
+}
 export type Film = {
   id: string; name: string; state: 'assembling' | 'ready' | 'failed'; createdAt: string;
   aspect: FilmDraft['aspect']; duration: number; error?: string; output?: string;

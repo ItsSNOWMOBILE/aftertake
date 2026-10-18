@@ -232,6 +232,11 @@ The script also accepts `observatory` and `coastal-kingdom`. It saves original
 job IDs and output hashes under `.runtime/codec-comparisons/`, resumes known
 jobs and stops for reconciliation if submission has an unknown outcome.
 
+In Film assembly, **Dissolve in** blends a shot into the preceding one. Zero
+keeps a direct cut. Dissolves overlap the trims, so the film becomes shorter;
+titles and audio keep their absolute timeline positions. The preview and export
+use the same 24 fps clock and limit overlap to half of either neighboring shot.
+
 Import your own recording or install optional local Kokoro narration:
 
 ```sh

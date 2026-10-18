@@ -4,7 +4,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { filmGeometry, filmRequestSchema, filmManifestSchema, narrationSchema, type Film, type FilmAsset } from '../src/film.js';
+import { filmGeometry, filmTimeline, filmRequestSchema, filmManifestSchema, narrationSchema, type Film, type FilmAsset } from '../src/film.js';
 import { renderDimensions, type Render } from '../src/domain.js';
 
 export async function filmRouter(root: string, data: string, python: string, renders: Map<string, Render>) {
@@ -98,7 +98,7 @@ export async function filmRouter(root: string, data: string, python: string, ren
         if (!asset) throw Error('Import the original footage or still before restoring this film.');
         await checkedAsset(asset.id);
         if (shot.end > asset.duration + .001) throw Error('A trim ends after its film asset.');
-        shots.push({ assetId: asset.id, start: shot.start, end: shot.end, ...(shot.framing ? { framing: shot.framing } : {}) }); continue;
+        shots.push({ assetId: asset.id, start: shot.start, end: shot.end, ...(shot.dissolve !== undefined ? { dissolve:shot.dissolve } : {}), ...(shot.framing ? { framing: shot.framing } : {}) }); continue;
       }
       let match: Render | undefined;
       for (const take of [...candidates].sort((a, b) => Number(b.id === shot.renderId) - Number(a.id === shot.renderId))) {
@@ -113,7 +113,7 @@ export async function filmRouter(root: string, data: string, python: string, ren
       }
       if (!match) throw new Error('This manifest needs its original finished takes in this workspace. Its recipes are included for regeneration.');
       if (shot.end > renderDimensions(match.recipe).duration + .001) throw new Error('A manifest trim ends after its matching take.');
-      shots.push({ renderId: match.id, start: shot.start, end: shot.end, ...(shot.framing ? { framing: shot.framing } : {}) });
+      shots.push({ renderId: match.id, start: shot.start, end: shot.end, ...(shot.dissolve !== undefined ? { dissolve:shot.dissolve } : {}), ...(shot.framing ? { framing: shot.framing } : {}) });
     }
     const audio = [];
     for (const track of manifest.audio || []) {
@@ -152,7 +152,7 @@ export async function filmRouter(root: string, data: string, python: string, ren
           if (shot.end > asset.duration + .001) throw Error('Trim ends after its footage.');
           const start = Math.round(shot.start * 24) / 24, end = Math.round(shot.end * 24) / 24;
           shots.push({ ...shot, start, end, title: asset.name, sha256: asset.sha256, asset });
-          inputs.push({ source: assetPath(asset), kind: asset.kind, start, end, framing: shot.framing }); continue;
+          inputs.push({ source: assetPath(asset), kind: asset.kind, start, end, framing: shot.framing, dissolve:shot.dissolve }); continue;
         }
         const take = renders.get(shot.renderId!);
         if (!take?.output || take.state !== 'succeeded') throw new Error('Every film shot must be a finished local take.');
@@ -161,9 +161,9 @@ export async function filmRouter(root: string, data: string, python: string, ren
         const sha256 = createHash('sha256').update(await readFile(source)).digest('hex');
         const start = Math.round(shot.start * 24) / 24, end = Math.min(Math.round(shot.end * 24), Math.floor(renderDimensions(take.recipe).duration * 24)) / 24;
         shots.push({ ...shot, start, end, title: take.recipe.name, sha256, recipe: take.recipe, workflow: take.workflow });
-        inputs.push({ source, start, end, framing: shot.framing });
+        inputs.push({ source, start, end, framing: shot.framing, dissolve:shot.dissolve });
       }
-      const duration = shots.reduce((sum, shot) => sum + shot.end - shot.start, 0);
+      const duration = filmTimeline(shots).at(-1)!.end;
       if (draft.titles?.some(title => title.end > duration + .001)) throw Error('A title ends after the film.');
       const audio: NonNullable<Film['audio']> = [], audioInputs = [];
       for (const track of draft.audio || []) {

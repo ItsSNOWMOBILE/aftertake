@@ -1,4 +1,4 @@
-"""Aftertake's CPU film renderer: cuts, stills, timed typography and voiceover."""
+"""Aftertake's CPU film renderer: cuts, dissolves, stills, typography and voiceover."""
 import json
 import math
 import os
@@ -161,6 +161,7 @@ def assemble(settings):
                 title_image(title, width, height, settings['fonts']).save(image)
             title_files.append((title, image))
         total_frames = 0
+        previous_count = 0
         segments = []
         for index, shot in enumerate(settings['shots']):
             still = shot.get('kind') == 'image'
@@ -174,10 +175,16 @@ def assemble(settings):
                         raise ValueError('A film trim ends after its footage.')
             if shot['start'] < 0 or shot['end'] - shot['start'] < .25:
                 raise ValueError('A film trim falls outside its footage.')
-            count = round((shot['end'] - shot['start']) * 24)
+            count = round(shot['end']*24)-round(shot['start']*24)
             duration = count / 24
+            dissolve = shot.get('dissolve', 0) or 0
+            if not isinstance(dissolve, (int, float)) or not math.isfinite(dissolve) or not 0 <= dissolve <= 1:
+                raise ValueError('A dissolve must be between zero and one second.')
+            overlap = min(round(dissolve*24), count//2, previous_count//2) if index else 0
+            total_frames -= overlap
             cut_start = total_frames / 24
             total_frames += count
+            previous_count = count
             source = shot['source']
             if still:
                 source = str(folder / f'still-{index}.png')
@@ -239,11 +246,35 @@ def assemble(settings):
             run([*args, '-filter_complex_threads', '2', '-filter_complex', ';'.join(filters), '-map', '[v]', '-map', '[a]',
                 '-c:v', 'libx264', '-threads', '2', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-r', '24',
                 '-fps_mode', 'cfr', '-c:a', 'pcm_s16le', '-t', str(duration), str(segment)])
-            segments.append((segment, duration))
+            segments.append((segment, duration, overlap, cut_start))
         # Explicit cut durations keep every join on the 24 fps timeline.
-        (folder / 'cuts.txt').write_text(''.join(f"file '{segment.name}'\nduration {duration:.9f}\n" for segment, duration in segments), encoding='utf-8')
         base = folder / 'cuts.mov'
-        run(['-f', 'concat', '-safe', '0', '-i', str(folder / 'cuts.txt'), '-c', 'copy', str(base)])
+        if any(row[2] for row in segments):
+            join_args, joins = [], []
+            for index, (segment, _, _, _) in enumerate(segments):
+                join_args += ['-threads','1','-i',str(segment)]
+                joins += [f'[{index}:v]format=yuv444p,setpts=PTS-STARTPTS,fps=24:eof_action=pass,settb=AVTB[v{index}]',
+                    f'[{index}:a]asetpts=PTS-STARTPTS[a{index}]']
+            picture, sound = '[v0]', '[a0]'
+            for index, (_, cut_duration, overlap, cut_start) in enumerate(segments[1:], 1):
+                if overlap:
+                    joins += [f'{picture}[v{index}]xfade=transition=fade:duration={overlap/24}:offset={cut_start}[rawv{index}]',
+                        f'{sound}[a{index}]acrossfade=ns={overlap*2000}:c1=tri:c2=tri[joina{index}]']
+                else:
+                    joins += [f'{picture}[v{index}]concat=n=2:v=1:a=0[rawv{index}]',
+                        f'{sound}[a{index}]concat=n=2:v=0:a=1[joina{index}]']
+                # Filters disagree about the EOF packet's duration. Bound each
+                # join to its integer frame count before feeding another join.
+                # Otherwise a one-frame loss accumulates at every boundary.
+                join_count=round((cut_start+cut_duration)*24)
+                joins.append(f'[rawv{index}]tpad=stop_mode=clone:stop_duration=1,fps=24:eof_action=pass,trim=end_frame={join_count},settb=AVTB[joinv{index}]')
+                picture, sound = f'[joinv{index}]', f'[joina{index}]'
+            run([*join_args,'-filter_complex_threads','2','-filter_complex',';'.join(joins),
+                '-map',picture,'-map',sound,'-c:v','libx264','-threads','2','-crf','18','-preset','fast',
+                '-pix_fmt','yuv420p','-r','24','-fps_mode','cfr','-c:a','pcm_s16le','-t',str(total_frames/24),str(base)])
+        else:
+            (folder / 'cuts.txt').write_text(''.join(f"file '{segment.name}'\nduration {duration:.9f}\n" for segment, duration, _, _ in segments), encoding='utf-8')
+            run(['-f', 'concat', '-safe', '0', '-i', str(folder / 'cuts.txt'), '-c', 'copy', str(base)])
         duration = total_frames / 24
         # Typography is already baked into its cut; this final pass only
         # encodes the stitched picture and independently mastered audio.

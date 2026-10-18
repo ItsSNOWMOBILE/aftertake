@@ -1,17 +1,17 @@
 {
-  "filmId": "cb9d4cf7-495d-4491-917a-d3b954107987",
+  "filmId": "0b11060e-2cf9-4373-bad5-fed72a91cbed",
   "status": "review cut; awaiting Jay",
   "source": "Actual Film editor / Export film button",
-  "sha256": "63aa2b00e575b4e617186a059e0b7049d06cf4038630fcfd6c53e7b37d76617b",
-  "bytes": 8138316,
-  "duration": 57.291666666666664,
-  "frames": 1375,
+  "sha256": "9f3a88ad0e88465c73397fe41dcae36c63d48bee40e89629f52607c640d55670",
+  "bytes": 6071283,
+  "duration": 41.791666666666664,
+  "frames": 1003,
   "fps": 24,
   "width": 1280,
   "height": 720,
-  "shots": 18,
-  "titleLayers": 19,
-  "voiceClips": 19,
+  "shots": 17,
+  "titleLayers": 18,
+  "voiceClips": 18,
   "embeddedProjectMatchesAppExport": true,
   "placeholderVisuals": false,
   "audioTimestampsContinuous": true,
@@ -38,77 +38,72 @@
     },
     {
       "beat": "ad-5",
-      "correlation": 0.998510479927063,
+      "correlation": 0.9985098838806152,
       "offsetMs": 5
     },
     {
       "beat": "brand",
-      "correlation": 0.9982404708862305,
+      "correlation": 0.9981641173362732,
       "offsetMs": 5
     },
     {
       "beat": "social",
-      "correlation": 0.9981890320777893,
+      "correlation": 0.996527910232544,
       "offsetMs": 5
     },
     {
       "beat": "hook",
-      "correlation": 0.9992530941963196,
+      "correlation": 0.9994403123855591,
       "offsetMs": 5
     },
     {
       "beat": "editable",
-      "correlation": 0.9980814456939697,
+      "correlation": 0.9980373978614807,
       "offsetMs": 5
     },
     {
       "beat": "vfx",
-      "correlation": 0.9993970990180969,
+      "correlation": 0.99908846616745,
       "offsetMs": 5
     },
     {
       "beat": "character-prompt",
-      "correlation": 0.9987015128135681,
+      "correlation": 0.9986552596092224,
       "offsetMs": 5
     },
     {
       "beat": "character-result",
-      "correlation": 0.9984194040298462,
+      "correlation": 0.998638391494751,
       "offsetMs": 5
     },
     {
       "beat": "twist",
-      "correlation": 0.998420238494873,
+      "correlation": 0.9988629817962646,
       "offsetMs": 5
     },
     {
       "beat": "reveal",
-      "correlation": 0.9987210035324097,
-      "offsetMs": 5
-    },
-    {
-      "beat": "looking",
-      "correlation": 0.9994513988494873,
+      "correlation": 0.9987367987632751,
       "offsetMs": 5
     },
     {
       "beat": "sdk",
-      "correlation": 0.9988837838172913,
+      "correlation": 0.9982851147651672,
       "offsetMs": 5
     },
     {
       "beat": "code",
-      "correlation": 0.9996532797813416,
+      "correlation": 0.999698281288147,
       "offsetMs": 5
     },
     {
       "beat": "weights",
-      "correlation": 0.9988130927085876,
+      "correlation": 0.9987292885780334,
       "offsetMs": 5
     },
     {
       "beat": "yours",
-      "correlation": 0.9991586208343506,
+      "correlation": 0.9991717338562012,
       "offsetMs": 5
     }
   ],
@@ -121,104 +116,111 @@
       "Coffee footage is licensed stock, edited in Aftertake; it is not AI-generated. Broader VFX generation quality remains experimental.",
       "Some UI shots are still captures with gentle framing.",
       "The natural human replacement still under-follows the source head turn."
-    ]
+    ],
+    "manualResult": "Paired decoded frames match the spoken concepts. Repeated project explanation removed; shorter narration and holds. Real prompt typing remains at recorded speed. Selected 3\u20134-frame dissolves connect chapters and UI shots; before/after changes stay cuts."
   },
   "perBeatTranscripts": [
     {
-      "name": "ad-1",
+      "beat": "ad-1",
       "expected": "Your morning called.",
       "transcript": "Your morning called."
     },
     {
-      "name": "ad-2",
+      "beat": "ad-2",
       "expected": "Ground.",
       "transcript": "ground"
     },
     {
-      "name": "ad-3",
+      "beat": "ad-3",
       "expected": "Pour.",
       "transcript": "Poor."
     },
     {
-      "name": "ad-4",
+      "beat": "ad-4",
       "expected": "Pause.",
-      "transcript": "Pause."
+      "transcript": "Pause"
     },
     {
-      "name": "ad-5",
+      "beat": "ad-5",
       "expected": "Slow mornings. Find your next cup.",
       "transcript": "Slow mornings, find your next cup."
     },
     {
-      "name": "brand",
+      "beat": "brand",
       "expected": "This is Aftertake.",
-      "transcript": "This is after take."
+      "transcript": "This is aftertake."
     },
     {
-      "name": "social",
-      "expected": "Make ads, reels, and product stories.",
-      "transcript": "Make ads, reels, and product stories."
+      "beat": "social",
+      "expected": "Make ads and reels.",
+      "transcript": "Make ads and reels."
     },
     {
-      "name": "hook",
+      "beat": "hook",
       "expected": "Try another hook.",
       "transcript": "Try another hook."
     },
     {
-      "name": "editable",
+      "beat": "editable",
       "expected": "Change the words, voice, and timing.",
       "transcript": "Change the words, voice and timing."
     },
     {
-      "name": "vfx",
-      "expected": "Or give your footage a different ending.",
-      "transcript": "or give your footage a different ending."
+      "beat": "vfx",
+      "expected": "Or change reality.",
+      "transcript": "or change reality."
     },
     {
-      "name": "character-prompt",
+      "beat": "character-prompt",
       "expected": "Cast your own character.",
       "transcript": "Cast your own character."
     },
     {
-      "name": "character-result",
-      "expected": "Replace the person on the left. Keep the scene.",
-      "transcript": "Replace the person on the left. Keep the scene."
+      "beat": "character-result",
+      "expected": "New character. Same scene.",
+      "transcript": "New character, same scene."
     },
     {
-      "name": "twist",
-      "expected": "And here's the twist.",
-      "transcript": "And here's the twist."
+      "beat": "twist",
+      "expected": "The twist?",
+      "transcript": "The Twist"
     },
     {
-      "name": "reveal",
-      "expected": "This demo was cut, titled, voiced, and exported in Aftertake.",
-      "transcript": "This demo was cut, titled Voiced, and exported in Aftertake."
+      "beat": "reveal",
+      "expected": "Even this demo was made in Aftertake.",
+      "transcript": "Even this demo was made an after-take."
     },
     {
-      "name": "looking",
-      "expected": "You're looking at the project that made it.",
-      "transcript": "You're looking at the project that made it."
+      "beat": "sdk",
+      "expected": "Comfy S D K. Local open weights.",
+      "transcript": "comfy SDK, local open weights."
     },
     {
-      "name": "sdk",
-      "expected": "Built on the Comfy S D K, using local, open weight models.",
-      "transcript": "Built on the comfy SDK, using local, open weight models."
-    },
-    {
-      "name": "code",
+      "beat": "code",
       "expected": "Open code.",
       "transcript": "Open code."
     },
     {
-      "name": "weights",
+      "beat": "weights",
       "expected": "Open weights.",
       "transcript": "Open weights."
     },
     {
-      "name": "yours",
+      "beat": "yours",
       "expected": "Make the next take yours.",
       "transcript": "Make the next take yours."
     }
   ],
-  "decodedAudioIdenticalToPreviouslyTranscribedCut": true
+  "pacing": {
+    "previousSeconds": 57.291666666666664,
+    "currentSeconds": 41.791666666666664,
+    "reductionPercent": 27.054545454545455,
+    "voiceSpeed": 1.05,
+    "voiceTimeStretched": false,
+    "typingCaptureSpeed": 1,
+    "dissolves": 11,
+    "maximumDissolveFrames": 4,
+    "sourceResultJoins": "Hard cuts retain an unambiguous before/after comparison."
+  },
+  "sourceMediaHashesVerified": true
 }

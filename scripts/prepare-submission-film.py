@@ -123,15 +123,15 @@ captions = {
     'ordinary':'One ordinary shot.', 'ending':'A different ending.', 'brand':'AFTERTAKE',
     'footage':'Your footage.', 'paint':'Paint what changes.', 'frame':'Edit a reference frame.',
     'motion':'Bring the idea into motion.', 'camera':'Direct a new camera move.',
-    'character-prompt':'Cast your own character.', 'character-result':'Your character. The same scene.',
+    'character-prompt':'Cast your own character.', 'character-result':'New character. Same scene.',
     'receipt':'Your settings. Your workflow.', 'sdk':'Comfy SDK.\nLocal open weights.',
     'cut':'Cut the story here.', 'titles':'Add titles.', 'voice':'Voice the script.',
-    'project':'Keep the editable project.', 'twist':"And here's the twist.",
+    'project':'Keep the editable project.', 'twist':"The twist?",
     'reveal':'Made in Aftertake.', 'looking':'The project that made it.',
     'code':'Open code.', 'weights':'Open weights.', 'yours':'Make the next take yours.',
-    'social':'Ads. Reels. Product stories.', 'hook':'Try another hook.',
+    'social':'Make ads and reels.', 'hook':'Try another hook.',
     'editable':'Change the words, voice and timing.',
-    'vfx':'Give your footage a different ending.',
+    'vfx':'Change reality.',
 }
 screen_for = {'social':'social-editor', 'hook':'social-hook', 'editable':'social-editor',
     'character-prompt':'character-prompt', 'reveal':'reveal', 'looking':'reveal'}
@@ -152,12 +152,15 @@ for index, (track, caption, begin, end) in enumerate(zip(social_project['audio']
 clock = 10.5
 for beat in voices:
     name, text = beat['name'], beat['text']
-    asset = next((item for item in assets if item.get('narration',{}).get('text') == text and item['narration'].get('voice') == 'af_heart' and item['narration'].get('speed') == .95), None)
+    asset = next((item for item in assets if item.get('narration',{}).get('text') == text and item['narration'].get('voice') == 'af_heart' and item['narration'].get('speed') == 1.05), None)
     if not asset:
-        asset = api('/api/films/narration', {'text':text,'voice':'af_heart','speed':.95})
+        asset = api('/api/films/narration', {'text':text,'voice':'af_heart','speed':1.05})
         assets.append(asset)
     # Never truncate or rush the voice to fit a pre-existing picture interval.
-    length = math.ceil(max(beat['minimumHold'],asset['duration']+.4)*24)/24
+    length = math.ceil(max(beat['minimumHold'],asset['duration']+.3)*24)/24
+    dissolve_frames = {'brand':4,'social':4,'hook':3,'editable':3,'vfx':4,
+        'character-prompt':4,'twist':4,'reveal':4,'sdk':4,'yours':4}.get(name,0)
+    clock -= dissolve_frames/24
     if name in ['motion','camera']:
         length = 4
     target = MEDIA / f'voice-{name}.wav'
@@ -182,8 +185,8 @@ for beat in voices:
         image_shot(castle,1)
         take_shot('castle-pullback',length-1)
     elif name == 'vfx':
-        image_shot(coast,.75)
-        take_shot('coastal-kingdom',length-.75)
+        image_shot(coast,.5)
+        take_shot('coastal-kingdom',length-.5)
     elif name == 'character-result':
         # Real-time source/result cut. Never loop or stretch the 73-frame take.
         result_length = min(character_result['duration'], length)
@@ -202,14 +205,16 @@ for beat in voices:
         image_shot(screens[key],length,framing,source_in=source_in)
     else:
         image_shot(canvas,length)
+    if dissolve_frames:
+        shots[first_shot]['dissolve'] = dissolve_frames/24
     # A caption belongs to one spoken beat; it cannot outlive that concept.
     style = 'caption' if name in screen_for or name in ['motion','camera','character-result'] else 'headline'
     position = 'center' if name in ['brand','sdk','twist','code','weights','yours'] else 'bottom'
     title(captions[name],clock+.12,clock+length-.08,style,position)
     motion_titles={
-        'brand':('wipe',.55,130), 'twist':('typewriter',1.2,88),
+        'brand':('wipe',.4,130), 'twist':('typewriter',.45,88),
         'code':('impact',.4,132), 'weights':('build',.65,128),
-        'yours':('build',1.2,112),
+        'yours':('build',.8,112),
     }
     if name in motion_titles:
         animation,entrance,size=motion_titles[name]
@@ -223,18 +228,20 @@ for beat in voices:
     ledger.append({'name':name,'start':clock,'end':clock+length,'spokenText':text,
         'voiceStart':voice_start,'voiceEnd':voice_start+asset['duration'],
         'caption':captions[name],'shotNumbers':list(range(first_shot+1,len(shots)+1)),
-        'visual':screen_for.get(name,name),
+        'visual':screen_for.get(name,name), 'dissolveInFrames':dissolve_frames,
         'placeholder':name in screen_for and not any((captures/f'{screen_for[name]}{suffix}').exists() for suffix in ['.png','.mp4'])})
     clock += length
 
-image_shot(canvas,3.0)
-title('AFTERTAKE',clock+.08,clock+2.9,'headline','center','#d5e991')
-title('FOOTAGE · MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nZ-IMAGE · QWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · KOKORO\nFictional coffee concept · Generation waits omitted',clock+.08,clock+2.9,'kicker','bottom')
-clock += 3.0
+clock -= 4/24
+image_shot(canvas,2.5)
+shots[-1]['dissolve'] = 4/24
+title('AFTERTAKE',clock+.08,clock+2.4,'headline','center','#d5e991')
+title('FOOTAGE · MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nZ-IMAGE · QWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · KOKORO\nFictional coffee concept · Generation waits omitted',clock+.08,clock+2.4,'kicker','bottom')
+clock += 2.5
 if any(row['voiceEnd'] > row['end']-.15 for row in ledger):
     raise ValueError('A voice recording spills into the next visual beat.')
 
-project = {'format':'aftertake-film/2', 'name':'Aftertake — ads, reels and impossible takes / review 8', 'aspect':'landscape',
+project = {'format':'aftertake-film/2', 'name':'Aftertake — ads, reels and impossible takes / review 9', 'aspect':'landscape',
     'shots':shots,'titles':titles,'audio':audio,'sourceVolume':0,'normalizeAudio':True,'sourceFiles':files,
     'notes':'Narration-first paired beats. Opens with an actual native 9:16 concept ad using Michael Burrows / Pexels footage, generic local Kokoro voices and editable companion projects for two manually prepared hooks. Licensed Dean Diemert / Pexels coast and silent Tears of Steel / Blender Foundation CC BY 3.0 excerpt with generated VFX. Actual local outputs and real UI captures. Generation waits omitted. Review cut; not a contest submission.'}
 (OUT/'project.json').write_text(json.dumps(project,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

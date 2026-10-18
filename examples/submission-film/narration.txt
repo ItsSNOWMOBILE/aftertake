@@ -13,44 +13,41 @@ Pause.
 6.930s — 9.337s
 Slow mornings. Find your next cup.
 
-10.620s — 11.981s
+10.453s — 11.772s
 This is Aftertake.
 
-12.453s — 15.111s
-Make ads, reels, and product stories.
+11.912s — 13.342s
+Make ads and reels.
 
-15.953s — 17.251s
+13.787s — 14.945s
 Try another hook.
 
-18.953s — 21.302s
+15.162s — 17.394s
 Change the words, voice, and timing.
 
-22.453s — 24.653s
-Or give your footage a different ending.
+17.537s — 18.969s
+Or change reality.
 
-26.453s — 28.045s
+20.120s — 21.574s
 Cast your own character.
 
-30.703s — 33.648s
-Replace the person on the left. Keep the scene.
+24.370s — 26.439s
+New character. Same scene.
 
-34.453s — 35.909s
-And here's the twist.
+27.703s — 28.629s
+The twist?
 
-36.370s — 40.519s
-This demo was cut, titled, voiced, and exported in Aftertake.
+28.787s — 31.145s
+Even this demo was made in Aftertake.
 
-41.203s — 43.255s
-You're looking at the project that made it.
+31.870s — 34.600s
+Comfy S D K. Local open weights.
 
-43.828s — 48.062s
-Built on the Comfy S D K, using local, open weight models.
-
-48.495s — 49.626s
+34.912s — 35.954s
 Open code.
 
-50.037s — 51.271s
+36.287s — 37.425s
 Open weights.
 
-51.703s — 53.381s
+37.578s — 39.180s
 Make the next take yours.

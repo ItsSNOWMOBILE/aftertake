@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Clapperboard, Download, LoaderCircle, Maximize2, Minimize2, Mic, Pause, Play, Plus, Type, Upload, X } from 'lucide-react';
 import { renderDimensions, type Render } from './domain';
-import { filmDraftSchema, type Film, type FilmDraft, type FilmAsset } from './film';
+import { filmDraftSchema, filmTimeline, type Film, type FilmDraft, type FilmAsset } from './film';
 import { titleMotion, wordMotion } from './title-motion';
 import { apiFetch, browserDemo, mediaUrl } from './transport';
 import './film.css';
@@ -16,22 +16,36 @@ const rounded = (number: number) => Math.round(number * 24) / 24;
 const display = (number: number) => Number(number.toFixed(3));
 type Title = NonNullable<FilmDraft['titles']>[number];
 
+function ShotPicture({ shot, asset, take, elapsed, duration, opacity, playing, volume }: {
+  shot:FilmDraft['shots'][number]; asset?:FilmAsset; take?:Render; elapsed:number; duration:number;
+  opacity:number; playing:boolean; volume:number;
+}) {
+  const video=useRef<HTMLVideoElement>(null);
+  const source=asset?.url || take?.output;
+  const sourceTime=rounded(shot.start)+Math.max(0,Math.min(elapsed,duration-1/24));
+  const progress=Math.max(0,Math.min(1,elapsed/Math.max(1/24,duration-1/24)));
+  const framing=shot.framing;
+  const style={opacity,...(framing?{transform:`scale(${framing.zoom+(framing.endZoom-framing.zoom)*progress})`,transformOrigin:`${framing.x*100}% ${framing.y*100}%`}:{})};
+  useEffect(()=>{
+    const element=video.current;if(!element)return;
+    if(Math.abs(element.currentTime-sourceTime)>.15)element.currentTime=sourceTime;
+    element.volume=Math.max(0,Math.min(1,volume));
+    if(playing)void element.play().catch(()=>{});else element.pause();
+  },[sourceTime,playing,volume]);
+  if(!source)return null;
+  return asset?.kind==='image'?<img style={style} src={mediaUrl(source)} alt={asset.name}/>:<video style={style} ref={video} src={mediaUrl(source)} playsInline preload="auto" onLoadedMetadata={()=>{if(video.current)video.current.currentTime=sourceTime;}}/>;
+}
+
 function DraftPlayer({ draft, assets, renders, time, setTime, playRequest }: { draft: FilmDraft; assets: FilmAsset[]; renders: Render[]; time: number; setTime: (time: number) => void; playRequest:number }) {
   const [playing, setPlaying] = useState(false);
-  const video = useRef<HTMLVideoElement>(null), audio = useRef<(HTMLAudioElement | null)[]>([]);
-  const duration = draft.shots.reduce((sum, shot) => sum + shot.end - shot.start, 0);
-  let offset = 0, current = 0;
-  for (let index = 0; index < draft.shots.length; index++) {
-    current = index;
-    if (time < offset + draft.shots[index].end - draft.shots[index].start || index === draft.shots.length - 1) break;
-    offset += draft.shots[index].end - draft.shots[index].start;
-  }
-  const shot = draft.shots[current], asset = assets.find(asset => asset.id === shot?.assetId), take = renders.find(take => take.id === shot?.renderId);
-  const source = asset?.url || take?.output;
-  const sourceTime = shot ? shot.start + Math.max(0, Math.min(time - offset, shot.end - shot.start - 1 / 24)) : 0;
-  const framing = shot?.framing;
-  const progress = shot ? Math.min(1, Math.max(0, (time-offset) / Math.max(1/24, shot.end-shot.start-1/24))) : 0;
-  const pictureStyle = framing ? { transform: `scale(${framing.zoom + (framing.endZoom-framing.zoom)*progress})`, transformOrigin: `${framing.x*100}% ${framing.y*100}%` } : undefined;
+  const audio = useRef<(HTMLAudioElement | null)[]>([]);
+  const timeline=filmTimeline(draft.shots),duration=timeline.at(-1)?.end || 0;
+  let current=0;
+  timeline.forEach((cut,index)=>{if(time>=cut.start)current=index;});
+  const incoming=timeline[current];
+  const dissolve=incoming?.overlap && time<incoming.start+incoming.overlap;
+  const opacity=dissolve?Math.max(0,(time-incoming.start)/incoming.overlap):1;
+  const visible=draft.shots.length?(dissolve?[current-1,current]:[current]):[];
   useEffect(()=>{if(playRequest)setPlaying(true);},[playRequest]);
   useEffect(() => {
     if (!playing) return;
@@ -47,12 +61,6 @@ function DraftPlayer({ draft, assets, renders, time, setTime, playRequest }: { d
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing, duration, playRequest]);
   useEffect(() => {
-    const element = video.current;
-    if (element) {
-      if (Math.abs(element.currentTime - sourceTime) > .15) element.currentTime = sourceTime;
-      element.volume = draft.sourceVolume ?? 1;
-      if (playing) void element.play().catch(() => {}); else element.pause();
-    }
     (draft.audio || []).forEach((track, index) => {
       const element = audio.current[index]; if (!element) return;
       const local = time - track.start, active = local >= 0 && local < track.sourceEnd - track.sourceStart;
@@ -60,11 +68,13 @@ function DraftPlayer({ draft, assets, renders, time, setTime, playRequest }: { d
       if (active && Math.abs(element.currentTime - (track.sourceStart + local)) > .15) element.currentTime = track.sourceStart + local;
       if (playing && active) void element.play().catch(() => {}); else element.pause();
     });
-  }, [time, playing, sourceTime, source, draft.audio, draft.sourceVolume]);
+  }, [time, playing, draft.audio]);
   return <div className="draft-preview">
     <div className={`draft-picture ${draft.aspect}`}>
-      {source && (asset?.kind === 'image' ? <img style={pictureStyle} src={mediaUrl(source)} alt={asset.name}/> : <video style={pictureStyle} key={source} ref={video} src={mediaUrl(source)} playsInline preload="auto" onLoadedMetadata={() => { if (video.current) video.current.currentTime = sourceTime; }}/>) }
-      {!source && <span>Your film starts here.</span>}
+      {visible.map(index=><ShotPicture key={index} shot={draft.shots[index]} asset={assets.find(asset=>asset.id===draft.shots[index].assetId)} take={renders.find(take=>take.id===draft.shots[index].renderId)}
+        elapsed={time-timeline[index].start} duration={timeline[index].duration} opacity={index===current?opacity:1} playing={playing}
+        volume={(draft.sourceVolume??1)*(index===current?opacity:1-opacity)}/>)}
+      {!visible.length && <span>Your film starts here.</span>}
       {(draft.titles || []).filter(title => time >= title.start && time < title.end).map(title => {
         const motion=titleMotion(title,time), words=title.text.trim().split(/\s+/);
         let wordIndex=0,characterIndex=0;
@@ -92,8 +102,8 @@ function DraftPlayer({ draft, assets, renders, time, setTime, playRequest }: { d
     <div className="draft-transport"><button aria-label={playing ? 'Pause film draft' : 'Play film draft'} disabled={!duration} onClick={() => { if (time >= duration) setTime(0); setPlaying(!playing); }}>{playing ? <Pause size={16}/> : <Play size={16}/>}</button>
       <input aria-label="Film playhead" type="range" min={0} max={Math.max(duration, .001)} step={1/24} value={Math.min(time, duration)} onChange={event => { setPlaying(false); setTime(Number(event.target.value)); }}/><output>{time.toFixed(1)} / {duration.toFixed(1)}s</output></div>
     <div className="film-mini-timeline" aria-label="Film shot timeline">{draft.shots.map((shot, index) => {
-      const before = draft.shots.slice(0,index).reduce((sum, cut) => sum+cut.end-cut.start,0);
-      return <button key={index} className={index === current ? 'active' : ''} style={{ flexGrow: shot.end-shot.start }} onClick={() => { setPlaying(false); setTime(before); }} aria-label={`Preview shot ${index+1}`} title={`Shot ${index+1} · ${(shot.end-shot.start).toFixed(2)}s`}>{String(index+1).padStart(2,'0')}</button>;
+      const cut=timeline[index];
+      return <button key={index} className={index === current ? 'active' : ''} style={{ flexGrow: cut.duration-cut.overlap }} onClick={() => { setPlaying(false); setTime(cut.start); }} aria-label={`Preview shot ${index+1}`} title={`Shot ${index+1} · ${cut.duration.toFixed(2)}s${cut.overlap?` · ${cut.overlap.toFixed(2)}s dissolve`:''}`}>{String(index+1).padStart(2,'0')}</button>;
     })}</div>
     <small>Draft preview · Export for final typography and audio mix.</small>
   </div>;
@@ -113,7 +123,7 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
   const upload = useRef<HTMLInputElement>(null), manifestInput = useRef<HTMLInputElement>(null);
   const finished = renders.filter(take => take.state === 'succeeded' && take.output);
   const visualAssets = assets.filter(asset => asset.kind !== 'audio'), audioAssets = assets.filter(asset => asset.kind === 'audio');
-  const duration = draft.shots.reduce((sum, shot) => sum+shot.end-shot.start,0), pending = films.some(film => film.state === 'assembling');
+  const duration = filmTimeline(draft.shots).at(-1)?.end || 0, pending = films.some(film => film.state === 'assembling');
   const preview = films.find(film => film.id === selected) || films.find(film => film.state === 'ready');
   useEffect(() => {
     if (!focused) return;
@@ -205,6 +215,10 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
         }
         return <li key={index}><span className="film-shot-number">{String(index+1).padStart(2,'0')}</span><div className="film-shot-body"><strong>{take ? titles[take.id] || take.recipe.name : asset?.name || 'Import the original media'}</strong>
           <div className="film-trims"><label>In<input aria-label={`Shot ${index+1} in`} type="number" min={0} max={shot.end-.25} step={1/24} value={display(shot.start)} onChange={event => change('start',Number(event.target.value))}/></label><label>Out<input aria-label={`Shot ${index+1} out`} type="number" min={shot.start+.25} max={max} step={1/24} value={display(shot.end)} onChange={event => change('end',Number(event.target.value))}/></label><span>{(shot.end-shot.start).toFixed(2)}s</span></div>
+          {index>0&&<label className="film-dissolve">Dissolve in<input aria-label={`Shot ${index+1} dissolve`} type="number" min={0} max={1} step={1/24} value={display(shot.dissolve??0)} onChange={event=>{
+            const value=Number(event.target.value);if(!Number.isFinite(value))return;
+            setDraft({...draft,shots:draft.shots.map((item,i)=>i===index?{...item,dissolve:rounded(Math.max(0,Math.min(1,value)))}:item)});
+          }}/><span>seconds · overlaps trims; 0 = cut</span></label>}
           <details className="film-framing"><summary>Framing & zoom</summary><div className="film-layer-settings">
             <label>Start zoom<input aria-label={`Shot ${index+1} starting zoom`} type="number" min={1} max={3} step={.05} value={shot.framing?.zoom ?? 1} onChange={event => reframe('zoom',Number(event.target.value))}/></label>
             <label>End zoom<input aria-label={`Shot ${index+1} ending zoom`} type="number" min={1} max={3} step={.05} value={shot.framing?.endZoom ?? 1} onChange={event => reframe('endZoom',Number(event.target.value))}/></label>
