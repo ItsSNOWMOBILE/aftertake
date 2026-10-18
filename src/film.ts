@@ -51,6 +51,7 @@ export function filmTimeline(shots: { start: number; end: number; dissolve?: num
 }
 export type Film = {
   id: string; name: string; state: 'assembling' | 'ready' | 'failed'; createdAt: string;
+  requestKey?: string; requestDigest?: string;
   aspect: FilmDraft['aspect']; duration: number; error?: string; output?: string;
   shots: (FilmDraft['shots'][number] & { title: string; sha256: string; recipe?: Recipe; asset?: FilmAsset; workflow?: Record<string, unknown> })[];
   titles?: FilmDraft['titles']; sourceVolume?: number; normalizeAudio?: boolean;

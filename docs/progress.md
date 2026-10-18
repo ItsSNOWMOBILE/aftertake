@@ -3,6 +3,44 @@
 Goal remains active: win at least an RTX 5090. No award or completed submission
 has been claimed. This is a working prototype with substantial quality work left.
 
+## Local MCP editing and CPU-only reproduction
+
+A real stdio MCP server now exposes nine typed editing tools. Agents can inspect
+source frames, import selected film media, measure local Kokoro speech, compile
+a persistent picture/voice/title plan, export through the native Film renderer,
+rejoin recorded jobs and inspect decoded export frames. This is an editing
+interface for existing footage and completed takes; it contains no LLM or hosted
+inference dependency and does not expose new video-generation tools yet.
+
+The real coffee proof is 6.5 seconds, 156 frames, portrait 720 × 1280 at 24 fps,
+with three whole voices and matching editable captions. An actual MCP client
+reconnected to its saved plan and export; repeated requests returned the same
+job. A deliberately short picture interval was rejected. Source-frame review
+corrected the first trim to show the coffee grounds entering the filter.
+The project imports into the native Film editor with all three cuts, titles
+and sound clips. Separate ASR transcribes all three lines correctly; complete
+voice correlations range from .993 to .999. These are integrity checks, not a
+creative-quality score.
+
+Native film export now accepts persistent idempotency keys and rejects a changed
+edit under an existing key. Exact narration requests verify and reuse cached
+bytes. The UI no longer silently truncates newly added audio; trimming imported
+audio is an explicit choice. A Windows code-page bug in the new review-report
+pipe was found by the actual run and fixed with ASCII JSON escaping; its test
+preserves accented and non-Latin metadata under a forced legacy encoding.
+
+A second full MCP edit used a freshly installed CPU film runtime, with Comfy
+endpoints unavailable, and completed import, narration, export and decoded
+review. The small installer now includes the NumPy dependency needed by PyAV
+frame conversion and audio diagnostics. Video/image generation still needs
+the local Comfy engine. Evidence: `agent-edit-evidence.json`; usage: `mcp.md`.
+
+Official entry requirements were rechecked in the expanded contest page on
+October 18. The public GitHub branch remains stale because both connector and
+noninteractive Git authentication fail. Matching current source ZIPs remain
+the publication path. The final video still needs Jay's approval and an explicit
+explanation of combined techniques and novelty. No entry or social post is sent.
+
 ## Composite and transition repairs — review 10
 
 Jay identified a clipped arm, a purple castle boundary and jumping joins in

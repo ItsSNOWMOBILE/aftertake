@@ -6,6 +6,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { filmGeometry, filmTimeline, filmRequestSchema, filmManifestSchema, narrationSchema, type Film, type FilmAsset } from '../src/film.js';
 import { renderDimensions, type Render } from '../src/domain.js';
+import { contentDigest } from './edit-plan.js';
 
 export async function filmRouter(root: string, data: string, python: string, renders: Map<string, Render>) {
   const router = Router(), folder = path.join(data, 'films'), assetFolder = path.join(folder, 'assets');
@@ -70,6 +71,11 @@ export async function filmRouter(root: string, data: string, python: string, ren
   });
   router.post('/narration', async (req, res) => {
     const input = narrationSchema.parse(req.body);
+    const cached = [...assets.values()].reverse().filter(asset => asset.narration && contentDigest(narrationSchema.parse(asset.narration)) === contentDigest(input));
+    for (const asset of cached) {
+      try { return void res.json(await checkedAsset(asset.id, 'audio')); }
+      catch { /* Changed or missing cached bytes are never reused. */ }
+    }
     if (narrating) return void res.status(409).json({ error: 'A narration clip is already being voiced.' });
     const voicePython = process.env.AFTERTAKE_NARRATION_PYTHON || path.join(root, '.runtime/voice-venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
     const models = process.env.AFTERTAKE_NARRATION_MODELS || path.join(root, '.runtime/narration-models');
@@ -139,10 +145,17 @@ export async function filmRouter(root: string, data: string, python: string, ren
     res.attachment('aftertake-film.json').json({ format: film.titles?.length || film.audio?.length || film.shots.some(shot => shot.assetId) ? 'aftertake-film/2' : 'aftertake-film/1', ...film });
   });
   router.post('/', async (req, res) => {
+    const draft = filmRequestSchema.parse(req.body);
+    const requestKey = req.get('Idempotency-Key'), requestDigest = contentDigest(draft);
+    if (requestKey && !/^[a-zA-Z0-9_-]{1,128}$/.test(requestKey)) return void res.status(400).json({error:'Use an idempotency key of 1–128 letters, digits, underscores or hyphens.'});
+    const existing = requestKey ? [...films.values()].find(film => film.requestKey === requestKey) : undefined;
+    if (existing) {
+      if (existing.requestDigest !== requestDigest) return void res.status(409).json({error:'That export key belongs to a different edit. Save a new plan or use a new key.'});
+      return void res.status(existing.state === 'assembling' ? 202 : 200).json(existing);
+    }
     if (admitting || [...films.values()].some(film => film.state === 'assembling')) return void res.status(409).json({ error: 'A film is already being assembled.' });
     admitting = true;
     try {
-      const draft = filmRequestSchema.parse(req.body);
       if (!(await stat(python).catch(() => null))) return void res.status(409).json({ error: 'Install the local Python runtime to assemble films.' });
       const shots: Film['shots'] = [], inputs = [];
       for (const shot of draft.shots) {
@@ -173,6 +186,7 @@ export async function filmRouter(root: string, data: string, python: string, ren
         audioInputs.push({ ...track, source: assetPath(asset) });
       }
       const film: Film = { id: randomUUID(), name: draft.name, aspect: draft.aspect, shots,
+        ...(requestKey ? {requestKey,requestDigest} : {}),
         titles: draft.titles || [], audio, sourceVolume: draft.sourceVolume ?? 1, normalizeAudio: draft.normalizeAudio ?? false,
         state: 'assembling', duration, createdAt: new Date().toISOString() };
       films.set(film.id, film); await save(film);

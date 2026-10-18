@@ -59,7 +59,7 @@ def main():
     for name, data in blobs.items():
         if name.startswith(private_media_prefix):
             continue
-        if name.startswith(('docs/assets/', 'docs/castle/', 'docs/type/', 'docs/cast/', 'docs/ads/', 'examples/')):
+        if name.startswith(('docs/assets/', 'docs/castle/', 'docs/type/', 'docs/cast/', 'docs/ads/', 'docs/agent/', 'examples/')):
             relative = name.removeprefix('docs/') if name.startswith('docs/') else name
             destination = (output / relative).resolve()
             if output not in destination.parents:
@@ -121,6 +121,8 @@ def main():
     page = page.replace('href="assets/aftertake-portrait-teaser.mp4"', 'href="portrait/"')
     page = page.replace('</body>', '<script type="module" src="assets/recorded-video-preview.js"></script>\n</body>')
     (output / 'assets/recorded-video-preview.js').write_bytes(blobs['public/recorded-video-preview.js'])
+    (output / 'agent/guide.txt').write_bytes(blobs['docs/mcp.md'])
+    (output / 'agent/evidence.json').write_bytes(blobs['docs/agent-edit-evidence.json'])
     (output / 'index.html').write_text(page.replace('</main>', section + '</main>'), encoding='utf-8')
     portrait = output / 'portrait'
     portrait.mkdir(exist_ok=True)

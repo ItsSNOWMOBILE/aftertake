@@ -1,6 +1,6 @@
 # Higgsfield replacement benchmark
 
-Reviewed October 17, 2026. The product goal is an open replacement for useful
+Reviewed October 18, 2026. The product goal is an open replacement for useful
 Higgsfield workflows. Competition readiness and full feature parity are
 different milestones. A control is counted as implemented only when it changes
 the executed workflow; generative quality still needs visual review.
@@ -44,12 +44,14 @@ behavior has been inspected.
 | Film cuts, imported footage/stills, typography and voiceover | Implemented locally; 48 cuts, timed type, generic local Kokoro voices and editable projects |
 | Prompt-driven motion design and kinetic typography | Partial: editable word-build, typewriter, impact and wipe title presets with timing, size and color; freeform generative motion graphics remain missing |
 | Full character/avatar audio performance workflows | Missing; local narration and audio mixing alone do not establish this capability |
+| Agent editing via MCP | Implemented locally: nine typed tools for source inspection, measured narration, persistent beat plans, native idempotent exports and decoded review; generation orchestration remains missing |
 | Managed cloud rendering, accounts, billing, shared projects and public generation API | Missing; current hosted site reviews recorded examples |
 
 The latest narrated review draft was cut, titled, voiced and exported through
 Aftertake itself. The rejected 116-second draft mixed unrelated visuals and
-narration. Its replacement is a 57-second review cut with 22 cuts, 24 title
-layers and 20 paired voice beats. This remains a review draft, not accepted
+narration. The current replacement is a 44.42-second review cut with 24 cuts, 20 title
+layers and 20 complete voice clips. A separate 6.5-second MCP proof leaves its
+three paired beats editable in the actual Film UI. This remains a review draft, not accepted
 submission evidence or full suite parity.
 
 Higgsfield's official [explainer skill](https://github.com/higgsfield-ai/skills/blob/main/higgsfield-video-explainer/SKILL.md)
@@ -155,7 +157,9 @@ three frame shapes, six prompt styles, seed/history/recipe import and export,
 and an explicit handoff to Cinema. A real 1152 × 768 image and its subsequent
 768 × 512 / 97-frame guided video are packaged as **Above the clouds**. This
 closes the basic image-creation gap for one local model; native text-to-video,
-broader models, automated mattes and clean plates remain open.
+broader models, integrated automatic matte creation and clean plates remain open.
+An annotated SAM 2.1 helper and exact saved-generation finishing are implemented;
+these require reviewed subject annotations rather than one-click replacement.
 
 - [Open Generative AI](https://github.com/Anil-matcha/Open-Generative-AI)
   (MIT): useful reference for separate creation surfaces and exposed camera

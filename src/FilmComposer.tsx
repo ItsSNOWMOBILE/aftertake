@@ -118,6 +118,7 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
   const [error, setError] = useState(''), [busy, setBusy] = useState(''), [selected, setSelected] = useState('');
   const [choice, setChoice] = useState(''), [audioChoice, setAudioChoice] = useState(''), [time, setTime] = useState(0);
   const [text, setText] = useState(''), [voice, setVoice] = useState('af_heart'), [speed, setSpeed] = useState(1);
+  const [trimAudio,setTrimAudio]=useState(false);
   const [focused, setFocused] = useState(false);
   const [playRequest,setPlayRequest]=useState(0);
   const upload = useRef<HTMLInputElement>(null), manifestInput = useRef<HTMLInputElement>(null);
@@ -146,8 +147,13 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
     const end = kind === 'take' && take ? Math.floor(renderDimensions(take.recipe).duration*24)/24 : asset?.kind === 'image' ? 5 : Math.floor((asset?.duration || 0)*24)/24;
     if (end >= .25) setDraft({ ...draft, shots: [...draft.shots, { ...(kind === 'take' ? { renderId: id } : { assetId: id }), start: 0, end }] });
   }
-  function addAudio(asset: FilmAsset) {
-    const start = rounded(Math.min(time, Math.max(0,duration-.25))), length = Math.min(asset.duration, Math.max(.1,duration-start));
+  function addAudio(asset: FilmAsset, allowTrim=false) {
+    const start = rounded(Math.min(time, Math.max(0,duration-.25))), available=Math.max(0,duration-start);
+    if(available<.1 || asset.duration>available+.001 && !allowTrim){
+      setError(`This audio needs ${asset.duration.toFixed(2)}s of picture; ${available.toFixed(2)}s remains here. Add footage or move the playhead earlier. Imported audio can be trimmed explicitly.`);return;
+    }
+    setError('');
+    const length = allowTrim ? Math.min(asset.duration,available) : asset.duration;
     setDraft(current => ({ ...current, audio: [...(current.audio || []), { assetId: asset.id, start, sourceStart: 0, sourceEnd: length, volume: 1 }] }));
   }
   async function importAsset(file?: File) {
@@ -156,7 +162,7 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
     try {
       if (file.size > 100*1024*1024) throw Error('Use a media file under 100 MB.');
       const asset = await request<FilmAsset>(`/api/films/assets?name=${encodeURIComponent(file.name)}`, { method:'POST', headers:{'Content-Type':'application/octet-stream'}, body:file });
-      setAssets(all => [asset,...all]);
+      setAssets(all => [asset,...all.filter(item=>item.id!==asset.id)]);
       if (asset.kind === 'audio') setAudioChoice(asset.id); else setChoice(`asset:${asset.id}`);
     } catch (error) { setError((error as Error).message); } finally { setBusy(''); }
   }
@@ -164,7 +170,7 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
     setBusy('Voicing locally…'); setError('');
     try {
       const asset = await request<FilmAsset>('/api/films/narration', json({ text, voice, speed }));
-      setAssets(all => [asset,...all]); setAudioChoice(asset.id); addAudio(asset);
+      setAssets(all => [asset,...all.filter(item=>item.id!==asset.id)]); setAudioChoice(asset.id); addAudio(asset);
     } catch (error) { setError((error as Error).message); } finally { setBusy(''); }
   }
   async function assemble() {
@@ -253,7 +259,8 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
         <label>Speed<input aria-label="Narration speed" type="number" min={.8} max={1.3} step={.05} value={speed} onChange={event => setSpeed(Number(event.target.value))}/></label>
         <button className="button" disabled={browserDemo || !!busy || !text.trim() || !duration || (draft.audio?.length || 0) >= 32} onClick={() => void narrate()}><Mic size={14}/>Voice script</button></div>
       <small>Local Kokoro · open weights · generic preset voices. Generated clips remain available below.</small>
-      <div className="film-add"><select aria-label="Audio to add" value={audioChoice || audioAssets[0]?.id || ''} onChange={event => setAudioChoice(event.target.value)}><option disabled value="">Import audio or voice a script</option>{audioAssets.map(asset => <option key={asset.id} value={asset.id}>{asset.name} · {asset.duration.toFixed(1)}s</option>)}</select><button className="button" disabled={!duration || !audioAssets.length || (draft.audio?.length || 0) >= 32} onClick={() => { const asset=audioAssets.find(asset => asset.id === (audioChoice || audioAssets[0]?.id)); if(asset) addAudio(asset); }}><Plus size={14}/>Add audio</button></div>
+      <div className="film-add"><select aria-label="Audio to add" value={audioChoice || audioAssets[0]?.id || ''} onChange={event => {setAudioChoice(event.target.value);setTrimAudio(false);}}><option disabled value="">Import audio or voice a script</option>{audioAssets.map(asset => <option key={asset.id} value={asset.id}>{asset.name} · {asset.duration.toFixed(1)}s</option>)}</select><button className="button" disabled={!duration || !audioAssets.length || (draft.audio?.length || 0) >= 32} onClick={() => { const asset=audioAssets.find(asset => asset.id === (audioChoice || audioAssets[0]?.id)); if(asset) addAudio(asset,trimAudio&&!asset.narration); }}><Plus size={14}/>Add audio</button></div>
+      {audioAssets.find(asset=>asset.id===(audioChoice || audioAssets[0]?.id) && !asset.narration)&&<label className="film-source-volume"><input type="checkbox" aria-label="Trim imported audio to remaining picture" checked={trimAudio} onChange={event=>setTrimAudio(event.target.checked)}/>Trim this imported audio to the remaining picture</label>}
       {(draft.audio || []).map((track,index) => { const asset=assets.find(asset => asset.id === track.assetId);
         function change(change:Partial<typeof track>) { setDraft({...draft,audio:draft.audio?.map((item,i) => i === index ? {...item,...change} : item)}); }
         return <div className="film-layer" key={`${track.assetId}-${index}`}><div className="film-layer-heading"><strong>{asset?.name || 'Import the original audio'}</strong><button aria-label={`Remove audio ${index+1}`} onClick={() => setDraft({...draft,audio:draft.audio?.filter((_,i) => i !== index)})}><X size={14}/></button></div>

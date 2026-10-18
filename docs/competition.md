@@ -4,7 +4,7 @@ Primary objective: win an RTX 5090 in the Open Source Higgsfield challenge.
 The result is not achieved until an award is verified. A running prototype is a milestone.
 
 Primary target: Open Weights Only. Secondary: Most Innovative. Best Overall is upside.
-Source: https://comfy.org/open-source-higgsfield/ (verified October 17, 2026).
+Source: https://comfy.org/open-source-higgsfield/ (page and expanded requirements rechecked October 18, 2026).
 Deadline: October 30, 2026, 09:00 Pacific / 12:00 America/Toronto.
 
 ## Submission details verified in the official page's expanded sections
@@ -22,9 +22,10 @@ Deadline: October 30, 2026, 09:00 Pacific / 12:00 America/Toronto.
 - Sign-up: https://form.typeform.com/to/Ayn9Cwfj
 - Submission: https://form.typeform.com/to/V1dSQrkS
 
-Read the form's final terms before submitting. Local research footage with
-actors is excluded from public demo assets; use original or clearly licensed
-sources without recognizable people for the entry.
+Jay reviews the final terms and submits personally. Unlicensed research media
+is excluded from the public entry. Public examples retain their source licenses,
+including the credited silent CC BY 3.0 Tears of Steel scene with a fictional
+generated appearance. No actor or creator endorsement is claimed.
 
 ## Product thesis
 
@@ -41,8 +42,9 @@ remain the source, rather than relying on a text model to preserve them.
 - [x] Thirteen reviewed outputs with sources/recipes/graphs are bundled under `examples/`.
 - [x] Spatial and temporal controls visibly affect the actual generation/composite.
 - [x] Fresh Windows runtime install, actual import/render, UI import/export and source-hash matching exercised. Other hardware/OS combinations remain unverified.
-- [x] [Public repository](https://github.com/ItsSNOWMOBILE/aftertake) with MIT license, setup, model inventory, third-party attribution.
-- [ ] Demo approved by Jay. The 116-second draft was rejected for bad cutting and narration/title mismatch. A rebuilt [65-second review cut](https://aftertake-studio.right-bard-9761.chatgpt.site/#demo) pairs each spoken beat with its visual and ends with its actual editing project. It is awaiting review.
+- [ ] [Public GitHub repository](https://github.com/ItsSNOWMOBILE/aftertake) synchronized to the final reviewed source. An older MIT snapshot is public; the current source, workflows and media are in the showcase ZIPs. Connector and noninteractive Git authentication still fail on October 18.
+- [ ] Demo approved by Jay. The [44-second review cut](https://aftertake-studio.right-bard-9761.chatgpt.site/?review=10#demo) contains the repaired composites, broader creation workflow and authentic editor reveal. New MCP functionality has a separate proof clip.
+- [ ] Submission video explicitly explains the combined models/techniques and why the build is innovative. Credits and a short promotional cut alone do not establish this gate.
 - [ ] Required social post linking the demo with #OpenSourceHiggsfield published.
 - [ ] Registration and submission completed with the correct category and links.
 - [ ] Award decision checked when published (official page currently says November 6).
