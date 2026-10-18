@@ -119,6 +119,7 @@ test('reviewed examples work from a hidden checkout and import real bytes withou
     assert.equal(await readFile(path.join(directory, 'clips', path.basename(character.url)), 'utf8'), 'corrupted test image');
     const transition = await fetch(url + '/crystal-transition/open', { method: 'POST' }).then(r => r.json()) as { render: Render };
     assert.equal(transition.render.recipe.pipeline, 'cinema');
+    assert.deepEqual(await readFile(path.join(directory, 'outputs', path.basename(transition.render.rawOutput!))), await readFile(path.join(root, 'examples/crystal-transition/result.mp4')));
     assert.equal(transition.render.recipe.clip.id, (await fetch(url + '/golden-falls/open', { method: 'POST' }).then(r => r.json()) as { render: Render }).render.recipe.clip.id);
     const ending = transition.render.recipe.endFrame!;
     assert.equal(createHash('sha256').update(await readFile(path.join(directory, 'clips', path.basename(ending.url)))).digest('hex'), ending.sha256);
@@ -142,6 +143,7 @@ test('reviewed examples work from a hidden checkout and import real bytes withou
     const castle = await fetch(url + '/castle-pullback/open', { method: 'POST' }).then(r => r.json()) as { render: Render };
     assert.equal(castle.render.recipe.clip.kind, 'image');
     assert.equal(castle.render.recipe.cinema?.guidance, 'tracks');
+    assert.deepEqual(await readFile(path.join(directory, 'outputs', path.basename(castle.render.rawOutput!))), await readFile(path.join(root, 'examples/castle-pullback/result.mp4')));
     assert.equal(castle.render.recipe.cinema?.movement, 'pull');
     const observatory = await fetch(url + '/observatory/open', { method: 'POST' }).then(r => r.json()) as { render: Render };
     const imagined = await fetch(url + '/observatory/image-recipe').then(r => r.json());

@@ -13,7 +13,7 @@ export async function templateRouter(root: string, data: string, renders: Map<st
   const folder = path.join(root, 'examples'), router = Router();
   const manifest = JSON.parse(await readFile(path.join(folder, 'manifest.json'), 'utf8')) as {
     format: string; cases: { slug: string; title: string; renderId: string; source: string; result: string; poster: string; reference?: string; frameRecipe?: string; imageRecipe?: string; credit: string; license: string; sourceUrl?: string }[];
-    files: { source: string; size: number; sha256: string }[];
+    files: { source: string; target: string; size: number; sha256: string }[];
   };
   if (manifest.format !== 'aftertake-examples/1') throw Error('Unsupported recipe example manifest.');
   const files = new Map(manifest.files.map(file => [file.source, file]));
@@ -109,10 +109,12 @@ export async function templateRouter(root: string, data: string, renders: Map<st
       const id = randomUUID(), render: Render = { ...source, id, recipe: bindRecipeReference({ ...source.recipe, clip }, reference ? { ...reference, kind: 'image' } : undefined),
         origin: { kind: 'example', slug: template.slug, renderId: template.renderId },
         createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
-      for (const [field, file, suffix] of [['output', 'result.mp4', ''], ['rawOutput', 'raw.mp4', '-raw'], ['coarseOutput', 'coarse.mp4', '-coarse'], ['guideOutput', 'guide.mp4', '-guide']] as const) {
+      for (const [field, suffix] of [['output', ''], ['rawOutput', '-raw'], ['coarseOutput', '-coarse'], ['guideOutput', '-guide']] as const) {
         if (!source[field]) continue;
+        const asset = manifest.files.find(entry => entry.target === source[field]!.replace(/^\//, ''));
+        if (!asset) throw Error(`The packaged example is missing its ${field} role.`);
         const filename = `${id}${suffix}.mp4`;
-        await writeFile(path.join(data, 'outputs', filename), await verified(`${template.slug}/${file}`), { flag: 'wx' });
+        await writeFile(path.join(data, 'outputs', filename), await verified(asset.source), { flag: 'wx' });
         render[field] = `/outputs/${filename}`;
       }
       // Cached thumbnails keep examples usable without Python or a GPU. Their
