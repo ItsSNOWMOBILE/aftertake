@@ -11,7 +11,10 @@ export const filmShotSchema = z.object({ renderId: z.string().uuid().optional(),
 export const filmTitleSchema = z.object({ id: z.string().uuid(), text: z.string().trim().min(1).max(240),
   start: z.number().min(0).max(600), end: z.number().positive().max(600),
   style: z.enum(['headline', 'caption', 'kicker']), position: z.enum(['top', 'center', 'bottom']),
-  animation: z.enum(['fade', 'rise', 'none']), color: z.string().regex(/^#[a-fA-F0-9]{6}$/) })
+  animation: z.enum(['fade', 'rise', 'none', 'build', 'typewriter', 'impact', 'wipe']),
+  motionDuration: z.number().min(.15).max(4).optional(),
+  fontSize: z.number().min(16).max(180).optional(),
+  color: z.string().regex(/^#[a-fA-F0-9]{6}$/) })
   .refine(title => title.end - title.start >= .25, 'A title needs at least a quarter second.');
 export const filmAudioSchema = z.object({ assetId: z.string().uuid(), start: z.number().min(0).max(600),
   sourceStart: z.number().min(0).max(600), sourceEnd: z.number().positive().max(600), volume: z.number().min(0).max(2) })

@@ -167,6 +167,14 @@ for beat in voices:
     style = 'caption' if name in screen_for or name in ['motion','camera'] else 'headline'
     position = 'center' if name in ['brand','sdk','twist','code','weights','yours'] else 'bottom'
     title(captions[name],clock+.12,clock+length-.08,style,position)
+    motion_titles={
+        'brand':('wipe',.55,130), 'twist':('typewriter',1.2,88),
+        'code':('impact',.4,132), 'weights':('build',.65,128),
+        'yours':('build',1.2,112),
+    }
+    if name in motion_titles:
+        animation,entrance,size=motion_titles[name]
+        titles[-1].update(animation=animation,motionDuration=entrance,fontSize=size)
     if name == 'brand':
         title('AN OPEN CREATIVE STUDIO',clock+.12,clock+length-.08,'kicker','bottom','#d5e991')
     if name == 'reveal':
@@ -185,7 +193,7 @@ clock += 3.0
 if any(row['voiceEnd'] > row['end']-.15 for row in ledger):
     raise ValueError('A voice recording spills into the next visual beat.')
 
-project = {'format':'aftertake-film/2', 'name':'Aftertake — made here / review 4', 'aspect':'landscape',
+project = {'format':'aftertake-film/2', 'name':'Aftertake — made here / review 5', 'aspect':'landscape',
     'shots':shots,'titles':titles,'audio':audio,'sourceVolume':0,'normalizeAudio':True,'sourceFiles':files,
     'notes':'Narration-first paired beats. Licensed Dean Diemert / Pexels lighthouse footage, actual local outputs and actual app captures. Generation waits omitted. Review cut; not a contest submission.'}
 (OUT/'project.json').write_text(json.dumps(project,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

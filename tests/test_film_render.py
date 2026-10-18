@@ -114,6 +114,43 @@ class FilmRenderTest(unittest.TestCase):
             self.assertLess(np.abs(sound[:,int(8.9*48000):]).max(), .001)
             self.assertLess(abs(sound.shape[1]/48000-12), .025)
 
+    def test_kinetic_motion_is_present_in_the_export_with_a_readable_hold(self):
+        with tempfile.TemporaryDirectory(prefix='aftertake-kinetic-') as temporary:
+            folder=Path(temporary);Image.new('RGB',(640,360),'#123456').save(folder/'blue.png')
+            titles=[{'text':'Make it\nyours.','start':index*2.5+.1,'end':index*2.5+2.4,'style':'headline',
+                'position':'center','animation':animation,'motionDuration':1,'fontSize':96,'color':'#ffffff'}
+                for index,animation in enumerate(['build','typewriter','impact','wipe'])]
+            target=folder/'kinetic.mp4'
+            renderer.assemble({'output':str(target),'width':640,'height':360,
+                'shots':[{'source':str(folder/'blue.png'),'kind':'image','start':0,'end':2.5} for _ in range(4)],
+                'titles':titles,'audio':[],'sourceVolume':0,'fonts':str(ROOT/'public/fonts'),'manifest':{'titles':titles}})
+            with av.open(str(target)) as container:
+                frames=[frame.to_ndarray(format='rgb24') for frame in container.decode(video=0)]
+                self.assertEqual(json.loads(container.metadata['comment'])['titles'],titles)
+            self.assertEqual(len(frames),240)
+            for index in range(4):
+                early=frames[index*60+5];settled=frames[index*60+36]
+                self.assertGreater(float(np.abs(early.astype(float)-settled).mean()),.5)
+                self.assertGreater(int((settled.min(axis=2)>190).sum()),1500)
+                self.assertLess(float(np.abs(frames[index*60].astype(float)-frames[0]).mean()),1)
+
+    def test_kinetic_layer_keeps_its_motion_phase_when_a_cut_crosses_it(self):
+        with tempfile.TemporaryDirectory(prefix='aftertake-kinetic-cut-') as temporary:
+            folder=Path(temporary);Image.new('RGB',(640,360),'#123456').save(folder/'blue.png')
+            title={'text':'Motion across cuts.','start':.13,'end':2.83,'style':'headline','position':'center',
+                'animation':'build','motionDuration':1.6,'color':'#ffffff'}
+            decoded=[]
+            for label,lengths in [('whole',[3]),('cuts',[1,1,1])]:
+                target=folder/f'{label}.mp4'
+                renderer.assemble({'output':str(target),'width':640,'height':360,
+                    'shots':[{'source':str(folder/'blue.png'),'kind':'image','start':0,'end':length} for length in lengths],
+                    'titles':[title],'audio':[],'sourceVolume':0,'fonts':str(ROOT/'public/fonts'),'manifest':{}})
+                with av.open(str(target)) as container:
+                    decoded.append([frame.to_ndarray(format='rgb24') for frame in container.decode(video=0)])
+            for frame in [23,24,25,47,48,49]:
+                a,b=[pictures[frame].min(axis=2)>170 for pictures in decoded]
+                self.assertGreater(float((a&b).sum()/max(1,(a|b).sum())),.96,f'Motion phase changed at frame {frame}')
+
     def test_real_frames_audio_timing_and_embedded_project(self):
         with tempfile.TemporaryDirectory(prefix='aftertake-film-render-') as temporary:
             folder = Path(temporary)

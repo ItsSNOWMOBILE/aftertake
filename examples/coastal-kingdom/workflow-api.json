@@ -224,7 +224,7 @@
     }
   },
   "19": {
-    "class_type": "VAEDecodeTiled",
+    "class_type": "VAEDecode",
     "inputs": {
       "samples": [
         "18",
@@ -233,11 +233,7 @@
       "vae": [
         "3",
         0
-      ],
-      "tile_size": 256,
-      "overlap": 64,
-      "temporal_size": 32,
-      "temporal_overlap": 8
+      ]
     }
   },
   "20": {
@@ -374,7 +370,7 @@
     }
   },
   "30": {
-    "class_type": "VAEEncodeTiled",
+    "class_type": "VAEEncode",
     "inputs": {
       "pixels": [
         "29",
@@ -383,11 +379,7 @@
       "vae": [
         "3",
         0
-      ],
-      "tile_size": 256,
-      "overlap": 64,
-      "temporal_size": 32,
-      "temporal_overlap": 8
+      ]
     }
   },
   "31": {
@@ -435,7 +427,7 @@
     }
   },
   "34": {
-    "class_type": "VAEDecodeTiled",
+    "class_type": "VAEDecode",
     "inputs": {
       "samples": [
         "33",
@@ -444,11 +436,7 @@
       "vae": [
         "3",
         0
-      ],
-      "tile_size": 256,
-      "overlap": 64,
-      "temporal_size": 32,
-      "temporal_overlap": 8
+      ]
     }
   },
   "35": {

@@ -2,8 +2,8 @@
   "format": "aftertake-castle-review/1",
   "files": {
     "transformation.mp4": {
-      "bytes": 1164722,
-      "sha256": "c70e21ade9eb3214b2ea1d7e2fec08e638065257baf823ea74cf29cecd1e6711",
+      "bytes": 1174928,
+      "sha256": "5e0f02c4878781df0af2aaee002b0c6bbed3ebad84fe1b33cc549b662df5af0b",
       "frames": 97,
       "fps": 24.0,
       "width": 768,
@@ -11,8 +11,8 @@
       "duration": 4.041666666666667
     },
     "camera-take.mp4": {
-      "bytes": 1547344,
-      "sha256": "3fa65a4ea337d68d920a22e79f836308b21d4cecf3d2f471870101271da441f4",
+      "bytes": 1486252,
+      "sha256": "0082a7102a54f6419c76c8af860a3e9525beb267036a44239022948eba65ee96",
       "frames": 97,
       "fps": 24.0,
       "width": 768,
@@ -34,8 +34,8 @@
     }
   },
   "transformation": {
-    "renderId": "27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055",
-    "sdkJobId": "d6cf5b91-1237-4c19-b795-9ccd1d968472",
+    "renderId": "a1bad2db-e904-4e76-a9a3-90d467dffcd9",
+    "sdkJobId": "86a8d79a-b4a1-4b03-9695-7ba4b1309a25",
     "workflowSource": "Unmodified recipe and actual executed graph extracted from transformation.mp4 metadata.",
     "inputFiles": {
       "5699b7f7-a921-4311-8296-7e99a16ab544.mp4": "source.mp4",
@@ -43,8 +43,8 @@
     }
   },
   "cameraTake": {
-    "renderId": "39d6f902-440c-4dcf-921c-6e6392bd8695",
-    "sdkJobId": "43b6a06a-2bad-445f-8cb3-cd66f766f6e3"
+    "renderId": "f15f0f87-510a-4ecb-9ef5-393fec7ea8e8",
+    "sdkJobId": "ffb3a619-128c-4b29-9d0b-ad2762751028"
   },
   "source": {
     "author": "Dean Diemert",
@@ -57,5 +57,6 @@
   },
   "models": "Local open-weight Qwen Image Edit followed by LTX-2.5 and LTX-2.3 IC in/outpainting adapter. Model licenses apply separately.",
   "audio": "Silent",
-  "notice": "App demonstration excerpt and generated outputs. No creator endorsement implied."
+  "notice": "App demonstration excerpt and generated outputs. No creator endorsement implied.",
+  "nativeVideoCodecReview": "docs/generation-motion-evidence.json"
 }

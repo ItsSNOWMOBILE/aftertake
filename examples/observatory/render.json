@@ -1,5 +1,5 @@
 {
-  "id": "fcb79688-67e8-4271-bbd0-2e44b1763c84",
+  "id": "8abae2a5-bd8a-4f45-8d36-8f024635c8cf",
   "recipe": {
     "format": "aftertake/1",
     "name": "Above the clouds",
@@ -37,8 +37,8 @@
   },
   "state": "succeeded",
   "progress": 1,
-  "createdAt": "2026-10-18T01:37:42.964Z",
-  "updatedAt": "2026-10-18T01:39:03.128Z",
+  "createdAt": "2026-10-18T03:21:01.814Z",
+  "updatedAt": "2026-10-18T03:22:26.818Z",
   "workflow": {
     "1": {
       "class_type": "UnetLoaderGGUF",
@@ -221,7 +221,7 @@
       }
     },
     "19": {
-      "class_type": "VAEDecodeTiled",
+      "class_type": "VAEDecode",
       "inputs": {
         "samples": [
           "18",
@@ -230,11 +230,7 @@
         "vae": [
           "3",
           0
-        ],
-        "tile_size": 256,
-        "overlap": 64,
-        "temporal_size": 32,
-        "temporal_overlap": 8
+        ]
       }
     },
     "20": {
@@ -328,9 +324,9 @@
       }
     }
   },
-  "jobId": "0b6fb100-88d4-4133-9181-86a4016e60aa",
+  "jobId": "14af37f2-f3df-46d9-a592-5510df1aeaef",
   "stage": "Complete",
-  "output": "/outputs/fcb79688-67e8-4271-bbd0-2e44b1763c84.mp4",
-  "rawOutput": "/outputs/fcb79688-67e8-4271-bbd0-2e44b1763c84-raw.mp4",
-  "guideOutput": "/outputs/fcb79688-67e8-4271-bbd0-2e44b1763c84-guide.mp4"
+  "output": "/outputs/8abae2a5-bd8a-4f45-8d36-8f024635c8cf.mp4",
+  "rawOutput": "/outputs/8abae2a5-bd8a-4f45-8d36-8f024635c8cf-raw.mp4",
+  "guideOutput": "/outputs/8abae2a5-bd8a-4f45-8d36-8f024635c8cf-guide.mp4"
 }

@@ -1,5 +1,5 @@
 {
-  "id": "27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055",
+  "id": "a1bad2db-e904-4e76-a9a3-90d467dffcd9",
   "recipe": {
     "format": "aftertake/1",
     "name": "The coast becomes a kingdom",
@@ -61,8 +61,8 @@
   },
   "state": "succeeded",
   "progress": 1,
-  "createdAt": "2026-10-18T00:51:58.893Z",
-  "updatedAt": "2026-10-18T00:53:30.217Z",
+  "createdAt": "2026-10-18T03:11:53.247Z",
+  "updatedAt": "2026-10-18T03:13:40.040Z",
   "workflow": {
     "1": {
       "class_type": "UnetLoaderGGUF",
@@ -289,7 +289,7 @@
       }
     },
     "19": {
-      "class_type": "VAEDecodeTiled",
+      "class_type": "VAEDecode",
       "inputs": {
         "samples": [
           "18",
@@ -298,11 +298,7 @@
         "vae": [
           "3",
           0
-        ],
-        "tile_size": 256,
-        "overlap": 64,
-        "temporal_size": 32,
-        "temporal_overlap": 8
+        ]
       }
     },
     "20": {
@@ -439,7 +435,7 @@
       }
     },
     "30": {
-      "class_type": "VAEEncodeTiled",
+      "class_type": "VAEEncode",
       "inputs": {
         "pixels": [
           "29",
@@ -448,11 +444,7 @@
         "vae": [
           "3",
           0
-        ],
-        "tile_size": 256,
-        "overlap": 64,
-        "temporal_size": 32,
-        "temporal_overlap": 8
+        ]
       }
     },
     "31": {
@@ -500,7 +492,7 @@
       }
     },
     "34": {
-      "class_type": "VAEDecodeTiled",
+      "class_type": "VAEDecode",
       "inputs": {
         "samples": [
           "33",
@@ -509,11 +501,7 @@
         "vae": [
           "3",
           0
-        ],
-        "tile_size": 256,
-        "overlap": 64,
-        "temporal_size": 32,
-        "temporal_overlap": 8
+        ]
       }
     },
     "35": {
@@ -649,9 +637,9 @@
       }
     }
   },
-  "jobId": "d6cf5b91-1237-4c19-b795-9ccd1d968472",
+  "jobId": "86a8d79a-b4a1-4b03-9695-7ba4b1309a25",
   "stage": "Complete",
-  "output": "/outputs/27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055.mp4",
-  "rawOutput": "/outputs/27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055-raw.mp4",
-  "coarseOutput": "/outputs/27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055-coarse.mp4"
+  "output": "/outputs/a1bad2db-e904-4e76-a9a3-90d467dffcd9.mp4",
+  "rawOutput": "/outputs/a1bad2db-e904-4e76-a9a3-90d467dffcd9-raw.mp4",
+  "coarseOutput": "/outputs/a1bad2db-e904-4e76-a9a3-90d467dffcd9-coarse.mp4"
 }

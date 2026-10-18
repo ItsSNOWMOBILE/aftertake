@@ -1,9 +1,9 @@
 {
-  "filmId": "4533e81a-0037-47d1-aad4-e3fbc51300b2",
+  "filmId": "f08e2126-0b83-4096-b5d1-6dba82d3dade",
   "status": "review cut; awaiting Jay",
-  "source": "Aftertake Film assembly API / same native renderer as Export film",
-  "sha256": "f95fc1ebf4d989081bc5fb21ead1b75188af916e90203a876909974b0cf8166a",
-  "bytes": 14502355,
+  "source": "Actual Film editor / Export film button",
+  "sha256": "6ec2010caa2a5bfdbf6243548ff63b17e2264eec9fe8a93665d4e6239d6b8b4f",
+  "bytes": 14196500,
   "duration": 56.958333333333336,
   "frames": 1367,
   "fps": 24,
@@ -123,17 +123,8 @@
     "visualSpine": "One coastal source, painted cue, edited reference, transformation, camera, edit and reveal.",
     "limitations": [
       "Not yet approved by Jay.",
-      "AI generation quality is unchanged; quality comparisons remain outstanding.",
+      "Three showcased scenes use native video codecs; broader generation quality remains experimental.",
       "Some UI shots are still captures with gentle framing."
-    ],
-    "observed": [
-      "Paint narration shows the green cue on moving coastal footage.",
-      "Reference narration shows the Qwen edit of the same coastal source.",
-      "Motion and camera lines show the corresponding actual castle outputs.",
-      "Cut, type, voice and project lines show those actual Film controls.",
-      "Reveal shows the new 57-second project playing, with its moving playhead.",
-      "Each caption stays within its own paired spoken beat; credits are unvoiced.",
-      "Slow framing uses fractional coordinates; original source, cut order, narration and title timings are unchanged."
     ]
   },
   "finishedAudioTranscript": [
@@ -803,6 +794,8 @@
       ]
     }
   ],
-  "audioDecodedIdenticalToReview3": true,
-  "motionAudit": "docs/film-motion-audit.json"
+  "motionAudit": "docs/film-motion-audit.json",
+  "audioDecodedIdenticalToReview4": true,
+  "generationMotionEvidence": "docs/generation-motion-evidence.json",
+  "kineticTypographyEvidence": "docs/kinetic-type-evidence.json"
 }

@@ -192,13 +192,38 @@ animation is silent. Rotated and mirrored phone footage uses the same upright
 orientation in the browser, cue preview and render.
 
 The film desk joins up to 48 finished takes, imported videos or stills. Trim and
-reorder cuts, add timed headline/caption/kicker layers with fade or rise motion,
+reorder cuts, add timed headline/caption/kicker layers with word builds,
+typewriter reveals, impact entrances, wipes, fades or rises,
 then mix voiceover clips against the original sound. The draft player previews
 cuts, titles and audio. Export a 720p landscape, portrait or square MP4 and an
 editable `aftertake-film/2` project containing media hashes, source recipes,
 actual workflows, title timing and narration receipts. Existing version-1 film
 manifests remain readable. Restore a project after importing its original media;
 identity follows content hashes, so local asset IDs can differ.
+
+Choose a title's **Motion**, **Entrance seconds**, **Type size** and color, then
+click **Replay motion**. The expanded editor keeps its preview beside the title
+controls. Motion follows the film clock when playing or scrubbing and exports
+as actual video frames, retaining its phase across cuts. Entrance timing is
+editable; it is not automatic word alignment to speech. The editable
+[four-preset sample](examples/kinetic-type/project.json) and its
+[12-second export](examples/kinetic-type/preview.mp4) are included.
+
+The bounded LTX workflows now use native video encode/decode instead of forcing
+256-pixel, 32-frame tiles. Controlled same-latent comparisons exposed ghosted
+edges and motion pulses from those short chunks. The native codec retains
+context and lets Comfy choose a fallback if memory requires it. Three refreshed
+examples and the measured limits are in
+[generation-motion-evidence.json](docs/generation-motion-evidence.json).
+To reproduce a real GPU comparison with the installed models and SDK endpoint:
+
+```sh
+node scripts/compare-video-codecs.mjs --case=castle-pullback
+```
+
+The script also accepts `observatory` and `coastal-kingdom`. It saves original
+job IDs and output hashes under `.runtime/codec-comparisons/`, resumes known
+jobs and stops for reconciliation if submission has an unknown outcome.
 
 Import your own recording or install optional local Kokoro narration:
 

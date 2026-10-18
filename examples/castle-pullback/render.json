@@ -1,5 +1,5 @@
 {
-  "id": "39d6f902-440c-4dcf-921c-6e6392bd8695",
+  "id": "f15f0f87-510a-4ecb-9ef5-393fec7ea8e8",
   "recipe": {
     "format": "aftertake/1",
     "name": "The tide keeps a secret",
@@ -36,8 +36,8 @@
   },
   "state": "succeeded",
   "progress": 1,
-  "createdAt": "2026-10-18T00:49:48.846Z",
-  "updatedAt": "2026-10-18T00:50:54.059Z",
+  "createdAt": "2026-10-18T03:06:47.398Z",
+  "updatedAt": "2026-10-18T03:09:56.442Z",
   "workflow": {
     "1": {
       "class_type": "UnetLoaderGGUF",
@@ -220,7 +220,7 @@
       }
     },
     "19": {
-      "class_type": "VAEDecodeTiled",
+      "class_type": "VAEDecode",
       "inputs": {
         "samples": [
           "18",
@@ -229,11 +229,7 @@
         "vae": [
           "3",
           0
-        ],
-        "tile_size": 256,
-        "overlap": 64,
-        "temporal_size": 32,
-        "temporal_overlap": 8
+        ]
       }
     },
     "20": {
@@ -327,9 +323,9 @@
       }
     }
   },
-  "jobId": "43b6a06a-2bad-445f-8cb3-cd66f766f6e3",
+  "jobId": "ffb3a619-128c-4b29-9d0b-ad2762751028",
   "stage": "Complete",
-  "output": "/outputs/39d6f902-440c-4dcf-921c-6e6392bd8695.mp4",
-  "rawOutput": "/outputs/39d6f902-440c-4dcf-921c-6e6392bd8695-raw.mp4",
-  "guideOutput": "/outputs/39d6f902-440c-4dcf-921c-6e6392bd8695-guide.mp4"
+  "output": "/outputs/f15f0f87-510a-4ecb-9ef5-393fec7ea8e8.mp4",
+  "rawOutput": "/outputs/f15f0f87-510a-4ecb-9ef5-393fec7ea8e8-raw.mp4",
+  "guideOutput": "/outputs/f15f0f87-510a-4ecb-9ef5-393fec7ea8e8-guide.mp4"
 }

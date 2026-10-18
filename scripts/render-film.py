@@ -1,5 +1,6 @@
 """Aftertake's CPU film renderer: cuts, stills, timed typography and voiceover."""
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -7,12 +8,14 @@ import sys
 import tempfile
 import av
 import imageio_ffmpeg
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
+
+KINETIC = {'build', 'typewriter', 'impact', 'wipe'}
 
 
-def title_image(title, width, height, fonts):
+def title_image(title, width, height, fonts, layout=False):
     scale = width / 1280
-    size = round({'headline': 72, 'caption': 48, 'kicker': 28}[title['style']] * scale)
+    size = round(title.get('fontSize',{'headline':72,'caption':48,'kicker':28}[title['style']]) * scale)
     font = ImageFont.truetype(str(Path(fonts) / ('manrope.ttf' if title['style'] == 'headline' else 'dm-sans.ttf')), size)
     if title['style'] == 'headline':
         font.set_variation_by_axes([700])
@@ -39,7 +42,101 @@ def title_image(title, width, height, fonts):
         draw.rounded_rectangle((max(0, x-pad), y-pad, min(width, width-x+pad), y+text_height+pad), radius=round(8*scale), fill=(12, 18, 11, 205))
     draw.multiline_text((x, y-box[1]), text, font=font, spacing=round(size*.22), align='center', fill=title['color'],
         stroke_width=max(1, round(2 * scale)) if title['style'] != 'caption' else 0, stroke_fill=(8, 12, 9, 190))
-    return image
+    if not layout:
+        return image
+    glyphs = Image.new('RGBA', (width, height))
+    glyph_draw = ImageDraw.Draw(glyphs)
+    stroke = max(1, round(2*scale)) if title['style'] != 'caption' else 0
+    origin_y = y-box[1]
+    glyph_draw.multiline_text((x,origin_y),text,font=font,spacing=round(size*.22),align='center',fill=title['color'],
+        stroke_width=stroke,stroke_fill=(8,12,9,190))
+    background = Image.new('RGBA',(width,height))
+    if title['style'] == 'caption':
+        ImageDraw.Draw(background).rounded_rectangle((max(0,x-pad),y-pad,min(width,width-x+pad),y+text_height+pad),radius=round(8*scale),fill=(12,18,11,205))
+    # Derive line advance from the same layout engine used for the final image.
+    spacing=round(size*.22)
+    advance=glyph_draw.multiline_textbbox((0,0),'A\nA',font=font,spacing=spacing)[3]-glyph_draw.textbbox((0,0),'A',font=font)[3]
+    words=[];character_index=0
+    for line_index,line in enumerate(lines):
+        line_x=(width-glyph_draw.textlength(line,font=font))/2
+        prefix=''
+        for word in line.split(' '):
+            if not word:
+                continue
+            word_x=line_x+glyph_draw.textlength(prefix,font=font)
+            word_y=origin_y+line_index*advance
+            bounds=glyph_draw.textbbox((word_x,word_y),word,font=font,stroke_width=stroke)
+            rect=(math.floor(bounds[0])-2,math.floor(bounds[1])-2,math.ceil(bounds[2])+2,math.ceil(bounds[3])+2)
+            words.append({'text':word,'index':character_index+len(prefix),'x':word_x,'y':word_y,'rect':rect})
+            prefix+=word+' '
+        character_index+=len(line)+1
+    return {'image':image,'glyphs':glyphs,'background':background,'words':words,'font':font,'size':size,'characters':len(text)}
+
+
+def title_motion_frame(title, layout, elapsed):
+    if elapsed < 0:
+        return Image.new('RGBA',layout['image'].size)
+    length=title['end']-title['start']
+    duration=min(title.get('motionDuration',.8),length*.8)
+    clamp=lambda value:max(0,min(1,value))
+    progress=clamp(elapsed/duration)
+    fade=min(.25,length/3)
+    exit_opacity=clamp((length-elapsed)/fade)
+    image=layout['image'];width,height=image.size
+    def opacity(picture,amount):
+        result=picture.copy();result.putalpha(result.getchannel('A').point([round(i*amount) for i in range(256)]));return result
+    if title['animation']=='impact':
+        back=1+2.70158*(progress-1)**3+1.70158*(progress-1)**2
+        zoom=1+.16*(1-back)
+        box=image.getbbox();cx=(box[0]+box[2])/2;cy=(box[1]+box[3])/2
+        result=image.transform((width,height),Image.Transform.AFFINE,(1/zoom,0,cx*(1-1/zoom),0,1/zoom,cy*(1-1/zoom)),Image.Resampling.BICUBIC)
+        return opacity(result,exit_opacity*clamp(elapsed/min(.12,duration)))
+    if title['animation']=='wipe':
+        box=image.getbbox();edge=box[0]+(box[2]-box[0])*(1-(1-progress)**3)
+        mask=Image.new('L',(width,height));ImageDraw.Draw(mask).rectangle((0,0,max(0,edge),height),fill=255)
+        result=image.copy();result.putalpha(ImageChops.multiply(result.getchannel('A'),mask));return opacity(result,exit_opacity)
+    result=opacity(layout['background'],min(1,elapsed/.15)*exit_opacity)
+    if title['animation']=='typewriter':
+        visible=math.floor(layout['characters']*progress)
+        mask=Image.new('L',(width,height));draw=ImageDraw.Draw(mask);caret=None
+        for word in layout['words']:
+            count=max(0,min(len(word['text']),visible-word['index']))
+            if count:
+                end=word['x']+ImageDraw.Draw(layout['glyphs']).textlength(word['text'][:count],font=layout['font'])
+                left,top,right,bottom=word['rect'];draw.rectangle((left,top,min(right,end+2),bottom),fill=255)
+                caret=(end,top,bottom)
+        letters=layout['glyphs'].copy();letters.putalpha(ImageChops.multiply(letters.getchannel('A'),mask));result.alpha_composite(opacity(letters,exit_opacity))
+        if caret and progress<1 and math.floor(max(0,elapsed)*4)%2==0:
+            ImageDraw.Draw(result).rectangle((caret[0]+3,caret[1]+2,caret[0]+max(4,layout['size']*.035),caret[2]-2),fill=title['color'])
+        return result
+    count=len(layout['words'])
+    for index,word in enumerate(layout['words']):
+        delay=duration*.65*index/(count-1) if count>1 else 0
+        part=clamp((elapsed-delay)/(duration*(.35 if count>1 else 1)))
+        ease=1-(1-part)**3
+        if not ease:
+            continue
+        left,top,right,bottom=word['rect'];tile=layout['glyphs'].crop(word['rect'])
+        dy=(1-ease)*layout['size']*.4
+        moved=tile.transform((tile.width,tile.height+math.ceil(layout['size']*.4)+2),Image.Transform.AFFINE,(1,0,0,0,1,-dy),Image.Resampling.BICUBIC)
+        result.alpha_composite(opacity(moved,ease*exit_opacity),(left,top))
+    return result
+
+
+def animate_title(title, width, height, fonts, output, binary):
+    layout=title_image(title,width,height,fonts,layout=True)
+    process=subprocess.Popen([binary,'-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',f'{width}x{height}','-r','24','-i','pipe:0',
+        '-an','-c:v','qtrle','-pix_fmt','argb','-threads','2',str(output)],stdin=subprocess.PIPE,stderr=subprocess.PIPE,
+        creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
+    try:
+        for frame in range(math.floor(title['start']*24),math.ceil(title['end']*24)):
+            process.stdin.write(title_motion_frame(title,layout,frame/24-title['start']).tobytes())
+        process.stdin.close();process.stdin=None
+        _,error=process.communicate(timeout=120)
+        if process.returncode:
+            raise RuntimeError(error.decode('utf-8',errors='replace')[-3000:])
+    except BaseException:
+        process.kill();process.wait();raise
 
 
 def assemble(settings):
@@ -56,8 +153,12 @@ def assemble(settings):
         folder = Path(temporary)
         title_files = []
         for title_index, title in enumerate(settings.get('titles', [])):
-            image = folder / f'title-{title_index}.png'
-            title_image(title, width, height, settings['fonts']).save(image)
+            animated=title['animation'] in KINETIC
+            image = folder / f'title-{title_index}{".mov" if animated else ".png"}'
+            if animated:
+                animate_title(title,width,height,settings['fonts'],image,binary)
+            else:
+                title_image(title, width, height, settings['fonts']).save(image)
             title_files.append((title, image))
         total_frames = 0
         segments = []
@@ -112,15 +213,17 @@ def assemble(settings):
                     continue
                 local_index += 1
                 length = title['end'] - title['start']
-                elapsed = max(0, cut_start-title['start'])
+                layer_start = math.floor(title['start']*24)/24 if title['animation'] in KINETIC else title['start']
+                elapsed = max(0, cut_start-layer_start)
+                source_start = max(0,layer_start-cut_start)
                 visible_start = max(0, title['start']-cut_start)
                 visible_end = min(duration, title['end']-cut_start)
-                args += ['-loop','1','-framerate','24','-t',str(length),'-threads','1','-i',str(image)]
+                args += ['-threads','1','-i',str(image)] if title['animation'] in KINETIC else ['-loop','1','-framerate','24','-t',str(length),'-threads','1','-i',str(image)]
                 fade = min(.25, length/3)
                 chain = f'[{local_index}:v:0]format=rgba'
-                if title.get('animation') != 'none':
+                if title.get('animation') != 'none' and title['animation'] not in KINETIC:
                     chain += f',fade=t=in:st=0:d={fade}:alpha=1,fade=t=out:st={length-fade}:d={fade}:alpha=1'
-                chain += f',trim=start={elapsed}:end={elapsed+visible_end-visible_start},setpts=PTS-STARTPTS+{visible_start}/TB[layer{local_index}]'
+                chain += f',trim=start={elapsed}:end={elapsed+visible_end-source_start},setpts=PTS-STARTPTS+{source_start}/TB[layer{local_index}]'
                 filters.append(chain)
                 y = f"'-18*(1-min(1,max(0,(t-({title['start']-cut_start}))/.35)))'" if title.get('animation') == 'rise' else '0'
                 filters.append(f"{previous}[layer{local_index}]overlay=x=0:y={y}:eof_action=pass:repeatlast=0:enable='gte(t,{visible_start})*lt(t,{visible_end})'[picture{local_index}]")

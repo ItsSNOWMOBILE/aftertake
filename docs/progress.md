@@ -3,6 +3,40 @@
 Goal remains active: win at least an RTX 5090. No award or completed submission
 has been claimed. This is a working prototype with substantial quality work left.
 
+## Motion stability and editable kinetic typography
+
+Jay reported shake in the review footage. Two independent causes were verified:
+the film's integer crop coordinates made slow zooms jump, and short external
+VAE tiles blended different versions of moving scene edges. Fractional framing
+fixes the first. Native video codecs keep each bounded LTX clip together and
+fix most of the second in the tested scenes, without changing the backbone,
+seed, prompt, camera track or output frame rate. The castle's same-latent
+translation-spike diagnostic falls from 0.991 to 0.197 pixels at 960 × 540;
+the observatory falls from 1.744 to 0.139. These are diagnostics, not a general
+perceptual-quality score. Some deformation and limited detail remain.
+
+Fresh app runs replace the coast, castle camera and observatory examples.
+Their executed graphs, SDK job identities, hashes and full comparison results
+are in `generation-motion-evidence.json`. A reproducible SDK comparison helper
+is included. Production retains the existing ConvVAE; a heavier diffusion
+decoder was tested separately and remains experimental.
+
+Jay clarified that the requested typography was animated text in demo videos.
+The Film editor now has word-build, typewriter, impact and wipe presets, editable
+entrance duration and type size, per-title replay, and a pinned desktop preview.
+An actual 12-second app export and its editable project live in
+`examples/kinetic-type/`. New rendered tests check the readable hold, actual
+motion pixels and phase continuity when a cut crosses an animated title.
+
+The refreshed 57-second review cut was exported through the actual Film editor
+with the new coast/castle outputs, selected kinetic title entrances and a fresh
+editor reveal. All 1,367 frame timestamps and the embedded editable project were
+verified. Its decoded narration is identical to review 4. Forty-nine TypeScript
+checks, seven real film-render checks and the production build pass. The public
+showcase includes the silent 12-second typography sample and matching source.
+
+Nothing has been submitted to the contest or posted on Jay's behalf.
+
 ## Editorial repair after user rejection
 
 The 116-second narrated film was rejected by Jay for poor cutting and mismatched

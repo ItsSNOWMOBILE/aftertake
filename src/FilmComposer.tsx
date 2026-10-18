@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Clapperboard, Download, LoaderCircle, Maximize2, Minimize2, Mic, Pause, Play, Plus, Type, Upload, X } from 'lucide-react';
 import { renderDimensions, type Render } from './domain';
 import { filmDraftSchema, type Film, type FilmDraft, type FilmAsset } from './film';
+import { titleMotion, wordMotion } from './title-motion';
 import { apiFetch, browserDemo, mediaUrl } from './transport';
 import './film.css';
 
@@ -15,7 +16,7 @@ const rounded = (number: number) => Math.round(number * 24) / 24;
 const display = (number: number) => Number(number.toFixed(3));
 type Title = NonNullable<FilmDraft['titles']>[number];
 
-function DraftPlayer({ draft, assets, renders, time, setTime }: { draft: FilmDraft; assets: FilmAsset[]; renders: Render[]; time: number; setTime: (time: number) => void }) {
+function DraftPlayer({ draft, assets, renders, time, setTime, playRequest }: { draft: FilmDraft; assets: FilmAsset[]; renders: Render[]; time: number; setTime: (time: number) => void; playRequest:number }) {
   const [playing, setPlaying] = useState(false);
   const video = useRef<HTMLVideoElement>(null), audio = useRef<(HTMLAudioElement | null)[]>([]);
   const duration = draft.shots.reduce((sum, shot) => sum + shot.end - shot.start, 0);
@@ -31,6 +32,7 @@ function DraftPlayer({ draft, assets, renders, time, setTime }: { draft: FilmDra
   const framing = shot?.framing;
   const progress = shot ? Math.min(1, Math.max(0, (time-offset) / Math.max(1/24, shot.end-shot.start-1/24))) : 0;
   const pictureStyle = framing ? { transform: `scale(${framing.zoom + (framing.endZoom-framing.zoom)*progress})`, transformOrigin: `${framing.x*100}% ${framing.y*100}%` } : undefined;
+  useEffect(()=>{if(playRequest)setPlaying(true);},[playRequest]);
   useEffect(() => {
     if (!playing) return;
     const start = performance.now(), origin = time;
@@ -43,7 +45,7 @@ function DraftPlayer({ draft, assets, renders, time, setTime }: { draft: FilmDra
     frame = requestAnimationFrame(tick); return () => cancelAnimationFrame(frame);
   // The clock owns playback time until paused; scrubbing pauses it first.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playing, duration]);
+  }, [playing, duration, playRequest]);
   useEffect(() => {
     const element = video.current;
     if (element) {
@@ -64,10 +66,25 @@ function DraftPlayer({ draft, assets, renders, time, setTime }: { draft: FilmDra
       {source && (asset?.kind === 'image' ? <img style={pictureStyle} src={mediaUrl(source)} alt={asset.name}/> : <video style={pictureStyle} key={source} ref={video} src={mediaUrl(source)} playsInline preload="auto" onLoadedMetadata={() => { if (video.current) video.current.currentTime = sourceTime; }}/>) }
       {!source && <span>Your film starts here.</span>}
       {(draft.titles || []).filter(title => time >= title.start && time < title.end).map(title => {
-        const fade = Math.min(.25, (title.end - title.start) / 3);
-        const opacity = title.animation === 'none' ? 1 : Math.min(1, (time-title.start)/fade, (title.end-time)/fade);
-        return <div key={title.id} className={`draft-title ${title.style} ${title.position}`} style={{ color: title.color, opacity,
-          translate: title.animation === 'rise' ? `0 ${-18*(1-Math.min(1,(time-title.start)/.35))}px` : undefined }}><span>{title.text}</span></div>;
+        const motion=titleMotion(title,time), words=title.text.trim().split(/\s+/);
+        let wordIndex=0,characterIndex=0;
+        const content=title.animation==='build'?title.text.split(/(\s+)/).map((word,index)=>{
+          if(/^\s+$/.test(word)||!word)return word;
+          const part=wordMotion(wordIndex++,words.length,time-title.start,motion.duration);
+          return <span className="kinetic-word" key={index}><i style={{opacity:part.opacity,transform:`translateY(${part.y}em)`}}>{word}</i></span>;
+        }):title.animation==='typewriter'?title.text.split(/(\s+)/).map((word,index)=>{
+          if(/^\s+$/.test(word)||!word){characterIndex+=Array.from(word).length;return word;}
+          return <span className="type-word" key={index}>{Array.from(word).map(character=>{
+            const at=characterIndex++;
+            return <span className="type-letter" key={at} style={{visibility:at<motion.visibleCharacters?'visible':'hidden'}}>{character}{motion.caret&&at===motion.visibleCharacters-1&&<i className="type-caret"/>}</span>;
+          })}</span>;
+        }):title.text;
+        return <div key={title.id} className={`draft-title ${title.style} ${title.position} motion-${title.animation}`} style={{ color: title.color, opacity:motion.opacity,
+          fontSize:title.fontSize?`${title.fontSize/12.8}cqw`:undefined,
+          translate: title.animation === 'rise' ? `0 ${-18*(1-Math.min(1,(time-title.start)/.35))}px` : undefined }}><span className="title-content" style={{
+            transform:title.animation==='impact'?`scale(${motion.scale})`:undefined,
+            clipPath:title.animation==='wipe'?`inset(0 ${(1-motion.ease)*100}% 0 0)`:undefined,
+          }}>{content}</span></div>;
       })}
     </div>
     {(draft.audio || []).map((track, index) => { const asset = assets.find(asset => asset.id === track.assetId);
@@ -92,6 +109,7 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
   const [choice, setChoice] = useState(''), [audioChoice, setAudioChoice] = useState(''), [time, setTime] = useState(0);
   const [text, setText] = useState(''), [voice, setVoice] = useState('af_heart'), [speed, setSpeed] = useState(1);
   const [focused, setFocused] = useState(false);
+  const [playRequest,setPlayRequest]=useState(0);
   const upload = useRef<HTMLInputElement>(null), manifestInput = useRef<HTMLInputElement>(null);
   const finished = renders.filter(take => take.state === 'succeeded' && take.output);
   const visualAssets = assets.filter(asset => asset.kind !== 'audio'), audioAssets = assets.filter(asset => asset.kind === 'audio');
@@ -165,7 +183,7 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
       <input hidden type="file" accept="application/json,.json" ref={manifestInput} onChange={event => { void importManifest(event.target.files?.[0]); event.target.value=''; }}/></div>
     <div className="film-settings"><label>Film name<input aria-label="Film name" maxLength={100} value={draft.name} onChange={event => setDraft({...draft,name:event.target.value})}/></label><label>Canvas<select aria-label="Film canvas" value={draft.aspect} onChange={event => setDraft({...draft,aspect:event.target.value as FilmDraft['aspect']})}><option value="landscape">16:9 · 720p</option><option value="portrait">9:16 · 720p</option><option value="square">1:1 · 720p</option></select></label></div>
     <div className="film-overview" aria-label="Film project summary"><span><strong>{draft.shots.length}</strong> cuts</span><span><strong>{draft.titles?.length || 0}</strong> titles</span><span><strong>{draft.audio?.length || 0}</strong> sound clips</span><span><strong>{duration.toFixed(1)}s</strong> duration</span></div>
-    <DraftPlayer draft={draft} assets={assets} renders={renders} time={time} setTime={setTime}/>
+    <DraftPlayer draft={draft} assets={assets} renders={renders} time={time} setTime={setTime} playRequest={playRequest}/>
     <details className="film-editor-section" open><summary>01 / Picture <span>{draft.shots.length} cuts</span></summary>
       <div className="film-add"><select aria-label="Take to add" value={choice || (finished[0] ? `take:${finished[0].id}` : '')} onChange={event => setChoice(event.target.value)}>
         <option disabled value="">Choose footage</option><optgroup label="Finished takes">{finished.map(take => <option key={take.id} value={`take:${take.id}`}>{titles[take.id] || take.recipe.name}</option>)}</optgroup>
@@ -199,15 +217,17 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
     <details className="film-editor-section" open><summary>02 / Typography <span>{draft.titles?.length || 0} layers</span></summary>
       <button className="button" disabled={duration < .25 || (draft.titles?.length || 0) >= 80} onClick={() => {
         const start=rounded(Math.min(time,Math.max(0,duration-1)));
-        setDraft({...draft,titles:[...(draft.titles || []),{id:crypto.randomUUID(),text:'Make it your own.',start,end:Math.min(duration,start+3),style:'headline',position:'center',animation:'rise',color:'#d5e991'}]});
+        setDraft({...draft,titles:[...(draft.titles || []),{id:crypto.randomUUID(),text:'Make it your own.',start,end:Math.min(duration,start+3),style:'headline',position:'center',animation:'build',motionDuration:.8,fontSize:112,color:'#d5e991'}]});
       }}><Type size={14}/>Add title at playhead</button>
       {(draft.titles || []).map((title,index) => <div className="film-layer" key={title.id}>
-        <div className="film-layer-heading"><strong>Title {index+1}</strong><button aria-label={`Remove title ${index+1}`} onClick={() => setDraft({...draft,titles:draft.titles?.filter(item => item.id !== title.id)})}><X size={14}/></button></div>
+        <div className="film-layer-heading"><strong>Title {index+1}</strong><button className="replay-title" aria-label={`Preview title ${index+1}`} onClick={()=>{setTime(title.start);setPlayRequest(value=>value+1);}}><Play size={12}/>Replay motion</button><button aria-label={`Remove title ${index+1}`} onClick={() => setDraft({...draft,titles:draft.titles?.filter(item => item.id !== title.id)})}><X size={14}/></button></div>
         <textarea aria-label={`Title ${index+1} text`} value={title.text} maxLength={240} rows={2} onChange={event => titleChange(title.id,{text:event.target.value})}/>
         <div className="film-layer-settings"><label>From<input aria-label={`Title ${index+1} start`} type="number" min={0} max={duration} step={1/24} value={display(title.start)} onChange={event => titleChange(title.id,{start:Number(event.target.value)})}/></label><label>Until<input aria-label={`Title ${index+1} end`} type="number" min={0} max={duration} step={1/24} value={display(title.end)} onChange={event => titleChange(title.id,{end:Number(event.target.value)})}/></label>
           <label>Style<select aria-label={`Title ${index+1} style`} value={title.style} onChange={event => titleChange(title.id,{style:event.target.value as Title['style']})}><option value="headline">Headline</option><option value="caption">Caption</option><option value="kicker">Kicker</option></select></label>
           <label>Position<select aria-label={`Title ${index+1} position`} value={title.position} onChange={event => titleChange(title.id,{position:event.target.value as Title['position']})}><option value="top">Top</option><option value="center">Center</option><option value="bottom">Bottom</option></select></label>
-          <label>Motion<select aria-label={`Title ${index+1} animation`} value={title.animation} onChange={event => titleChange(title.id,{animation:event.target.value as Title['animation']})}><option value="rise">Rise</option><option value="fade">Fade</option><option value="none">Still</option></select></label>
+          <label>Motion<select aria-label={`Title ${index+1} animation`} value={title.animation} onChange={event => {titleChange(title.id,{animation:event.target.value as Title['animation']});setTime(title.start);}}><option value="build">Word build</option><option value="typewriter">Typewriter</option><option value="impact">Impact</option><option value="wipe">Wipe</option><option value="rise">Rise</option><option value="fade">Fade</option><option value="none">Still</option></select></label>
+          {['build','typewriter','impact','wipe'].includes(title.animation)&&<label>Entrance seconds<input aria-label={`Title ${index+1} motion duration`} type="number" min={.15} max={4} step={.05} value={title.motionDuration ?? .8} onChange={event=>titleChange(title.id,{motionDuration:Number(event.target.value)})}/></label>}
+          <label>Type size<input aria-label={`Title ${index+1} font size`} type="number" min={16} max={180} step={2} value={title.fontSize ?? {headline:72,caption:48,kicker:28}[title.style]} onChange={event=>titleChange(title.id,{fontSize:Number(event.target.value)})}/></label>
           <label>Color<input aria-label={`Title ${index+1} color`} type="color" value={title.color} onChange={event => titleChange(title.id,{color:event.target.value})}/></label></div>
       </div>)}
     </details>

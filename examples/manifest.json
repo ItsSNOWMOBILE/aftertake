@@ -127,7 +127,7 @@
     {
       "slug": "coastal-kingdom",
       "title": "The coast becomes a kingdom",
-      "renderId": "27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055",
+      "renderId": "a1bad2db-e904-4e76-a9a3-90d467dffcd9",
       "credit": "Dean Diemert / Pexels; castle appearance edited locally with Qwen-Image-Edit-2511",
       "sourceUrl": "https://www.pexels.com/video/a-lighthouse-is-seen-from-above-on-the-coast-20730898/",
       "license": "Pexels License; Qwen and LTX model terms apply to generated results",
@@ -142,7 +142,7 @@
     {
       "slug": "castle-pullback",
       "title": "The tide keeps a secret",
-      "renderId": "39d6f902-440c-4dcf-921c-6e6392bd8695",
+      "renderId": "f15f0f87-510a-4ecb-9ef5-393fec7ea8e8",
       "credit": "Dean Diemert / Pexels; castle starting frame edited locally with Qwen-Image-Edit-2511",
       "sourceUrl": "https://www.pexels.com/video/a-lighthouse-is-seen-from-above-on-the-coast-20730898/",
       "license": "Pexels License; Qwen and LTX model terms apply to generated results",
@@ -170,7 +170,7 @@
     {
       "slug": "observatory",
       "title": "Above the clouds",
-      "renderId": "fcb79688-67e8-4271-bbd0-2e44b1763c84",
+      "renderId": "8abae2a5-bd8a-4f45-8d36-8f024635c8cf",
       "credit": "Original scene generated locally from text with Z-Image Turbo, then animated with LTX-2.5",
       "license": "Z-Image Turbo Apache-2.0; LTX model terms apply to generated results",
       "source": "observatory/source.png",
@@ -3124,33 +3124,33 @@
     },
     {
       "source": "coastal-kingdom/frame-recipe.json",
-      "target": "frame-recipes/27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055.json",
+      "target": "frame-recipes/a1bad2db-e904-4e76-a9a3-90d467dffcd9.json",
       "sha256": "343b601c00e86a0a2559bf6037673f65b5e6b325d0dbd983030eed03789e80b1",
       "size": 5812
     },
     {
       "source": "coastal-kingdom/result.mp4",
-      "target": "outputs/27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055.mp4",
-      "sha256": "c70e21ade9eb3214b2ea1d7e2fec08e638065257baf823ea74cf29cecd1e6711",
-      "size": 1164722
+      "target": "outputs/a1bad2db-e904-4e76-a9a3-90d467dffcd9.mp4",
+      "sha256": "5e0f02c4878781df0af2aaee002b0c6bbed3ebad84fe1b33cc549b662df5af0b",
+      "size": 1174928
     },
     {
       "source": "coastal-kingdom/raw.mp4",
-      "target": "outputs/27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055-raw.mp4",
-      "sha256": "efd73b50453d2827c75771dd9230d77aad316461178a5c66e62d2a9b96c26c21",
-      "size": 1085539
+      "target": "outputs/a1bad2db-e904-4e76-a9a3-90d467dffcd9-raw.mp4",
+      "sha256": "2ffdc0f1e35edc7e125e22a014cebe73a056c12906ac1696c11389b5a6df20fa",
+      "size": 1041198
     },
     {
       "source": "coastal-kingdom/coarse.mp4",
-      "target": "outputs/27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055-coarse.mp4",
-      "sha256": "ccb99069a1ed0aaa0c1760c1ec6ec11afd6cf59e70a06c51eecc25e2dc8ef0fd",
-      "size": 618027
+      "target": "outputs/a1bad2db-e904-4e76-a9a3-90d467dffcd9-coarse.mp4",
+      "sha256": "8ffcd948afa03d185484d2668ca606d502716133d4bce68ba20b6648224e1470",
+      "size": 659377
     },
     {
       "source": "coastal-kingdom/poster.jpg",
       "target": "posters/coastal-kingdom.jpg",
-      "sha256": "1cb0d7f5244649bd84e36bcc945afd5a78193594b9ae4d76f76fec5fab968b65",
-      "size": 42624
+      "sha256": "ccc926a18d6d928c5f1b82cf36a37cdee33b73b86e2ee044d721318c4ef40d22",
+      "size": 42962
     },
     {
       "source": "coastal-kingdom/source.mp4",
@@ -3166,9 +3166,9 @@
     },
     {
       "source": "coastal-kingdom/render.json",
-      "target": "renders/27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055.json",
-      "sha256": "d5791590f93c38b01abc41d9dfafc11b0c821f114f796ee0862493b6aab37cdc",
-      "size": 18035
+      "target": "renders/a1bad2db-e904-4e76-a9a3-90d467dffcd9.json",
+      "sha256": "8bfd95c058819969885898ba3e5631689cde9c8c70529cb3290ec22fe9b723b3",
+      "size": 17693
     },
     {
       "source": "previews/7d014a8a1fae9a9be09353b42dda0168428764bb462201c9274e89688e7e5f89.jpg",
@@ -3778,33 +3778,33 @@
     },
     {
       "source": "castle-pullback/result.mp4",
-      "target": "outputs/39d6f902-440c-4dcf-921c-6e6392bd8695.mp4",
-      "sha256": "3fa65a4ea337d68d920a22e79f836308b21d4cecf3d2f471870101271da441f4",
-      "size": 1547344
+      "target": "outputs/f15f0f87-510a-4ecb-9ef5-393fec7ea8e8.mp4",
+      "sha256": "0082a7102a54f6419c76c8af860a3e9525beb267036a44239022948eba65ee96",
+      "size": 1486252
     },
     {
       "source": "castle-pullback/raw.mp4",
-      "target": "outputs/39d6f902-440c-4dcf-921c-6e6392bd8695-raw.mp4",
-      "sha256": "3fa65a4ea337d68d920a22e79f836308b21d4cecf3d2f471870101271da441f4",
-      "size": 1547344
+      "target": "outputs/f15f0f87-510a-4ecb-9ef5-393fec7ea8e8-raw.mp4",
+      "sha256": "0082a7102a54f6419c76c8af860a3e9525beb267036a44239022948eba65ee96",
+      "size": 1486252
     },
     {
       "source": "castle-pullback/guide.mp4",
-      "target": "outputs/39d6f902-440c-4dcf-921c-6e6392bd8695-guide.mp4",
-      "sha256": "31e7166683f4d08b6c9142922346090e9ddb9cb359b9366ea17ec3a0f2471418",
-      "size": 123587
+      "target": "outputs/f15f0f87-510a-4ecb-9ef5-393fec7ea8e8-guide.mp4",
+      "sha256": "8e38337bd60056d59e51d9b6c91fb448045e6b1e3f3e712126e88c81f17fc432",
+      "size": 123505
     },
     {
       "source": "castle-pullback/poster.jpg",
       "target": "posters/castle-pullback.jpg",
-      "sha256": "5c0efe70980aae074eb63c0db73f4f50fdbec2239fe3b15eb7507c0f8cc60bad",
-      "size": 42957
+      "sha256": "c6e428f07921f69973efa3c6136a06294f1d36fd33abeb2aef93642d16851220",
+      "size": 43289
     },
     {
       "source": "castle-pullback/render.json",
-      "target": "renders/39d6f902-440c-4dcf-921c-6e6392bd8695.json",
-      "sha256": "78990fbbeeec1269e391cbe0e05a4a44b454802341f2557308c6b70be465ab4c",
-      "size": 59344
+      "target": "renders/f15f0f87-510a-4ecb-9ef5-393fec7ea8e8.json",
+      "sha256": "0bcd77a70c34e08bbd597f5c12fa71c5a7f81c476b0ddefd44a6c6a97ffec2df",
+      "size": 59230
     },
     {
       "source": "winter-valley/edited-first-frame.png",
@@ -4492,33 +4492,33 @@
     },
     {
       "source": "observatory/image-recipe.json",
-      "target": "image-recipes/fcb79688-67e8-4271-bbd0-2e44b1763c84.json",
+      "target": "image-recipes/8abae2a5-bd8a-4f45-8d36-8f024635c8cf.json",
       "sha256": "74b47a509df682e7ee6c8428170c256ca9b2938b53ab22065ddd4ab161a34f87",
       "size": 3248
     },
     {
       "source": "observatory/result.mp4",
-      "target": "outputs/fcb79688-67e8-4271-bbd0-2e44b1763c84.mp4",
-      "sha256": "6faa8375edb827bf004f4a9081e27ece8c453fed27ec5548fcb88f427d3670d7",
-      "size": 1069393
+      "target": "outputs/8abae2a5-bd8a-4f45-8d36-8f024635c8cf.mp4",
+      "sha256": "087e24783cc8ab0dc37bb2ce40858e3e6e66d005a2e8b24cacb54ec5f91baec7",
+      "size": 982519
     },
     {
       "source": "observatory/raw.mp4",
-      "target": "outputs/fcb79688-67e8-4271-bbd0-2e44b1763c84-raw.mp4",
-      "sha256": "6faa8375edb827bf004f4a9081e27ece8c453fed27ec5548fcb88f427d3670d7",
-      "size": 1069393
+      "target": "outputs/8abae2a5-bd8a-4f45-8d36-8f024635c8cf-raw.mp4",
+      "sha256": "087e24783cc8ab0dc37bb2ce40858e3e6e66d005a2e8b24cacb54ec5f91baec7",
+      "size": 982519
     },
     {
       "source": "observatory/guide.mp4",
-      "target": "outputs/fcb79688-67e8-4271-bbd0-2e44b1763c84-guide.mp4",
-      "sha256": "4854fca53d97c1a0f88bfff21be6ec3560cff7877825bc70dc03f3e98cfd9c15",
-      "size": 132001
+      "target": "outputs/8abae2a5-bd8a-4f45-8d36-8f024635c8cf-guide.mp4",
+      "sha256": "714d5b448cc59b67950257df1658fb30553a1386b31b7572df9caeb549423235",
+      "size": 131919
     },
     {
       "source": "observatory/poster.jpg",
       "target": "posters/observatory.jpg",
-      "sha256": "e413a2b1f7a13f1734f370ecda61ee5b6b23e3835ace719c2ee41facbdeb444d",
-      "size": 34118
+      "sha256": "f4daae86773d3f0a05acdda73611d6c48c8c35beb6daaa844fad5bf2f6ec707c",
+      "size": 34793
     },
     {
       "source": "observatory/source.png",
@@ -4534,9 +4534,9 @@
     },
     {
       "source": "observatory/render.json",
-      "target": "renders/fcb79688-67e8-4271-bbd0-2e44b1763c84.json",
-      "sha256": "5067b440c9bd672bb1c4ef3ab636d7cd0405b2ac86967aa234e7b7de94bd6c2b",
-      "size": 58097
+      "target": "renders/8abae2a5-bd8a-4f45-8d36-8f024635c8cf.json",
+      "sha256": "8025a065b16c445fe7a3076e8f134d6d143f80992280d5c454c2bb76421fab76",
+      "size": 57983
     },
     {
       "source": "previews/f97e1450ca77cd9a1e222167609ae08f2946a3b2fd3d9a1e22d9538b4165a239.jpg",

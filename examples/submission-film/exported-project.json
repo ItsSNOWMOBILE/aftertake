@@ -1,7 +1,7 @@
 {
   "format": "aftertake-film/2",
-  "id": "4533e81a-0037-47d1-aad4-e3fbc51300b2",
-  "name": "Aftertake — made here / review 4",
+  "id": "f08e2126-0b83-4096-b5d1-6dba82d3dade",
+  "name": "Aftertake — made here / review 5",
   "aspect": "landscape",
   "shots": [
     {
@@ -24,11 +24,11 @@
       }
     },
     {
-      "renderId": "39d6f902-440c-4dcf-921c-6e6392bd8695",
+      "renderId": "f15f0f87-510a-4ecb-9ef5-393fec7ea8e8",
       "start": 0.5,
       "end": 2.625,
       "title": "The tide keeps a secret",
-      "sha256": "3fa65a4ea337d68d920a22e79f836308b21d4cecf3d2f471870101271da441f4",
+      "sha256": "0082a7102a54f6419c76c8af860a3e9525beb267036a44239022948eba65ee96",
       "recipe": {
         "format": "aftertake/1",
         "name": "The tide keeps a secret",
@@ -245,7 +245,7 @@
           }
         },
         "19": {
-          "class_type": "VAEDecodeTiled",
+          "class_type": "VAEDecode",
           "inputs": {
             "samples": [
               "18",
@@ -254,11 +254,7 @@
             "vae": [
               "3",
               0
-            ],
-            "tile_size": 256,
-            "overlap": 64,
-            "temporal_size": 32,
-            "temporal_overlap": 8
+            ]
           }
         },
         "20": {
@@ -442,11 +438,11 @@
       }
     },
     {
-      "renderId": "27ab4fe6-dea7-4b02-b6f2-d1c7c3e20055",
+      "renderId": "a1bad2db-e904-4e76-a9a3-90d467dffcd9",
       "start": 0,
       "end": 4,
       "title": "The coast becomes a kingdom",
-      "sha256": "c70e21ade9eb3214b2ea1d7e2fec08e638065257baf823ea74cf29cecd1e6711",
+      "sha256": "5e0f02c4878781df0af2aaee002b0c6bbed3ebad84fe1b33cc549b662df5af0b",
       "recipe": {
         "format": "aftertake/1",
         "name": "The coast becomes a kingdom",
@@ -732,7 +728,7 @@
           }
         },
         "19": {
-          "class_type": "VAEDecodeTiled",
+          "class_type": "VAEDecode",
           "inputs": {
             "samples": [
               "18",
@@ -741,11 +737,7 @@
             "vae": [
               "3",
               0
-            ],
-            "tile_size": 256,
-            "overlap": 64,
-            "temporal_size": 32,
-            "temporal_overlap": 8
+            ]
           }
         },
         "20": {
@@ -882,7 +874,7 @@
           }
         },
         "30": {
-          "class_type": "VAEEncodeTiled",
+          "class_type": "VAEEncode",
           "inputs": {
             "pixels": [
               "29",
@@ -891,11 +883,7 @@
             "vae": [
               "3",
               0
-            ],
-            "tile_size": 256,
-            "overlap": 64,
-            "temporal_size": 32,
-            "temporal_overlap": 8
+            ]
           }
         },
         "31": {
@@ -943,7 +931,7 @@
           }
         },
         "34": {
-          "class_type": "VAEDecodeTiled",
+          "class_type": "VAEDecode",
           "inputs": {
             "samples": [
               "33",
@@ -952,11 +940,7 @@
             "vae": [
               "3",
               0
-            ],
-            "tile_size": 256,
-            "overlap": 64,
-            "temporal_size": 32,
-            "temporal_overlap": 8
+            ]
           }
         },
         "35": {
@@ -1113,11 +1097,11 @@
       }
     },
     {
-      "renderId": "39d6f902-440c-4dcf-921c-6e6392bd8695",
+      "renderId": "f15f0f87-510a-4ecb-9ef5-393fec7ea8e8",
       "start": 0,
       "end": 3,
       "title": "The tide keeps a secret",
-      "sha256": "3fa65a4ea337d68d920a22e79f836308b21d4cecf3d2f471870101271da441f4",
+      "sha256": "0082a7102a54f6419c76c8af860a3e9525beb267036a44239022948eba65ee96",
       "recipe": {
         "format": "aftertake/1",
         "name": "The tide keeps a secret",
@@ -1334,7 +1318,7 @@
           }
         },
         "19": {
-          "class_type": "VAEDecodeTiled",
+          "class_type": "VAEDecode",
           "inputs": {
             "samples": [
               "18",
@@ -1343,11 +1327,7 @@
             "vae": [
               "3",
               0
-            ],
-            "tile_size": 256,
-            "overlap": 64,
-            "temporal_size": 32,
-            "temporal_overlap": 8
+            ]
           }
         },
         "20": {
@@ -1487,7 +1467,7 @@
       }
     },
     {
-      "assetId": "9b964e7d-2a2e-4e24-aa2e-96e461859a48",
+      "assetId": "b9477f44-97e4-4643-89b5-1176f80e8c20",
       "framing": {
         "zoom": 1,
         "endZoom": 1.04,
@@ -1497,22 +1477,22 @@
       "start": 0,
       "end": 2.25,
       "title": "ui-film.mp4",
-      "sha256": "9f6bc21a391269d760014b4d0370c482dbbbb3917397f2bc8e82a450168e86ae",
+      "sha256": "9433383163397e51e228230c9dd8abc2bdae17f1197814e7bd5b836a44848895",
       "asset": {
         "kind": "video",
-        "duration": 8.25,
+        "duration": 8.5,
         "width": 1280,
         "height": 720,
-        "id": "9b964e7d-2a2e-4e24-aa2e-96e461859a48",
+        "id": "b9477f44-97e4-4643-89b5-1176f80e8c20",
         "name": "ui-film.mp4",
         "extension": ".mp4",
-        "sha256": "9f6bc21a391269d760014b4d0370c482dbbbb3917397f2bc8e82a450168e86ae",
-        "url": "/api/films/assets/9b964e7d-2a2e-4e24-aa2e-96e461859a48/media",
-        "createdAt": "2026-10-18T02:26:33.661Z"
+        "sha256": "9433383163397e51e228230c9dd8abc2bdae17f1197814e7bd5b836a44848895",
+        "url": "/api/films/assets/b9477f44-97e4-4643-89b5-1176f80e8c20/media",
+        "createdAt": "2026-10-18T03:28:29.014Z"
       }
     },
     {
-      "assetId": "1ef0b0a2-0bf7-4cc1-a6fd-fff6f9681122",
+      "assetId": "c6bd2609-6bd6-44ef-b0e0-1a975f5e4a13",
       "framing": {
         "zoom": 1,
         "endZoom": 1.04,
@@ -1522,18 +1502,18 @@
       "start": 0,
       "end": 1.8333333333333333,
       "title": "ui-titles.png",
-      "sha256": "9907633e6ded36e4b5733ef876fe7716d3bdfad6673b04ecaeb4b32cfd8ee844",
+      "sha256": "a81320ff9eea26a0b818bf591d6388a2be2767b5cbc71350323ee23b729bd659",
       "asset": {
         "kind": "image",
         "width": 1280,
         "height": 720,
         "duration": 30,
-        "id": "1ef0b0a2-0bf7-4cc1-a6fd-fff6f9681122",
+        "id": "c6bd2609-6bd6-44ef-b0e0-1a975f5e4a13",
         "name": "ui-titles.png",
         "extension": ".png",
-        "sha256": "9907633e6ded36e4b5733ef876fe7716d3bdfad6673b04ecaeb4b32cfd8ee844",
-        "url": "/api/films/assets/1ef0b0a2-0bf7-4cc1-a6fd-fff6f9681122/media",
-        "createdAt": "2026-10-18T02:21:30.816Z"
+        "sha256": "a81320ff9eea26a0b818bf591d6388a2be2767b5cbc71350323ee23b729bd659",
+        "url": "/api/films/assets/c6bd2609-6bd6-44ef-b0e0-1a975f5e4a13/media",
+        "createdAt": "2026-10-18T03:27:23.447Z"
       }
     },
     {
@@ -1606,7 +1586,7 @@
       }
     },
     {
-      "assetId": "9b964e7d-2a2e-4e24-aa2e-96e461859a48",
+      "assetId": "b9477f44-97e4-4643-89b5-1176f80e8c20",
       "framing": {
         "zoom": 1.15,
         "endZoom": 1,
@@ -1616,22 +1596,22 @@
       "start": 0,
       "end": 4.833333333333333,
       "title": "ui-film.mp4",
-      "sha256": "9f6bc21a391269d760014b4d0370c482dbbbb3917397f2bc8e82a450168e86ae",
+      "sha256": "9433383163397e51e228230c9dd8abc2bdae17f1197814e7bd5b836a44848895",
       "asset": {
         "kind": "video",
-        "duration": 8.25,
+        "duration": 8.5,
         "width": 1280,
         "height": 720,
-        "id": "9b964e7d-2a2e-4e24-aa2e-96e461859a48",
+        "id": "b9477f44-97e4-4643-89b5-1176f80e8c20",
         "name": "ui-film.mp4",
         "extension": ".mp4",
-        "sha256": "9f6bc21a391269d760014b4d0370c482dbbbb3917397f2bc8e82a450168e86ae",
-        "url": "/api/films/assets/9b964e7d-2a2e-4e24-aa2e-96e461859a48/media",
-        "createdAt": "2026-10-18T02:26:33.661Z"
+        "sha256": "9433383163397e51e228230c9dd8abc2bdae17f1197814e7bd5b836a44848895",
+        "url": "/api/films/assets/b9477f44-97e4-4643-89b5-1176f80e8c20/media",
+        "createdAt": "2026-10-18T03:28:29.014Z"
       }
     },
     {
-      "assetId": "9b964e7d-2a2e-4e24-aa2e-96e461859a48",
+      "assetId": "b9477f44-97e4-4643-89b5-1176f80e8c20",
       "framing": {
         "zoom": 1,
         "endZoom": 1.04,
@@ -1641,18 +1621,18 @@
       "start": 4.791666666666667,
       "end": 7.416666666666667,
       "title": "ui-film.mp4",
-      "sha256": "9f6bc21a391269d760014b4d0370c482dbbbb3917397f2bc8e82a450168e86ae",
+      "sha256": "9433383163397e51e228230c9dd8abc2bdae17f1197814e7bd5b836a44848895",
       "asset": {
         "kind": "video",
-        "duration": 8.25,
+        "duration": 8.5,
         "width": 1280,
         "height": 720,
-        "id": "9b964e7d-2a2e-4e24-aa2e-96e461859a48",
+        "id": "b9477f44-97e4-4643-89b5-1176f80e8c20",
         "name": "ui-film.mp4",
         "extension": ".mp4",
-        "sha256": "9f6bc21a391269d760014b4d0370c482dbbbb3917397f2bc8e82a450168e86ae",
-        "url": "/api/films/assets/9b964e7d-2a2e-4e24-aa2e-96e461859a48/media",
-        "createdAt": "2026-10-18T02:26:33.661Z"
+        "sha256": "9433383163397e51e228230c9dd8abc2bdae17f1197814e7bd5b836a44848895",
+        "url": "/api/films/assets/b9477f44-97e4-4643-89b5-1176f80e8c20/media",
+        "createdAt": "2026-10-18T03:28:29.014Z"
       }
     },
     {
@@ -1760,7 +1740,9 @@
       "end": 6.169999999999999,
       "style": "headline",
       "position": "center",
-      "animation": "fade",
+      "animation": "wipe",
+      "motionDuration": 0.55,
+      "fontSize": 130,
       "color": "#ffffff"
     },
     {
@@ -1890,7 +1872,9 @@
       "end": 40.50333333333334,
       "style": "headline",
       "position": "center",
-      "animation": "fade",
+      "animation": "typewriter",
+      "motionDuration": 1.2,
+      "fontSize": 88,
       "color": "#ffffff"
     },
     {
@@ -1930,7 +1914,9 @@
       "end": 49.50333333333334,
       "style": "headline",
       "position": "center",
-      "animation": "fade",
+      "animation": "impact",
+      "motionDuration": 0.4,
+      "fontSize": 132,
       "color": "#ffffff"
     },
     {
@@ -1940,7 +1926,9 @@
       "end": 51.17,
       "style": "headline",
       "position": "center",
-      "animation": "fade",
+      "animation": "build",
+      "motionDuration": 0.65,
+      "fontSize": 128,
       "color": "#ffffff"
     },
     {
@@ -1950,7 +1938,9 @@
       "end": 53.87833333333334,
       "style": "headline",
       "position": "center",
-      "animation": "fade",
+      "animation": "build",
+      "motionDuration": 1.2,
+      "fontSize": 112,
       "color": "#ffffff"
     },
     {
@@ -2520,6 +2510,6 @@
   "normalizeAudio": true,
   "state": "ready",
   "duration": 56.958333333333336,
-  "createdAt": "2026-10-18T02:51:40.832Z",
-  "output": "/api/films/4533e81a-0037-47d1-aad4-e3fbc51300b2/video"
+  "createdAt": "2026-10-18T03:28:37.339Z",
+  "output": "/api/films/f08e2126-0b83-4096-b5d1-6dba82d3dade/video"
 }

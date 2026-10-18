@@ -44,7 +44,7 @@ def main():
         if len(data) != item['size'] or hashlib.sha256(data).hexdigest() != item['sha256']:
             raise ValueError('Example checksum mismatch: ' + item['source'])
     for name, data in blobs.items():
-        if name.startswith(('docs/assets/', 'docs/castle/', 'examples/')):
+        if name.startswith(('docs/assets/', 'docs/castle/', 'docs/type/', 'examples/')):
             relative = name.removeprefix('docs/') if name.startswith('docs/') else name
             destination = (output / relative).resolve()
             if output not in destination.parents:
