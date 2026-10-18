@@ -1,5 +1,9 @@
 # Submission draft — source and demo published
 
+**Review boundary:** Jay will review the entry and make the contest submission
+personally. This document is a draft for that review; no registration,
+submission or social post is authorized by its contents.
+
 Project: **Aftertake**
 
 Primary target: Open Weights Only. Also demonstrate the cue system's novelty
@@ -44,9 +48,12 @@ retain the seed and executed graph. Review the frame before attaching it to the
 video recipe. The crystal-forest example includes both the image-editing recipe
 and the finished two-stage LTX video, all generated with local open weights.
 
-An editable film desk trims and orders up to eight completed takes, preserving
-source sound where available. Its 720p exports include a portable shot manifest
-with output hashes, recipes and actual workflows. Rotated phone footage stays
+An editable film desk trims and orders up to 48 completed takes, imported clips
+or stills. Timed typography includes headline, caption and kicker treatments,
+fade/rise animation, positions and colors. Voiceover clips can be imported or
+generated locally with open-weight Kokoro. Exports mix narration and original
+sound and retain an editable project with content hashes, recipes, actual
+workflows, title timing and voice provenance. Rotated phone footage stays
 upright throughout import, cue preview and generation.
 
 Nine real examples include source media, recipes, actual graphs and outputs.

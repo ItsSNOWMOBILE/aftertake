@@ -169,12 +169,32 @@ New region-edit exports preserve source sound at the selected trim point. Frame
 animation is silent. Rotated and mirrored phone footage uses the same upright
 orientation in the browser, cue preview and render.
 
-The film desk joins up to eight finished takes with editable cuts. Export a
-720p landscape, portrait or square MP4 and a portable shot manifest containing
-the source recipes, actual workflows and output hashes. Original sound carries
-through; silent takes receive silence. Import a manifest to restore its cut list
-when the matching finished takes are present. Assembly needs the Python runtime,
-but no GPU or additional model downloads.
+The film desk joins up to 48 finished takes, imported videos or stills. Trim and
+reorder cuts, add timed headline/caption/kicker layers with fade or rise motion,
+then mix voiceover clips against the original sound. The draft player previews
+cuts, titles and audio. Export a 720p landscape, portrait or square MP4 and an
+editable `aftertake-film/2` project containing media hashes, source recipes,
+actual workflows, title timing and narration receipts. Existing version-1 film
+manifests remain readable. Restore a project after importing its original media;
+identity follows content hashes, so local asset IDs can differ.
+
+Import your own recording or install optional local Kokoro narration:
+
+```sh
+python scripts/setup-narration.py
+```
+
+This installs a separate CPU environment and approximately 354 MB of pinned,
+hash-checked open weights. Choose a generic preset voice, enter a script and
+click **Voice script**. Its WAV, text, voice, speed and model hashes stay with
+the film. No external voice API or voice cloning is used. Film export itself
+needs the normal Python runtime and no GPU; narration weights are optional.
+See [voice model receipts](docs/models-narration.json).
+
+To edit/export films without installing the full generation engine, use
+`python scripts/setup-film.py` before `pnpm demo`. This small CPU-only runtime
+can import footage and export the bundled submission project. The studio
+automatically uses it when the normal engine Python environment is absent.
 
 ## Try the examples first
 

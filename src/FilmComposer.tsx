@@ -1,0 +1,216 @@
+import { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowUp, Clapperboard, Download, LoaderCircle, Mic, Pause, Play, Plus, Type, Upload, X } from 'lucide-react';
+import { renderDimensions, type Render } from './domain';
+import { filmDraftSchema, type Film, type FilmDraft, type FilmAsset } from './film';
+import { apiFetch, browserDemo, mediaUrl } from './transport';
+import './film.css';
+
+async function request<T>(url: string, init?: RequestInit): Promise<T> {
+  const response = await apiFetch(url, init), body = await response.json();
+  if (!response.ok) throw Error(body.error || 'Film request failed.');
+  return body;
+}
+const json = (body: unknown): RequestInit => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+const rounded = (number: number) => Math.round(number * 24) / 24;
+const display = (number: number) => Number(number.toFixed(3));
+type Title = NonNullable<FilmDraft['titles']>[number];
+
+function DraftPlayer({ draft, assets, renders, time, setTime }: { draft: FilmDraft; assets: FilmAsset[]; renders: Render[]; time: number; setTime: (time: number) => void }) {
+  const [playing, setPlaying] = useState(false);
+  const video = useRef<HTMLVideoElement>(null), audio = useRef<(HTMLAudioElement | null)[]>([]);
+  const duration = draft.shots.reduce((sum, shot) => sum + shot.end - shot.start, 0);
+  let offset = 0, current = 0;
+  for (let index = 0; index < draft.shots.length; index++) {
+    current = index;
+    if (time < offset + draft.shots[index].end - draft.shots[index].start || index === draft.shots.length - 1) break;
+    offset += draft.shots[index].end - draft.shots[index].start;
+  }
+  const shot = draft.shots[current], asset = assets.find(asset => asset.id === shot?.assetId), take = renders.find(take => take.id === shot?.renderId);
+  const source = asset?.url || take?.output;
+  const sourceTime = shot ? shot.start + Math.max(0, Math.min(time - offset, shot.end - shot.start - 1 / 24)) : 0;
+  useEffect(() => {
+    if (!playing) return;
+    const start = performance.now(), origin = time;
+    let frame = 0;
+    const tick = (now: number) => {
+      const next = Math.min(duration, origin + (now - start) / 1000);
+      setTime(next);
+      if (next >= duration) setPlaying(false); else frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick); return () => cancelAnimationFrame(frame);
+  // The clock owns playback time until paused; scrubbing pauses it first.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing, duration]);
+  useEffect(() => {
+    const element = video.current;
+    if (element) {
+      if (Math.abs(element.currentTime - sourceTime) > .15) element.currentTime = sourceTime;
+      element.volume = draft.sourceVolume ?? 1;
+      if (playing) void element.play().catch(() => {}); else element.pause();
+    }
+    (draft.audio || []).forEach((track, index) => {
+      const element = audio.current[index]; if (!element) return;
+      const local = time - track.start, active = local >= 0 && local < track.sourceEnd - track.sourceStart;
+      element.volume = Math.min(1, track.volume);
+      if (active && Math.abs(element.currentTime - (track.sourceStart + local)) > .15) element.currentTime = track.sourceStart + local;
+      if (playing && active) void element.play().catch(() => {}); else element.pause();
+    });
+  }, [time, playing, sourceTime, source, draft.audio, draft.sourceVolume]);
+  return <div className="draft-preview">
+    <div className={`draft-picture ${draft.aspect}`}>
+      {source && (asset?.kind === 'image' ? <img src={mediaUrl(source)} alt={asset.name}/> : <video key={source} ref={video} src={mediaUrl(source)} playsInline preload="auto" onLoadedMetadata={() => { if (video.current) video.current.currentTime = sourceTime; }}/>) }
+      {!source && <span>Your film starts here.</span>}
+      {(draft.titles || []).filter(title => time >= title.start && time < title.end).map(title => {
+        const fade = Math.min(.25, (title.end - title.start) / 3);
+        const opacity = title.animation === 'none' ? 1 : Math.min(1, (time-title.start)/fade, (title.end-time)/fade);
+        return <div key={title.id} className={`draft-title ${title.style} ${title.position}`} style={{ color: title.color, opacity,
+          translate: title.animation === 'rise' ? `0 ${-18*(1-Math.min(1,(time-title.start)/.35))}px` : undefined }}><span>{title.text}</span></div>;
+      })}
+    </div>
+    {(draft.audio || []).map((track, index) => { const asset = assets.find(asset => asset.id === track.assetId);
+      return asset && <audio key={`${track.assetId}-${index}`} ref={element => { audio.current[index] = element; }} src={mediaUrl(asset.url)} preload="auto"/>; })}
+    <div className="draft-transport"><button aria-label={playing ? 'Pause film draft' : 'Play film draft'} disabled={!duration} onClick={() => { if (time >= duration) setTime(0); setPlaying(!playing); }}>{playing ? <Pause size={16}/> : <Play size={16}/>}</button>
+      <input aria-label="Film playhead" type="range" min={0} max={Math.max(duration, .001)} step={1/24} value={Math.min(time, duration)} onChange={event => { setPlaying(false); setTime(Number(event.target.value)); }}/><output>{time.toFixed(1)} / {duration.toFixed(1)}s</output></div>
+    <div className="film-mini-timeline" aria-label="Film shot timeline">{draft.shots.map((shot, index) => {
+      const before = draft.shots.slice(0,index).reduce((sum, cut) => sum+cut.end-cut.start,0);
+      return <button key={index} className={index === current ? 'active' : ''} style={{ flexGrow: shot.end-shot.start }} onClick={() => { setPlaying(false); setTime(before); }} aria-label={`Preview shot ${index+1}`} title={`Shot ${index+1} · ${(shot.end-shot.start).toFixed(2)}s`}>{String(index+1).padStart(2,'0')}</button>;
+    })}</div>
+    <small>Draft preview · Export for final typography and audio mix.</small>
+  </div>;
+}
+
+export default function FilmComposer({ renders, titles }: { renders: Render[]; titles: Record<string,string> }) {
+  const [draft, setDraft] = useState<FilmDraft>(() => {
+    try { return filmDraftSchema.parse(JSON.parse(localStorage.getItem('aftertake-film-draft') || 'null')); }
+    catch { return { name: 'An ordinary place, otherwise', aspect: 'landscape', shots: [], titles: [], audio: [], sourceVolume: 1, normalizeAudio: true }; }
+  });
+  const [films, setFilms] = useState<Film[]>([]), [assets, setAssets] = useState<FilmAsset[]>([]);
+  const [error, setError] = useState(''), [busy, setBusy] = useState(''), [selected, setSelected] = useState('');
+  const [choice, setChoice] = useState(''), [audioChoice, setAudioChoice] = useState(''), [time, setTime] = useState(0);
+  const [text, setText] = useState(''), [voice, setVoice] = useState('af_heart'), [speed, setSpeed] = useState(1);
+  const upload = useRef<HTMLInputElement>(null), manifestInput = useRef<HTMLInputElement>(null);
+  const finished = renders.filter(take => take.state === 'succeeded' && take.output);
+  const visualAssets = assets.filter(asset => asset.kind !== 'audio'), audioAssets = assets.filter(asset => asset.kind === 'audio');
+  const duration = draft.shots.reduce((sum, shot) => sum+shot.end-shot.start,0), pending = films.some(film => film.state === 'assembling');
+  const preview = films.find(film => film.id === selected) || films.find(film => film.state === 'ready');
+  useEffect(() => { localStorage.setItem('aftertake-film-draft', JSON.stringify(draft)); }, [draft]);
+  useEffect(() => {
+    let live = true;
+    const refresh = () => {
+      void request<Film[]>('/api/films').then(found => { if (live) setFilms(found); }).catch(e => { if (live) setError(e.message); });
+      if (!browserDemo) void request<FilmAsset[]>('/api/films/assets').then(found => { if (live) setAssets(found); }).catch(e => { if (live) setError(e.message); });
+    };
+    refresh(); const interval = setInterval(refresh, pending ? 1500 : 10000);
+    return () => { live = false; clearInterval(interval); };
+  }, [pending]);
+  function addShot(value: string) {
+    const [kind, id] = value.split(':');
+    const take = finished.find(take => take.id === id), asset = visualAssets.find(asset => asset.id === id);
+    const end = kind === 'take' && take ? Math.floor(renderDimensions(take.recipe).duration*24)/24 : asset?.kind === 'image' ? 5 : Math.floor((asset?.duration || 0)*24)/24;
+    if (end >= .25) setDraft({ ...draft, shots: [...draft.shots, { ...(kind === 'take' ? { renderId: id } : { assetId: id }), start: 0, end }] });
+  }
+  function addAudio(asset: FilmAsset) {
+    const start = rounded(Math.min(time, Math.max(0,duration-.25))), length = Math.min(asset.duration, Math.max(.1,duration-start));
+    setDraft(current => ({ ...current, audio: [...(current.audio || []), { assetId: asset.id, start, sourceStart: 0, sourceEnd: length, volume: 1 }] }));
+  }
+  async function importAsset(file?: File) {
+    if (!file) return;
+    setBusy('Importing media…'); setError('');
+    try {
+      if (file.size > 100*1024*1024) throw Error('Use a media file under 100 MB.');
+      const asset = await request<FilmAsset>(`/api/films/assets?name=${encodeURIComponent(file.name)}`, { method:'POST', headers:{'Content-Type':'application/octet-stream'}, body:file });
+      setAssets(all => [asset,...all]);
+      if (asset.kind === 'audio') setAudioChoice(asset.id); else setChoice(`asset:${asset.id}`);
+    } catch (error) { setError((error as Error).message); } finally { setBusy(''); }
+  }
+  async function narrate() {
+    setBusy('Voicing locally…'); setError('');
+    try {
+      const asset = await request<FilmAsset>('/api/films/narration', json({ text, voice, speed }));
+      setAssets(all => [asset,...all]); setAudioChoice(asset.id); addAudio(asset);
+    } catch (error) { setError((error as Error).message); } finally { setBusy(''); }
+  }
+  async function assemble() {
+    setBusy('Sending film…'); setError('');
+    try {
+      const film = await request<Film>('/api/films', json(draft));
+      setFilms(all => [film,...all]); setSelected(film.id);
+    } catch (error) { setError((error as Error).message); } finally { setBusy(''); }
+  }
+  async function importManifest(file?: File) {
+    if (!file) return; setError('');
+    try {
+      if (file.size > 2*1024*1024) throw Error('Use a film manifest under 2 MB.');
+      const resolved = await request<FilmDraft>('/api/films/resolve', { method:'POST',headers:{'Content-Type':'application/json'},body:await file.text() });
+      setDraft(filmDraftSchema.parse(resolved)); setTime(0);
+    } catch (error) { setError((error as Error).message); }
+  }
+  function titleChange(id: string, change: Partial<Title>) { setDraft({ ...draft, titles: draft.titles?.map(title => title.id === id ? {...title,...change} : title) }); }
+  return <section className="film-desk" aria-label="Film assembly">
+    <div className="film-heading"><div><div className="eyebrow">02 / ASSEMBLE</div><h2>Cut. Title. Tell the story.</h2></div><Clapperboard size={24}/></div>
+    <p>Bring your takes, footage and stills. Add timed typography and a local voiceover. Export a finished film with its editable project.</p>
+    <div className="film-tools"><button className="button" disabled={browserDemo || !!busy} onClick={() => upload.current?.click()}><Upload size={14}/>Import media</button>
+      <button className="film-import" disabled={browserDemo} onClick={() => manifestInput.current?.click()}>Import film project ↗</button>
+      <input hidden type="file" accept="video/*,image/*,audio/*,.mkv,.flac,.m4a" ref={upload} onChange={event => { void importAsset(event.target.files?.[0]); event.target.value=''; }}/>
+      <input hidden type="file" accept="application/json,.json" ref={manifestInput} onChange={event => { void importManifest(event.target.files?.[0]); event.target.value=''; }}/></div>
+    <div className="film-settings"><label>Film name<input aria-label="Film name" maxLength={100} value={draft.name} onChange={event => setDraft({...draft,name:event.target.value})}/></label><label>Canvas<select aria-label="Film canvas" value={draft.aspect} onChange={event => setDraft({...draft,aspect:event.target.value as FilmDraft['aspect']})}><option value="landscape">16:9 · 720p</option><option value="portrait">9:16 · 720p</option><option value="square">1:1 · 720p</option></select></label></div>
+    <DraftPlayer draft={draft} assets={assets} renders={renders} time={time} setTime={setTime}/>
+    <details className="film-editor-section" open><summary>01 / Picture <span>{draft.shots.length} cuts</span></summary>
+      <div className="film-add"><select aria-label="Take to add" value={choice || (finished[0] ? `take:${finished[0].id}` : '')} onChange={event => setChoice(event.target.value)}>
+        <option disabled value="">Choose footage</option><optgroup label="Finished takes">{finished.map(take => <option key={take.id} value={`take:${take.id}`}>{titles[take.id] || take.recipe.name}</option>)}</optgroup>
+        <optgroup label="Imported footage and stills">{visualAssets.map(asset => <option key={asset.id} value={`asset:${asset.id}`}>{asset.name}</option>)}</optgroup></select>
+        <button className="button" disabled={draft.shots.length >= 48 || !choice && !finished.length} onClick={() => addShot(choice || `take:${finished[0]?.id}`)}><Plus size={14}/>Add shot</button></div>
+      <ol className="film-shots">{draft.shots.map((shot,index) => {
+        const take = renders.find(take => take.id === shot.renderId), asset = assets.find(asset => asset.id === shot.assetId);
+        const max = take ? renderDimensions(take.recipe).duration : asset?.duration || shot.end;
+        function change(key:'start'|'end', value:number) {
+          if (!Number.isFinite(value)) return;
+          const next = {...shot,[key]:key === 'start' ? Math.max(0,Math.min(shot.end-.25,value)) : Math.max(shot.start+.25,Math.min(max,value))};
+          setDraft({...draft,shots:draft.shots.map((shot,i) => i === index ? next : shot)});
+        }
+        function move(delta:number) { const shots=[...draft.shots]; [shots[index],shots[index+delta]]=[shots[index+delta],shots[index]]; setDraft({...draft,shots}); }
+        return <li key={index}><span className="film-shot-number">{String(index+1).padStart(2,'0')}</span><div className="film-shot-body"><strong>{take ? titles[take.id] || take.recipe.name : asset?.name || 'Import the original media'}</strong>
+          <div className="film-trims"><label>In<input aria-label={`Shot ${index+1} in`} type="number" min={0} max={shot.end-.25} step={1/24} value={display(shot.start)} onChange={event => change('start',Number(event.target.value))}/></label><label>Out<input aria-label={`Shot ${index+1} out`} type="number" min={shot.start+.25} max={max} step={1/24} value={display(shot.end)} onChange={event => change('end',Number(event.target.value))}/></label><span>{(shot.end-shot.start).toFixed(2)}s</span></div></div>
+          <div className="film-order"><button title={`Move shot ${index+1} up`} disabled={!index} onClick={() => move(-1)}><ArrowUp size={14}/></button><button title={`Move shot ${index+1} down`} disabled={index === draft.shots.length-1} onClick={() => move(1)}><ArrowDown size={14}/></button><button title={`Remove shot ${index+1}`} onClick={() => setDraft({...draft,shots:draft.shots.filter((_,i) => i !== index)})}><X size={14}/></button></div></li>;
+      })}</ol>
+    </details>
+    <details className="film-editor-section" open><summary>02 / Typography <span>{draft.titles?.length || 0} layers</span></summary>
+      <button className="button" disabled={duration < .25 || (draft.titles?.length || 0) >= 80} onClick={() => {
+        const start=rounded(Math.min(time,Math.max(0,duration-1)));
+        setDraft({...draft,titles:[...(draft.titles || []),{id:crypto.randomUUID(),text:'Make it your own.',start,end:Math.min(duration,start+3),style:'headline',position:'center',animation:'rise',color:'#d5e991'}]});
+      }}><Type size={14}/>Add title at playhead</button>
+      {(draft.titles || []).map((title,index) => <div className="film-layer" key={title.id}>
+        <div className="film-layer-heading"><strong>Title {index+1}</strong><button aria-label={`Remove title ${index+1}`} onClick={() => setDraft({...draft,titles:draft.titles?.filter(item => item.id !== title.id)})}><X size={14}/></button></div>
+        <textarea aria-label={`Title ${index+1} text`} value={title.text} maxLength={240} rows={2} onChange={event => titleChange(title.id,{text:event.target.value})}/>
+        <div className="film-layer-settings"><label>From<input aria-label={`Title ${index+1} start`} type="number" min={0} max={duration} step={1/24} value={display(title.start)} onChange={event => titleChange(title.id,{start:Number(event.target.value)})}/></label><label>Until<input aria-label={`Title ${index+1} end`} type="number" min={0} max={duration} step={1/24} value={display(title.end)} onChange={event => titleChange(title.id,{end:Number(event.target.value)})}/></label>
+          <label>Style<select aria-label={`Title ${index+1} style`} value={title.style} onChange={event => titleChange(title.id,{style:event.target.value as Title['style']})}><option value="headline">Headline</option><option value="caption">Caption</option><option value="kicker">Kicker</option></select></label>
+          <label>Position<select aria-label={`Title ${index+1} position`} value={title.position} onChange={event => titleChange(title.id,{position:event.target.value as Title['position']})}><option value="top">Top</option><option value="center">Center</option><option value="bottom">Bottom</option></select></label>
+          <label>Motion<select aria-label={`Title ${index+1} animation`} value={title.animation} onChange={event => titleChange(title.id,{animation:event.target.value as Title['animation']})}><option value="rise">Rise</option><option value="fade">Fade</option><option value="none">Still</option></select></label>
+          <label>Color<input aria-label={`Title ${index+1} color`} type="color" value={title.color} onChange={event => titleChange(title.id,{color:event.target.value})}/></label></div>
+      </div>)}
+    </details>
+    <details className="film-editor-section" open><summary>03 / Voice & sound <span>{draft.audio?.length || 0} clips</span></summary>
+      <label className="film-source-volume">Original sound <input aria-label="Film original sound volume" type="range" min={0} max={1} step={.01} value={draft.sourceVolume ?? 1} onChange={event => setDraft({...draft,sourceVolume:Number(event.target.value)})}/><output>{Math.round((draft.sourceVolume ?? 1)*100)}%</output></label>
+      <label className="film-source-volume"><input type="checkbox" aria-label="Normalize final film audio" checked={draft.normalizeAudio ?? false} onChange={event => setDraft({...draft,normalizeAudio:event.target.checked})}/>Normalize final mix · consistent web playback volume</label>
+      <label className="film-narration-label">Narration script<textarea aria-label="Narration script" placeholder="Tell the story. Your voiceover runs locally with open weights." rows={4} maxLength={3000} value={text} onChange={event => setText(event.target.value)}/></label>
+      <div className="film-voice-controls"><label>Voice<select aria-label="Narration voice" value={voice} onChange={event => setVoice(event.target.value)}><option value="af_heart">Heart · US</option><option value="af_sarah">Sarah · US</option><option value="am_michael">Michael · US</option><option value="bm_george">George · UK</option></select></label>
+        <label>Speed<input aria-label="Narration speed" type="number" min={.8} max={1.3} step={.05} value={speed} onChange={event => setSpeed(Number(event.target.value))}/></label>
+        <button className="button" disabled={browserDemo || !!busy || !text.trim() || !duration || (draft.audio?.length || 0) >= 32} onClick={() => void narrate()}><Mic size={14}/>Voice script</button></div>
+      <small>Local Kokoro · open weights · generic preset voices. Generated clips remain available below.</small>
+      <div className="film-add"><select aria-label="Audio to add" value={audioChoice || audioAssets[0]?.id || ''} onChange={event => setAudioChoice(event.target.value)}><option disabled value="">Import audio or voice a script</option>{audioAssets.map(asset => <option key={asset.id} value={asset.id}>{asset.name} · {asset.duration.toFixed(1)}s</option>)}</select><button className="button" disabled={!duration || !audioAssets.length || (draft.audio?.length || 0) >= 32} onClick={() => { const asset=audioAssets.find(asset => asset.id === (audioChoice || audioAssets[0]?.id)); if(asset) addAudio(asset); }}><Plus size={14}/>Add audio</button></div>
+      {(draft.audio || []).map((track,index) => { const asset=assets.find(asset => asset.id === track.assetId);
+        function change(change:Partial<typeof track>) { setDraft({...draft,audio:draft.audio?.map((item,i) => i === index ? {...item,...change} : item)}); }
+        return <div className="film-layer" key={`${track.assetId}-${index}`}><div className="film-layer-heading"><strong>{asset?.name || 'Import the original audio'}</strong><button aria-label={`Remove audio ${index+1}`} onClick={() => setDraft({...draft,audio:draft.audio?.filter((_,i) => i !== index)})}><X size={14}/></button></div>
+          {asset && <audio src={mediaUrl(asset.url)} controls preload="metadata" aria-label={`Audio ${index+1} preview`}/>}
+          <div className="film-layer-settings"><label>At<input aria-label={`Audio ${index+1} start`} type="number" min={0} max={duration} step={1/24} value={display(track.start)} onChange={event => change({start:Number(event.target.value)})}/></label><label>In<input aria-label={`Audio ${index+1} in`} type="number" min={0} max={asset?.duration} step={.01} value={display(track.sourceStart)} onChange={event => change({sourceStart:Number(event.target.value)})}/></label><label>Out<input aria-label={`Audio ${index+1} out`} type="number" min={.1} max={asset?.duration} step={.01} value={display(track.sourceEnd)} onChange={event => change({sourceEnd:Number(event.target.value)})}/></label><label>Level<input aria-label={`Audio ${index+1} volume`} type="number" min={0} max={2} step={.05} value={track.volume} onChange={event => change({volume:Number(event.target.value)})}/></label></div>
+          {asset?.narration && <details className="narration-receipt"><summary>Voice script & receipt</summary><p>{asset.narration.text}</p><small>{asset.narration.model} · {asset.narration.voice} · {asset.narration.speed}×</small></details>}
+        </div>;
+      })}
+    </details>
+    <div className="film-export"><span>{draft.shots.length} shots · {duration.toFixed(2)}s · 24 fps</span><button className="button" disabled={browserDemo || !!busy || pending || !draft.shots.length || !draft.name.trim()} onClick={() => void assemble()}>{busy || pending ? <LoaderCircle className="spin" size={14}/> : <Clapperboard size={14}/>} {busy || (pending ? 'Exporting film…' : 'Export film')}</button></div>
+    {browserDemo && <p className="browser-film-note">Arrange recorded takes and titles here. Import, narration and export run in your local studio.</p>}
+    {error && <p role="alert">{error}</p>}{films[0]?.state === 'failed' && <p role="alert">{films[0].error}</p>}
+    {preview?.state === 'ready' && <div className="film-preview"><p className="changed-note">Last exported film · Export again to apply your latest edits.</p><video key={preview.id} src={mediaUrl(preview.output!)} controls playsInline preload="metadata" aria-label="Exported film preview"/><div><strong>{preview.name}</strong><a className="button" href={mediaUrl(preview.output!)} download={`${preview.name}.mp4`}><Download size={13}/>Film</a><a href={mediaUrl(`/api/films/${preview.id}/manifest`)} download>Editable film project ↗</a></div></div>}
+    {films.filter(film => film.state === 'ready').length > 1 && <div className="film-history">{films.filter(film => film.state === 'ready').map(film => <button key={film.id} onClick={() => setSelected(film.id)}>{film.name} · {film.duration.toFixed(1)}s</button>)}</div>}
+  </section>;
+}

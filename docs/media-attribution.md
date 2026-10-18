@@ -91,3 +91,20 @@ falls and Reclaimed assets. It scales their displayed frames into captioned
 1080 × 1920 layouts; that canvas size does not represent native generation
 resolution. It introduces no outside footage, image model or soundtrack.
 Pexels and original-robot credits are retained in its closing card and metadata.
+
+## Narrated submission film
+
+The narrated film uses actual Aftertake UI captures, the same credited Pexels
+room/forest excerpts and the original procedural robot. Its titles, cuts and
+audio mix are exported by Aftertake's Film editor. The editable project and
+original voice clips are included under `examples/submission-film/`.
+
+Narration is a generic synthetic preset (`af_heart`) generated locally with
+[hexgrad/Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M), whose weights
+are Apache-2.0, via the MIT-licensed
+[kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) CPU runtime. The
+conversion release, checksums and runtime version are pinned in
+`models-narration.json`. No outside voice recording, identity clone, closed
+inference API or music track is used. The transcript and per-clip receipts
+remain with the project. Existing model/source terms still apply to the images
+and videos. App typography uses the bundled OFL fonts with their license files.

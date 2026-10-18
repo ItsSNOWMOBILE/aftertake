@@ -3,7 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownToLine, ArrowLeftRight, ArrowUpRight, AudioLines, Brush, Check, ChevronDown, CircleHelp, Clapperboard, Download, Eraser, Film, FolderOpen, Layers2, LoaderCircle, Maximize2, Pause, Play, Plus, Redo2, RotateCcw, Settings2, Share2, SlidersHorizontal, Sparkles, Undo2, Upload, Volume2, VolumeX, X } from 'lucide-react';
 import { cueEnvelope, findImportedClip, presets, presetPrompt, projectSchema, renderDimensions, renderSettingsKey, usesCue, type Clip, type Engine, type Recipe, type Render, type Stroke } from './domain';
 import './style.css';
-import FilmDesk from './FilmDesk';
+import FilmDesk from './FilmComposer';
 import RecipeLibrary from './RecipeLibrary';
 import { applyTemplate, type Template } from './templates';
 import EditReference from './EditReference';

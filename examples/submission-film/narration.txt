@@ -1,0 +1,26 @@
+0.5s — 11.8s
+Creative tools should let you direct the shot, and keep the work. Meet Aftertake, an open studio built with the Comfy Developer Platform.
+
+12.3s — 27.7s
+Start with your own footage. Paint what changes. Protect what stays. Then shape when the transformation arrives. The same moment can become a portal, liquid gold, or a room reclaimed by nature.
+
+28.3s — 42.7s
+Create an edited frame with Qwen Image Edit, then use it to guide the video. Or give your shot a destination with starting and ending frames. The images guide generation; review the result.
+
+43.3s — 53.7s
+Direct a new shot from a still. Choose a camera move, lens character, lighting, and color. Your controls become the actual generation prompt.
+
+54.3s — 68.7s
+For character work, create an appearance, then transfer a performance with Wan Animate. This is our own robot driving a knitted bear. Adjust motion strength, or confine the change with a painted cue.
+
+69.3s — 82.7s
+Every take keeps its recipe and executed workflow. The official Comfy S D K runs local open weight models. Fork the code, inspect the examples, and bring your own footage.
+
+83.2s — 97.7s
+Then finish the story here. Arrange the cuts. Add animated typography. Voice a script locally with Kokoro, or import your own recording. Export the film, and keep its editable project.
+
+98.3s — 109.7s
+And one more thing. This demo was cut, titled, voiced, and exported in Aftertake. You are looking at the project that made it.
+
+110.1s — 115.7s
+Open code. Open weights. Make the next take yours.

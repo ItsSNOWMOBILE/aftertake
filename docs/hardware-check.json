@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-10-18T00:41:00Z",
+  "cpu": "Intel Core Ultra 9 285K",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "npu": {
+    "name": "Intel AI Boost",
+    "windowsStatus": "OK",
+    "openvinoVersion": "2026.4.1-22982-e213a147257-releases/2026/4",
+    "availableDevices": ["CPU", "GPU.0", "GPU.1", "NPU"],
+    "capabilities": ["FP16", "INT8", "EXPORT_IMPORT"],
+    "actualInferenceTest": {"device": "NPU", "model": "Static float32 add-and-ReLU, shape [1,32]", "resultCorrect": true, "compileAndInferSeconds": 0.6044637000013608},
+    "kokoroConversion": {"status": "unsupported-by-tested-converter", "operations": ["SequenceAt-17", "SplitToSequence-17"], "details": "OpenVINO could not convert the pinned Kokoro ONNX graph because of dynamic sequence operations. This is a converter limitation; no Kokoro inference on the NPU is claimed."},
+    "useInCurrentApp": "Not enabled. Narration uses verified ONNX Runtime CPU inference; image/video generation uses the RTX GPU through ComfyUI."
+  }
+}

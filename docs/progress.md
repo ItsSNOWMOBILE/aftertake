@@ -827,10 +827,34 @@ download hit `ERR_BLOCKED_BY_CLIENT`; the user completed the ordinary download.
 
 ## Remaining work
 
+### Narrated film editor and review draft — October 17, 2026
+
+- Film assembly now supports 48 cuts, imported footage/stills, timed typography,
+  local Kokoro narration and voiceover mixing. Version-1 projects remain readable;
+  version-2 projects retain content hashes and editable title/audio settings.
+- A real 116-second review draft was exported by the app's **Export film** button:
+  22 cuts, 24 title layers and nine locally generated voice clips. All 2,784 frames
+  decode on the 24 fps grid, stereo sound is present, and embedded project data
+  matches the app's exported manifest. The editable sources live under
+  `examples/submission-film/`. This remains a draft pending stronger footage.
+- Restricting title-image processing to visible intervals reduced the full CPU
+  export to 38.52 seconds on this workstation. Generation still runs through the
+  native Comfy/PyTorch GPU stack; export is native FFmpeg controlled by Python.
+- 43 TypeScript tests and the production build pass. A real Python render test
+  verifies cuts, title intervals, delayed audio, normalization and MP4 provenance.
+- Intel AI Boost is present and passed a real OpenVINO NPU inference test.
+  The current Kokoro ONNX graph fails OpenVINO conversion on dynamic sequence
+  operators; narration therefore uses the verified CPU runtime. See
+  `hardware-check.json`; no model-level NPU acceleration is claimed.
+- A new local source pack contains four Full HD Pexels clips: neon city,
+  coastal lighthouse, misty mountains and a studio dancer, plus twelve extracted
+  original stills. Authors, source URLs, file hashes and license links are retained
+  locally. Candidate results will be reviewed before inclusion in public examples.
+
 - Continue edge, motion-tracking and prompt-following quality work.
 - Review the published demo against the final submission form requirements.
-- Refresh the public video with motion transfer and the ending-frame workflow.
-- Publish the required social post; register/submit the entry with final terms reviewed.
+- Refresh the public video with the narrated edit, authentic editor reveal and stronger cinematic footage.
+- Prepare social/entry drafts for Jay's review. Jay will make the contest submission personally; do not submit on his behalf.
 - Award outcome remains external and unverified (official announcement date: November 6).
 
 The included source study is original procedural media. Blender-derived
