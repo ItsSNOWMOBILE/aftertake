@@ -1,5 +1,34 @@
 # Build evidence — October 18, 2026
 
+## Local lower-face performance finish
+
+The character section's provenance is Wan Animate followed by a reviewed SAM
+subject/foreground composite. It is not an LTX talking-head pass, and its source
+excerpt is silent. Three initial LivePortrait trials did not improve it enough
+to replace the shot. A corrected fixed driving crop and a compact tracked
+lower-face blend produced the subsequent candidate in `examples/face-performance/`.
+
+The optional `create-face-performance.py` utility verifies both media hashes,
+the pinned official code revision and six model files before local inference.
+It rejects short or mismatched frame clocks. LivePortrait runs on CUDA and
+203-point landmarks run on CPU; no InsightFace detection weights or NPU are used.
+It retains the measured plate head pose and writes an alpha movie and receipt.
+This is a separate command-line utility, not an added UI control or MCP tool.
+
+All 73 decoded face crops and synchronized before/after playback were reviewed.
+On this one source performance, tracked lip-ratio correlation rises from .843
+to .953 and mean absolute error drops about 24%. This geometric diagnostic is
+not a perceptual-quality or viseme score. Protected pixels are exact before
+encoding; the mean decoded RGB difference outside the matte is 1.69/255.
+Head-turn fidelity remains limited. The source's wide-open mouth is part of its
+original acting. See `/cast/performance.html` and `docs/face-performance.md`.
+
+The revised 71.67-second judge project retains its narration and cut clocks,
+uses the refined lower-face footage and explicitly labels the pass. Its native
+editor reveal was freshly recorded at 1280 × 720 from the updated project.
+Forty-one Python tests pass, including rejection of a mismatched driver clock
+and insufficient source coverage. Jay's review and submission remain pending.
+
 ## Reviewed local script drafts
 
 Film's narrated-cut panel now offers **Draft from a brief**. An optional pinned

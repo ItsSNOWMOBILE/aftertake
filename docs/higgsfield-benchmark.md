@@ -43,7 +43,7 @@ behavior has been inspected.
 | Long continuous generation and native 1080p/4K delivery | Missing; current finished generation is short and film export is 720p |
 | Film cuts, imported footage/stills, typography and voiceover | Implemented locally; 48 cuts, timed type, generic local Kokoro voices, a measured narrated-cut builder and editable projects |
 | Prompt-driven motion design and kinetic typography | Partial: editable entrances plus Follow voice word highlights using Kokoro timing estimates, with manual word adjustment; freeform generative motion graphics remain missing |
-| Full character/avatar audio performance workflows | Missing; local narration and audio mixing alone do not establish this capability |
+| Full character/avatar audio performance workflows | Missing; local narration and audio mixing alone do not establish this capability. A separate experimental LivePortrait utility refines video-driven mouth expression in a tracked lower-face region; it does not implement audio-driven dialogue or head-turn repair |
 | Agent generation and editing via MCP | Implemented locally: nineteen typed tools cover native image/frame/video generation, optional local script drafts, inspection, measured narration, persistent beat plans and native exports; the product-shot chain is verified live, while broad automated creative direction remains unproven |
 | Managed cloud rendering, accounts, billing, shared projects and public generation API | Missing; current hosted site reviews recorded examples |
 

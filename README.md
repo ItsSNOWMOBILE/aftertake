@@ -36,6 +36,13 @@ closing line. Review and edit its suggestions before using the same narrated-cut
 builder. It runs on the CPU with open weights; no hosted language-model account
 is needed. [Review the actual brief-assisted cut](https://aftertake-studio.right-bard-9761.chatgpt.site/ads/script.html).
 
+**Optional mouth-performance finish:** a separate [local utility](docs/face-performance.md)
+uses the original driving video to refine a tracked lower-face region after
+character generation. It retains the current head pose and writes a matte and
+hash-bound receipt. [Compare the actual candidate](https://aftertake-studio.right-bard-9761.chatgpt.site/cast/performance.html).
+This experimental command-line pass is separate from the UI and MCP tools;
+head-turn repair and audio-driven dialogue remain incomplete.
+
 The **[browser editor](https://aftertake-studio.right-bard-9761.chatgpt.site/studio/)** opens
 thirteen real, recorded examples without installation. Paint and erase cues,
 change their timing, compare source and result, review edited frames, and

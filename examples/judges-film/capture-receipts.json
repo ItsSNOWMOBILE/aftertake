@@ -102,18 +102,19 @@
   "reveal": {
     "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
     "file": "examples/judges-film/media/entry-ui-reveal.mp4",
-    "sha256": "bae652326002899f2010eabe073b3186c291c807476d5d270f0ab49bb1d0a5a8",
-    "screenshots": 70,
-    "lastScreenshotMilliseconds": 4223,
+    "sha256": "f2eef329a1c0f9d41719ff5562641cb91a841a021b6c677cff5fc665e07eedcb",
+    "screenshots": 75,
+    "lastScreenshotMilliseconds": 4290,
     "uiValuesInjected": false,
-    "visibleFilmPicturesSampled": 8,
+    "visibleFilmPicturesSampled": 9,
     "unreadyVisibleFilmPictures": 0,
     "projectName": "Aftertake / an open creative chain",
     "projectDuration": 71.66666666666667,
     "shots": 29,
     "titles": 44,
     "voices": 21,
-    "capturePassReveal": "Static canvas replaced by this recording; same project geometry and duration."
+    "capturePassReveal": "Fresh recording of the project with the refined lower-face footage; identical project duration and layer counts.",
+    "changedSourceSHA256": "7311d6f3fac791e49a2207baa430bf9fd8256cff5479d5d526f8081b8d6b5518"
   },
   "executedAgentEdit": {
     "planId": "67a65ef869321fa97edf99b43c1f21afe17f45e54170652f31296d41162b36c6",

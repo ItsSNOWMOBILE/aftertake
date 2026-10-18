@@ -1,10 +1,10 @@
 {
   "format": "aftertake-judges-review/2",
   "status": "Awaiting Jay review; not submitted",
-  "filmId": "062ec251-7a1c-425a-a18f-e7fb1b422e44",
+  "filmId": "4b70810e-7589-459e-be18-42f19bf71ace",
   "source": "Actual native Film editor Export film button",
-  "sha256": "b20cfbc6c4304b54fd272285fe3a106013075ec1068ef425303f8763ea015aa0",
-  "bytes": 9812518,
+  "sha256": "18118eb01090267c8cbf8589b262d7510473e4f96cbc5f7a82776d759db52a72",
+  "bytes": 9804068,
   "duration": 71.66666666666667,
   "frames": 1720,
   "fps": 24,
@@ -272,8 +272,8 @@
       "sha256": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19"
     },
     {
-      "file": "examples/performer-focus/result.mp4",
-      "sha256": "619e6e44b7c4d1632de970791859c44c97289f32045073cc3f49fa75c2d076e2"
+      "file": "examples/face-performance/result.mp4",
+      "sha256": "7311d6f3fac791e49a2207baa430bf9fd8256cff5479d5d526f8081b8d6b5518"
     },
     {
       "file": "examples/judges-film/media/entry-voice-recipes.wav",
@@ -309,7 +309,7 @@
     },
     {
       "file": "examples/judges-film/media/entry-ui-reveal.mp4",
-      "sha256": "bae652326002899f2010eabe073b3186c291c807476d5d270f0ab49bb1d0a5a8"
+      "sha256": "f2eef329a1c0f9d41719ff5562641cb91a841a021b6c677cff5fc665e07eedcb"
     },
     {
       "file": "examples/judges-film/media/entry-voice-yours.wav",
@@ -320,7 +320,7 @@
   "comparisonClocks": "Castle and human comparisons crossfade on identical source times and geometry; no repeated source lead or unmatched zoom.",
   "captureReceipts": {
     "builder-lines": {
-      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
       "file": "examples/judges-film/media/entry-ui-builder-lines.mp4",
       "sha256": "509a00e7440fb8f726b6c395a00ae4a656d2dacdf4f996d26123c1d67a1a0aa6",
       "screenshots": 232,
@@ -330,7 +330,7 @@
       "unreadyVisibleFilmPictures": 0
     },
     "builder": {
-      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
       "file": "examples/judges-film/media/entry-ui-builder.mp4",
       "sha256": "75eb0846ca30d2128ba64337dd64c345e6062483a60fb6aceb3593f5cd41b794",
       "screenshots": 249,
@@ -340,7 +340,7 @@
       "unreadyVisibleFilmPictures": 0
     },
     "words": {
-      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
       "file": "examples/judges-film/media/entry-ui-words.mp4",
       "sha256": "0b85989a6357e5ee89a1791a6d5c67e3863c5922d046ce699399117ecd83182e",
       "screenshots": 222,
@@ -350,7 +350,7 @@
       "unreadyVisibleFilmPictures": 0
     },
     "hook": {
-      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
       "file": "examples/judges-film/media/entry-ui-hook.mp4",
       "sha256": "746be361f83ef5e0cfd3e1125d39faae09e6bf7284f074c825e714c42ed75e27",
       "screenshots": 373,
@@ -360,7 +360,7 @@
       "unreadyVisibleFilmPictures": 0
     },
     "agent": {
-      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
       "file": "examples/judges-film/media/entry-ui-agent.mp4",
       "sha256": "a76176a81206d5286569547da57951301e5565d44d4ec7d36ba8be425691003f",
       "screenshots": 256,
@@ -370,7 +370,7 @@
       "unreadyVisibleFilmPictures": 0
     },
     "camera-controls": {
-      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
       "file": "examples/judges-film/media/entry-ui-camera.mp4",
       "sha256": "acf81564a94ed42ee3f0f5e84c9d2d91b204a012131e3bb45c2ddf5984b2d19d",
       "screenshots": 117,
@@ -380,7 +380,7 @@
       "unreadyVisibleFilmPictures": 0
     },
     "ending-controls": {
-      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
       "file": "examples/judges-film/media/entry-ui-ending.mp4",
       "sha256": "af17dc2ab5dce172658bd506ee2d6fe362572b7c66fe075fefc516bd50707858",
       "screenshots": 136,
@@ -390,7 +390,7 @@
       "unreadyVisibleFilmPictures": 0
     },
     "reference": {
-      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
       "file": "examples/judges-film/media/entry-ui-reference.mp4",
       "sha256": "b65819302ec2ad740def73adc999bdd72821ba43f578a177a58ba33be0eae42f",
       "screenshots": 164,
@@ -400,7 +400,7 @@
       "unreadyVisibleFilmPictures": 0
     },
     "cue": {
-      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
       "file": "examples/judges-film/media/entry-ui-cue.mp4",
       "sha256": "d053e8498738017b7cfda7f7b9b54a9145284d22bcac3bef24be59027fb1d0e5",
       "screenshots": 122,
@@ -410,7 +410,7 @@
       "unreadyVisibleFilmPictures": 0
     },
     "library": {
-      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
       "file": "examples/judges-film/media/entry-ui-library.mp4",
       "sha256": "16c73b24bdbd8da49ae7912c018dea81388b5995bf1305e240db2dc1930d3cb7",
       "screenshots": 117,
@@ -420,20 +420,21 @@
       "unreadyVisibleFilmPictures": 0
     },
     "reveal": {
-      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 × 720 viewport; no injected UI state or added camera motion.",
+      "source": "Actual native UI actions and screenshots; recorded wall-clock sampling; fixed 1280 \u00d7 720 viewport; no injected UI state or added camera motion.",
       "file": "examples/judges-film/media/entry-ui-reveal.mp4",
-      "sha256": "bae652326002899f2010eabe073b3186c291c807476d5d270f0ab49bb1d0a5a8",
-      "screenshots": 70,
-      "lastScreenshotMilliseconds": 4223,
+      "sha256": "f2eef329a1c0f9d41719ff5562641cb91a841a021b6c677cff5fc665e07eedcb",
+      "screenshots": 75,
+      "lastScreenshotMilliseconds": 4290,
       "uiValuesInjected": false,
-      "visibleFilmPicturesSampled": 8,
+      "visibleFilmPicturesSampled": 9,
       "unreadyVisibleFilmPictures": 0,
       "projectName": "Aftertake / an open creative chain",
       "projectDuration": 71.66666666666667,
       "shots": 29,
       "titles": 44,
       "voices": 21,
-      "capturePassReveal": "Static canvas replaced by this recording; same project geometry and duration."
+      "capturePassReveal": "Fresh recording of the project with the refined lower-face footage; identical project duration and layer counts.",
+      "changedSourceSHA256": "7311d6f3fac791e49a2207baa430bf9fd8256cff5479d5d526f8081b8d6b5518"
     },
     "executedAgentEdit": {
       "planId": "67a65ef869321fa97edf99b43c1f21afe17f45e54170652f31296d41162b36c6",
@@ -463,7 +464,8 @@
     "Reusable recipes",
     "Reviewed SAM 2.1 matte",
     "Implementation and contribution explanation",
-    "Native project reveal"
+    "Native project reveal",
+    "Optional local video-driven lower-face refinement, imported and cut in Film"
   ],
   "limits": [
     "Awaiting Jay review; no submission or social post.",
@@ -473,136 +475,213 @@
     "No claim of complete Higgsfield parity.",
     "Selected frames and technical checks do not certify general perceptual quality."
   ],
-  "voiceTranscription": {
-    "model": "faster-whisper base.en CPU int8; offline; no reference script or initial prompt",
-    "review": [
-      {
-        "beat": "ad-1",
-        "expected": "Your morning called.",
-        "transcript": "Your morning called."
-      },
-      {
-        "beat": "ad-2",
-        "expected": "Start with fresh grounds.",
-        "transcript": "Start with fresh grounds."
-      },
-      {
-        "beat": "ad-3",
-        "expected": "Pour slowly. Savor the moment.",
-        "transcript": "Pour slowly, savor the moment."
-      },
-      {
-        "beat": "brand",
-        "expected": "This is Aftertake.",
-        "transcript": "This is after take."
-      },
-      {
-        "beat": "builder",
-        "expected": "Write a line for each picture. Kokoro voices it locally.",
-        "transcript": "Write a line for each picture. Kakoro voices it locally."
-      },
-      {
-        "beat": "words",
-        "expected": "Highlight the spoken words. Adjust any word.",
-        "transcript": "Highlight the spoken words, adjust any word. You"
-      },
-      {
-        "beat": "hook",
-        "expected": "Change the hook. Keep the edit.",
-        "transcript": "Change the hook, keep the edit."
-      },
-      {
-        "beat": "agent-editing",
-        "expected": "Agents inspect footage, pair whole lines, and rejoin exports.",
-        "transcript": "Agents inspect footage, pair whole lines, and rejoin exports."
-      },
-      {
-        "beat": "image",
-        "expected": "Create an image with Z Image.",
-        "transcript": "Create an image with Z image."
-      },
-      {
-        "beat": "animation",
-        "expected": "Animate it with L T X.",
-        "transcript": "Animate it with LTX."
-      },
-      {
-        "beat": "camera",
-        "expected": "Direct the camera.",
-        "transcript": "Direct the camera."
-      },
-      {
-        "beat": "ending",
-        "expected": "Or set the ending frame.",
-        "transcript": "or set the ending frame."
-      },
-      {
-        "beat": "reference",
-        "expected": "Qwen prepares your reference.",
-        "transcript": "QN prepares your reference."
-      },
-      {
-        "beat": "paint",
-        "expected": "Paint where and when the scene changes.",
-        "transcript": "Paint where and when the scene changes."
-      },
-      {
-        "beat": "vfx",
-        "expected": "The same cue guides generation and the blend.",
-        "transcript": "the same cue guide's generation and the blend."
-      },
-      {
-        "beat": "character-prompt",
-        "expected": "Cast your own character.",
-        "transcript": "Cast your own character."
-      },
-      {
-        "beat": "character-result",
-        "expected": "Wan Animate transfers the performance.",
-        "transcript": "When Animate transfers the performance."
-      },
-      {
-        "beat": "recipes",
-        "expected": "Reuse the recipe.",
-        "transcript": "Reuse the recipe."
-      },
-      {
-        "beat": "subject-matte",
-        "expected": "Sam two tracks the reviewed mask.",
-        "transcript": "SAM-2 tracks the reviewed mask."
-      },
-      {
-        "beat": "build-stack",
-        "expected": "React and TypeScript, Comfy's S D K, and Py A V with F F mpeg.",
-        "transcript": "React and TypeScript, Comfe's SDK, and PiAV with FFmpeg."
-      },
-      {
-        "beat": "contribution",
-        "expected": "One open chain: protected scenes, inspectable workflows, and agent edits you can reopen.",
-        "transcript": "One open chain, protected scenes, inspectable workflows, and agent edits you can reopen."
-      },
-      {
-        "beat": "twist",
-        "expected": "The twist?",
-        "transcript": "The twist."
-      },
-      {
-        "beat": "reveal",
-        "expected": "Even this demo was made in Aftertake.",
-        "transcript": "Even this demo was made an after take."
-      },
-      {
-        "beat": "yours",
-        "expected": "Make the next take yours.",
-        "transcript": "Make the next take yours."
-      }
+  "revisionComparison": {
+    "previousSHA256": "b20cfbc6c4304b54fd272285fe3a106013075ec1068ef425303f8763ea015aa0",
+    "editedBeats": [
+      "character-result",
+      "reveal"
     ],
-    "limitations": "Brand/model names are ambiguous in ASR (Aftertake, Kokoro, Qwen, Wan, Comfy and PyAV). The short words segment adds a spurious You. Audio is also bound by complete-source waveform comparison; ASR is not a creative-quality score."
+    "framesOutsideThoseBeats": 1569,
+    "bitIdenticalDecodedFramesOutsideThoseBeats": 1406,
+    "codecChangedFramesOutsideThoseBeats": 163,
+    "maximumOutsideRGBMAE": 1.0049066543579102,
+    "changedDecodedFramesInsideThoseBeats": 151,
+    "outerVoiceRequestsReceiptsAndPlacementUnchanged": true,
+    "frames44To46": 49,
+    "maxTimestampError44To46": 0,
+    "scope": "Other picture inputs and clocks are unchanged. Whole-movie H.264 prediction/bit allocation can alter decoded pixels near the edited beats; those differences are measured, not described as exact preservation."
+  },
+  "lowerFacePerformance": {
+    "example": "examples/face-performance/",
+    "receipt": "examples/face-performance/receipt.json",
+    "outputSHA256": "7311d6f3fac791e49a2207baa430bf9fd8256cff5479d5d526f8081b8d6b5518",
+    "evidence": {
+      "format": "aftertake-face-performance-review/1",
+      "status": "Candidate for Jay review; not submitted",
+      "frames": 73,
+      "fps": 24,
+      "frameTimestampMaxDeviationSeconds": 0,
+      "outputSHA256": "7311d6f3fac791e49a2207baa430bf9fd8256cff5479d5d526f8081b8d6b5518",
+      "baseSHA256": "619e6e44b7c4d1632de970791859c44c97289f32045073cc3f49fa75c2d076e2",
+      "sourceSHA256": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19",
+      "modelsVerified": true,
+      "completeFrameReview": "All 73 decoded face crops inspected, plus synchronized browser playback and selected full-frame boundary views. This does not certify general quality.",
+      "mouthGeometry": {
+        "scope": "Single-clip, automatically tracked 203-point lip aperture/width ratio against the silent source performance. Not viseme or perceptual-quality validation.",
+        "before": {
+          "name": "current",
+          "meanAbsLipRatioError": 0.12288440018892288,
+          "maximumLipRatio": 1.2492039203643799,
+          "originalMaximum": 1.079776406288147,
+          "sameClockCorrelation": 0.8426259650308962,
+          "bestLagFrames": -1,
+          "bestLagMeanAbsError": 0.09936359524726868,
+          "meanAbsSecondDifference": 0.08043244481086731,
+          "frames": 73
+        },
+        "after": {
+          "name": "production",
+          "meanAbsLipRatioError": 0.09361620247364044,
+          "maximumLipRatio": 1.0223090648651123,
+          "originalMaximum": 1.079776406288147,
+          "sameClockCorrelation": 0.9532745656490305,
+          "bestLagFrames": 0,
+          "bestLagMeanAbsError": 0.09361620247364044,
+          "meanAbsSecondDifference": 0.06726005673408508,
+          "frames": 73
+        },
+        "meanAbsErrorReductionFraction": 0.23817667393326913
+      },
+      "encodedOutsideMatteRGBMAE": {
+        "mean": 1.6850456133015055,
+        "maximumPerFrame": 1.8569542218029045
+      },
+      "wholeFrameRGBMAE": 1.726496892110075,
+      "protectedPixelsExactBeforeEncoding": true,
+      "headPoseModified": false,
+      "audioDriven": false,
+      "limits": [
+        "Head-turn fidelity remains limited; this pass changes the lower-face region only.",
+        "No spoken dialogue or phonetic/viseme alignment was tested.",
+        "Mouth-shape tracking is an automatically measured single-scene diagnostic, not a general quality score.",
+        "The source contains expressive acting, including a wide open mouth.",
+        "Ordinary codec differences affect some decoded pixels outside the matte."
+      ]
+    },
+    "integration": "Optional local command-line pass; reviewed output imported as footage and exported through the native Film UI. No new UI control or MCP tool is claimed."
+  },
+  "voiceTranscription": {
+    "source": "Prior source-voice transcription retained; every outer voice request, complete source hash, receipt and placement is unchanged. Complete waveform alignment was rechecked on this new export.",
+    "review": {
+      "model": "faster-whisper base.en CPU int8; offline; no reference script or initial prompt",
+      "review": [
+        {
+          "beat": "ad-1",
+          "expected": "Your morning called.",
+          "transcript": "Your morning called."
+        },
+        {
+          "beat": "ad-2",
+          "expected": "Start with fresh grounds.",
+          "transcript": "Start with fresh grounds."
+        },
+        {
+          "beat": "ad-3",
+          "expected": "Pour slowly. Savor the moment.",
+          "transcript": "Pour slowly, savor the moment."
+        },
+        {
+          "beat": "brand",
+          "expected": "This is Aftertake.",
+          "transcript": "This is after take."
+        },
+        {
+          "beat": "builder",
+          "expected": "Write a line for each picture. Kokoro voices it locally.",
+          "transcript": "Write a line for each picture. Kakoro voices it locally."
+        },
+        {
+          "beat": "words",
+          "expected": "Highlight the spoken words. Adjust any word.",
+          "transcript": "Highlight the spoken words, adjust any word. You"
+        },
+        {
+          "beat": "hook",
+          "expected": "Change the hook. Keep the edit.",
+          "transcript": "Change the hook, keep the edit."
+        },
+        {
+          "beat": "agent-editing",
+          "expected": "Agents inspect footage, pair whole lines, and rejoin exports.",
+          "transcript": "Agents inspect footage, pair whole lines, and rejoin exports."
+        },
+        {
+          "beat": "image",
+          "expected": "Create an image with Z Image.",
+          "transcript": "Create an image with Z image."
+        },
+        {
+          "beat": "animation",
+          "expected": "Animate it with L T X.",
+          "transcript": "Animate it with LTX."
+        },
+        {
+          "beat": "camera",
+          "expected": "Direct the camera.",
+          "transcript": "Direct the camera."
+        },
+        {
+          "beat": "ending",
+          "expected": "Or set the ending frame.",
+          "transcript": "or set the ending frame."
+        },
+        {
+          "beat": "reference",
+          "expected": "Qwen prepares your reference.",
+          "transcript": "QN prepares your reference."
+        },
+        {
+          "beat": "paint",
+          "expected": "Paint where and when the scene changes.",
+          "transcript": "Paint where and when the scene changes."
+        },
+        {
+          "beat": "vfx",
+          "expected": "The same cue guides generation and the blend.",
+          "transcript": "the same cue guide's generation and the blend."
+        },
+        {
+          "beat": "character-prompt",
+          "expected": "Cast your own character.",
+          "transcript": "Cast your own character."
+        },
+        {
+          "beat": "character-result",
+          "expected": "Wan Animate transfers the performance.",
+          "transcript": "When Animate transfers the performance."
+        },
+        {
+          "beat": "recipes",
+          "expected": "Reuse the recipe.",
+          "transcript": "Reuse the recipe."
+        },
+        {
+          "beat": "subject-matte",
+          "expected": "Sam two tracks the reviewed mask.",
+          "transcript": "SAM-2 tracks the reviewed mask."
+        },
+        {
+          "beat": "build-stack",
+          "expected": "React and TypeScript, Comfy's S D K, and Py A V with F F mpeg.",
+          "transcript": "React and TypeScript, Comfe's SDK, and PiAV with FFmpeg."
+        },
+        {
+          "beat": "contribution",
+          "expected": "One open chain: protected scenes, inspectable workflows, and agent edits you can reopen.",
+          "transcript": "One open chain, protected scenes, inspectable workflows, and agent edits you can reopen."
+        },
+        {
+          "beat": "twist",
+          "expected": "The twist?",
+          "transcript": "The twist."
+        },
+        {
+          "beat": "reveal",
+          "expected": "Even this demo was made in Aftertake.",
+          "transcript": "Even this demo was made an after take."
+        },
+        {
+          "beat": "yours",
+          "expected": "Make the next take yours.",
+          "transcript": "Make the next take yours."
+        }
+      ],
+      "limitations": "Brand/model names are ambiguous in ASR (Aftertake, Kokoro, Qwen, Wan, Comfy and PyAV). The short words segment adds a spurious You. Audio is also bound by complete-source waveform comparison; ASR is not a creative-quality score."
+    }
   },
   "selectedFrameReview": {
-    "beatFrames": 23,
-    "findings": "Real authored scripts and word adjustment visible; hook changes to A slower start. Camera and ending-frame panels use steady complete views. Qwen source/result reference matches the castle. Natural focused take keeps both arms and protected foreground in the reviewed frames; head turn and mouth performance remain imperfect. Source/result clocks and geometry match; three-frame blends do not introduce additional zoom.",
-    "scope": "Selected-frame review plus complete frame/audio clock checks; not general perceptual-quality certification."
+    "findings": "All 73 refined face crops reviewed; synchronized before/after playback completed. Both arms and the protected foreground retain the prior finished plate outside the lower-face region before encoding. The judge cut labels the optional LivePortrait pass. One-line label avoids crowding the face. Head-turn fidelity remains limited.",
+    "scope": "Local clip review and exact complete-export clocks/source/audio checks; not general perceptual or viseme validation."
   },
   "creativeCutUnchanged": {
     "file": "assets/aftertake-demo.mp4",

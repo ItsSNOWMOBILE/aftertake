@@ -185,3 +185,11 @@ proposal and two authored wording edits are retained with the result. The
 separately downloaded OpenVINO conversion and original Qwen model use Apache-2.0;
 exact files are pinned in `models-script.json`. Local Kokoro voices retain their
 own receipts. No music, real offer, endorsement or identity cloning is included.
+
+`examples/face-performance/` further refines the lower face of the same silent
+Tears of Steel replacement scene using a local video-driven LivePortrait pass.
+The source acting, original CC BY 3.0 credit, generated fictional identity,
+SAM matte and protected foreground remain applicable. The optional profile pins
+official MIT LivePortrait code and six public model files; it excludes InsightFace
+detection weights. Model and code revisions are in `models-face-performance.json`.
+No narration is used to animate the actor's mouth, and no endorsement is implied.

@@ -163,6 +163,7 @@ def main():
     (output / 'agent/guide.txt').write_bytes(blobs['docs/mcp.md'])
     (output / 'ads/narrated-cut-guide.txt').write_bytes(blobs['docs/narrated-cut.md'])
     (output / 'cast/focus-guide.txt').write_bytes(blobs['docs/performer-focus.md'])
+    (output / 'cast/performance-guide.txt').write_bytes(blobs['docs/face-performance.md'])
     (output / 'ads/script-guide.txt').write_bytes(blobs['docs/script-draft.md'])
     (output / 'agent/evidence.json').write_bytes(blobs['docs/agent-edit-evidence.json'])
     (output / 'judges/evidence.json').write_bytes(blobs['docs/judges-film-evidence.json'])

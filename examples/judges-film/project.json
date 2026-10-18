@@ -130,8 +130,8 @@
       "dissolve": 0.125
     },
     {
-      "assetId": "ffce2483-ec27-46c2-ac2c-66b827fad724",
-      "sha256": "619e6e44b7c4d1632de970791859c44c97289f32045073cc3f49fa75c2d076e2",
+      "assetId": "7b7ffb76-0df6-4e7f-87a5-4846f057e2e7",
+      "sha256": "7311d6f3fac791e49a2207baa430bf9fd8256cff5479d5d526f8081b8d6b5518",
       "start": 0.625,
       "end": 3.0416666666666665,
       "dissolve": 0.125
@@ -186,8 +186,8 @@
       "dissolve": 0.125
     },
     {
-      "assetId": "f644a6f8-1b6b-4bbe-88a4-1d468dbb64a2",
-      "sha256": "bae652326002899f2010eabe073b3186c291c807476d5d270f0ab49bb1d0a5a8",
+      "assetId": "1cc5edd1-e4e6-4d87-a88b-bb9a5f2d60d8",
+      "sha256": "f2eef329a1c0f9d41719ff5562641cb91a841a021b6c677cff5fc665e07eedcb",
       "start": 0.25,
       "end": 3.5,
       "dissolve": 0.125
@@ -533,14 +533,14 @@
       "motionDuration": 0.3
     },
     {
-      "id": "006fc3ef-f45b-5ee3-8506-1968973dfe1b",
-      "text": "Head-turn fidelity remains limited.",
+      "id": "e9a16dc1-84e5-5a7f-942b-e50707ff7d0e",
+      "text": "LIVEPORTRAIT · LOWER-FACE PASS",
       "start": 43.833333333333336,
       "end": 46.67,
       "style": "kicker",
       "position": "top",
       "animation": "fade",
-      "fontSize": 23,
+      "fontSize": 18,
       "color": "#d5e991",
       "motionDuration": 0.3
     },
@@ -2124,9 +2124,9 @@
       "path": "examples/character-replacement/source.mp4",
       "sha256": "2a02b01cd506c0431addfa0fea2487e6451274c280423d07863d1a8b2cd5fe19"
     },
-    "ffce2483-ec27-46c2-ac2c-66b827fad724": {
-      "path": "examples/performer-focus/result.mp4",
-      "sha256": "619e6e44b7c4d1632de970791859c44c97289f32045073cc3f49fa75c2d076e2"
+    "7b7ffb76-0df6-4e7f-87a5-4846f057e2e7": {
+      "path": "examples/face-performance/result.mp4",
+      "sha256": "7311d6f3fac791e49a2207baa430bf9fd8256cff5479d5d526f8081b8d6b5518"
     },
     "bade859d-913b-4582-9867-64e276232a7d": {
       "path": "examples/judges-film/media/entry-voice-recipes.wav",
@@ -2160,9 +2160,9 @@
       "path": "examples/judges-film/media/entry-voice-reveal.wav",
       "sha256": "5eed58d106d2dead15c0a78b635802def0e62f9aef2e64dbd2fbb69a7292eebc"
     },
-    "f644a6f8-1b6b-4bbe-88a4-1d468dbb64a2": {
+    "1cc5edd1-e4e6-4d87-a88b-bb9a5f2d60d8": {
       "path": "examples/judges-film/media/entry-ui-reveal.mp4",
-      "sha256": "bae652326002899f2010eabe073b3186c291c807476d5d270f0ab49bb1d0a5a8"
+      "sha256": "f2eef329a1c0f9d41719ff5562641cb91a841a021b6c677cff5fc665e07eedcb"
     },
     "f75c9baa-0883-4ffc-9a4d-f6d7e28ca17f": {
       "path": "examples/judges-film/media/entry-voice-yours.wav",
