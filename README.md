@@ -2,6 +2,7 @@
 
 [Try the browser editor](https://aftertake-studio.right-bard-9761.chatgpt.site/studio/) ·
 [Review the 44-second ads + VFX demo](https://aftertake-studio.right-bard-9761.chatgpt.site/) ·
+[Watch the 81-second tools + workflow review](https://aftertake-studio.right-bard-9761.chatgpt.site/judges/) ·
 [Build evidence](docs/progress.md)
 
 **Your next ad. Your next impossible take.**
@@ -293,6 +294,19 @@ To edit/export films without installing the full generation engine, use
 `python scripts/setup-film.py` before `pnpm demo`. This small CPU-only runtime
 can import footage and export the bundled submission project. The studio
 automatically uses it when the normal engine Python environment is absent.
+
+To reopen the narrated judges’ cut, start `pnpm demo`, then run:
+
+```sh
+python scripts/import-film-project.py examples/judges-film/project.json --url http://127.0.0.1:4312
+```
+
+In Film assembly choose **Import film project** and select that `project.json`.
+The helper verifies and imports its original media and voices by content hash;
+the editor resolves completed takes from the bundled examples. The project
+retains all 34 cuts, 36 titles and 26 whole voices. Exporting it uses the local
+CPU film runtime; revoicing is optional. The 44-second creative review has a
+separate project under `examples/submission-film/`.
 
 ## Try the examples first
 

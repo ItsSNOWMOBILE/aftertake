@@ -1,0 +1,135 @@
+[
+  {
+    "kind": "audio",
+    "duration": 3.694625,
+    "narration": {
+      "text": "One cue combines paint, timing, and protected detail.",
+      "voice": "af_heart",
+      "speed": 1.05,
+      "model": "Kokoro-82M v1.0 (Apache-2.0)",
+      "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+      "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+      "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+    },
+    "id": "f48a45b0-b694-4213-accb-5892bc5f16f3",
+    "name": "Narration · One cue combines paint, timing, and protected detail.",
+    "extension": ".wav",
+    "sha256": "9c013cb963095a119ad6d1b9c7ef15a837331bd634ad20955128717819176a43",
+    "url": "/api/films/assets/f48a45b0-b694-4213-accb-5892bc5f16f3/media",
+    "createdAt": "2026-10-18T07:09:52.385Z"
+  },
+  {
+    "kind": "audio",
+    "duration": 3.7213333333333334,
+    "narration": {
+      "text": "It guides L T X, then blends the change into the source.",
+      "voice": "af_heart",
+      "speed": 1.05,
+      "model": "Kokoro-82M v1.0 (Apache-2.0)",
+      "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+      "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+      "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+    },
+    "id": "95625dde-2985-4e17-9a54-92803b8c9e28",
+    "name": "Narration · It guides L T X, then blends the change into the source.",
+    "extension": ".wav",
+    "sha256": "95fce8ecd25ec987d90edf76c6eb810e62544c3f484a8374bc142c9605b8bd49",
+    "url": "/api/films/assets/95625dde-2985-4e17-9a54-92803b8c9e28/media",
+    "createdAt": "2026-10-18T07:09:55.122Z"
+  },
+  {
+    "kind": "audio",
+    "duration": 6.046666666666667,
+    "narration": {
+      "text": "Z Image creates. Qwen Image Edit prepares the reference. Wan Animate transfers motion.",
+      "voice": "af_heart",
+      "speed": 1.05,
+      "model": "Kokoro-82M v1.0 (Apache-2.0)",
+      "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+      "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+      "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+    },
+    "id": "b8eaf693-f1e6-4495-af22-6f7d5247264e",
+    "name": "Narration · Z Image creates. Qwen Image Edit prepares the reference. Wan",
+    "extension": ".wav",
+    "sha256": "cb71a7890455432189aaa30242ed187eefb165d57e8878393a9a5feb2f712692",
+    "url": "/api/films/assets/b8eaf693-f1e6-4495-af22-6f7d5247264e/media",
+    "createdAt": "2026-10-18T07:27:23.953Z"
+  },
+  {
+    "kind": "audio",
+    "duration": 3.625958333333333,
+    "narration": {
+      "text": "Sam two tracks the subject and protects the person in front.",
+      "voice": "af_heart",
+      "speed": 1.05,
+      "model": "Kokoro-82M v1.0 (Apache-2.0)",
+      "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+      "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+      "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+    },
+    "id": "c807bc4b-c9fd-4ba8-ab9f-6c4ebd3264af",
+    "name": "Narration · Sam two tracks the subject and protects the person in front.",
+    "extension": ".wav",
+    "sha256": "fdf7cf03608682d63294c46a733d732de0432ab9290e19e19ebc98f0dd4e8a0b",
+    "url": "/api/films/assets/c807bc4b-c9fd-4ba8-ab9f-6c4ebd3264af/media",
+    "createdAt": "2026-10-18T07:10:00.677Z"
+  },
+  {
+    "kind": "audio",
+    "duration": 5.631291666666667,
+    "narration": {
+      "text": "Kokoro voices locally. Agents pair whole lines with pictures and rejoin the export.",
+      "voice": "af_heart",
+      "speed": 1.05,
+      "model": "Kokoro-82M v1.0 (Apache-2.0)",
+      "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+      "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+      "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+    },
+    "id": "a28b52ba-6d52-4885-8163-b063636bb17e",
+    "name": "Narration · Kokoro voices locally. Agents pair whole lines with pictures",
+    "extension": ".wav",
+    "sha256": "9b13a68537021e8c662206807de4e2e3b2f1de7ea9337457154ce83b589aa21a",
+    "url": "/api/films/assets/a28b52ba-6d52-4885-8163-b063636bb17e/media",
+    "createdAt": "2026-10-18T07:10:03.933Z"
+  },
+  {
+    "kind": "audio",
+    "duration": 6.164625,
+    "narration": {
+      "text": "React and TypeScript drive Comfy's S D K. Py A V and F F mpeg finish the film.",
+      "voice": "af_heart",
+      "speed": 1.05,
+      "model": "Kokoro-82M v1.0 (Apache-2.0)",
+      "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+      "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+      "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+    },
+    "id": "fd491fbd-742b-41c8-b73e-010794bd2d96",
+    "name": "Narration · React and TypeScript drive Comfy's S D K. Py A V and F F mpe",
+    "extension": ".wav",
+    "sha256": "8e05e4bb05af8858c7f5b7f253c8eab0f029bb1c8a50b62b83c5f38ababa4f18",
+    "url": "/api/films/assets/fd491fbd-742b-41c8-b73e-010794bd2d96/media",
+    "createdAt": "2026-10-18T07:10:07.399Z"
+  },
+  {
+    "kind": "audio",
+    "duration": 8.275333333333334,
+    "narration": {
+      "text": "The innovation is one local, open-weight chain: protected pixels, inspectable workflows, and agent edits you can reopen.",
+      "voice": "af_heart",
+      "speed": 1.05,
+      "model": "Kokoro-82M v1.0 (Apache-2.0)",
+      "modelSha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+      "voicesSha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+      "runner": "kokoro-onnx 0.6.1 / CPUExecutionProvider"
+    },
+    "id": "2f60c2be-c71e-437b-bff8-f4660c258824",
+    "name": "Narration · The innovation is one local, open-weight chain: protected pi",
+    "extension": ".wav",
+    "sha256": "aebcb2e2fe3de342634312fd394015590e436092c0782e513f830d9be648b052",
+    "url": "/api/films/assets/2f60c2be-c71e-437b-bff8-f4660c258824/media",
+    "createdAt": "2026-10-18T07:27:27.987Z"
+  }
+]

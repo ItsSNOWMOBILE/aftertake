@@ -1,0 +1,48 @@
+{
+  "agent": {
+    "source": "Actual native Film editor, verified MCP project with three cuts/titles/voices; real playback followed by its automatic pause at the end.",
+    "screenshots": 296,
+    "recordedSeconds": 8.079,
+    "encodedFrames": 194,
+    "fps": 24,
+    "duration": 8.083333333333334,
+    "file": "media/ui-agent.mp4",
+    "sha256": "0cef44818bed59b2b64753317c6e1717576bbad038e0e42ad064733492931326",
+    "uiValuesInjected": false,
+    "coldPlaybackCheck": {
+      "samples": 296,
+      "samplesWhilePlaying": 217,
+      "unreadyVisiblePictures": 0,
+      "endingPlayhead": 6.5,
+      "source": "Previously unvisited native asset URLs, first and upcoming pictures prepared before playback; both actual dissolves inspected."
+    }
+  },
+  "cue": {
+    "source": "Actual native castle recipe at source time 1.5s, active painted cue, original timing and boundary-color setting.",
+    "file": "media/ui-cue.jpg"
+  },
+  "compare": {
+    "source": "Actual native source/result compare view of render 1139ebf1-6af1-475b-9a92-1e7d8f407f13 at 1.5s.",
+    "file": "media/ui-compare.jpg"
+  },
+  "matte": {
+    "source": "Unmodified first decoded frame of the reviewed SAM 2.1 tracked subject matte.",
+    "file": "media/subject-matte-frame.png"
+  },
+  "reveal": {
+    "source": "Actual native judges-review project; real draft playback with decoded first and upcoming pictures verified before recording.",
+    "projectName": "Aftertake \u2014 how it works / judges review 1",
+    "projectDuration": 81.41666666666667,
+    "shots": 34,
+    "titles": 36,
+    "voices": 26,
+    "screenshots": 97,
+    "recordedSeconds": 5.375,
+    "encodedFrames": 129,
+    "fps": 24,
+    "duration": 5.375,
+    "sha256": "db90187a6c831ee5f1fa6228ae189ab336649fe5076e755a925c59cde77eb8aa",
+    "file": "media/ui-reveal.mp4",
+    "uiValuesInjected": false
+  }
+}

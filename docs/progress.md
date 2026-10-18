@@ -3,6 +3,33 @@
 Goal remains active: win at least an RTX 5090. No award or completed submission
 has been claimed. This is a working prototype with substantial quality work left.
 
+## Narrated tools and workflow review
+
+A separate 81.42-second judges’ candidate now explains the actual model roles,
+cue-guided compositing, annotated subject protection, local MCP editing and
+the combined contribution. It retains the coffee ad opening, natural human
+replacement and a fresh capture of its own native Film project at the reveal.
+The 44-second review 10 video is unchanged byte for byte. Neither cut is
+approved or submitted. The human head turn remains under-followed.
+
+The actual Film export contains 1,954 frames at 24 fps, 34 cuts, 36 title layers
+and 26 whole voice clips. Every frame timestamp, continuous audio clock and
+embedded project were checked. Complete-voice correlations exceed .996;
+independent unprompted ASR retains brand-name and isolated-word ambiguities.
+Model-clause visual cuts were placed against measured speech and bound to the
+voice checksum. Paired beat frames and critical technical/reveal frames were
+reviewed visually. Evidence is in `judges-film-evidence.json`; editable media,
+voices and projects are under `examples/judges-film/`.
+
+The first real MCP UI recording exposed a preview loading defect: its clock
+could advance before a new clip decoded. Film now prepares the upcoming shot
+and pauses picture/narration time until the current picture is ready. A fresh
+asset-URL playback check sampled both dissolves with no unready visible video
+samples and reached the full 6.5-second ending. The rejected capture was replaced
+before publication. Fifty-seven TypeScript tests, 29 Python tests and the
+production build pass. No general perceptual-quality or full feature-parity
+claim follows from those checks.
+
 ## Local MCP editing and CPU-only reproduction
 
 A real stdio MCP server now exposes nine typed editing tools. Agents can inspect
@@ -38,8 +65,8 @@ the local Comfy engine. Evidence: `agent-edit-evidence.json`; usage: `mcp.md`.
 Official entry requirements were rechecked in the expanded contest page on
 October 18. The public GitHub branch remains stale because both connector and
 noninteractive Git authentication fail. Matching current source ZIPs remain
-the publication path. The final video still needs Jay's approval and an explicit
-explanation of combined techniques and novelty. No entry or social post is sent.
+the publication path. The new judges’ candidate supplies the techniques and
+contribution explanation; it still needs Jay's approval. No entry or social post is sent.
 
 ## Composite and transition repairs — review 10
 

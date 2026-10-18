@@ -54,6 +54,10 @@ unverified industry first or full Higgsfield feature parity.
 ## Current review links and evidence
 
 - Main showcase: https://aftertake-studio.right-bard-9761.chatgpt.site/
+- Narrated tools/workflow review: `/judges/`, 81.42 seconds, 34 cuts, 36 titles
+  and 26 whole voices. Explains the model roles, cue/composite combination,
+  tracked subject protection, MCP editing, implementation tools and contribution.
+  Retains the ads opening and authentic made-in-Aftertake reveal. Awaiting review.
 - Repaired 44-second review cut: `/?review=10#demo`. Includes ads and hooks,
   image generation, animation, region control, natural character replacement,
   recipe reuse and the actual editor reveal. Jay has not approved it.
@@ -69,7 +73,8 @@ unverified industry first or full Higgsfield feature parity.
   authentication fail on October 18 despite the earlier reconnection.
 
 Technical evidence is in `narrated-film-evidence.json`,
-`visual-repair-evidence.json`, `agent-edit-evidence.json` and the native
+`visual-repair-evidence.json`, `agent-edit-evidence.json`,
+`judges-film-evidence.json` and the native
 generation examples. A fresh CPU-only MCP run completed import, local narration,
 export and decoded review with unavailable Comfy endpoints. Image/video
 generation still needs the documented GPU engine and model profiles.
@@ -79,8 +84,9 @@ generation still needs the documented GPU engine and model profiles.
 The official requirements were rechecked October 18: a runnable licensed GitHub
 repository, a demo of at most two minutes, and a demo-linked social post with
 the competition hashtag. The final video must explain the combined techniques;
-Most Innovative additionally needs a clear novelty explanation. The current
-short promotional cut does not by itself establish that explanation gate.
+Most Innovative additionally needs a clear novelty explanation. The separate
+81-second judges’ review now narrates both explanations; Jay must review and
+choose the final video. The original 44-second creative cut remains unchanged.
 
 Jay must review the final entry, synchronize the GitHub source, publish the
 chosen social post and personally complete registration/submission. Deadline:

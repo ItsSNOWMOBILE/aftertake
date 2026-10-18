@@ -1,0 +1,9 @@
+[
+  {"name":"cue-system","text":"One cue combines paint, timing, and protected detail.","minimumHold":4},
+  {"name":"ltx-composite","text":"It guides L T X, then blends the change into the source.","caption":"It guides LTX, then blends the change into the source.","minimumHold":4.5},
+  {"name":"reference-models","text":"Z Image creates. Qwen Image Edit prepares the reference. Wan Animate transfers motion.","caption":"Z-Image creates. Qwen Image Edit prepares the reference. Wan Animate transfers motion.","minimumHold":4.8,"visualCuts":{"voiceSHA256":"cb71a7890455432189aaa30242ed187eefb165d57e8878393a9a5feb2f712692","times":[1.5833333333333333,4.041666666666667]}},
+  {"name":"subject-matte","text":"Sam two tracks the subject and protects the person in front.","caption":"SAM 2.1 tracks the subject and protects the person in front.","minimumHold":5},
+  {"name":"agent-editing","text":"Kokoro voices locally. Agents pair whole lines with pictures and rejoin the export.","minimumHold":5.5},
+  {"name":"build-stack","text":"React and TypeScript drive Comfy's S D K. Py A V and F F mpeg finish the film.","caption":"React + TypeScript drive Comfy SDK. PyAV + FFmpeg finish the film.","minimumHold":6.5},
+  {"name":"contribution","text":"The innovation is one local, open-weight chain: protected pixels, inspectable workflows, and agent edits you can reopen.","minimumHold":5.5}
+]

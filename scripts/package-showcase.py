@@ -43,23 +43,24 @@ def main():
         data = blobs['examples/' + item['source']]
         if len(data) != item['size'] or hashlib.sha256(data).hexdigest() != item['sha256']:
             raise ValueError('Example checksum mismatch: ' + item['source'])
-    # The editable main-film source media is already complete in the source
-    # ZIPs. No public player requests these loose files. Avoid serving another
-    # copy of every capture and voice clip alongside the same archived bytes.
-    private_media_prefix = 'examples/submission-film/media/'
-    loose_media = (output / private_media_prefix).resolve()
-    if output not in loose_media.parents:
-        raise ValueError('Loose media cleanup escapes the showcase output.')
-    if loose_media.exists():
-        for old in loose_media.rglob('*'):
-            if old.is_file():
-                if loose_media not in old.resolve().parents:
-                    raise ValueError('Unexpected loose media path.')
-                old.unlink()
+    # These preparation assets are complete in the source ZIPs; the raw ad
+    # sources are also in the dedicated ad pack. Public players use the final
+    # exports, so another loose copy is unnecessary.
+    archive_media_prefixes = ('examples/submission-film/media/', 'examples/judges-film/media/', 'examples/social-ad/media/')
+    for prefix in archive_media_prefixes:
+        loose_media = (output / prefix).resolve()
+        if output not in loose_media.parents:
+            raise ValueError('Loose media cleanup escapes the showcase output.')
+        if loose_media.exists():
+            for old in loose_media.rglob('*'):
+                if old.is_file():
+                    if loose_media not in old.resolve().parents:
+                        raise ValueError('Unexpected loose media path.')
+                    old.unlink()
     for name, data in blobs.items():
-        if name.startswith(private_media_prefix):
+        if name.startswith(archive_media_prefixes):
             continue
-        if name.startswith(('docs/assets/', 'docs/castle/', 'docs/type/', 'docs/cast/', 'docs/ads/', 'docs/agent/', 'examples/')):
+        if name.startswith(('docs/assets/', 'docs/castle/', 'docs/type/', 'docs/cast/', 'docs/ads/', 'docs/agent/', 'docs/judges/', 'examples/')):
             relative = name.removeprefix('docs/') if name.startswith('docs/') else name
             destination = (output / relative).resolve()
             if output not in destination.parents:
@@ -123,6 +124,7 @@ def main():
     (output / 'assets/recorded-video-preview.js').write_bytes(blobs['public/recorded-video-preview.js'])
     (output / 'agent/guide.txt').write_bytes(blobs['docs/mcp.md'])
     (output / 'agent/evidence.json').write_bytes(blobs['docs/agent-edit-evidence.json'])
+    (output / 'judges/evidence.json').write_bytes(blobs['docs/judges-film-evidence.json'])
     (output / 'index.html').write_text(page.replace('</main>', section + '</main>'), encoding='utf-8')
     portrait = output / 'portrait'
     portrait.mkdir(exist_ok=True)
@@ -136,6 +138,7 @@ def main():
     proof = {'format': 'aftertake-showcase/1', 'sourceCommit': revision, 'examples': len(manifest['cases']),
              'manifestAssets': len(manifest['files']), 'allSourceBlobsVerified': True, 'sourceParts': parts,
              'demoSHA256': hashlib.sha256(blobs['docs/assets/aftertake-demo.mp4']).hexdigest(),
+             'judgesSHA256': hashlib.sha256(blobs['docs/assets/aftertake-judges.mp4']).hexdigest(),
              'portraitSHA256': hashlib.sha256(blobs['docs/assets/aftertake-portrait-teaser.mp4']).hexdigest()}
     (output / 'showcase.json').write_text(json.dumps(proof, indent=2) + '\n', encoding='utf-8')
     for path in output.rglob('*'):

@@ -1,0 +1,409 @@
+{
+  "format": "aftertake-judges-review/1",
+  "status": "Awaiting Jay review; not submitted",
+  "filmId": "0e768292-b363-4a52-a1f5-823b933ab328",
+  "source": "Actual native Film editor Export film button",
+  "sha256": "0059c655b78202113683e601c01654637d8a3e669fd5f02087fe60d24d880d9f",
+  "bytes": 10442636,
+  "duration": 81.41666666666667,
+  "frames": 1954,
+  "fps": 24,
+  "width": 1280,
+  "height": 720,
+  "shots": 34,
+  "titleLayers": 36,
+  "completeVoiceClips": 26,
+  "embeddedProjectMatches": true,
+  "frameTimestampMaxDeviationSeconds": 0,
+  "audioTimestampMaxGapSeconds": 1.4210854715202004e-14,
+  "wholeVoiceAlignment": [
+    {
+      "beat": "ad-1",
+      "completeVoiceCorrelation": 0.9990875124931335,
+      "offsetMs": 5
+    },
+    {
+      "beat": "ad-2",
+      "completeVoiceCorrelation": 0.9986189007759094,
+      "offsetMs": 5
+    },
+    {
+      "beat": "ad-3",
+      "completeVoiceCorrelation": 0.9996702671051025,
+      "offsetMs": 5
+    },
+    {
+      "beat": "ad-4",
+      "completeVoiceCorrelation": 0.9985753893852234,
+      "offsetMs": 5
+    },
+    {
+      "beat": "ad-5",
+      "completeVoiceCorrelation": 0.9985027313232422,
+      "offsetMs": 5
+    },
+    {
+      "beat": "brand",
+      "completeVoiceCorrelation": 0.9981335997581482,
+      "offsetMs": 5
+    },
+    {
+      "beat": "social",
+      "completeVoiceCorrelation": 0.9964151382446289,
+      "offsetMs": 5
+    },
+    {
+      "beat": "hook",
+      "completeVoiceCorrelation": 0.9994426965713501,
+      "offsetMs": 5
+    },
+    {
+      "beat": "editable",
+      "completeVoiceCorrelation": 0.9984959959983826,
+      "offsetMs": 5
+    },
+    {
+      "beat": "image",
+      "completeVoiceCorrelation": 0.9995114803314209,
+      "offsetMs": 5
+    },
+    {
+      "beat": "animation",
+      "completeVoiceCorrelation": 0.9992387294769287,
+      "offsetMs": 5
+    },
+    {
+      "beat": "paint",
+      "completeVoiceCorrelation": 0.9990131855010986,
+      "offsetMs": 5
+    },
+    {
+      "beat": "vfx",
+      "completeVoiceCorrelation": 0.9991441369056702,
+      "offsetMs": 5
+    },
+    {
+      "beat": "character-prompt",
+      "completeVoiceCorrelation": 0.9986758828163147,
+      "offsetMs": 5
+    },
+    {
+      "beat": "character-result",
+      "completeVoiceCorrelation": 0.9986571669578552,
+      "offsetMs": 5
+    },
+    {
+      "beat": "recipes",
+      "completeVoiceCorrelation": 0.9963431358337402,
+      "offsetMs": 5
+    },
+    {
+      "beat": "cue-system",
+      "completeVoiceCorrelation": 0.9978718757629395,
+      "offsetMs": 5
+    },
+    {
+      "beat": "ltx-composite",
+      "completeVoiceCorrelation": 0.998832106590271,
+      "offsetMs": 5
+    },
+    {
+      "beat": "reference-models",
+      "completeVoiceCorrelation": 0.9989494681358337,
+      "offsetMs": 5
+    },
+    {
+      "beat": "subject-matte",
+      "completeVoiceCorrelation": 0.998843252658844,
+      "offsetMs": 5
+    },
+    {
+      "beat": "agent-editing",
+      "completeVoiceCorrelation": 0.9986562132835388,
+      "offsetMs": 5
+    },
+    {
+      "beat": "build-stack",
+      "completeVoiceCorrelation": 0.9987977743148804,
+      "offsetMs": 5
+    },
+    {
+      "beat": "contribution",
+      "completeVoiceCorrelation": 0.997992753982544,
+      "offsetMs": 5
+    },
+    {
+      "beat": "twist",
+      "completeVoiceCorrelation": 0.9988775849342346,
+      "offsetMs": 5
+    },
+    {
+      "beat": "reveal",
+      "completeVoiceCorrelation": 0.9987227916717529,
+      "offsetMs": 5
+    },
+    {
+      "beat": "yours",
+      "completeVoiceCorrelation": 0.9991932511329651,
+      "offsetMs": 5
+    }
+  ],
+  "coverage": [
+    "short-form ad and editable hooks",
+    "text-to-image",
+    "image animation",
+    "region control and source compositing",
+    "natural character replacement",
+    "tracked matte and foreground protection",
+    "recipe reuse and executed graphs",
+    "local MCP editing",
+    "React/TypeScript, Comfy SDK, PyAV/FFmpeg roles",
+    "explicit contribution explanation",
+    "authentic native-editor reveal"
+  ],
+  "limits": [
+    "Not approved or submitted.",
+    "The replacement head turn remains under-followed.",
+    "Agent tools edit existing footage and completed takes; this is not a general video-generation agent.",
+    "Selected-frame and technical checks do not certify general perceptual quality."
+  ],
+  "creativeCutUnchanged": {
+    "file": "assets/aftertake-demo.mp4",
+    "sha256": "d724bd6b5739862e4ebadaca558193dad271da02671b08a87e99a6e7be1c91e5",
+    "duration": 44.416666666666664
+  },
+  "modelClauseTiming": {
+    "name": "reference-models",
+    "start": 40.791666666666664,
+    "end": 47.25,
+    "spokenText": "Z Image creates. Qwen Image Edit prepares the reference. Wan Animate transfers motion.",
+    "voiceStart": 40.91166666666666,
+    "voiceEnd": 46.95833333333333,
+    "caption": "Z-Image creates. Qwen Image Edit prepares the reference. Wan Animate transfers motion.",
+    "shotNumbers": [
+      23,
+      24,
+      25
+    ],
+    "visual": "reference-models",
+    "placeholder": false,
+    "visualCuts": {
+      "voiceSHA256": "cb71a7890455432189aaa30242ed187eefb165d57e8878393a9a5feb2f712692",
+      "times": [
+        1.5833333333333333,
+        4.041666666666667
+      ]
+    },
+    "measurement": "Unbiased offline Whisper base.en word times inspected against the source voice; visual cuts placed on the nearest 24 fps frame. Qwen and Wan have ambiguous ASR spellings. Timing is bound to the actual voice SHA-256."
+  },
+  "voiceTranscription": {
+    "model": "faster-whisper base.en CPU int8; offline, no reference script or initial prompt",
+    "review": [
+      {
+        "beat": "ad-1",
+        "expected": "Your morning called.",
+        "transcript": "Your morning called."
+      },
+      {
+        "beat": "ad-2",
+        "expected": "Ground.",
+        "transcript": "Ground"
+      },
+      {
+        "beat": "ad-3",
+        "expected": "Pour.",
+        "transcript": "Poor."
+      },
+      {
+        "beat": "ad-4",
+        "expected": "Pause.",
+        "transcript": "Pause."
+      },
+      {
+        "beat": "ad-5",
+        "expected": "Slow mornings. Find your next cup.",
+        "transcript": "Slow mornings, find your next cup."
+      },
+      {
+        "beat": "brand",
+        "expected": "This is Aftertake.",
+        "transcript": "This is after take."
+      },
+      {
+        "beat": "social",
+        "expected": "Make ads and reels.",
+        "transcript": "Make ads and reels."
+      },
+      {
+        "beat": "hook",
+        "expected": "Try another hook.",
+        "transcript": "Try another hook."
+      },
+      {
+        "beat": "editable",
+        "expected": "Change the words, voice, and timing.",
+        "transcript": "Change the words, voice and timing."
+      },
+      {
+        "beat": "image",
+        "expected": "Generate an image.",
+        "transcript": "Generate an image."
+      },
+      {
+        "beat": "animation",
+        "expected": "Bring it into motion.",
+        "transcript": "Bring it into motion."
+      },
+      {
+        "beat": "paint",
+        "expected": "Choose what changes.",
+        "transcript": "Choose what changes."
+      },
+      {
+        "beat": "vfx",
+        "expected": "Or change reality.",
+        "transcript": "or change reality."
+      },
+      {
+        "beat": "character-prompt",
+        "expected": "Cast your own character.",
+        "transcript": "Cast your own character."
+      },
+      {
+        "beat": "character-result",
+        "expected": "New character. Same scene.",
+        "transcript": "New character, same scene."
+      },
+      {
+        "beat": "recipes",
+        "expected": "Reuse the recipe.",
+        "transcript": "Reuse the recipe."
+      },
+      {
+        "beat": "cue-system",
+        "expected": "One cue combines paint, timing, and protected detail.",
+        "transcript": "1Q combines paint, timing, and protected detail."
+      },
+      {
+        "beat": "ltx-composite",
+        "expected": "It guides L T X, then blends the change into the source.",
+        "transcript": "It guides LTX, then blends the change into the source."
+      },
+      {
+        "beat": "reference-models",
+        "expected": "Z Image creates. Qwen Image Edit prepares the reference. Wan Animate transfers motion.",
+        "transcript": "Z image creates, Q1 image edit prepares the reference, when animate transfers motion."
+      },
+      {
+        "beat": "subject-matte",
+        "expected": "Sam two tracks the subject and protects the person in front.",
+        "transcript": "Sam 2 tracks the subject and protects the person in front."
+      },
+      {
+        "beat": "agent-editing",
+        "expected": "Kokoro voices locally. Agents pair whole lines with pictures and rejoin the export.",
+        "transcript": "Kakaro voices locally. Agents pair whole lines with pictures and rejoin the export."
+      },
+      {
+        "beat": "build-stack",
+        "expected": "React and TypeScript drive Comfy's S D K. Py A V and F F mpeg finish the film.",
+        "transcript": "React and TypeScript drive Comfy's SDK. Paya V and FFmpeg finish the film."
+      },
+      {
+        "beat": "contribution",
+        "expected": "The innovation is one local, open-weight chain: protected pixels, inspectable workflows, and agent edits you can reopen.",
+        "transcript": "The innovation is one local open-weight chain, protected pixels, inspectable workflows, and agent edits you can reopen."
+      },
+      {
+        "beat": "twist",
+        "expected": "The twist?",
+        "transcript": "The Twist"
+      },
+      {
+        "beat": "reveal",
+        "expected": "Even this demo was made in Aftertake.",
+        "transcript": "Even this demo was made an after-take."
+      },
+      {
+        "beat": "yours",
+        "expected": "Make the next take yours.",
+        "transcript": "Make the next take yours."
+      }
+    ],
+    "limitations": "Brand names, isolated Ground/Pour homophones and One cue are transcribed ambiguously. ASR is a separate content check, not a perfect agreement or creative-quality score."
+  },
+  "captureReceipts": {
+    "agent": {
+      "source": "Actual native Film editor, verified MCP project with three cuts/titles/voices; real playback followed by its automatic pause at the end.",
+      "screenshots": 296,
+      "recordedSeconds": 8.079,
+      "encodedFrames": 194,
+      "fps": 24,
+      "duration": 8.083333333333334,
+      "file": "media/ui-agent.mp4",
+      "sha256": "0cef44818bed59b2b64753317c6e1717576bbad038e0e42ad064733492931326",
+      "uiValuesInjected": false,
+      "coldPlaybackCheck": {
+        "samples": 296,
+        "samplesWhilePlaying": 217,
+        "unreadyVisiblePictures": 0,
+        "endingPlayhead": 6.5,
+        "source": "Previously unvisited native asset URLs, first and upcoming pictures prepared before playback; both actual dissolves inspected."
+      }
+    },
+    "cue": {
+      "source": "Actual native castle recipe at source time 1.5s, active painted cue, original timing and boundary-color setting.",
+      "file": "media/ui-cue.jpg"
+    },
+    "compare": {
+      "source": "Actual native source/result compare view of render 1139ebf1-6af1-475b-9a92-1e7d8f407f13 at 1.5s.",
+      "file": "media/ui-compare.jpg"
+    },
+    "matte": {
+      "source": "Unmodified first decoded frame of the reviewed SAM 2.1 tracked subject matte.",
+      "file": "media/subject-matte-frame.png"
+    },
+    "reveal": {
+      "source": "Actual native judges-review project; real draft playback with decoded first and upcoming pictures verified before recording.",
+      "projectName": "Aftertake — how it works / judges review 1",
+      "projectDuration": 81.41666666666667,
+      "shots": 34,
+      "titles": 36,
+      "voices": 26,
+      "screenshots": 97,
+      "recordedSeconds": 5.375,
+      "encodedFrames": 129,
+      "fps": 24,
+      "duration": 5.375,
+      "sha256": "db90187a6c831ee5f1fa6228ae189ab336649fe5076e755a925c59cde77eb8aa",
+      "file": "media/ui-reveal.mp4",
+      "uiValuesInjected": false
+    }
+  },
+  "selectedFrameReview": {
+    "beatFrames": 27,
+    "criticalFramesSeconds": [
+      42.5,
+      44.2,
+      45.2,
+      49.5,
+      51.2,
+      53,
+      55.5,
+      75.5
+    ],
+    "findings": "Model-clause pictures show the matching tool/result. Native MCP and editor-reveal video pictures are visible. Character arm and protected foreground retained in selected frames. The head turn remains under-followed. No general quality certification."
+  },
+  "checks": {
+    "typescriptTests": 57,
+    "pythonTests": 29,
+    "productionBuild": "passed",
+    "coldNativePreview": {
+      "samples": 296,
+      "samplesWhilePlaying": 217,
+      "unreadyVisiblePictures": 0,
+      "endingPlayhead": 6.5,
+      "source": "Previously unvisited native asset URLs, first and upcoming pictures prepared before playback; both actual dissolves inspected."
+    }
+  }
+}

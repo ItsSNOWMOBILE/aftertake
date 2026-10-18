@@ -16,28 +16,39 @@ const rounded = (number: number) => Math.round(number * 24) / 24;
 const display = (number: number) => Number(number.toFixed(3));
 type Title = NonNullable<FilmDraft['titles']>[number];
 
-function ShotPicture({ shot, asset, take, elapsed, duration, opacity, playing, volume }: {
+function ShotPicture({ shot, asset, take, elapsed, duration, opacity, playing, volume, onReadiness }: {
   shot:FilmDraft['shots'][number]; asset?:FilmAsset; take?:Render; elapsed:number; duration:number;
-  opacity:number; playing:boolean; volume:number;
+  opacity:number; playing:boolean; volume:number; onReadiness:(ready:boolean,failed?:boolean)=>void;
 }) {
   const video=useRef<HTMLVideoElement>(null);
+  const image=useRef<HTMLImageElement>(null);
   const source=asset?.url || take?.output;
   const sourceTime=rounded(shot.start)+Math.max(0,Math.min(elapsed,duration-1/24));
   const progress=Math.max(0,Math.min(1,elapsed/Math.max(1/24,duration-1/24)));
   const framing=shot.framing;
   const style={opacity,...(framing?{transform:`scale(${framing.zoom+(framing.endZoom-framing.zoom)*progress})`,transformOrigin:`${framing.x*100}% ${framing.y*100}%`}:{})};
   useEffect(()=>{
+    onReadiness(false);
+    if(video.current && video.current.readyState>=3 && !video.current.seeking || image.current?.complete && image.current.naturalWidth>0)onReadiness(true);
+    return ()=>onReadiness(false);
+  // Each keyed picture owns its readiness, including when a prior shot is remounted.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[source]);
+  useEffect(()=>{
     const element=video.current;if(!element)return;
-    if(Math.abs(element.currentTime-sourceTime)>.15)element.currentTime=sourceTime;
+    if(element.readyState>=1 && !element.seeking && Math.abs(element.currentTime-sourceTime)>.15)element.currentTime=sourceTime;
     element.volume=Math.max(0,Math.min(1,volume));
     if(playing)void element.play().catch(()=>{});else element.pause();
   },[sourceTime,playing,volume]);
   if(!source)return null;
-  return asset?.kind==='image'?<img style={style} src={mediaUrl(source)} alt={asset.name}/>:<video style={style} ref={video} src={mediaUrl(source)} playsInline preload="auto" onLoadedMetadata={()=>{if(video.current)video.current.currentTime=sourceTime;}}/>;
+  function frameReady(){const element=video.current;if(element && !element.seeking && element.readyState>=3 && Math.abs(element.currentTime-sourceTime)<.2)onReadiness(true);}
+  return asset?.kind==='image'?<img style={style} ref={image} src={mediaUrl(source)} alt={asset.name} onLoad={()=>onReadiness(true)} onError={()=>onReadiness(false,true)}/>:<video style={style} ref={video} src={mediaUrl(source)} playsInline preload="auto"
+    onLoadedMetadata={()=>{onReadiness(false);if(video.current)video.current.currentTime=sourceTime;}} onCanPlay={frameReady} onSeeked={frameReady} onWaiting={()=>onReadiness(false)} onError={()=>onReadiness(false,true)}/>;
 }
 
 function DraftPlayer({ draft, assets, renders, time, setTime, playRequest }: { draft: FilmDraft; assets: FilmAsset[]; renders: Render[]; time: number; setTime: (time: number) => void; playRequest:number }) {
   const [playing, setPlaying] = useState(false);
+  const [pictures,setPictures]=useState<Record<string,{ready:boolean;failed:boolean}>>({});
   const audio = useRef<(HTMLAudioElement | null)[]>([]);
   const timeline=filmTimeline(draft.shots),duration=timeline.at(-1)?.end || 0;
   let current=0;
@@ -46,9 +57,13 @@ function DraftPlayer({ draft, assets, renders, time, setTime, playRequest }: { d
   const dissolve=incoming?.overlap && time<incoming.start+incoming.overlap;
   const opacity=dissolve?Math.max(0,(time-incoming.start)/incoming.overlap):1;
   const visible=draft.shots.length?(dissolve?[current-1,current]:[current]):[];
+  const mounted=[...visible,...(current+1<draft.shots.length?[current+1]:[])];
+  const pictureKey=(index:number)=>{const shot=draft.shots[index];return `${index}:${shot.assetId||shot.renderId}:${assets.find(asset=>asset.id===shot.assetId)?.sha256||''}:${shot.start}:${shot.end}`;};
+  const currentPicture=draft.shots.length?pictures[pictureKey(current)]:undefined;
+  const ready=!!currentPicture?.ready;
   useEffect(()=>{if(playRequest)setPlaying(true);},[playRequest]);
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || !ready) return;
     const start = performance.now(), origin = time;
     let frame = 0;
     const tick = (now: number) => {
@@ -59,21 +74,22 @@ function DraftPlayer({ draft, assets, renders, time, setTime, playRequest }: { d
     frame = requestAnimationFrame(tick); return () => cancelAnimationFrame(frame);
   // The clock owns playback time until paused; scrubbing pauses it first.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playing, duration, playRequest]);
+  }, [playing, ready, duration, playRequest]);
   useEffect(() => {
     (draft.audio || []).forEach((track, index) => {
       const element = audio.current[index]; if (!element) return;
       const local = time - track.start, active = local >= 0 && local < track.sourceEnd - track.sourceStart;
       element.volume = Math.min(1, track.volume);
       if (active && Math.abs(element.currentTime - (track.sourceStart + local)) > .15) element.currentTime = track.sourceStart + local;
-      if (playing && active) void element.play().catch(() => {}); else element.pause();
+      if (playing && ready && active) void element.play().catch(() => {}); else element.pause();
     });
-  }, [time, playing, draft.audio]);
+  }, [time, playing, ready, draft.audio]);
   return <div className="draft-preview">
     <div className={`draft-picture ${draft.aspect}`}>
-      {visible.map(index=><ShotPicture key={index} shot={draft.shots[index]} asset={assets.find(asset=>asset.id===draft.shots[index].assetId)} take={renders.find(take=>take.id===draft.shots[index].renderId)}
-        elapsed={time-timeline[index].start} duration={timeline[index].duration} opacity={index===current?opacity:1} playing={playing}
-        volume={(draft.sourceVolume??1)*(index===current?opacity:1-opacity)}/>)}
+      {mounted.map(index=><ShotPicture key={pictureKey(index)} shot={draft.shots[index]} asset={assets.find(asset=>asset.id===draft.shots[index].assetId)} take={renders.find(take=>take.id===draft.shots[index].renderId)}
+        elapsed={time-timeline[index].start} duration={timeline[index].duration} opacity={index===current?opacity:index<current?1:0} playing={playing&&ready&&visible.includes(index)}
+        volume={visible.includes(index)?(draft.sourceVolume??1)*(index===current?opacity:1-opacity):0}
+        onReadiness={(ready,failed=false)=>{const key=pictureKey(index);setPictures(previous=>previous[key]?.ready===ready&&previous[key]?.failed===failed?previous:{...previous,[key]:{ready,failed}});}}/>)}
       {!visible.length && <span>Your film starts here.</span>}
       {(draft.titles || []).filter(title => time >= title.start && time < title.end).map(title => {
         const motion=titleMotion(title,time), words=title.text.trim().split(/\s+/);
@@ -105,7 +121,7 @@ function DraftPlayer({ draft, assets, renders, time, setTime, playRequest }: { d
       const cut=timeline[index];
       return <button key={index} className={index === current ? 'active' : ''} style={{ flexGrow: cut.duration-cut.overlap }} onClick={() => { setPlaying(false); setTime(cut.start); }} aria-label={`Preview shot ${index+1}`} title={`Shot ${index+1} · ${cut.duration.toFixed(2)}s${cut.overlap?` · ${cut.overlap.toFixed(2)}s dissolve`:''}`}>{String(index+1).padStart(2,'0')}</button>;
     })}</div>
-    <small>Draft preview · Export for final typography and audio mix.</small>
+    {currentPicture?.failed?<small role="alert">This picture could not load. Reimport its media or choose another shot.</small>:playing&&!ready?<small role="status">Preparing picture… Playback waits for the media.</small>:<small>Draft preview · Export for final typography and audio mix.</small>}
   </div>;
 }
 
