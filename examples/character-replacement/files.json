@@ -8,13 +8,13 @@
     },
     {
       "file": "ATTRIBUTION.txt",
-      "bytes": 921,
-      "sha256": "f5b0f346f6c08a5bb700b8d34b72db6f6e14db6a6e4a1e97054ec8830bc39d9a"
+      "bytes": 913,
+      "sha256": "bfbe10f146c635a260a75cd2f96d27936428188cb9828fa6e541a9f396c7be4b"
     },
     {
       "file": "character-reference-crop.json",
-      "bytes": 453,
-      "sha256": "379df325078be00af5d16cf531ead0461800f45b4bab42d1c4e1cb14432b8819"
+      "bytes": 441,
+      "sha256": "00df2dd8928642f500c966e8535b0616c338b1006f037b6d3de4775c699384b7"
     },
     {
       "file": "character-reference-origin.json",
@@ -38,18 +38,18 @@
     },
     {
       "file": "frame-edit.json",
-      "bytes": 6478,
-      "sha256": "3766adb794ce5ce6f8291c8a408126162dbdfbf3d1843747932570615b80e241"
+      "bytes": 6200,
+      "sha256": "6a7fab4fc1ed0a5b7db32e99da2cdabc5275e78279bdda816135c21e8dc1eecb"
     },
     {
       "file": "frame-recipe.json",
-      "bytes": 6308,
-      "sha256": "db34d835527eb7b225f396ad9f417c29bbb5c90f106c197c4517856895cffe63"
+      "bytes": 6035,
+      "sha256": "8c29084a294d25282f4132b58c1a8f63076f52831a81c0501a2bf904061d3177"
     },
     {
       "file": "proof.json",
-      "bytes": 1163,
-      "sha256": "dd5510d6fc826b7cc8938ef878811ebc0b3e22c18baa58d4d5dca76f4ac2a6e1"
+      "bytes": 1140,
+      "sha256": "3e8aedd277e1218316d512d546a2c0b04a1102138700f1cc42b8c84435152316"
     },
     {
       "file": "raw.mp4",
@@ -58,13 +58,13 @@
     },
     {
       "file": "recipe.json",
-      "bytes": 2320,
-      "sha256": "96c1c141e1a1d6f8464ce54de3affbddbf1f2cd11e309e7af58486512298f6f2"
+      "bytes": 2255,
+      "sha256": "2e9e916f153a4dc3170f5a318b433c183bb3999a12e0439e2953c83230d535fe"
     },
     {
       "file": "render.json",
-      "bytes": 14301,
-      "sha256": "6d0fb63e19ff8672367f3a2a5f5e60e2d153e35923301da5a935b5bc8a61b31f"
+      "bytes": 13883,
+      "sha256": "24f5ea2569b9e61a356d60f5a85a3160ee53016c8626b640c8e326ec8e5b3458"
     },
     {
       "file": "result.mp4",
@@ -78,8 +78,8 @@
     },
     {
       "file": "workflow-api.json",
-      "bytes": 10773,
-      "sha256": "2b1169c270d86994b687ba1bbd46f47dad245e0a805d51909fd60e161b18f533"
+      "bytes": 10431,
+      "sha256": "9f02bff7f570b6ed72280e43fe1659bf4a081b55bb2cb71273b6fa35ec1a0c90"
     }
   ]
 }
