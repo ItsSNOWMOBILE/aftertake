@@ -212,3 +212,22 @@ SDK renders. The film desk now trims and orders up to 48 takes or imported media
 adds timed type and voiceover, exports 720p MP4s and saves a hash-bound editable
 project. Upright phone-video handling and trimmed source sound also passed a
 native masked-edit render on the local RTX 5080.
+
+## Agent behavior audit — October 18
+
+The official public agent guidance separates workflow discovery from model
+selection, gives media explicit roles, and defines resumable generation jobs.
+Its narrated-explainer workflow measures voice before visuals, pairs each block
+explicitly, and assembles a finished film. These are useful orchestration
+patterns; the explainer's fixed ten-second blocks are specific to that product.
+
+Aftertake has the underlying typed assets, local workflows, persistent jobs and
+editable film format. The current narrated demo uses a measured beat ledger,
+but a general agent that owns an edit plan and targeted revisions is still
+pending. The implementation mapping and official source revision are recorded
+in `higgsfield-agent-audit.json`.
+
+The live MCP initialization returned HTTP 401 without authentication. Its
+private video-editing instruction payload and authenticated tool behavior have
+not been inspected. Public skill files were reviewed as reference material;
+they were not installed or executed.
