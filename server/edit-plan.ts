@@ -1,14 +1,10 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import { filmShotSchema, filmTimeline, filmRequestSchema, type FilmAsset, type FilmDraft } from '../src/film.js';
+import { filmShotSchema, filmTimeline, filmRequestSchema, filmRenderRevision, type FilmAsset, type FilmDraft } from '../src/film.js';
+import {canonicalJSON} from '../src/narrated-cut.js';
 
 export function contentDigest(value: unknown): string {
-  function canonical(item: any): any {
-    if (Array.isArray(item)) return item.map(canonical);
-    if (item && typeof item === 'object') return Object.fromEntries(Object.keys(item).sort().filter(key => item[key] !== undefined).map(key => [key, canonical(item[key])]));
-    return item;
-  }
-  return createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex');
+  return createHash('sha256').update(canonicalJSON(value)).digest('hex');
 }
 const hash = z.string().regex(/^[a-f0-9]{64}$/);
 export const editPlanSchema = z.object({
@@ -22,6 +18,8 @@ export const editPlanSchema = z.object({
     voiceLead: z.number().min(0).max(5).default(.12), tail: z.number().min(.08).max(5).default(.12),
     caption: z.string().trim().max(240).optional(),
     animation: z.enum(['fade','rise','none','build','typewriter','impact','wipe']).default('fade'),
+    style:z.enum(['headline','caption','kicker']).optional(),position:z.enum(['top','center','bottom']).optional(),
+    captionTail:z.number().min(0).max(5).optional(),
     fontSize: z.number().min(16).max(180).default(48),
     color: z.string().regex(/^#[a-fA-F0-9]{6}$/).default('#ffffff'),
   })).min(1).max(32),
@@ -52,8 +50,8 @@ export function compileEditPlan(input: unknown, pictures: Map<string, PlanPictur
     if (voice) audio.push({ assetId:voice.id, start:voiceStart!, sourceStart:0, sourceEnd:voice.duration, volume:1 });
     const caption = beat.caption ?? voice?.narration?.text ?? '';
     if (caption.length > 240) throw Error(`The narration for "${beat.name}" needs a shorter caption or smaller beats.`);
-    if (caption) titles.push({ id:randomUUID(), text:caption, start:voiceStart ?? start + Math.min(.12,(end-start)/8), end:end-.08,
-      style:'caption', position:'bottom', animation:beat.animation, fontSize:beat.fontSize, color:beat.color });
+    if (caption) titles.push({ id:randomUUID(), text:caption, start:voiceStart ?? start + Math.min(.12,(end-start)/8), end:voiceEnd!==undefined&&beat.captionTail!==undefined?Math.min(end-.08,voiceEnd+beat.captionTail):end-.08,
+      style:beat.style||'caption', position:beat.position||'bottom', animation:beat.animation, fontSize:beat.fontSize, color:beat.color });
     ledger.push({ name:beat.name, start, end, voiceStart, voiceEnd, spokenText:voice?.narration?.text, caption, purpose:beat.purpose,
       shotNumbers:beat.visuals.map((_,index)=>offset+index+1) });
     offset += beat.visuals.length;
@@ -67,7 +65,7 @@ export function compileEditPlan(input: unknown, pictures: Map<string, PlanPictur
   const titleIds = new Map(titles.map((title,index)=>[title.id,index]));
   // The plan identity excludes freshly allocated layer UUIDs; saving the same
   // reviewed inputs must find the same durable plan and export key.
-  const identity=contentDigest({plan, draft:{...draft,titles:titles.map(title=>({...title,id:titleIds.get(title.id)}))}});
+  const identity=contentDigest({rendererRevision:filmRenderRevision,plan, draft:{...draft,titles:titles.map(title=>({...title,id:titleIds.get(title.id)}))}});
   const manifest={format:'aftertake-film/2',...draft,
     shots:shots.map((shot,index)=>({...shot,sha256:plan.beats.flatMap(beat=>beat.visuals)[index].sha256})),
     audio:audio.map(track=>({...track,sha256:voices.get(track.assetId)!.sha256}))};

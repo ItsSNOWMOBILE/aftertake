@@ -1,5 +1,46 @@
 # Build evidence — October 18, 2026
 
+## Narrated cuts for short-form work
+
+Film now prepares a voiced edit from up to sixteen selected pictures and one
+written line per picture. The UI uses the same content-bound beat compiler as
+the local MCP. It measures full voices, retains source trim origins and framing,
+rejects insufficient footage, and prepares editable captions and short dissolves.
+The main viewer previews the candidate before applying it; the previous draft
+can be restored. Scripts/settings persist, and exact voice requests reuse bytes.
+
+The actual native UI produced two six-second portrait coffee variants from
+licensed Michael Burrows footage. Changing the opening line reused the body
+voices and footage. A fresh 20.08-second walkthrough records actual typing,
+preparation, both exports and a native-project reveal. The local MCP saved and
+exported its final five-beat project. Repeating export returned the same job.
+Its final shot contains the recorded UI, replacing the capture-pass still.
+All media, source receipts, WAVs and editable projects are in
+`examples/narrated-cut/`; the phone review is `ads/workflow.html`.
+
+The real export exposed a floating-point title intersection at an exact cut
+boundary. Title intersections and source trims now use integer frame ranges.
+A separate complete-voice check found gain pumping when mastered ad sound was
+mixed with raw narration. Mastering now measures the whole mix and applies
+constant gain with true-peak headroom. A regression checks the entire quieter
+line's waveform and envelope. New export identities include renderer revision.
+
+The walkthrough contains 482 frames at 24 fps, five outer titles, three outer
+voice tracks and six embedded ad voice instances. All nine whole-voice
+correlations exceed .998; the embedded project and source hashes match.
+Unprompted Whisper retains a trailing per-line hallucination and a split
+“walk through” in its whole transcript; the raw report is included. Selected
+chapter, title and reveal frames were visually reviewed. Sixty-three TypeScript
+tests, 32 Python tests and the production build pass.
+
+The main 44-second repaired cut and 81-second technical review remain unchanged.
+They cover ads, typography, images, animation, localized VFX, natural character
+replacement, recipe reuse and editing; ending-frame and camera-track walkthroughs
+remain absent from the short cut. The newer focused performer take remains a
+separate review. No full Higgsfield parity or campaign-performance claim is made.
+Jay still reviews and submits. GitHub synchronization awaits its new permission;
+matching source snapshots remain available through the showcase.
+
 Goal remains active: win at least an RTX 5090. No award or completed submission
 has been claimed. This is a working prototype with substantial quality work left.
 

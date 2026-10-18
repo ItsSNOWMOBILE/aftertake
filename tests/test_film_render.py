@@ -16,6 +16,59 @@ spec.loader.exec_module(renderer)
 
 
 class FilmRenderTest(unittest.TestCase):
+    def test_normalized_mix_preserves_a_quieter_lines_envelope_after_a_mastered_clip(self):
+        with tempfile.TemporaryDirectory(prefix='aftertake-levels-') as temporary:
+            folder=Path(temporary);Image.new('RGB',(320,180),'#123456').save(folder/'picture.png')
+            rate=48000;t=np.arange(8*rate)/rate
+            carrier=np.sin(t*2*np.pi*311)+.3*np.sin(t*2*np.pi*719)
+            envelope=np.where((t>=3)&(t<6),.045,.19)
+            signal=carrier*envelope*(.75+.25*np.sin(t*2*np.pi*1.1))
+            with wave.open(str(folder/'voice.wav'),'wb') as voice:
+                voice.setparams((1,2,rate,0,'NONE','not compressed'))
+                voice.writeframes((signal*32767).astype('<i2').tobytes())
+            target=folder/'levels.mp4'
+            renderer.assemble({'output':str(target),'width':320,'height':180,
+                'shots':[{'source':str(folder/'picture.png'),'kind':'image','start':0,'end':8}],
+                'titles':[],'fonts':str(ROOT/'public/fonts'),'sourceVolume':0,'normalizeAudio':True,
+                'audio':[{'source':str(folder/'voice.wav'),'start':0,'sourceStart':0,'sourceEnd':8,'volume':1}],
+                'manifest':{}})
+            with av.open(str(target)) as movie:
+                sound=np.concatenate([f.to_ndarray() for f in movie.decode(audio=0)],axis=1).mean(axis=0)
+            # Compare the entire quieter line. An automatic gain ramp can keep
+            # 100 ms windows intact while audibly changing the line as a whole.
+            reference=signal[round(3.1*rate):round(5.9*rate)]
+            correlations=[]
+            for lag in range(0,481):
+                actual=sound[round(3.1*rate)+lag:round(5.9*rate)+lag]
+                correlations.append(float(np.dot(reference,actual)/np.sqrt(np.dot(reference,reference)*np.dot(actual,actual))))
+            self.assertGreater(max(correlations),.995)
+            lag=int(np.argmax(correlations));gains=[]
+            for start in [3.2,4.2,5.2]:
+                a=round(start*rate);b=round((start+.4)*rate)
+                gains.append(float(np.sqrt(np.square(sound[a+lag:b+lag]).mean()/np.square(signal[a:b]).mean())))
+            self.assertLess(max(gains)/min(gains),1.025)
+            self.assertLess(float(np.abs(sound).max()),.9)
+
+    def test_titles_touching_a_computed_dissolve_boundary_have_no_empty_float_overlap(self):
+        import math
+        title={'text':'NEXT LINE','start':math.nextafter(82/24,0),'end':5.75,'style':'headline','position':'center','animation':'impact','fontSize':96,'color':'#ff00ff'}
+        self.assertIsNone(renderer.title_window(title,37,45))
+        self.assertEqual(renderer.title_window(title,79,64),(3,59,0,56))
+        with tempfile.TemporaryDirectory(prefix='aftertake-title-frame-boundary-') as temporary:
+            folder=Path(temporary);Image.new('RGB',(320,180),'#123456').save(folder/'blue.png')
+            target=folder/'boundary.mp4'
+            renderer.assemble({'output':str(target),'width':320,'height':180,
+                'shots':[{'source':str(folder/'blue.png'),'kind':'image','start':0,'end':count/24,'dissolve':.125 if index else 0} for index,count in enumerate([40,45,64])],
+                'titles':[title],'audio':[],'sourceVolume':0,'fonts':str(ROOT/'public/fonts'),'manifest':{'titles':[title]}})
+            with av.open(str(target)) as container:
+                frames=[frame.to_ndarray(format='rgb24') for frame in container.decode(video=0)]
+            self.assertEqual(len(frames),143)
+            def magenta(index):
+                pixels=frames[index];return int(((pixels[:,:,0]>170)&(pixels[:,:,2]>170)&(pixels[:,:,1]<100)).sum())
+            self.assertLess(magenta(81),5)
+            self.assertGreater(magenta(90),100)
+            self.assertLess(magenta(139),5)
+
     def test_title_fade_keeps_its_global_phase_across_cut_boundaries(self):
         with tempfile.TemporaryDirectory(prefix='aftertake-film-title-phase-') as temporary:
             folder = Path(temporary)

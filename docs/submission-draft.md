@@ -13,6 +13,11 @@ Cut licensed footage into landscape, square or portrait films. Add editable
 kinetic typography, generate generic local narration and retain every cut,
 voice clip and source receipt in a portable project.
 
+The narrated-cut builder pairs user-written lines with selected pictures,
+measures whole local voices and prepares editable cuts and captions for review.
+Changing a hook reuses unchanged body voices and media. The original draft can
+be restored after trying the prepared version.
+
 For generated scenes, create an image with Z-Image Turbo, edit a source or
 subject reference with Qwen Image Edit, animate a frame with LTX, or transfer
 a driving performance with Wan Animate 2. Optional ending frames and framing
@@ -66,6 +71,10 @@ unverified industry first or full Higgsfield feature parity.
 - Local MCP proof: `examples/agent-edit/result.mp4`, 6.5 seconds at
   720 × 1280 / 24 fps. Its plan, complete voices and editable project are
   bundled. The public companion page is `/agent/` after publication.
+- Narrated-cut workflow: `/ads/workflow.html`, 20.08 seconds. Actual UI typing,
+  preparation, two six-second ad variants and a native-project reveal. The final
+  project was saved and exported through the local MCP. Supplied footage,
+  voices, UI captures and editable projects are in `examples/narrated-cut/`.
 - Current complete source, workflows and media: matching showcase ZIPs
   with SHA-256 receipts. Model weights are downloaded separately.
 - Public GitHub: https://github.com/ItsSNOWMOBILE/aftertake . Its branch is

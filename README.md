@@ -4,6 +4,7 @@
 [Review the 44-second ads + VFX demo](https://aftertake-studio.right-bard-9761.chatgpt.site/) ·
 [Watch the 81-second tools + workflow review](https://aftertake-studio.right-bard-9761.chatgpt.site/judges/) ·
 [Review the new focused character take](https://aftertake-studio.right-bard-9761.chatgpt.site/cast/focus.html) ·
+[Watch the narrated-cut workflow](https://aftertake-studio.right-bard-9761.chatgpt.site/ads/workflow.html) ·
 [Build evidence](docs/progress.md)
 
 **Your next ad. Your next impossible take.**
@@ -266,6 +267,16 @@ as actual video frames, retaining its phase across cuts. Entrance timing is
 editable; it is not automatic word alignment to speech. The editable
 [four-preset sample](examples/kinetic-type/project.json) and its
 [12-second export](examples/kinetic-type/preview.mp4) are included.
+
+**[Make a narrated cut](docs/narrated-cut.md)** pairs one written line with each
+selected picture. It measures complete local voices before setting cut lengths,
+prepares matching editable captions and shows the result in the main viewer.
+Choose quick or relaxed pacing, clean or bold typography, and frame-based
+dissolves. Short picture coverage is rejected with the required duration.
+Apply the reviewed cut or restore the previous one. Exact voices are reused
+after reconnecting, and unchanged exports rejoin their recorded jobs.
+The UI shares the local MCP's beat compiler. The included portrait ad, alternate
+hook and 20-second native walkthrough are under `examples/narrated-cut/`.
 
 The bounded LTX workflows now use native video encode/decode instead of forcing
 256-pixel, 32-frame tiles. Controlled same-latent comparisons exposed ghosted

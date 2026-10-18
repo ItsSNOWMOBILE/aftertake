@@ -5,6 +5,8 @@ import { filmDraftSchema, filmTimeline, type Film, type FilmDraft, type FilmAsse
 import { titleMotion, wordMotion } from './title-motion';
 import { apiFetch, browserDemo, mediaUrl } from './transport';
 import './film.css';
+import NarratedCut from './NarratedCut';
+import {filmExportKey,exportAttemptKey} from './narrated-cut';
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await apiFetch(url, init), body = await response.json();
@@ -137,10 +139,12 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
   const [trimAudio,setTrimAudio]=useState(false);
   const [focused, setFocused] = useState(false);
   const [playRequest,setPlayRequest]=useState(0);
+  const [preparedPreview,setPreparedPreview]=useState<{draft:FilmDraft;identity:string}|null>(null);
   const upload = useRef<HTMLInputElement>(null), manifestInput = useRef<HTMLInputElement>(null);
   const finished = renders.filter(take => take.state === 'succeeded' && take.output);
   const visualAssets = assets.filter(asset => asset.kind !== 'audio'), audioAssets = assets.filter(asset => asset.kind === 'audio');
   const duration = filmTimeline(draft.shots).at(-1)?.end || 0, pending = films.some(film => film.state === 'assembling');
+  const viewing=preparedPreview?.draft||draft,viewingDuration=filmTimeline(viewing.shots).at(-1)?.end||0;
   const preview = films.find(film => film.id === selected) || films.find(film => film.state === 'ready');
   useEffect(() => {
     if (!focused) return;
@@ -148,6 +152,8 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
     window.addEventListener('keydown',close); return () => window.removeEventListener('keydown',close);
   },[focused]);
   useEffect(() => { localStorage.setItem('aftertake-film-draft', JSON.stringify(draft)); }, [draft]);
+  useEffect(()=>{setPreparedPreview(null);},[draft]);
+  useEffect(()=>{setTime(0);},[preparedPreview?.identity]);
   useEffect(() => {
     let live = true;
     const refresh = () => {
@@ -192,8 +198,9 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
   async function assemble() {
     setBusy('Sending film…'); setError('');
     try {
-      const film = await request<Film>('/api/films', json(draft));
-      setFilms(all => [film,...all]); setSelected(film.id);
+      const key=exportAttemptKey(await filmExportKey(draft),films);
+      const film = await request<Film>('/api/films', {...json(draft),headers:{'Content-Type':'application/json','Idempotency-Key':key}});
+      setFilms(all => [film,...all.filter(item=>item.id!==film.id)]); setSelected(film.id);
     } catch (error) { setError((error as Error).message); } finally { setBusy(''); }
   }
   async function importManifest(file?: File) {
@@ -214,8 +221,12 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
       <input hidden type="file" accept="video/*,image/*,audio/*,.mkv,.flac,.m4a" ref={upload} onChange={event => { void importAsset(event.target.files?.[0]); event.target.value=''; }}/>
       <input hidden type="file" accept="application/json,.json" ref={manifestInput} onChange={event => { void importManifest(event.target.files?.[0]); event.target.value=''; }}/></div>
     <div className="film-settings"><label>Film name<input aria-label="Film name" maxLength={100} value={draft.name} onChange={event => setDraft({...draft,name:event.target.value})}/></label><label>Canvas<select aria-label="Film canvas" value={draft.aspect} onChange={event => setDraft({...draft,aspect:event.target.value as FilmDraft['aspect']})}><option value="landscape">16:9 · 720p</option><option value="portrait">9:16 · 720p</option><option value="square">1:1 · 720p</option></select></label></div>
-    <div className="film-overview" aria-label="Film project summary"><span><strong>{draft.shots.length}</strong> cuts</span><span><strong>{draft.titles?.length || 0}</strong> titles</span><span><strong>{draft.audio?.length || 0}</strong> sound clips</span><span><strong>{duration.toFixed(1)}s</strong> duration</span></div>
-    <DraftPlayer draft={draft} assets={assets} renders={renders} time={time} setTime={setTime} playRequest={playRequest}/>
+    <div className="film-overview" aria-label="Film project summary"><span><strong>{viewing.shots.length}</strong> cuts</span><span><strong>{viewing.titles?.length || 0}</strong> titles</span><span><strong>{viewing.audio?.length || 0}</strong> sound clips</span><span><strong>{viewingDuration.toFixed(1)}s</strong> duration</span></div>
+    {preparedPreview&&<div className="narrated-preview-note"><strong>Previewing prepared narrated cut</strong><button className="film-import" onClick={()=>setPreparedPreview(null)}>Return to current film</button></div>}
+    <NarratedCut draft={draft} pictureNames={Object.fromEntries([...finished.map(take=>[take.id,titles[take.id]||take.recipe.name]),...visualAssets.map(asset=>[asset.id,asset.name])])} disabled={!!busy||pending}
+      onBusy={setBusy} onAssets={found=>setAssets(all=>[...found,...all.filter(item=>!found.some(next=>next.id===item.id))])}
+      onApply={next=>{setDraft(next);setTime(0);setPreparedPreview(null);}} onPreview={setPreparedPreview}/>
+    <DraftPlayer key={preparedPreview?.identity||'current-film'} draft={viewing} assets={assets} renders={renders} time={time} setTime={setTime} playRequest={playRequest}/>
     <details className="film-editor-section" open><summary>01 / Picture <span>{draft.shots.length} cuts</span></summary>
       <div className="film-add"><select aria-label="Take to add" value={choice || (finished[0] ? `take:${finished[0].id}` : '')} onChange={event => setChoice(event.target.value)}>
         <option disabled value="">Choose footage</option><optgroup label="Finished takes">{finished.map(take => <option key={take.id} value={`take:${take.id}`}>{titles[take.id] || take.recipe.name}</option>)}</optgroup>
@@ -286,7 +297,7 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
         </div>;
       })}
     </details>
-    <div className="film-export"><span>{draft.shots.length} shots · {duration.toFixed(2)}s · 24 fps</span><button className="button" disabled={browserDemo || !!busy || pending || !draft.shots.length || !draft.name.trim()} onClick={() => void assemble()}>{busy || pending ? <LoaderCircle className="spin" size={14}/> : <Clapperboard size={14}/>} {busy || (pending ? 'Exporting film…' : 'Export film')}</button></div>
+    <div className="film-export"><span>{draft.shots.length} shots · {duration.toFixed(2)}s · 24 fps</span><button className="button" disabled={browserDemo || !!busy || pending || !!preparedPreview || !draft.shots.length || !draft.name.trim()} onClick={() => void assemble()}>{busy || pending ? <LoaderCircle className="spin" size={14}/> : <Clapperboard size={14}/>} {busy || (pending ? 'Exporting film…' : preparedPreview?'Use prepared cut above':'Export film')}</button></div>
     {browserDemo && <p className="browser-film-note">Arrange recorded takes and titles here. Import, narration and export run in your local studio.</p>}
     {error && <p role="alert">{error}</p>}{films[0]?.state === 'failed' && <p role="alert">{films[0].error}</p>}
     {preview?.state === 'ready' && <div className="film-preview"><p className="changed-note">Last exported film · Export again to apply your latest edits.</p><video key={preview.id} src={mediaUrl(preview.output!)} controls playsInline preload="metadata" aria-label="Exported film preview"/><div><strong>{preview.name}</strong><a className="button" href={mediaUrl(preview.output!)} download={`${preview.name}.mp4`}><Download size={13}/>Film</a><a href={mediaUrl(`/api/films/${preview.id}/manifest`)} download>Editable film project ↗</a></div></div>}

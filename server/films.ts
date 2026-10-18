@@ -6,7 +6,9 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { filmGeometry, filmTimeline, filmRequestSchema, filmManifestSchema, narrationSchema, type Film, type FilmAsset } from '../src/film.js';
 import { renderDimensions, type Render } from '../src/domain.js';
-import { contentDigest } from './edit-plan.js';
+import { contentDigest,type PlanPicture } from './edit-plan.js';
+import {narratedCutSchema,narratedSourcesSchema} from '../src/narrated-cut.js';
+import {prepareNarratedCut} from './narrated-cut.js';
 
 export async function filmRouter(root: string, data: string, python: string, renders: Map<string, Render>) {
   const router = Router(), folder = path.join(data, 'films'), assetFolder = path.join(folder, 'assets');
@@ -15,6 +17,8 @@ export async function filmRouter(root: string, data: string, python: string, ren
   const films = new Map<string, Film>();
   const assets = new Map<string, FilmAsset>();
   const exec = promisify(execFile);
+  const narratedFolder=path.join(folder,'narrated-cuts');await mkdir(narratedFolder,{recursive:true});
+  const cutLocks=new Map<string,Promise<ReturnType<typeof prepareNarratedCut>>>();
   let admitting = false, narrating = false;
   for (const name of await readdir(assetFolder)) {
     if (!/^[a-f0-9-]{36}\.json$/.test(name)) continue;
@@ -93,6 +97,51 @@ export async function filmRouter(root: string, data: string, python: string, ren
       await unlink(output).catch(() => {});
       res.status(422).json({ error: 'Local narration failed. Check the voice runtime and pinned model files, then try a shorter passage.' });
     } finally { narrating = false; await unlink(work).catch(() => {}); }
+  });
+  async function checkedPictures(shots:{assetId?:string;renderId?:string;end:number}[]){
+    const pictures=new Map<string,PlanPicture>();
+    for(const shot of shots){
+      const id=shot.assetId||shot.renderId!;
+      if(!pictures.has(id)){
+        if(shot.assetId){
+          const asset=await checkedAsset(id);
+          if(asset.kind==='audio')throw Error('Choose footage or a still for every spoken line.');
+          pictures.set(id,{id,kind:asset.kind,sha256:asset.sha256,duration:asset.duration});
+        }else{
+          const take=renders.get(id);
+          if(take?.state!=='succeeded'||!take.output)throw Error('Choose a finished local take for every spoken line.');
+          const sha256=createHash('sha256').update(await readFile(path.join(data,'outputs',id+'.mp4'))).digest('hex');
+          pictures.set(id,{id,kind:'video',sha256,duration:renderDimensions(take.recipe).duration});
+        }
+      }
+      if(shot.end>pictures.get(id)!.duration+.001)throw Error('A selected Out trim exceeds its source.');
+    }
+    return pictures;
+  }
+  router.post('/narrated-cuts/sources',async(req,res)=>{
+    const input=narratedSourcesSchema.parse(req.body);
+    res.json([...await checkedPictures(input.shots)].map(([,picture])=>picture));
+  });
+  router.post('/narrated-cuts',async(req,res)=>{
+    const input=narratedCutSchema.parse(req.body),pictures=await checkedPictures(input.beats.map(beat=>beat.shot));
+    const voices=new Map<string,FilmAsset>();
+    for(const beat of input.beats){if(!voices.has(beat.voice.assetId))voices.set(beat.voice.assetId,await checkedAsset(beat.voice.assetId,'audio'));}
+    const compiled=prepareNarratedCut(input,pictures,voices),id=compiled.identity;
+    let saving=cutLocks.get(id);
+    if(!saving){
+      saving=(async()=>{
+        const file=path.join(narratedFolder,id+'.json');
+        try{
+          const saved=JSON.parse(await readFile(file,'utf8'));
+          if(saved.identity!==id||contentDigest(saved.plan)!==contentDigest(compiled.plan))throw Error('The saved narrated cut differs from its inputs.');
+          return saved as typeof compiled;
+        }catch(error:any){if(error.code!=='ENOENT')throw error;}
+        const temporary=file+'.'+randomUUID()+'.tmp';
+        await writeFile(temporary,JSON.stringify(compiled,null,2));await rename(temporary,file);return compiled;
+      })();
+      cutLocks.set(id,saving);
+    }
+    try{res.json(await saving);}finally{if(cutLocks.get(id)===saving)cutLocks.delete(id);}
   });
   router.post('/resolve', async (req, res) => {
     const manifest = filmManifestSchema.parse(req.body), shots = [];

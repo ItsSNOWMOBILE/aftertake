@@ -81,6 +81,14 @@ actual SHA-256. A beat cannot silently stretch or loop its picture, truncate
 speech, or overlap narration across a dissolve. Captions default to the actual
 synthetic voice script. Long lines need additional footage or shorter wording.
 
+The consumer **Make a narrated cut** panel uses this same beat compiler. It
+measures one voice per selected picture, prepares matched trims and titles,
+and stages the result in the main viewer before applying it. Agent plans can
+also set optional title `style`, `position` and `captionTail`; the latter bounds
+the caption after the full voice ends. Existing plans retain their defaults.
+The actual 20-second marketing walkthrough is in
+`examples/narrated-cut/workflow-project.json`, with its UI recordings and voices.
+
 The returned `.project.json` imports into **Film assembly → Import film
 project** in the matching workspace. It retains editable cuts, dissolves,
 typography and whole voice clips. Repeating the same reviewed plan finds the

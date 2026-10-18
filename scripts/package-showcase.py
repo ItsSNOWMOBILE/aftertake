@@ -46,7 +46,8 @@ def main():
     # These preparation assets are complete in the source ZIPs; the raw ad
     # sources are also in the dedicated ad pack. Public players use the final
     # exports, so another loose copy is unnecessary.
-    archive_media_prefixes = ('examples/submission-film/media/', 'examples/judges-film/media/', 'examples/social-ad/media/', 'examples/performer-focus/research/')
+    archive_media_prefixes = ('examples/submission-film/media/', 'examples/judges-film/media/', 'examples/social-ad/media/', 'examples/performer-focus/research/',
+                              'examples/narrated-cut/workflow-media/', 'examples/narrated-cut/variants/')
     for prefix in archive_media_prefixes:
         loose_media = (output / prefix).resolve()
         if output not in loose_media.parents:
@@ -67,6 +68,22 @@ def main():
                 raise ValueError('Asset path escapes output: ' + name)
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(data)
+    # Build the convenience ad download from the exact source snapshot. Its
+    # contents already belong in source ZIPs; checking in another ZIP of those
+    # same files needlessly duplicated about 15 MB in every release.
+    ad_prefix = 'examples/social-ad/'
+    ad_files = {name.removeprefix(ad_prefix): data for name, data in blobs.items() if name.startswith(ad_prefix)}
+    if not {'project-a.json', 'project-b.json', 'ATTRIBUTION.txt', 'media/pour.mp4', 'media/grounds.mp4', 'media/brew.mp4'} <= set(ad_files):
+        raise ValueError('The ad convenience download needs both editable projects and their licensed media.')
+    ad_package = output / 'assets/aftertake-social-ad-projects.zip'
+    with zipfile.ZipFile(ad_package, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+        for name in sorted(ad_files):
+            entry = zipfile.ZipInfo(name, date_time=(2026, 10, 15, 0, 0, 0))
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(entry, ad_files[name], compresslevel=6)
+    with zipfile.ZipFile(ad_package) as archive:
+        if set(archive.namelist()) != set(ad_files) or any(archive.read(name) != data for name, data in ad_files.items()):
+            raise ValueError('The ad convenience download differs from the source snapshot.')
     # Target 20 MiB per independent ZIP. A larger individual film may occupy its
     # own part, provided the resulting archive still passes the host's 25 MiB cap.
     # All application code and JSON workflows go into part one.
@@ -123,6 +140,7 @@ def main():
     page = page.replace('</body>', '<script type="module" src="assets/recorded-video-preview.js"></script>\n</body>')
     (output / 'assets/recorded-video-preview.js').write_bytes(blobs['public/recorded-video-preview.js'])
     (output / 'agent/guide.txt').write_bytes(blobs['docs/mcp.md'])
+    (output / 'ads/narrated-cut-guide.txt').write_bytes(blobs['docs/narrated-cut.md'])
     (output / 'cast/focus-guide.txt').write_bytes(blobs['docs/performer-focus.md'])
     (output / 'agent/evidence.json').write_bytes(blobs['docs/agent-edit-evidence.json'])
     (output / 'judges/evidence.json').write_bytes(blobs['docs/judges-film-evidence.json'])
@@ -140,7 +158,9 @@ def main():
              'manifestAssets': len(manifest['files']), 'allSourceBlobsVerified': True, 'sourceParts': parts,
              'demoSHA256': hashlib.sha256(blobs['docs/assets/aftertake-demo.mp4']).hexdigest(),
              'judgesSHA256': hashlib.sha256(blobs['docs/assets/aftertake-judges.mp4']).hexdigest(),
-             'portraitSHA256': hashlib.sha256(blobs['docs/assets/aftertake-portrait-teaser.mp4']).hexdigest()}
+             'portraitSHA256': hashlib.sha256(blobs['docs/assets/aftertake-portrait-teaser.mp4']).hexdigest(),
+             'socialAdPackage': {'files': len(ad_files), 'bytes': ad_package.stat().st_size,
+                                 'sha256': hashlib.sha256(ad_package.read_bytes()).hexdigest(), 'allSourceFilesVerified': True}}
     (output / 'showcase.json').write_text(json.dumps(proof, indent=2) + '\n', encoding='utf-8')
     for path in output.rglob('*'):
         if path.is_file() and path.stat().st_size >= 25 * 1024 * 1024:

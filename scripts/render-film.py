@@ -14,6 +14,20 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 KINETIC = {'build', 'typewriter', 'impact', 'wipe'}
 
 
+def title_frames(title):
+    # A computed cut boundary can be a few ulps below its integer frame. Keep
+    # that rounding noise out of intersections and the animation's frame clock.
+    return math.floor(title['start']*24+1e-7), math.ceil(title['start']*24-1e-7), math.ceil(title['end']*24-1e-7)
+
+
+def title_window(title, cut_first, count):
+    layer_first, active_first, active_end = title_frames(title)
+    first, last = max(cut_first,active_first), min(cut_first+count,active_end)
+    if first >= last:
+        return None
+    return first-cut_first, last-cut_first, first-layer_first, last-layer_first
+
+
 def title_image(title, width, height, fonts, layout=False):
     scale = width / 1280
     size = round(title.get('fontSize',{'headline':72,'caption':48,'kicker':28}[title['style']]) * scale)
@@ -130,7 +144,8 @@ def animate_title(title, width, height, fonts, output, binary):
         '-an','-c:v','qtrle','-pix_fmt','argb','-threads','2',str(output)],stdin=subprocess.PIPE,stderr=subprocess.PIPE,
         creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
     try:
-        for frame in range(math.floor(title['start']*24),math.ceil(title['end']*24)):
+        layer_first, _, active_end = title_frames(title)
+        for frame in range(layer_first,active_end):
             process.stdin.write(title_motion_frame(title,layout,frame/24-title['start']).tobytes())
         process.stdin.close();process.stdin=None
         _,error=process.communicate(timeout=120)
@@ -175,7 +190,7 @@ def assemble(settings):
     binary = imageio_ffmpeg.get_ffmpeg_exe()
     def run(arguments):
         try:
-            subprocess.run([binary, '-v', 'error', '-y', '-threads', '2', *arguments], check=True, capture_output=True,
+            return subprocess.run([binary, '-v', 'error', '-y', '-threads', '2', *arguments], check=True, capture_output=True,
                 timeout=540, creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
         except subprocess.CalledProcessError as error:
             raise RuntimeError(error.stderr.decode('utf-8', errors='replace')[-6000:]) from error
@@ -246,24 +261,23 @@ def assemble(settings):
             previous = '[picture]'
             local_index = 0
             for title, image in title_files:
-                if title['end'] <= cut_start or title['start'] >= cut_start + duration:
+                window = title_window(title,total_frames-count,count)
+                if window is None:
                     continue
                 local_index += 1
                 length = title['end'] - title['start']
-                layer_start = math.floor(title['start']*24)/24 if title['animation'] in KINETIC else title['start']
-                elapsed = max(0, cut_start-layer_start)
-                source_start = max(0,layer_start-cut_start)
-                visible_start = max(0, title['start']-cut_start)
-                visible_end = min(duration, title['end']-cut_start)
-                args += ['-threads','1','-i',str(image)] if title['animation'] in KINETIC else ['-loop','1','-framerate','24','-t',str(length),'-threads','1','-i',str(image)]
+                first, last, source_first, source_last = window
+                layer_first, _, active_end = title_frames(title)
+                phase=max(0,title['start']-layer_first/24)
+                args += ['-threads','1','-i',str(image)] if title['animation'] in KINETIC else ['-loop','1','-framerate','24','-t',f'{(active_end-layer_first)/24:.9f}','-threads','1','-i',str(image)]
                 fade = min(.25, length/3)
                 chain = f'[{local_index}:v:0]format=rgba'
                 if title.get('animation') != 'none' and title['animation'] not in KINETIC:
-                    chain += f',fade=t=in:st=0:d={fade}:alpha=1,fade=t=out:st={length-fade}:d={fade}:alpha=1'
-                chain += f',trim=start={elapsed}:end={elapsed+visible_end-source_start},setpts=PTS-STARTPTS+{source_start}/TB[layer{local_index}]'
+                    chain += f',fade=t=in:st={phase:.9f}:d={fade:.9f}:alpha=1,fade=t=out:st={phase+length-fade:.9f}:d={fade:.9f}:alpha=1'
+                chain += f',trim=start_frame={source_first}:end_frame={source_last},setpts=N/(24*TB)+{first}/(24*TB)[layer{local_index}]'
                 filters.append(chain)
-                y = f"'-18*(1-min(1,max(0,(t-({title['start']-cut_start}))/.35)))'" if title.get('animation') == 'rise' else '0'
-                filters.append(f"{previous}[layer{local_index}]overlay=x=0:y={y}:eof_action=pass:repeatlast=0:enable='gte(t,{visible_start})*lt(t,{visible_end})'[picture{local_index}]")
+                y = f"'-18*(1-min(1,max(0,(t-({title['start']-cut_start:.9f}))/.35)))'" if title.get('animation') == 'rise' else '0'
+                filters.append(f"{previous}[layer{local_index}]overlay=x=0:y={y}:eof_action=pass:repeatlast=0:enable='gte(n,{first})*lt(n,{last})'[picture{local_index}]")
                 previous = f'[picture{local_index}]'
             filters.append(f'{previous}null[v]')
             audio_input = '[0:a:0]aresample=48000,aformat=channel_layouts=stereo,apad' if audio else 'anullsrc=r=48000:cl=stereo'
@@ -317,11 +331,24 @@ def assemble(settings):
             audio_filters.append(f"[{index+1}:a:0]atrim=start={audio['sourceStart']}:end={audio['sourceEnd']},"
                 f"asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={audio['volume']},adelay={delay}S:all=1[voice{index}]")
             audio_links.append(f'[voice{index}]')
-        mastering = 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,' if settings.get('normalizeAudio') else ''
-        audio_filters.append(''.join(audio_links) + f'amix=inputs={len(audio_links)}:duration=first:normalize=0,alimiter=limit=0.95:level=0,{mastering}atrim=duration={duration},asetpts=N/SR/TB[audio]')
+        audio_filters.append(''.join(audio_links) + f'amix=inputs={len(audio_links)}:duration=first:normalize=0,alimiter=limit=0.95:level=0,atrim=duration={duration},asetpts=N/SR/TB[audio]')
         master = folder / 'mix.wav'
         run([*audio_arguments, '-filter_complex_threads', '2', '-filter_complex', ';'.join(audio_filters),
             '-map', '[audio]', '-c:a', 'pcm_s16le', '-t', str(duration), str(master)])
+        if settings.get('normalizeAudio'):
+            # Measure the complete mix, then apply one gain. Dynamic loudnorm
+            # pumps when a mastered ad is followed by quieter raw narration.
+            # Peak-limited constant gain preserves every line's envelope.
+            analysis=run(['-v','info','-hide_banner','-nostats','-i',str(master),
+                '-af','loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json','-f','null','-'])
+            report=analysis.stderr.decode('utf-8',errors='replace')
+            measured=json.JSONDecoder().raw_decode(report[report.rfind('{'):])[0]
+            loudness,peak=float(measured['input_i']),float(measured['input_tp'])
+            if math.isfinite(loudness) and math.isfinite(peak):
+                gain=min(-16-loudness,-1.5-peak)
+                normalized=folder/'normalized.wav'
+                run(['-i',str(master),'-af',f'volume={gain:.9f}dB','-c:a','pcm_s16le',str(normalized)])
+                master=normalized
         arguments += ['-i', str(master)]
         metadata = json.dumps(settings['manifest'], separators=(',', ':'))
         for character in ['\\', '=', ';', '#', '\n']:

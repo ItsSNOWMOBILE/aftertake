@@ -1,4 +1,7 @@
 import { z } from 'zod';
+
+// Include this revision in new export identities when renderer behavior changes.
+export const filmRenderRevision = 2;
 import type { Recipe } from './domain';
 
 export const filmShotSchema = z.object({ renderId: z.string().uuid().optional(), assetId: z.string().uuid().optional(),
