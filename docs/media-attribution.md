@@ -162,3 +162,12 @@ Apache-2.0 `facebook/sam2.1-hiera-tiny` model, pinned in `models-matting.json`.
 The matte combines the replacement silhouettes and protects the original
 woman's foreground hand. Annotations, original raw generation and the matte
 receipt are included with the example; model weights are downloaded separately.
+
+The separate performer-focus study in `examples/performer-focus/` reuses that
+same silent Tears of Steel excerpt and fictional generated identity. Its
+appearance PNG is a normalized import with unchanged decoded pixels. Wan sees
+matching cropped driver/reference frames; the generated crop is restored to the
+original scene before a newly tracked SAM matte protects the other performer.
+The original CC BY 3.0 credit and model licenses still apply. Executed and
+portable annotation requests differ only in their relative input paths; source
+hashes and annotations match. Research media remains in the full source ZIPs.

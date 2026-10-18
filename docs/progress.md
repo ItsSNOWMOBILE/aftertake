@@ -3,6 +3,40 @@
 Goal remains active: win at least an RTX 5090. No award or completed submission
 has been claimed. This is a working prototype with substantial quality work left.
 
+## Focused performer review
+
+An experimental performer box now crops the driver and scene-matched appearance
+together, gives Wan a larger view of the person, and restores the generation
+to its original scene position before applying paint or a tracked matte.
+Focus bounds survive sharing, alter take matching and reject a saved generation
+from another setup. The unmodified model crop is available for inspection.
+
+The actual native A/B held captions, source, appearance, seed, sampler and quality
+constant. The focused take follows more of the ending head turn than the
+unfocused control. Separate strength and caption tests retain the tradeoffs:
+lower strength weakens the turn; the selected shorter caption still exaggerates
+the mouth. Int8 cache, reduced reference strength, Euler and a slower full-model
+comparison did not convincingly repair the turn in this local study.
+
+The new review is `cast/focus.html`. Its native saved-generation finishing pass
+is `2142bfcc-c491-4cf3-a2be-69e7b9408c91`, SDK job
+`bfaa1c5c-08f2-48e4-a2b0-a0f2aaebea29`. The result has 73 frames at 24 fps,
+768 × 432, SHA-256
+`619e6e44b7c4d1632de970791859c44c97289f32045073cc3f49fa75c2d076e2`.
+Selected matched frames retain both arms and the original woman's foreground
+hand and face. Source pixels are exact wherever alpha is zero before display
+resizing and encoding; encoded protected-subject interior RGB MAE is 1.99/255
+against the source passed through the same resize. This is a measured codec
+difference, not a general perceptual-quality guarantee.
+
+The native UI generated the comparison and imported its exact generation and
+reviewed local SAM matte for finishing. Fifty-nine TypeScript tests, 30 Python
+tests and the production build pass. Controls were checked at 390-pixel phone
+width. Exact records, recipes, model crops, placed generations, annotations and
+receipts are retained under `examples/performer-focus/`; research media is in
+the complete source archives. The 44-second and 81-second films retain their
+previous takes pending this separate review. No submission was sent.
+
 ## Narrated tools and workflow review
 
 A separate 81.42-second judges’ candidate now explains the actual model roles,

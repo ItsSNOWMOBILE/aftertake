@@ -1,4 +1,5 @@
 import { displayDimensions, renderDimensions, usesCue, type Recipe } from '../src/domain.js';
+import {motionFocusGeometry} from '../src/motion-focus.js';
 
 export const transferModelFiles = {
   diffusion: 'wan_animate_2_distill_int8_convrot.safetensors',
@@ -12,7 +13,7 @@ export function motionTransferRequirements(): { nodes: string[]; menus: [string,
     nodes: ['UNETLoader', 'CLIPLoader', 'CLIPVisionLoader', 'CLIPVisionEncode', 'VAELoader', 'ImageScale',
       'ImageFromBatch', 'WanAnimate2ToVideo', 'WanAnimate2Cache', 'ModelSamplingSD3', 'BasicScheduler',
       'SamplerCustom', 'KSamplerSelect', 'TrimVideoLatent', 'VAEDecode', 'AftertakeLoadClip',
-      'AftertakeCueMask', 'AftertakeComposite', 'AftertakeSaveVideo','ImageToMask','MaskComposite'],
+      'AftertakeCueMask', 'AftertakeComposite', 'AftertakeSaveVideo','AftertakeCropRegion','AftertakeRestoreRegion','ImageToMask','MaskComposite'],
     menus: [['UNETLoader', 'unet_name', transferModelFiles.diffusion], ['CLIPLoader', 'clip_name', transferModelFiles.encoder],
       ['CLIPVisionLoader', 'clip_name', transferModelFiles.vision], ['VAELoader', 'vae_name', transferModelFiles.vae]],
   };
@@ -59,9 +60,23 @@ export function buildMotionTransferWorkflow(recipe: Recipe): Record<string, unkn
     '46': n('ImageScale', { image: ['45', 0], upscale_method: 'lanczos', width: d.width, height: d.height,
       crop:Math.abs(Math.log((reference.width/reference.height)/(recipe.clip.width/recipe.clip.height)))<.06?'disabled':'center' }),
   };
+  const focus=motionFocusGeometry(recipe);
+  if(focus && !recipe.transfer?.finish){
+    const bounds={x:focus.x,y:focus.y,width:focus.width,height:focus.height};
+    const target={target_width:focus.targetWidth,target_height:focus.targetHeight};
+    graph['52']=n('AftertakeCropRegion',{images:['8',0],...bounds,...target});
+    // A scene-matched appearance uses the same complete-frame transform first.
+    graph['53']=graph['46'];
+    graph['46']=n('AftertakeCropRegion',{images:['53',0],...bounds,...target});
+    graph['10'].inputs.image=['52',0];
+    Object.assign(graph['13'].inputs,{width:focus.targetWidth,height:focus.targetHeight,pose_video:['52',0]});
+    graph['54']=n('AftertakeRestoreRegion',{original:['8',0],generated:['19',0],...bounds});
+    graph['22'].inputs.images=['54',0];
+    graph['55']=n('AftertakeSaveVideo',{images:['19',0],fps:d.fps,filename_prefix:'aftertake/focused-generation',recipe_json:JSON.stringify(recipe)});
+  }
   if (usesCue(recipe)) {
     graph['9'] = n('AftertakeCueMask', { width: d.width, height: d.height, frames: d.frames, fps: d.fps, cue_json: JSON.stringify(recipe.cue), images: ['8', 0] });
-    graph['20'] = n('AftertakeComposite', { original: ['8', 0], generated: ['19', 0], mask: ['9', 0],
+    graph['20'] = n('AftertakeComposite', { original: ['8', 0], generated: [focus && !recipe.transfer?.finish?'54':'19', 0], mask: ['9', 0],
       match_color:recipe.matchSourceColor || false,spatial_mask:['9',2] });
     graph['21'].inputs.images = ['20', 0];
     if(recipe.transfer?.finish){

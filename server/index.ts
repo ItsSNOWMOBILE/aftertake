@@ -122,6 +122,7 @@ async function track(render: Render, initial?: Job) {
         const raw = job.getOutputs('22')[0];
         const coarse = job.getOutputs('40')[0];
         const guide = job.getOutputs('44')[0];
+        const focused = job.getOutputs('55')[0];
         if (!output) throw new Error('The workflow finished without a composite video.');
         await output.toFile(path.join(outputDir, `${render.id}.mp4`));
         // Export the graph embedded by the executing native nodes, including
@@ -130,10 +131,12 @@ async function track(render: Render, initial?: Job) {
         if (raw) await raw.toFile(path.join(outputDir, `${render.id}-raw.mp4`));
         if (coarse) await coarse.toFile(path.join(outputDir, `${render.id}-coarse.mp4`));
         if (guide) await guide.toFile(path.join(outputDir, `${render.id}-guide.mp4`));
+        if (focused) await focused.toFile(path.join(outputDir, `${render.id}-focused.mp4`));
         render.output = `/outputs/${render.id}.mp4`;
         if (raw) render.rawOutput = `/outputs/${render.id}-raw.mp4`;
         if (coarse) render.coarseOutput = `/outputs/${render.id}-coarse.mp4`;
         if (guide) render.guideOutput = `/outputs/${render.id}-guide.mp4`;
+        if (focused) render.focusOutput = `/outputs/${render.id}-focused.mp4`;
         render.progress = 1;
         render.stage = 'Complete';
         render.state = 'succeeded';

@@ -119,6 +119,9 @@ test('saved motion finishing uses exact raw pixels and a matte, bound to the act
     assert.deepEqual(graph['51'].inputs,{destination:['9',0],source:['50',0],x:0,y:0,operation:'multiply'});
     assert.deepEqual(graph['20'].inputs.mask,['51',0]);
     assert.equal(recipeSchema.safeParse({...draft,transfer:{...draft.transfer,scope:'frame'}}).success,false);
+    const focused={...draft,transfer:{...draft.transfer!,focus:{x:0,y:0,width:1,height:1}}};
+    focused.transfer.finish={...focused.transfer.finish!,settingsKey:motionGenerationKey(focused)};
+    await assert.rejects(resolveRecipeAssets(focused,folder),/different source, appearance or generation settings/);
     const changed={...draft,seed:draft.seed+1};changed.transfer={...changed.transfer!,finish:{...changed.transfer!.finish!,settingsKey:motionGenerationKey(changed)}};
     await assert.rejects(resolveRecipeAssets(changed,folder),/different source, appearance or generation settings/);
     await writeFile(path.join(folder,`${matte.id}.json`),JSON.stringify({...matte,duration:1}));

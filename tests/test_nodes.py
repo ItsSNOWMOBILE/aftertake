@@ -39,6 +39,20 @@ class CueTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             nodes.AftertakeComposite().execute(torch.zeros(5, 64, 64, 3), torch.zeros(4, 64, 64, 3), torch.zeros(5, 64, 64))
 
+    def test_focused_motion_restores_position_and_preserves_every_outside_pixel_and_frame(self):
+        source=torch.rand(5,32,64,3);original=source.clone()
+        crop=nodes.AftertakeCropRegion().execute(source,8,0,24,32,48,64)[0]
+        self.assertEqual(tuple(crop.shape),(5,64,48,3))
+        generated=torch.zeros_like(crop)
+        for i in range(5):generated[i,:,:,i%3]=(i+1)/5
+        restored=nodes.AftertakeRestoreRegion().execute(source,generated,8,0,24,32)[0]
+        self.assertTrue(torch.equal(source,original))
+        self.assertTrue(torch.equal(restored[:,:,:8],source[:,:,:8]))
+        self.assertTrue(torch.equal(restored[:,:,32:],source[:,:,32:]))
+        for i in range(5):self.assertTrue(torch.allclose(restored[i,:,8:32,i%3],torch.full((32,24),(i+1)/5),atol=1e-6))
+        with self.assertRaises(ValueError):nodes.AftertakeRestoreRegion().execute(source,generated[:4],8,0,24,32)
+        with self.assertRaises(ValueError):nodes.AftertakeCropRegion().execute(source,48,0,24,32,48,64)
+
     def test_boundary_color_match_removes_cast_without_erasing_new_detail_or_protected_pixels(self):
         source=torch.full((3,64,96,3),.4)
         target=source+torch.tensor([-.03,0,.06])

@@ -46,7 +46,7 @@ def main():
     # These preparation assets are complete in the source ZIPs; the raw ad
     # sources are also in the dedicated ad pack. Public players use the final
     # exports, so another loose copy is unnecessary.
-    archive_media_prefixes = ('examples/submission-film/media/', 'examples/judges-film/media/', 'examples/social-ad/media/')
+    archive_media_prefixes = ('examples/submission-film/media/', 'examples/judges-film/media/', 'examples/social-ad/media/', 'examples/performer-focus/research/')
     for prefix in archive_media_prefixes:
         loose_media = (output / prefix).resolve()
         if output not in loose_media.parents:
@@ -123,6 +123,7 @@ def main():
     page = page.replace('</body>', '<script type="module" src="assets/recorded-video-preview.js"></script>\n</body>')
     (output / 'assets/recorded-video-preview.js').write_bytes(blobs['public/recorded-video-preview.js'])
     (output / 'agent/guide.txt').write_bytes(blobs['docs/mcp.md'])
+    (output / 'cast/focus-guide.txt').write_bytes(blobs['docs/performer-focus.md'])
     (output / 'agent/evidence.json').write_bytes(blobs['docs/agent-edit-evidence.json'])
     (output / 'judges/evidence.json').write_bytes(blobs['docs/judges-film-evidence.json'])
     (output / 'index.html').write_text(page.replace('</main>', section + '</main>'), encoding='utf-8')

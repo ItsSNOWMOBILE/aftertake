@@ -32,9 +32,11 @@ export const projectSchema = z.object({
     reference: clipSchema.extend({ kind: z.literal('image') }).optional(),
     motionCaption: z.string().trim().max(2000).optional(),
     poseStrength: z.number().min(0.5).max(1.5).multipleOf(0.01).optional(),
+    focus: z.object({x:z.number().min(0).max(.95),y:z.number().min(0).max(.95),width:z.number().min(.05).max(1),height:z.number().min(.05).max(1)})
+      .refine(box=>box.x+box.width<=1.000001 && box.y+box.height<=1.000001,'Keep the focus inside the source frame.').optional(),
     scope: z.enum(['frame', 'cue']),
     finish: z.object({generation:clipSchema,matte:clipSchema,settingsKey:z.string().min(1).max(10000)}).optional(),
-  }).optional(),
+  }).refine(transfer=>!transfer.focus || transfer.scope==='cue','A performer focus needs a painted cue.').optional(),
 }).refine(recipe => !recipe.endFrame || recipe.pipeline === 'cinema',
   { message: 'An ending frame is available in Animate a frame.', path: ['endFrame'] })
   .refine(recipe => !recipe.endFrame || !editReferenceIssue(recipe.clip, recipe.endFrame),
@@ -50,6 +52,8 @@ export const recipeSchema = projectSchema
     { message: 'Use an edited full frame with the same composition and aspect ratio as the source.', path: ['editReference'] })
   .refine(recipe => recipe.pipeline !== 'motion-transfer' || Boolean(recipe.transfer?.reference),
     { message: 'Choose an appearance image before transferring motion.', path: ['transfer', 'reference'] })
+  .refine(recipe=>!recipe.transfer?.focus || !recipe.transfer.reference || Math.abs(Math.log((recipe.transfer.reference.width/recipe.transfer.reference.height)/(recipe.clip.width/recipe.clip.height)))<.06,
+    {message:'Use an appearance frame with the same framing and aspect ratio before focusing a performer.',path:['transfer','focus']})
   .refine(recipe => !recipe.transfer?.finish || recipe.transfer.scope==='cue' && recipe.transfer.finish.generation.kind!=='image' && recipe.transfer.finish.matte.kind!=='image'
     && recipe.transfer.finish.settingsKey===motionGenerationKey(recipe),
     {message:'A saved generation and video matte must match this motion setup and use a painted cue.',path:['transfer','finish']});
@@ -67,6 +71,7 @@ export type Render = {
   output?: string; rawOutput?: string; workflow?: Record<string, unknown>;
   coarseOutput?: string;
   guideOutput?: string;
+  focusOutput?: string;
   stage?: string;
   origin?: { kind: 'example'; slug: string; renderId: string };
 };
@@ -92,7 +97,8 @@ export function renderSettingsKey(r: Recipe) {
     return JSON.stringify([r.clip.sha256, r.prompt.trim(), r.seed, r.quality, r.trimStart, 'motion-transfer',
       r.transfer?.reference?.sha256 || '', r.transfer?.motionCaption?.trim() || '', r.transfer?.scope || 'frame',
       r.transfer?.poseStrength ?? 1,
-      usesCue(r) ? [cueSettingsKey(r.cue),r.matchSourceColor || false,r.transfer?.finish?.generation.sha256 || '',r.transfer?.finish?.matte.sha256 || ''] : null]);
+      usesCue(r) ? [cueSettingsKey(r.cue),r.matchSourceColor || false,r.transfer?.finish?.generation.sha256 || '',r.transfer?.finish?.matte.sha256 || ''] : null,
+      ...(r.transfer?.focus?[[r.transfer.focus.x,r.transfer.focus.y,r.transfer.focus.width,r.transfer.focus.height]]:[])]);
   }
   if (r.pipeline === 'cinema') {
     const look = r.cinema || defaultCinema;
@@ -108,7 +114,7 @@ export function renderSettingsKey(r: Recipe) {
 
 export function motionGenerationKey(r: Recipe) {
   return JSON.stringify([r.clip.sha256,r.prompt.trim(),r.seed,r.quality,r.trimStart,
-    r.transfer?.reference?.sha256 || '',r.transfer?.motionCaption?.trim() || '',r.transfer?.poseStrength ?? 1]);
+    r.transfer?.reference?.sha256 || '',r.transfer?.motionCaption?.trim() || '',r.transfer?.poseStrength ?? 1,...(r.transfer?.focus?[[r.transfer.focus.x,r.transfer.focus.y,r.transfer.focus.width,r.transfer.focus.height]]:[])]);
 }
 
 function cueSettingsKey(c: Cue) {

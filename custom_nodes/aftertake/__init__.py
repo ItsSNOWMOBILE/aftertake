@@ -254,6 +254,39 @@ def match_boundary_color(original, generated, spatial):
     return (generated+torch.from_numpy(np.stack(corrections)).to(generated)).clamp(0,1)
 
 
+class AftertakeCropRegion:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {'required': {'images': ('IMAGE',), **{name: ('INT', {'default': 0 if name in ('x','y') else 64, 'min': 0 if name in ('x','y') else 1, 'max': 16384}) for name in ('x','y','width','height','target_width','target_height')}}}
+    RETURN_TYPES = ('IMAGE',)
+    FUNCTION = 'execute'
+    CATEGORY = 'Aftertake'
+
+    def execute(self, images, x, y, width, height, target_width, target_height):
+        if min(x,y)<0 or min(width,height,target_width,target_height)<1 or x+width>images.shape[2] or y+height>images.shape[1]:
+            raise ValueError('Keep the complete focus region inside the source frame')
+        cropped=images[:,y:y+height,x:x+width]
+        return (F.interpolate(cropped.movedim(-1,1),size=(target_height,target_width),mode='bicubic',align_corners=False).movedim(1,-1).clamp(0,1),)
+
+
+class AftertakeRestoreRegion:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {'required': {'original': ('IMAGE',), 'generated': ('IMAGE',), **{name: ('INT', {'default': 0 if name in ('x','y') else 64, 'min': 0 if name in ('x','y') else 1, 'max': 16384}) for name in ('x','y','width','height')}}}
+    RETURN_TYPES = ('IMAGE',)
+    FUNCTION = 'execute'
+    CATEGORY = 'Aftertake'
+
+    def execute(self, original, generated, x, y, width, height):
+        if min(x,y)<0 or min(width,height)<1 or x+width>original.shape[2] or y+height>original.shape[1]:
+            raise ValueError('Keep the complete focus region inside the source frame')
+        if original.shape[0]!=generated.shape[0]:raise ValueError('Focused generation must retain the complete source frame clock')
+        restored=original.clone()
+        region=F.interpolate(generated.movedim(-1,1),size=(height,width),mode='bicubic',align_corners=False).movedim(1,-1).to(original).clamp(0,1)
+        restored[:,y:y+height,x:x+width]=region
+        return (restored,)
+
+
 class AftertakeComposite:
     @classmethod
     def INPUT_TYPES(cls):
@@ -354,5 +387,5 @@ class AftertakeSaveVideo:
         return {'ui': {'gifs': [{'filename': filename, 'subfolder': subfolder, 'type': 'output', 'format': 'video/mp4'}]}}
 
 
-NODE_CLASS_MAPPINGS = {cls.__name__: cls for cls in [AftertakeCueMask, AftertakeLoadClip, AftertakeComposite, AftertakeFilmGrade, AftertakeSaveVideo]}
+NODE_CLASS_MAPPINGS = {cls.__name__: cls for cls in [AftertakeCueMask, AftertakeLoadClip, AftertakeCropRegion, AftertakeRestoreRegion, AftertakeComposite, AftertakeFilmGrade, AftertakeSaveVideo]}
 NODE_DISPLAY_NAME_MAPPINGS = {key: key.replace('Aftertake', 'Aftertake · ') for key in NODE_CLASS_MAPPINGS}

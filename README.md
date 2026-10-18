@@ -3,6 +3,7 @@
 [Try the browser editor](https://aftertake-studio.right-bard-9761.chatgpt.site/studio/) ·
 [Review the 44-second ads + VFX demo](https://aftertake-studio.right-bard-9761.chatgpt.site/) ·
 [Watch the 81-second tools + workflow review](https://aftertake-studio.right-bard-9761.chatgpt.site/judges/) ·
+[Review the new focused character take](https://aftertake-studio.right-bard-9761.chatgpt.site/cast/focus.html) ·
 [Build evidence](docs/progress.md)
 
 **Your next ad. Your next impossible take.**
@@ -126,6 +127,16 @@ framing and body proportions; leave space for the full gesture.
 and also exaggerate details; use a short take to review the tradeoff. **Reset**
 restores the default. The value survives sharing/import, changes take matching
 and reaches the native workflow. Existing recipes retain their original default.
+
+**[Focus on one performer](docs/performer-focus.md)** is an experimental option under **Painted and timed
+cue**. Use a scene-matched appearance with the same aspect ratio. Adjust the
+box to contain the complete gesture: the source and appearance share that
+crop, Wan works at the focused resolution, and the result returns to its
+original position before compositing. **Focused model output** downloads the
+model crop; **Placed generation for finishing** downloads the full-frame
+generation for a tracked-matte finish. Focus settings travel with the recipe
+and invalidate a saved generation from another setup. This improves the
+reviewed bridge head turn; it does not guarantee facial or motion fidelity.
 
 **Whole frame** generates the entire shot without requiring paint. **Painted
 and timed cue** composites the generated motion through the existing spatial
