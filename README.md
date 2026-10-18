@@ -1,7 +1,7 @@
 # Aftertake
 
-[Try the browser editor](https://itssnowmobile.github.io/aftertake/studio/) ·
-[Watch the 106-second demo](https://itssnowmobile.github.io/aftertake/) ·
+[Try the browser editor](https://aftertake-studio.right-bard-9761.chatgpt.site/studio/) ·
+[Watch the 106-second demo](https://aftertake-studio.right-bard-9761.chatgpt.site/) ·
 [Build evidence](docs/progress.md)
 
 **Direct where the impossible happens. And when.**
@@ -10,8 +10,8 @@ Aftertake is an open-source VFX studio for short video clips. Paint a region,
 set a temporal cue, describe a transformation, and render a remixable take with
 open-weight models through the official Comfy SDK.
 
-The **[browser editor](https://itssnowmobile.github.io/aftertake/studio/)** opens
-seven real, recorded examples without installation. Paint and erase cues,
+The **[browser editor](https://aftertake-studio.right-bard-9761.chatgpt.site/studio/)** opens
+nine real, recorded examples without installation. Paint and erase cues,
 change their timing, compare source and result, review edited frames, and
 download recipes, portable workflows or the original recorded files. Changes
 affect the exported recipe; recorded results stay unchanged. Importing new media,
@@ -215,6 +215,10 @@ An optional `--out-dir=<directory>` writes the static editor elsewhere inside
 this checkout. `python scripts/package-showcase.py --output <directory> --source-ref <SHA>`
 then adds the reviewed media, landing page and complete source ZIP parts to an
 existing `<directory>/studio/` build made from that SHA with relative media URLs.
+For a host that does not support video byte ranges, add `--blob-previews` to the
+browser build. It prepares the bounded example videos in browser memory before
+opening the editor so timeline seeking works. The showcase packager also adds
+playback support to the full demo and portrait-review page.
 
 ## Run locally
 

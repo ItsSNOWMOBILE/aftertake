@@ -30,7 +30,7 @@ for (const name of ['react', 'react-dom', 'lucide-react', 'zod', 'scheduler']) {
   notices.push(name + '\n' + await readFile(path.join(folder, license), 'utf8'));
 }
 const licenseText = notices.join('\n\n----------------------------------------\n\n').split(/\r?\n/).map(line => line.trimEnd()).join('\n').trimEnd();
-await build({ root, base: './', publicDir: false, define: { 'import.meta.env.VITE_BROWSER_DEMO': JSON.stringify('1') },
+await build({ root, base: './', publicDir: false, define: { 'import.meta.env.VITE_BROWSER_DEMO': JSON.stringify('1'), 'import.meta.env.VITE_BLOB_PREVIEWS': JSON.stringify(process.argv.includes('--blob-previews') ? '1' : '0') },
   plugins: [{ name: 'browser-demo-fonts', enforce: 'pre', transform(code, id) {
     if (!id.replaceAll('\\', '/').endsWith('/src/style.css')) return;
     for (const [name, bytes] of Object.entries(fonts)) code = code.replaceAll(`/fonts/${name}`, `data:font/ttf;base64,${bytes}`);

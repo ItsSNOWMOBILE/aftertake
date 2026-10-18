@@ -66,11 +66,15 @@ def main():
             sizes.append(0)
         groups[-1].append(name)
         sizes[-1] += len(data)
-    downloads = output / 'downloads'
+    downloads = (output / 'downloads').resolve()
+    if output not in downloads.parents:
+        raise ValueError('Source download paths must stay inside the showcase.')
     downloads.mkdir(exist_ok=True)
+    prior_index = downloads / 'source-packages.json'
+    prior_parts = json.loads(prior_index.read_text(encoding='utf-8'))['parts'] if prior_index.exists() else []
     parts = []
     for index, names in enumerate(groups, 1):
-        filename = f'aftertake-source-{index}-of-{len(groups)}.zip'
+        filename = f'aftertake-{revision[:12]}-source-{index}-of-{len(groups)}.zip'
         target = downloads / filename
         with zipfile.ZipFile(target, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
             for name in names:
@@ -80,6 +84,14 @@ def main():
                 if archive.read(name) != blobs[name]:
                     raise ValueError('Source package verification failed: ' + name)
         parts.append({'file': filename, 'bytes': target.stat().st_size, 'sha256': hashlib.sha256(target.read_bytes()).hexdigest(), 'files': len(names)})
+    current_parts = {part['file'] for part in parts}
+    for old in prior_parts:
+        name = old['file']
+        target = (downloads / name).resolve()
+        if Path(name).name != name or not name.startswith('aftertake-') or not name.endswith('.zip') or target.parent != downloads:
+            raise ValueError('Unexpected prior source package path.')
+        if name not in current_parts:
+            target.unlink(missing_ok=True)
     source_index = {'format': 'aftertake-source-parts/1', 'sourceCommit': revision, 'files': len(blobs), 'parts': parts,
                     'instructions': 'Download every ZIP and extract them into the same empty folder. These are independent ZIPs with different files. Model weights are separate. Use a Git checkout for history-dependent development checks.'}
     (downloads / 'source-packages.json').write_text(json.dumps(source_index, indent=2) + '\n', encoding='utf-8')
@@ -88,7 +100,21 @@ def main():
     page = blobs['docs/index.html'].decode('utf-8')
     if page.count('</main>') != 1:
         raise ValueError('Unexpected landing-page structure.')
+    page = page.replace('Explore recorded sources, results, cues and frame-editing recipes without Python, model downloads or a GPU. New generation uses your connected local Comfy engine.',
+                        'Try nine examples here, or download the complete source below for the matching local workspace. New generation uses your connected local Comfy engine.')
+    page = page.replace('href="assets/aftertake-portrait-teaser.mp4"', 'href="portrait/"')
+    page = page.replace('</body>', '<script type="module" src="assets/recorded-video-preview.js"></script>\n</body>')
+    (output / 'assets/recorded-video-preview.js').write_bytes(blobs['public/recorded-video-preview.js'])
     (output / 'index.html').write_text(page.replace('</main>', section + '</main>'), encoding='utf-8')
+    portrait = output / 'portrait'
+    portrait.mkdir(exist_ok=True)
+    (portrait / 'index.html').write_text('''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aftertake — portrait cut</title>
+<style>@font-face{font-family:Manrope;src:url('../assets/manrope.ttf')}*{box-sizing:border-box}body{margin:0;background:#171d14;color:#d5e991;font:14px/1.7 Manrope,sans-serif}.wrap{max-width:840px;margin:0 auto;padding:28px 20px}header{display:flex;justify-content:space-between;gap:20px;align-items:center}a{color:inherit;text-underline-offset:4px}.brand{font-size:24px;font-weight:700;text-decoration:none}h1{font-size:26px;margin:26px 0 4px}p{color:#aebda0;margin:0 0 18px}video{display:block;width:auto;max-width:100%;height:min(72vh,960px);margin:0 auto;background:#0c1109;border:1px solid #445637;border-radius:6px}.download{display:block;width:max-content;margin:18px auto 0;padding:10px 16px;border:1px solid #62794a;border-radius:4px}</style></head>
+<body><main class="wrap"><header><a class="brand" href="../">a↗ aftertake</a><a href="../studio/">Try the editor ↗</a></header><h1>A different reality, in 24 seconds.</h1><p>Actual app captures and local outputs. Silent captions. Generation waits omitted; short guide and cue previews are labeled as looped.</p>
+<video controls playsinline preload="metadata" poster="../assets/portrait-teaser-poster.jpg" aria-label="Aftertake 24-second portrait teaser"><source src="../assets/aftertake-portrait-teaser.mp4" type="video/mp4"></video>
+<a class="download" href="../assets/aftertake-portrait-teaser.mp4" download>Download portrait MP4 ↧</a></main><script type="module" src="../assets/recorded-video-preview.js"></script></body></html>
+''', encoding='utf-8')
     proof = {'format': 'aftertake-showcase/1', 'sourceCommit': revision, 'examples': len(manifest['cases']),
              'manifestAssets': len(manifest['files']), 'allSourceBlobsVerified': True, 'sourceParts': parts,
              'demoSHA256': hashlib.sha256(blobs['docs/assets/aftertake-demo.mp4']).hexdigest(),

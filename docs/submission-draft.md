@@ -91,6 +91,12 @@ not been validated.
 
 ## Publication checklist
 
+- Primary showcase: https://aftertake-studio.right-bard-9761.chatgpt.site/ —
+  public nine-example showcase, 106-second demo and 24-second portrait cut.
+  The editor is at `/studio/`. Complete source, workflows and media are offered
+  as three independently extractable ZIP parts with SHA-256 receipts.
+  GitHub Pages remains the seven-example fallback until its media refresh.
+
 - Repository: https://github.com/ItsSNOWMOBILE/aftertake — public MIT source,
   workflows, setup and seven recorded examples. Anonymous Git access verified.
 - Try the editor: https://itssnowmobile.github.io/aftertake/studio/ — browser

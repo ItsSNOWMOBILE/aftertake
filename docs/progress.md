@@ -805,6 +805,26 @@ download hit `ERR_BLOCKED_BY_CLIENT`; the user completed the ordinary download.
   recipe and restored 1.4. At 375 px, the slider fits and the page has no horizontal
   overflow. These checks created no GPU jobs.
 
+## Self-contained public showcase — October 17
+
+- A public Sites deployment now serves all nine reviewed examples, the complete
+  106-second captioned demo and the 24-second portrait cut. It has no inference
+  endpoint. Source snapshot, workflows and media are downloadable as three ZIP
+  parts; every archived Git blob was checked and the ZIPs re-read after writing.
+  Source and deployment metadata are exposed in the showcase's JSON receipts.
+- Local browser QA played the full demo, the actual 576 × 768 motion example,
+  and the 768 × 448 ending-frame result. The ending PNG loaded at 768 pixels.
+  Chrome checks at 375 px found no horizontal overflow on the landing or editor.
+- Anonymous post-deploy checks matched all 534 non-HTML assets byte for byte,
+  including the three source ZIPs. HTML retains the original document with
+  additional hosting security scripts. Recorded graph export matches execution.
+- This host ignores video byte-range requests. The browser build can therefore
+  opt into `--blob-previews`, preparing the bounded recorded clips in memory so
+  normal seeking works. Encoded bytes and recipe bindings remain unchanged.
+  The showcase also prepares seekable previews for its demo and portrait page.
+  Failed preparation releases completed object URLs. All 41 TypeScript tests
+  and the normal build pass; hosted playback compatibility is being verified.
+
 ## Remaining work
 
 - Continue edge, motion-tracking and prompt-following quality work.
