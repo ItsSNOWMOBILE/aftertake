@@ -225,24 +225,60 @@ class AftertakeLoadClip:
         return decode_clip(path, width, height, frames, fps, trim_start), path
 
 
+def match_boundary_color(original, generated, spatial):
+    """Extend source-minus-generation boundary color smoothly into the edit.
+
+    Solve a low-resolution harmonic correction, retaining generated texture
+    and detail. Spatial masks keep the correction independent of temporal fades.
+    Final alpha compositing still preserves every unpainted source pixel.
+    """
+    import cv2
+    source=original.detach().cpu().numpy()
+    target=generated.detach().cpu().numpy()
+    regions=spatial.detach().cpu().numpy()
+    height,width=source.shape[1:3]
+    scale=min(1,64/max(width,height));size=(max(4,round(width*scale)),max(4,round(height*scale)))
+    corrections=[]
+    for a,b,mask in zip(source,target,regions):
+        delta=cv2.resize(a-b,size,interpolation=cv2.INTER_AREA)
+        delta=cv2.GaussianBlur(delta,(0,0),.8)
+        inside=cv2.resize(mask,size,interpolation=cv2.INTER_AREA)>.01
+        if not inside.any() or inside.all():
+            corrections.append(np.zeros_like(b));continue
+        ring=cv2.dilate(inside.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)&~inside
+        correction=delta.copy();correction[inside]=np.median(delta[ring],axis=0)
+        for _ in range(400):
+            smoothed=cv2.blur(correction,(3,3),borderType=cv2.BORDER_REFLECT)
+            correction[inside]=smoothed[inside]
+        corrections.append(cv2.resize(correction,(width,height),interpolation=cv2.INTER_LINEAR).clip(-.15,.15))
+    return (generated+torch.from_numpy(np.stack(corrections)).to(generated)).clamp(0,1)
+
+
 class AftertakeComposite:
     @classmethod
     def INPUT_TYPES(cls):
-        return {'required': {'original': ('IMAGE',), 'generated': ('IMAGE',), 'mask': ('MASK',)}}
+        return {'required': {'original': ('IMAGE',), 'generated': ('IMAGE',), 'mask': ('MASK',)},
+            'optional': {'match_color': ('BOOLEAN', {'default': False}), 'spatial_mask': ('MASK',)}}
     RETURN_TYPES = ('IMAGE',)
     FUNCTION = 'execute'
     CATEGORY = 'Aftertake'
 
-    def execute(self, original, generated, mask):
+    def execute(self, original, generated, mask, match_color=False, spatial_mask=None):
         if original.shape[0] != generated.shape[0] or mask.shape[0] != original.shape[0]:
             raise ValueError('Frame counts must match; refusing to silently truncate the shot')
         if original.shape != generated.shape:
             generated = F.interpolate(generated.movedim(-1, 1), size=original.shape[1:3], mode='bilinear', align_corners=False).movedim(1, -1)
         if mask.shape[1:3] != original.shape[1:3]:
             mask = F.interpolate(mask[:, None], size=original.shape[1:3], mode='bilinear', align_corners=False)[:, 0]
+        generated=generated.to(original)
+        if match_color:
+            spatial=spatial_mask if spatial_mask is not None else mask / mask.amax(dim=(1,2),keepdim=True).clamp_min(1e-6)
+            if spatial.shape != mask.shape:
+                raise ValueError('Spatial color-match masks must match the composite mask')
+            generated=match_boundary_color(original,generated,spatial)
         alpha = mask.to(device=original.device, dtype=original.dtype).clamp(0, 1)[..., None]
         # Source is bit-exact wherever alpha is zero, before lossy video encoding.
-        return (original + alpha * (generated.to(original) - original),)
+        return (original + alpha * (generated - original),)
 
 
 class AftertakeFilmGrade:
@@ -280,14 +316,20 @@ class AftertakeSaveVideo:
         }, 'optional': {
             'source_audio': ('STRING', {'default': ''}),
             'audio_start': ('FLOAT', {'default': 0, 'min': 0, 'max': 3600}),
+            'display_width': ('INT', {'default': 0, 'min': 0, 'max': 4096}),
+            'display_height': ('INT', {'default': 0, 'min': 0, 'max': 4096}),
         }, 'hidden': {'prompt': 'PROMPT'}}
     RETURN_TYPES = ()
     FUNCTION = 'execute'
     CATEGORY = 'Aftertake'
     OUTPUT_NODE = True
 
-    def execute(self, images, fps, filename_prefix, recipe_json, prompt=None, source_audio='', audio_start=0):
+    def execute(self, images, fps, filename_prefix, recipe_json, prompt=None, source_audio='', audio_start=0, display_width=0, display_height=0):
         import folder_paths
+        if bool(display_width) != bool(display_height) or display_width%2 or display_height%2:
+            raise ValueError('Display geometry needs two even dimensions')
+        if display_width and (images.shape[2]!=display_width or images.shape[1]!=display_height):
+            images=F.interpolate(images.movedim(-1,1),size=(display_height,display_width),mode='bicubic',align_corners=False).movedim(1,-1)
         folder, name, counter, subfolder, _ = folder_paths.get_save_image_path(filename_prefix, folder_paths.get_output_directory())
         filename = f'{name}_{counter:05}_.mp4'
         with av.open(os.path.join(folder, filename), 'w') as container:

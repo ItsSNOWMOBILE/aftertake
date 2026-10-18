@@ -1,7 +1,44 @@
-# Build evidence — October 17, 2026
+# Build evidence — October 18, 2026
 
 Goal remains active: win at least an RTX 5090. No award or completed submission
 has been claimed. This is a working prototype with substantial quality work left.
+
+## Composite and transition repairs — review 10
+
+Jay identified a clipped arm, a purple castle boundary and jumping joins in
+review 9. Those were real defects missed by the earlier visual review. The
+character generation had a complete arm, but the broad painted composite cut
+it. A reviewed SAM 2.1 subject matte now follows source and generated silhouettes
+and separately protects the woman's foreground hand. The native saved-generation
+finishing path reuses the exact raw take and checks its embedded generation
+receipt. Model weights, annotations, inputs, output hashes and executed graphs
+are included or pinned. This remains an annotated workflow; the model's head
+turn still follows the source incompletely.
+
+The castle rerender matches low-frequency boundary color to the source. Final
+video geometry is restored from the 768 × 448 model grid to the source's
+768 × 432 display geometry. Scene-matched appearance references share the
+driver's transform. UI shots use fixed framing, and castle/character comparisons
+continue the same source clock instead of restarting the result at zero.
+
+A moving-bar test exposed a held frame near an FFmpeg dissolve despite correct
+total frame counts. Picture joins now blend explicit integer frame indices.
+The regression checks all 90 motion positions across two dissolves, a hard cut
+and source EOF, rather than relying on static-color joins or timestamp counts.
+
+Review 10 is 44.42 seconds: 24 cuts, 20 title layers and 20 whole voice clips.
+It adds text-to-image, frame animation, region controls and recipe reuse while
+retaining ads, hooks, natural character replacement and the actual editor reveal.
+All 1,066 frame timestamps, embedded project and voice-source correlations pass;
+paired beat frames and per-line ASR were reviewed separately. Fifty-two
+TypeScript tests, twelve node Python tests, nine actual film-render tests and
+the production build pass. Evidence: `visual-repair-evidence.json` and
+`narrated-film-evidence.json`.
+
+The demo does not show every control: ending-frame editing, camera-track editing
+and portable-workflow import are still outside this short cut. It is not full
+Higgsfield feature parity. Public GitHub synchronization remains outstanding;
+the showcase provides matching complete source ZIPs. Nothing is submitted.
 
 ## Faster review cut and editable dissolves
 

@@ -1,125 +1,134 @@
 {
-  "filmId": "0b11060e-2cf9-4373-bad5-fed72a91cbed",
+  "filmId": "74066217-0ffb-4b3f-aaa4-8dea17c036ba",
   "status": "review cut; awaiting Jay",
   "source": "Actual Film editor / Export film button",
-  "sha256": "9f3a88ad0e88465c73397fe41dcae36c63d48bee40e89629f52607c640d55670",
-  "bytes": 6071283,
-  "duration": 41.791666666666664,
-  "frames": 1003,
+  "sha256": "d724bd6b5739862e4ebadaca558193dad271da02671b08a87e99a6e7be1c91e5",
+  "bytes": 5915692,
+  "duration": 44.416666666666664,
+  "frames": 1066,
   "fps": 24,
   "width": 1280,
   "height": 720,
-  "shots": 17,
-  "titleLayers": 18,
-  "voiceClips": 18,
+  "shots": 24,
+  "titleLayers": 20,
+  "voiceClips": 20,
   "embeddedProjectMatchesAppExport": true,
   "placeholderVisuals": false,
   "audioTimestampsContinuous": true,
   "completeVoiceAlignment": [
     {
       "beat": "ad-1",
-      "correlation": 0.9950690865516663,
+      "correlation": 0.999087393283844,
       "offsetMs": 5
     },
     {
       "beat": "ad-2",
-      "correlation": 0.9988616704940796,
+      "correlation": 0.998618483543396,
       "offsetMs": 5
     },
     {
       "beat": "ad-3",
-      "correlation": 0.9997239112854004,
+      "correlation": 0.999669075012207,
       "offsetMs": 5
     },
     {
       "beat": "ad-4",
-      "correlation": 0.99857497215271,
+      "correlation": 0.9985741972923279,
       "offsetMs": 5
     },
     {
       "beat": "ad-5",
-      "correlation": 0.9985098838806152,
+      "correlation": 0.998504102230072,
       "offsetMs": 5
     },
     {
       "beat": "brand",
-      "correlation": 0.9981641173362732,
+      "correlation": 0.9981340765953064,
       "offsetMs": 5
     },
     {
       "beat": "social",
-      "correlation": 0.996527910232544,
+      "correlation": 0.9964157342910767,
       "offsetMs": 5
     },
     {
       "beat": "hook",
-      "correlation": 0.9994403123855591,
+      "correlation": 0.9994434714317322,
       "offsetMs": 5
     },
     {
       "beat": "editable",
-      "correlation": 0.9980373978614807,
+      "correlation": 0.9984966516494751,
+      "offsetMs": 5
+    },
+    {
+      "beat": "image",
+      "correlation": 0.9995120167732239,
+      "offsetMs": 5
+    },
+    {
+      "beat": "animation",
+      "correlation": 0.9992389678955078,
+      "offsetMs": 5
+    },
+    {
+      "beat": "paint",
+      "correlation": 0.9990131855010986,
       "offsetMs": 5
     },
     {
       "beat": "vfx",
-      "correlation": 0.99908846616745,
+      "correlation": 0.9991443753242493,
       "offsetMs": 5
     },
     {
       "beat": "character-prompt",
-      "correlation": 0.9986552596092224,
+      "correlation": 0.9986768960952759,
       "offsetMs": 5
     },
     {
       "beat": "character-result",
-      "correlation": 0.998638391494751,
+      "correlation": 0.9986572861671448,
       "offsetMs": 5
     },
     {
-      "beat": "twist",
-      "correlation": 0.9988629817962646,
-      "offsetMs": 5
-    },
-    {
-      "beat": "reveal",
-      "correlation": 0.9987367987632751,
+      "beat": "recipes",
+      "correlation": 0.9962552785873413,
       "offsetMs": 5
     },
     {
       "beat": "sdk",
-      "correlation": 0.9982851147651672,
+      "correlation": 0.9983306527137756,
       "offsetMs": 5
     },
     {
-      "beat": "code",
-      "correlation": 0.999698281288147,
+      "beat": "twist",
+      "correlation": 0.9988815188407898,
       "offsetMs": 5
     },
     {
-      "beat": "weights",
-      "correlation": 0.9987292885780334,
+      "beat": "reveal",
+      "correlation": 0.9987982511520386,
       "offsetMs": 5
     },
     {
       "beat": "yours",
-      "correlation": 0.9991717338562012,
+      "correlation": 0.9991645812988281,
       "offsetMs": 5
     }
   ],
   "editorialReview": {
     "method": "Inspect decoded beat frames alongside spoken line and caption; check real UI content and timing ledger. This is separate from technical audio integrity.",
     "oldFailure": "116-second cut rejected: mismatched titles, pictures and narration.",
-    "visualSpine": "Complete vertical coffee ad, short-form editor, alternate editable hook, coastal VFX, real prompt typing, left-character replacement and authentic editor reveal.",
+    "visualSpine": "Short vertical coffee ad, editable short-form hooks, image generation, frame animation, region control, coastal VFX, real prompt typing, character replacement, reusable recipes and authentic editor reveal.",
     "limitations": [
       "Not yet approved by Jay.",
       "Coffee footage is licensed stock, edited in Aftertake; it is not AI-generated. Broader VFX generation quality remains experimental.",
-      "Some UI shots are still captures with gentle framing.",
-      "The natural human replacement still under-follows the source head turn."
+      "The image-generation UI is a real still capture. The character head turn follows the driver incompletely; this is an experimental generated take."
     ],
-    "manualResult": "Paired decoded frames match the spoken concepts. Repeated project explanation removed; shorter narration and holds. Real prompt typing remains at recorded speed. Selected 3\u20134-frame dissolves connect chapters and UI shots; before/after changes stay cuts."
+    "review": "Decoded paired frames, character gesture/contact sequence and castle boundary inspected. No UI zooms in this cut. Source/result comparisons advance the same clock."
   },
-  "perBeatTranscripts": [
+  "spokenReview": [
     {
       "beat": "ad-1",
       "expected": "Your morning called.",
@@ -128,7 +137,7 @@
     {
       "beat": "ad-2",
       "expected": "Ground.",
-      "transcript": "ground"
+      "transcript": "Ground"
     },
     {
       "beat": "ad-3",
@@ -138,7 +147,7 @@
     {
       "beat": "ad-4",
       "expected": "Pause.",
-      "transcript": "Pause"
+      "transcript": "Pause."
     },
     {
       "beat": "ad-5",
@@ -148,7 +157,7 @@
     {
       "beat": "brand",
       "expected": "This is Aftertake.",
-      "transcript": "This is aftertake."
+      "transcript": "This is after take."
     },
     {
       "beat": "social",
@@ -166,6 +175,21 @@
       "transcript": "Change the words, voice and timing."
     },
     {
+      "beat": "image",
+      "expected": "Generate an image.",
+      "transcript": "Generate an image."
+    },
+    {
+      "beat": "animation",
+      "expected": "Bring it into motion.",
+      "transcript": "Bring it into motion."
+    },
+    {
+      "beat": "paint",
+      "expected": "Choose what changes.",
+      "transcript": "Choose what changes."
+    },
+    {
       "beat": "vfx",
       "expected": "Or change reality.",
       "transcript": "or change reality."
@@ -181,6 +205,16 @@
       "transcript": "New character, same scene."
     },
     {
+      "beat": "recipes",
+      "expected": "Reuse the recipe.",
+      "transcript": "Reuse the recipe."
+    },
+    {
+      "beat": "sdk",
+      "expected": "Comfy S D K. Open code. Open weights.",
+      "transcript": "comfy SDK, open code, open weights"
+    },
+    {
       "beat": "twist",
       "expected": "The twist?",
       "transcript": "The Twist"
@@ -191,36 +225,11 @@
       "transcript": "Even this demo was made an after-take."
     },
     {
-      "beat": "sdk",
-      "expected": "Comfy S D K. Local open weights.",
-      "transcript": "comfy SDK, local open weights."
-    },
-    {
-      "beat": "code",
-      "expected": "Open code.",
-      "transcript": "Open code."
-    },
-    {
-      "beat": "weights",
-      "expected": "Open weights.",
-      "transcript": "Open weights."
-    },
-    {
       "beat": "yours",
       "expected": "Make the next take yours.",
       "transcript": "Make the next take yours."
     }
   ],
-  "pacing": {
-    "previousSeconds": 57.291666666666664,
-    "currentSeconds": 41.791666666666664,
-    "reductionPercent": 27.054545454545455,
-    "voiceSpeed": 1.05,
-    "voiceTimeStretched": false,
-    "typingCaptureSpeed": 1,
-    "dissolves": 11,
-    "maximumDissolveFrames": 4,
-    "sourceResultJoins": "Hard cuts retain an unambiguous before/after comparison."
-  },
-  "sourceMediaHashesVerified": true
+  "repairEvidence": "docs/visual-repair-evidence.json",
+  "spokenReviewNote": "ASR homophones Poor/Pour and split Aftertake spelling are transcription differences; complete waveform correlations verify the actual requested voice recordings."
 }

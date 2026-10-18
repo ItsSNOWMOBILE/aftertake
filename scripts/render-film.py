@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from fractions import Fraction
 import av
 import imageio_ffmpeg
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
@@ -139,6 +140,35 @@ def animate_title(title, width, height, fonts, output, binary):
         process.kill();process.wait();raise
 
 
+def join_picture(segments, output, width, height):
+    """Blend integer frame indices without an EOF-dependent framesync clock."""
+    held=[];written=0
+    with av.open(str(output),'w') as container:
+        stream=container.add_stream('libx264',rate=24)
+        stream.width=width;stream.height=height;stream.pix_fmt='yuv420p'
+        stream.options={'crf':'18','preset':'fast','threads':'2'}
+        def encode(picture):
+            nonlocal written
+            frame=av.VideoFrame.from_image(picture);frame.pts=written;frame.time_base=Fraction(1,24)
+            for packet in stream.encode(frame):container.mux(packet)
+            written+=1
+        for index,(segment,duration,overlap,_) in enumerate(segments):
+            count=round(duration*24)
+            following=segments[index+1][2] if index+1<len(segments) else 0
+            if len(held)!=overlap:raise ValueError('A dissolve lost its outgoing frame handles.')
+            next_held=[];decoded=0
+            with av.open(str(segment)) as source:
+                for i,frame in enumerate(source.decode(video=0)):
+                    picture=frame.to_image();decoded+=1
+                    if i<overlap:encode(Image.blend(held[i],picture,i/overlap))
+                    elif i<count-following:encode(picture)
+                    else:next_held.append(picture)
+            if decoded!=count:raise ValueError('A film cut did not contain its requested frames.')
+            held=next_held
+        if held or written!=sum(round(row[1]*24)-row[2] for row in segments):raise ValueError('Film join timing changed.')
+        for packet in stream.encode():container.mux(packet)
+
+
 def assemble(settings):
     output = Path(settings['output'])
     width, height = settings['width'], settings['height']
@@ -207,7 +237,7 @@ def assemble(settings):
                 right, bottom = f'{left}+W/{z}', f'{top}+H/{z}'
                 zoom_filter = f",format=yuv444p,perspective=x0='{left}':y0='{top}':x1='{right}':y1='{top}':x2='{left}':y2='{bottom}':x3='{right}':y3='{bottom}':sense=source:eval=frame:interpolation=cubic"
             filters = [f'[0:v:0]scale={width}:{height}:force_original_aspect_ratio=decrease:force_divisible_by=2,'
-                f'pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=0x141815,setsar=1,fps=24,tpad=stop_mode=clone:stop_duration=1,'
+                f'pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=0x141815,setsar=1,tpad=stop_mode=clone:stop_duration=1,fps=24,'
                 f'trim=end_frame={count},setpts=N/(24*TB){zoom_filter}[picture]']
             # Render only the layers intersecting this cut. Delaying every
             # full-film PNG input inside one global framesync graph can stall
@@ -250,28 +280,23 @@ def assemble(settings):
         # Explicit cut durations keep every join on the 24 fps timeline.
         base = folder / 'cuts.mov'
         if any(row[2] for row in segments):
+            picture=folder/'picture.mov'
+            join_picture(segments,picture,width,height)
             join_args, joins = [], []
             for index, (segment, _, _, _) in enumerate(segments):
                 join_args += ['-threads','1','-i',str(segment)]
-                joins += [f'[{index}:v]format=yuv444p,setpts=PTS-STARTPTS,fps=24:eof_action=pass,settb=AVTB[v{index}]',
-                    f'[{index}:a]asetpts=PTS-STARTPTS[a{index}]']
-            picture, sound = '[v0]', '[a0]'
-            for index, (_, cut_duration, overlap, cut_start) in enumerate(segments[1:], 1):
+                joins.append(f'[{index}:a]asetpts=PTS-STARTPTS[a{index}]')
+            sound = '[a0]'
+            for index, (_, _, overlap, _) in enumerate(segments[1:], 1):
                 if overlap:
-                    joins += [f'{picture}[v{index}]xfade=transition=fade:duration={overlap/24}:offset={cut_start}[rawv{index}]',
-                        f'{sound}[a{index}]acrossfade=ns={overlap*2000}:c1=tri:c2=tri[joina{index}]']
+                    joins.append(f'{sound}[a{index}]acrossfade=ns={overlap*2000}:c1=tri:c2=tri[joina{index}]')
                 else:
-                    joins += [f'{picture}[v{index}]concat=n=2:v=1:a=0[rawv{index}]',
-                        f'{sound}[a{index}]concat=n=2:v=0:a=1[joina{index}]']
-                # Filters disagree about the EOF packet's duration. Bound each
-                # join to its integer frame count before feeding another join.
-                # Otherwise a one-frame loss accumulates at every boundary.
-                join_count=round((cut_start+cut_duration)*24)
-                joins.append(f'[rawv{index}]tpad=stop_mode=clone:stop_duration=1,fps=24:eof_action=pass,trim=end_frame={join_count},settb=AVTB[joinv{index}]')
-                picture, sound = f'[joinv{index}]', f'[joina{index}]'
+                    joins.append(f'{sound}[a{index}]concat=n=2:v=0:a=1[joina{index}]')
+                sound = f'[joina{index}]'
+            source_sound=folder/'source.wav'
             run([*join_args,'-filter_complex_threads','2','-filter_complex',';'.join(joins),
-                '-map',picture,'-map',sound,'-c:v','libx264','-threads','2','-crf','18','-preset','fast',
-                '-pix_fmt','yuv420p','-r','24','-fps_mode','cfr','-c:a','pcm_s16le','-t',str(total_frames/24),str(base)])
+                '-map',sound,'-c:a','pcm_s16le','-t',str(total_frames/24),str(source_sound)])
+            run(['-i',str(picture),'-i',str(source_sound),'-map','0:v:0','-map','1:a:0','-c','copy',str(base)])
         else:
             (folder / 'cuts.txt').write_text(''.join(f"file '{segment.name}'\nduration {duration:.9f}\n" for segment, duration, _, _ in segments), encoding='utf-8')
             run(['-f', 'concat', '-safe', '0', '-i', str(folder / 'cuts.txt'), '-c', 'copy', str(base)])

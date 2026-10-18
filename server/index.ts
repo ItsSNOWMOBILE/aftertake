@@ -321,6 +321,10 @@ app.post('/api/renders', async (req, res) => {
       wf.setInput('45', 'filename', client.assets.fromFile(path.join(clipDir, path.basename(recipe.endFrame.url))));
     if (recipe.pipeline === 'motion-transfer' && recipe.transfer?.reference)
       wf.setInput('45', 'filename', client.assets.fromFile(path.join(clipDir, path.basename(recipe.transfer.reference.url))));
+    if(recipe.pipeline==='motion-transfer' && recipe.transfer?.finish){
+      wf.setInput('19','filename',client.assets.fromFile(path.join(clipDir,path.basename(recipe.transfer.finish.generation.url))));
+      wf.setInput('49','filename',client.assets.fromFile(path.join(clipDir,path.basename(recipe.transfer.finish.matte.url))));
+    }
     const job = await client.submit(wf, { idempotencyKey: render.id });
     render.jobId = job.id;
     render.state = job.status === 'succeeded' ? 'finalizing' : job.status;

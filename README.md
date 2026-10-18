@@ -1,7 +1,7 @@
 # Aftertake
 
 [Try the browser editor](https://aftertake-studio.right-bard-9761.chatgpt.site/studio/) ·
-[Review the 57-second ads + VFX demo](https://aftertake-studio.right-bard-9761.chatgpt.site/) ·
+[Review the 44-second ads + VFX demo](https://aftertake-studio.right-bard-9761.chatgpt.site/) ·
 [Build evidence](docs/progress.md)
 
 **Your next ad. Your next impossible take.**
@@ -60,6 +60,10 @@ then upload the result or choose an imported image. LTX conditions the reference
 in both native generation stages; your painted region and temporal cue still
 control the final composite. The source video supplies motion and original sound.
 This is experimental and does not guarantee arbitrary character/object identity.
+Enable **Match source color at boundary** when a generated region has a broad
+color cast. It blends that offset into the original scene while keeping fine
+generated detail. Review the entire moving boundary, including temporal fades.
+Finished videos restore the source aspect ratio after model-grid processing.
 The sixth example includes its edited reference, source, result and actual graph.
 Share the source **and** edited image with a reference-guided recipe. Both are
 bound by content hashes and checked against local bytes before generation.
@@ -116,8 +120,9 @@ and reaches the native workflow. Existing recipes retain their original default.
 **Whole frame** generates the entire shot without requiring paint. **Painted
 and timed cue** composites the generated motion through the existing spatial
 mask, tracking and temporal fades. Source sound is preserved at the selected
-trim in either mode. Appearance images are center-cropped to the video's
-aspect ratio without stretching; inspect the appearance to preview the crop. Share both the driving video and appearance
+trim in either mode. Scene-matched appearance images use the same full-frame
+transform as the driver. Other reference shapes are center-cropped to its
+aspect ratio; inspect the appearance to preview the crop. Share both the driving video and appearance
 image with the recipe: both hashes are checked against the actual local files
 before submission. The exported graph uses `INPUT.mp4` and `APPEARANCE.png`.
 
@@ -140,6 +145,31 @@ This is evidence for that test, not a guarantee of arbitrary human identity,
 facial performance or motion fidelity. Review short takes before finishing.
 The eighth example, **Signal — a new character**, includes the original robot
 animation, generated appearance, Qwen frame recipe and completed Wan transfer.
+
+For a saved motion take, download **Raw generation for finishing**. Under
+**Finish a saved generation with a tracked matte**, import that original MP4
+and a grayscale video matte, then choose **Composite saved take**. White
+selects generated pixels; black protects the source. This reuses the exact
+generation without another sampling job. The raw MP4's embedded receipt must
+match the source, appearance, seed and generation settings. Both imported
+videos are checked against their actual bytes. A new generation setting clears
+the finish pair; cue and boundary-color adjustments can be reviewed separately.
+
+The optional local SAM 2.1 helper creates a matte from explicit subject boxes
+and clicks, with separate replacement and protected subjects. It requires the
+existing runtime plus `transformers==5.20.1`; it downloads about 156 MB of public
+Apache-2.0 weights, verified against [the pinned manifest](docs/models-matting.json).
+It uploads no video. To reproduce the reviewed bridge matte:
+
+```sh
+.runtime/venv/Scripts/python.exe -m pip install transformers==5.20.1
+.runtime/venv/Scripts/python.exe scripts/create-motion-matte.py examples/character-replacement/matte-request.json --output .runtime/bridge-matte.mp4
+```
+
+Edit the annotation request for other footage and inspect every frame before
+finishing. A broad painted region alone can cut a gesture or overwrite another
+person. The included example preserves both the full arm and the original
+woman's foreground hand; generated head-turn fidelity is still limited.
 
 **Animate a frame** creates a new shot from a photo or a selected video frame.
 Choose camera movement, lens character, lighting and palette; save a named film

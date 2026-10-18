@@ -74,7 +74,7 @@ coast = import_asset(coast_path, 'lighthouse-original.mp4')
 castle = import_asset(ROOT / 'examples/coastal-kingdom/edited-first-frame.png', 'castle-reference.png')
 captures = ROOT / args.captures
 screens = {}
-for name in ['social-editor', 'social-hook', 'character-prompt', 'reveal']:
+for name in ['social-editor', 'social-hook', 'character-prompt', 'reveal','image','library','cue']:
     source = captures / f'{name}.png'
     if (captures / f'{name}.mp4').exists():
         source = captures / f'{name}.mp4'
@@ -121,10 +121,11 @@ def zoom(start, end, x=.5, y=.5):
 
 captions = {
     'ordinary':'One ordinary shot.', 'ending':'A different ending.', 'brand':'AFTERTAKE',
-    'footage':'Your footage.', 'paint':'Paint what changes.', 'frame':'Edit a reference frame.',
+    'footage':'Your footage.', 'paint':'Choose what changes.', 'frame':'Edit a reference frame.',
+    'image':'Generate an image.', 'animation':'Bring it into motion.', 'recipes':'Reuse the recipe.',
     'motion':'Bring the idea into motion.', 'camera':'Direct a new camera move.',
     'character-prompt':'Cast your own character.', 'character-result':'New character. Same scene.',
-    'receipt':'Your settings. Your workflow.', 'sdk':'Comfy SDK.\nLocal open weights.',
+    'receipt':'Your settings. Your workflow.', 'sdk':'Comfy SDK.\nOpen code. Open weights.',
     'cut':'Cut the story here.', 'titles':'Add titles.', 'voice':'Voice the script.',
     'project':'Keep the editable project.', 'twist':"The twist?",
     'reveal':'Made in Aftertake.', 'looking':'The project that made it.',
@@ -133,23 +134,24 @@ captions = {
     'editable':'Change the words, voice and timing.',
     'vfx':'Change reality.',
 }
-screen_for = {'social':'social-editor', 'hook':'social-hook', 'editable':'social-editor',
+screen_for = {'social':'social-editor', 'hook':'social-hook', 'editable':'social-editor','image':'image','paint':'cue','recipes':'library',
     'character-prompt':'character-prompt', 'reveal':'reveal', 'looking':'reveal'}
 # The opening is a real native portrait export, including its original local
 # voice recordings on this editable timeline. Its separate project retains all
 # seven text layers, source trims and both hook variants.
 social_project = json.loads((ROOT / 'examples/social-ad/project-a.json').read_text(encoding='utf-8'))
-image_shot(social_a, 10.5)
-for index, (track, caption, begin, end) in enumerate(zip(social_project['audio'],
+for index, (track, caption, begin, end,source_begin) in enumerate(zip(social_project['audio'],
     ['Your morning called.', 'Ground.', 'Pour.', 'Pause.', 'Slow mornings. Find your next cup.'],
-    [0, 3, 4.25, 5.5, 6.75], [3, 4.25, 5.5, 6.75, 10.5])):
+    [0,2,3.125,4.25,5.375],[2,3.125,4.25,5.375,8.125],[0,3,4.25,5.5,6.75])):
+    image_shot(social_a,end-begin,source_in=source_begin)
     row = social_project['sourceFiles'][track['assetId']]
     asset = import_asset(ROOT / row['path'], f'social-{Path(row["path"]).name}')
-    audio.append({**track, 'assetId':asset['id'], 'sha256':asset['sha256']})
+    voice_start=begin+track['start']-source_begin
+    audio.append({**track,'start':voice_start, 'assetId':asset['id'], 'sha256':asset['sha256']})
     ledger.append({'name':f'ad-{index+1}', 'start':begin, 'end':end, 'spokenText':caption,
-        'voiceStart':track['start'], 'voiceEnd':track['start']+track['sourceEnd'],
-        'caption':caption, 'shotNumbers':[1], 'visual':'native vertical coffee concept ad', 'placeholder':False})
-clock = 10.5
+        'voiceStart':voice_start, 'voiceEnd':voice_start+track['sourceEnd'],
+        'caption':caption, 'shotNumbers':[index+1], 'visual':'native vertical coffee concept ad', 'placeholder':False})
+clock = 8.125
 for beat in voices:
     name, text = beat['name'], beat['text']
     asset = next((item for item in assets if item.get('narration',{}).get('text') == text and item['narration'].get('voice') == 'af_heart' and item['narration'].get('speed') == 1.05), None)
@@ -159,10 +161,12 @@ for beat in voices:
     # Never truncate or rush the voice to fit a pre-existing picture interval.
     length = math.ceil(max(beat['minimumHold'],asset['duration']+.3)*24)/24
     dissolve_frames = {'brand':4,'social':4,'hook':3,'editable':3,'vfx':4,
-        'character-prompt':4,'twist':4,'reveal':4,'sdk':4,'yours':4}.get(name,0)
+        'character-prompt':4,'twist':4,'reveal':4,'sdk':4,'yours':4,'image':4,'animation':4,'paint':4,'recipes':4}.get(name,0)
     clock -= dissolve_frames/24
     if name in ['motion','camera']:
         length = 4
+    if name == 'character-result':
+        length = min(length, character_result['duration'])
     target = MEDIA / f'voice-{name}.wav'
     with urllib.request.urlopen(BASE+asset['url']) as response:
         target.write_bytes(response.read())
@@ -181,24 +185,26 @@ for beat in voices:
         image_shot(coast,length,source_in=2.5)
     elif name == 'motion':
         take_shot('coastal-kingdom',length)
+    elif name == 'animation':
+        image_shot(import_asset(ROOT/'examples/observatory/source.png','observatory-source.png'),.5)
+        take_shot('observatory',length-.5,.5)
     elif name == 'camera':
         image_shot(castle,1)
         take_shot('castle-pullback',length-1)
     elif name == 'vfx':
-        image_shot(coast,.5)
-        take_shot('coastal-kingdom',length-.5)
+        image_shot(import_asset(ROOT/'examples/coastal-kingdom/source.mp4','castle-source.mp4'),.5)
+        take_shot('coastal-kingdom',length-.5,.5)
     elif name == 'character-result':
-        # Real-time source/result cut. Never loop or stretch the 73-frame take.
-        result_length = min(character_result['duration'], length)
-        image_shot(character_source,length-result_length)
-        image_shot(character_result,result_length)
+        # Advance the same source clock across the replacement cut. Restarting
+        # the generated clip at zero would repeat motion and jump the background.
+        before = 11/24
+        image_shot(character_source,before)
+        image_shot(character_result,length-before,source_in=before)
     elif name in screen_for:
         key = screen_for[name]
-        framing = zoom(1.15,1.23,.56,.42) if name == 'paint' else zoom(1,1.04)
+        framing = None
         if name == 'receipt':
             framing = zoom(1.3,1.4,.94,.45)
-        if name == 'reveal':
-            framing = zoom(1.15,1,.53,.53)
         source_in = 4.8 if name == 'looking' and screens[key]['kind'] == 'video' else 0
         if name == 'editable' and screens[key]['kind'] == 'video':
             source_in = 4
@@ -236,12 +242,12 @@ clock -= 4/24
 image_shot(canvas,2.5)
 shots[-1]['dissolve'] = 4/24
 title('AFTERTAKE',clock+.08,clock+2.4,'headline','center','#d5e991')
-title('FOOTAGE · MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nZ-IMAGE · QWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · KOKORO\nFictional coffee concept · Generation waits omitted',clock+.08,clock+2.4,'kicker','bottom')
+title('FOOTAGE · MICHAEL BURROWS + DEAN DIEMERT / PEXELS\nTEARS OF STEEL · BLENDER FOUNDATION · CC BY 3.0\nZ-IMAGE · QWEN IMAGE EDIT · WAN ANIMATE 2 · LTX-2.5 · SAM 2.1 · KOKORO\nFictional coffee concept · Generation waits omitted',clock+.08,clock+2.4,'kicker','bottom')
 clock += 2.5
-if any(row['voiceEnd'] > row['end']-.15 for row in ledger):
+if any(row['voiceEnd'] > row['end']-(.1 if row['name'].startswith('ad-') else .15) for row in ledger):
     raise ValueError('A voice recording spills into the next visual beat.')
 
-project = {'format':'aftertake-film/2', 'name':'Aftertake — ads, reels and impossible takes / review 9', 'aspect':'landscape',
+project = {'format':'aftertake-film/2', 'name':'Aftertake — ads, reels and impossible takes / review 10', 'aspect':'landscape',
     'shots':shots,'titles':titles,'audio':audio,'sourceVolume':0,'normalizeAudio':True,'sourceFiles':files,
     'notes':'Narration-first paired beats. Opens with an actual native 9:16 concept ad using Michael Burrows / Pexels footage, generic local Kokoro voices and editable companion projects for two manually prepared hooks. Licensed Dean Diemert / Pexels coast and silent Tears of Steel / Blender Foundation CC BY 3.0 excerpt with generated VFX. Actual local outputs and real UI captures. Generation waits omitted. Review cut; not a contest submission.'}
 (OUT/'project.json').write_text(json.dumps(project,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

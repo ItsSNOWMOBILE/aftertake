@@ -1,4 +1,4 @@
-import { renderDimensions, usesCue, type Recipe } from '../src/domain.js';
+import { displayDimensions, renderDimensions, usesCue, type Recipe } from '../src/domain.js';
 
 export const transferModelFiles = {
   diffusion: 'wan_animate_2_distill_int8_convrot.safetensors',
@@ -12,7 +12,7 @@ export function motionTransferRequirements(): { nodes: string[]; menus: [string,
     nodes: ['UNETLoader', 'CLIPLoader', 'CLIPVisionLoader', 'CLIPVisionEncode', 'VAELoader', 'ImageScale',
       'ImageFromBatch', 'WanAnimate2ToVideo', 'WanAnimate2Cache', 'ModelSamplingSD3', 'BasicScheduler',
       'SamplerCustom', 'KSamplerSelect', 'TrimVideoLatent', 'VAEDecode', 'AftertakeLoadClip',
-      'AftertakeCueMask', 'AftertakeComposite', 'AftertakeSaveVideo'],
+      'AftertakeCueMask', 'AftertakeComposite', 'AftertakeSaveVideo','ImageToMask','MaskComposite'],
     menus: [['UNETLoader', 'unet_name', transferModelFiles.diffusion], ['CLIPLoader', 'clip_name', transferModelFiles.encoder],
       ['CLIPVisionLoader', 'clip_name', transferModelFiles.vision], ['VAELoader', 'vae_name', transferModelFiles.vae]],
   };
@@ -49,18 +49,28 @@ export function buildMotionTransferWorkflow(recipe: Recipe): Record<string, unkn
     '18': n('TrimVideoLatent', { samples: ['17', 0], trim_amount: ['13', 3] }),
     '19': n('VAEDecode', { samples: ['18', 0], vae: ['3', 0] }),
     '21': n('AftertakeSaveVideo', { images: ['19', 0], fps: d.fps, filename_prefix: 'aftertake/motion-transfer',
-      recipe_json: JSON.stringify(recipe), source_audio: ['8', 1], audio_start: recipe.trimStart }),
+      recipe_json: JSON.stringify(recipe), source_audio: ['8', 1], audio_start: recipe.trimStart,
+      display_width:displayDimensions(recipe).width,display_height:displayDimensions(recipe).height }),
     '22': n('AftertakeSaveVideo', { images: ['19', 0], fps: d.fps, filename_prefix: 'aftertake/generation', recipe_json: JSON.stringify(recipe) }),
     '23': n('KSamplerSelect', { sampler_name: 'lcm' }),
     // Load the appearance upright at its own geometry, then crop without
     // stretching. Imported stills have already had private metadata stripped.
     '45': n('AftertakeLoadClip', { filename: 'APPEARANCE.png', width: reference.width, height: reference.height, frames: 1, fps: d.fps, trim_start: 0 }),
-    '46': n('ImageScale', { image: ['45', 0], upscale_method: 'lanczos', width: d.width, height: d.height, crop: 'center' }),
+    '46': n('ImageScale', { image: ['45', 0], upscale_method: 'lanczos', width: d.width, height: d.height,
+      crop:Math.abs(Math.log((reference.width/reference.height)/(recipe.clip.width/recipe.clip.height)))<.06?'disabled':'center' }),
   };
   if (usesCue(recipe)) {
     graph['9'] = n('AftertakeCueMask', { width: d.width, height: d.height, frames: d.frames, fps: d.fps, cue_json: JSON.stringify(recipe.cue), images: ['8', 0] });
-    graph['20'] = n('AftertakeComposite', { original: ['8', 0], generated: ['19', 0], mask: ['9', 0] });
+    graph['20'] = n('AftertakeComposite', { original: ['8', 0], generated: ['19', 0], mask: ['9', 0],
+      match_color:recipe.matchSourceColor || false,spatial_mask:['9',2] });
     graph['21'].inputs.images = ['20', 0];
+    if(recipe.transfer?.finish){
+      graph['19']=n('AftertakeLoadClip',{filename:'GENERATION.mp4',width:d.width,height:d.height,frames:d.frames,fps:d.fps,trim_start:0});
+      graph['49']=n('AftertakeLoadClip',{filename:'MOTION_MATTE.mp4',width:d.width,height:d.height,frames:d.frames,fps:d.fps,trim_start:0});
+      graph['50']=n('ImageToMask',{image:['49',0],channel:'red'});
+      graph['51']=n('MaskComposite',{destination:['9',0],source:['50',0],x:0,y:0,operation:'multiply'});
+      graph['20'].inputs.mask=['51',0];
+    }
   }
   return graph;
 }

@@ -2,12 +2,12 @@
   "format": "aftertake-castle-review/1",
   "files": {
     "transformation.mp4": {
-      "bytes": 1174928,
-      "sha256": "5e0f02c4878781df0af2aaee002b0c6bbed3ebad84fe1b33cc549b662df5af0b",
+      "bytes": 1114017,
+      "sha256": "e3373be04dce7bb375284939bd12a06d07e8033732c41f5c80c73d154425fb99",
       "frames": 97,
       "fps": 24.0,
       "width": 768,
-      "height": 448,
+      "height": 432,
       "duration": 4.041666666666667
     },
     "camera-take.mp4": {
@@ -34,13 +34,15 @@
     }
   },
   "transformation": {
-    "renderId": "a1bad2db-e904-4e76-a9a3-90d467dffcd9",
-    "sdkJobId": "86a8d79a-b4a1-4b03-9695-7ba4b1309a25",
+    "renderId": "1139ebf1-6af1-475b-9a92-1e7d8f407f13",
+    "sdkJobId": "cfd82993-5824-4a60-97f0-f555c70eb784",
     "workflowSource": "Unmodified recipe and actual executed graph extracted from transformation.mp4 metadata.",
     "inputFiles": {
       "5699b7f7-a921-4311-8296-7e99a16ab544.mp4": "source.mp4",
       "b1262e85-c2ba-4334-bc61-8faa573b106d.png": "edited-frame.png"
-    }
+    },
+    "matchSourceColor": true,
+    "displayGeometryMatchesSource": true
   },
   "cameraTake": {
     "renderId": "f15f0f87-510a-4ecb-9ef5-393fec7ea8e8",

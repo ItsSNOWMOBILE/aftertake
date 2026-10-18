@@ -127,7 +127,7 @@
     {
       "slug": "coastal-kingdom",
       "title": "The coast becomes a kingdom",
-      "renderId": "a1bad2db-e904-4e76-a9a3-90d467dffcd9",
+      "renderId": "1139ebf1-6af1-475b-9a92-1e7d8f407f13",
       "credit": "Dean Diemert / Pexels; castle appearance edited locally with Qwen-Image-Edit-2511",
       "sourceUrl": "https://www.pexels.com/video/a-lighthouse-is-seen-from-above-on-the-coast-20730898/",
       "license": "Pexels License; Qwen and LTX model terms apply to generated results",
@@ -3124,33 +3124,33 @@
     },
     {
       "source": "coastal-kingdom/frame-recipe.json",
-      "target": "frame-recipes/a1bad2db-e904-4e76-a9a3-90d467dffcd9.json",
+      "target": "frame-recipes/1139ebf1-6af1-475b-9a92-1e7d8f407f13.json",
       "sha256": "343b601c00e86a0a2559bf6037673f65b5e6b325d0dbd983030eed03789e80b1",
       "size": 5812
     },
     {
       "source": "coastal-kingdom/result.mp4",
-      "target": "outputs/a1bad2db-e904-4e76-a9a3-90d467dffcd9.mp4",
-      "sha256": "5e0f02c4878781df0af2aaee002b0c6bbed3ebad84fe1b33cc549b662df5af0b",
-      "size": 1174928
+      "target": "outputs/1139ebf1-6af1-475b-9a92-1e7d8f407f13.mp4",
+      "sha256": "e3373be04dce7bb375284939bd12a06d07e8033732c41f5c80c73d154425fb99",
+      "size": 1114017
     },
     {
       "source": "coastal-kingdom/raw.mp4",
-      "target": "outputs/a1bad2db-e904-4e76-a9a3-90d467dffcd9-raw.mp4",
-      "sha256": "2ffdc0f1e35edc7e125e22a014cebe73a056c12906ac1696c11389b5a6df20fa",
-      "size": 1041198
+      "target": "outputs/1139ebf1-6af1-475b-9a92-1e7d8f407f13-raw.mp4",
+      "sha256": "383c0cc6e5d5629c47a3c18282b5fcd22a84da20de919c4666222a541a0262bf",
+      "size": 1041486
     },
     {
       "source": "coastal-kingdom/coarse.mp4",
-      "target": "outputs/a1bad2db-e904-4e76-a9a3-90d467dffcd9-coarse.mp4",
-      "sha256": "8ffcd948afa03d185484d2668ca606d502716133d4bce68ba20b6648224e1470",
-      "size": 659377
+      "target": "outputs/1139ebf1-6af1-475b-9a92-1e7d8f407f13-coarse.mp4",
+      "sha256": "7d9a56f53aeb8cc42c1cf84d7c617c631a08bbac01428fc721fa3577816f2415",
+      "size": 659665
     },
     {
       "source": "coastal-kingdom/poster.jpg",
       "target": "posters/coastal-kingdom.jpg",
-      "sha256": "ccc926a18d6d928c5f1b82cf36a37cdee33b73b86e2ee044d721318c4ef40d22",
-      "size": 42962
+      "sha256": "b6e59aa7e7279af5dd4ce1e240862d6e6f1e9ca343fbfca6a5a5454fe9905805",
+      "size": 106258
     },
     {
       "source": "coastal-kingdom/source.mp4",
@@ -3166,9 +3166,9 @@
     },
     {
       "source": "coastal-kingdom/render.json",
-      "target": "renders/a1bad2db-e904-4e76-a9a3-90d467dffcd9.json",
-      "sha256": "8bfd95c058819969885898ba3e5631689cde9c8c70529cb3290ec22fe9b723b3",
-      "size": 17693
+      "target": "renders/1139ebf1-6af1-475b-9a92-1e7d8f407f13.json",
+      "sha256": "3c2a8af0f3ec12978b0d96055a19324a1bda5f46c7c79fc5feb00ceb80f61e5a",
+      "size": 18047
     },
     {
       "source": "previews/7d014a8a1fae9a9be09353b42dda0168428764bb462201c9274e89688e7e5f89.jpg",

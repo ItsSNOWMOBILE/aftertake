@@ -116,7 +116,7 @@ graphs are retained with their examples. Model terms apply separately. These
 are demonstrations using credited excerpts and generated derivatives; no
 creator endorsement is implied.
 
-The current 57-second narrated film uses actual Aftertake UI captures, the
+The current 44-second narrated film uses actual Aftertake UI captures, the
 credited Pexels coffee and coastal excerpts and the silent Tears of Steel bridge excerpt
 with generated VFX. Its titles, cuts and audio mix are exported by Aftertake's
 Film editor. The editable project and
@@ -156,3 +156,9 @@ demonstration. The reference generation and normalized import are included in
 `examples/character-replacement/character-reference-origin.json` and
 `character-reference-import.json`. The original film's CC BY 3.0 attribution
 still applies to the resulting scene.
+
+The reviewed character composite uses local segmentation from the public
+Apache-2.0 `facebook/sam2.1-hiera-tiny` model, pinned in `models-matting.json`.
+The matte combines the replacement silhouettes and protects the original
+woman's foreground hand. Annotations, original raw generation and the matte
+receipt are included with the example; model weights are downloaded separately.

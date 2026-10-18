@@ -198,6 +198,30 @@ class FilmRenderTest(unittest.TestCase):
                 self.assertEqual(sum(1 for _ in container.decode(video=0)), 48)
 
 
+    def test_matching_motion_remains_continuous_through_dissolves_and_hard_cuts(self):
+        from fractions import Fraction
+        with tempfile.TemporaryDirectory(prefix='aftertake-motion-joins-') as temporary:
+            folder=Path(temporary);source=folder/'moving.mp4'
+            with av.open(str(source),'w') as c:
+                stream=c.add_stream('libx264',rate=24);stream.width=320;stream.height=180;stream.pix_fmt='yuv420p';stream.options={'crf':'0'}
+                for i in range(90):
+                    pixels=np.zeros((180,320,3),dtype=np.uint8);pixels[30:150,10+i:22+i,0]=240
+                    f=av.VideoFrame.from_ndarray(pixels,format='rgb24');f.pts=i;f.time_base=Fraction(1,24)
+                    for packet in stream.encode(f):c.mux(packet)
+                for packet in stream.encode():c.mux(packet)
+            target=folder/'joined.mp4'
+            renderer.assemble({'output':str(target),'width':320,'height':180,
+                'shots':[{'source':str(source),'start':a,'end':b,**({'dissolve':fade} if fade else {})}
+                    for a,b,fade in [(0,1,0),(.75,1.75,.25),(1.75,2.75,0),(2.625,3.75,.125)]],
+                'titles':[],'audio':[],'sourceVolume':0,'fonts':str(ROOT/'public/fonts'),'manifest':{}})
+            with av.open(str(target)) as c:frames=list(c.decode(video=0))
+            self.assertEqual(len(frames),90)
+            xx=np.arange(320)[None,:]
+            for i,f in enumerate(frames):
+                p=f.to_ndarray(format='rgb24').astype('float32');weight=np.maximum(0,p[:,:,0]-np.maximum(p[:,:,1],p[:,:,2])-20)
+                center=float((weight*xx).sum()/weight.sum())
+                self.assertAlmostEqual(center,15.5+i,delta=.2,msg=f'Motion jumps or holds at frame {i}')
+
     def test_dissolves_preserve_frame_clock_narration_and_intervening_hard_cuts(self):
         with tempfile.TemporaryDirectory(prefix='aftertake-dissolve-') as temporary:
             folder=Path(temporary)

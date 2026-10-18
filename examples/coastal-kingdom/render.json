@@ -1,8 +1,8 @@
 {
-  "id": "a1bad2db-e904-4e76-a9a3-90d467dffcd9",
+  "id": "1139ebf1-6af1-475b-9a92-1e7d8f407f13",
   "recipe": {
     "format": "aftertake/1",
-    "name": "The coast becomes a kingdom",
+    "name": "Coastal kingdom / matched source color and framing",
     "clip": {
       "id": "5699b7f7-a921-4311-8296-7e99a16ab544",
       "name": "Lighthouse - Dean Diemert - Pexels.mp4",
@@ -47,6 +47,7 @@
     "trimStart": 0,
     "pipeline": "inpaint",
     "directionStrength": 1,
+    "matchSourceColor": true,
     "editReference": {
       "id": "b1262e85-c2ba-4334-bc61-8faa573b106d",
       "name": "Edited frame · Replace the small white lighthouse and adjacent buildings on the cliff",
@@ -61,8 +62,8 @@
   },
   "state": "succeeded",
   "progress": 1,
-  "createdAt": "2026-10-18T03:11:53.247Z",
-  "updatedAt": "2026-10-18T03:13:40.040Z",
+  "createdAt": "2026-10-18T05:27:16.950Z",
+  "updatedAt": "2026-10-18T05:29:09.223Z",
   "workflow": {
     "1": {
       "class_type": "UnetLoaderGGUF",
@@ -309,12 +310,17 @@
           0
         ],
         "generated": [
-          "35",
+          "34",
           0
         ],
         "mask": [
           "9",
           0
+        ],
+        "match_color": true,
+        "spatial_mask": [
+          "9",
+          2
         ]
       }
     },
@@ -327,12 +333,14 @@
         ],
         "fps": 24,
         "filename_prefix": "aftertake/composite",
-        "recipe_json": "{\"format\":\"aftertake/1\",\"name\":\"The coast becomes a kingdom\",\"clip\":{\"id\":\"5699b7f7-a921-4311-8296-7e99a16ab544\",\"name\":\"Lighthouse - Dean Diemert - Pexels.mp4\",\"sha256\":\"5029ea3c92f7fd79fe154116804bb12c76b7b88669d40980443813ac62f2b88b\",\"width\":768,\"height\":432,\"duration\":4.208333333333333,\"url\":\"/media/5699b7f7-a921-4311-8296-7e99a16ab544.mp4\",\"hasAudio\":false},\"prompt\":\"A magnificent ancient stone castle with tall slender towers, ornate turrets and warm amber windows rises from the rocky coastal cliff. The castle is solid stone and remains consistent through the shot. Keep the original coastline, sunset, ocean waves and camera movement. Photorealistic cinematic fantasy visual effects.\",\"cue\":{\"start\":0.35,\"end\":3.85,\"fade\":0.35,\"feather\":0.035,\"tracking\":\"flow\",\"anchor\":1.5,\"strokes\":[{\"points\":[{\"x\":0.79,\"y\":0.25},{\"x\":0.79,\"y\":0.55},{\"x\":0.79,\"y\":0.8}],\"radius\":0.35,\"mode\":\"paint\"}]},\"seed\":2960,\"quality\":\"final\",\"trimStart\":0,\"pipeline\":\"inpaint\",\"directionStrength\":1,\"editReference\":{\"id\":\"b1262e85-c2ba-4334-bc61-8faa573b106d\",\"name\":\"Edited frame · Replace the small white lighthouse and adjacent buildings on the cliff\",\"sha256\":\"43d829b7bcc252e0c4df8d4080065428534794c159ca7e680d2dc4f315a113fa\",\"width\":768,\"height\":432,\"duration\":1,\"url\":\"/media/b1262e85-c2ba-4334-bc61-8faa573b106d.png\",\"kind\":\"image\",\"hasAudio\":false}}",
+        "recipe_json": "{\"format\":\"aftertake/1\",\"name\":\"Coastal kingdom / matched source color and framing\",\"clip\":{\"id\":\"5699b7f7-a921-4311-8296-7e99a16ab544\",\"name\":\"Lighthouse - Dean Diemert - Pexels.mp4\",\"sha256\":\"5029ea3c92f7fd79fe154116804bb12c76b7b88669d40980443813ac62f2b88b\",\"width\":768,\"height\":432,\"duration\":4.208333333333333,\"url\":\"/media/5699b7f7-a921-4311-8296-7e99a16ab544.mp4\",\"hasAudio\":false},\"prompt\":\"A magnificent ancient stone castle with tall slender towers, ornate turrets and warm amber windows rises from the rocky coastal cliff. The castle is solid stone and remains consistent through the shot. Keep the original coastline, sunset, ocean waves and camera movement. Photorealistic cinematic fantasy visual effects.\",\"cue\":{\"start\":0.35,\"end\":3.85,\"fade\":0.35,\"feather\":0.035,\"tracking\":\"flow\",\"anchor\":1.5,\"strokes\":[{\"points\":[{\"x\":0.79,\"y\":0.25},{\"x\":0.79,\"y\":0.55},{\"x\":0.79,\"y\":0.8}],\"radius\":0.35,\"mode\":\"paint\"}]},\"seed\":2960,\"quality\":\"final\",\"trimStart\":0,\"pipeline\":\"inpaint\",\"directionStrength\":1,\"matchSourceColor\":true,\"editReference\":{\"id\":\"b1262e85-c2ba-4334-bc61-8faa573b106d\",\"name\":\"Edited frame · Replace the small white lighthouse and adjacent buildings on the cliff\",\"sha256\":\"43d829b7bcc252e0c4df8d4080065428534794c159ca7e680d2dc4f315a113fa\",\"width\":768,\"height\":432,\"duration\":1,\"url\":\"/media/b1262e85-c2ba-4334-bc61-8faa573b106d.png\",\"kind\":\"image\",\"hasAudio\":false}}",
         "source_audio": [
           "8",
           1
         ],
-        "audio_start": 0
+        "audio_start": 0,
+        "display_width": 768,
+        "display_height": 432
       }
     },
     "22": {
@@ -344,7 +352,7 @@
         ],
         "fps": 24,
         "filename_prefix": "aftertake/generation",
-        "recipe_json": "{\"format\":\"aftertake/1\",\"name\":\"The coast becomes a kingdom\",\"clip\":{\"id\":\"5699b7f7-a921-4311-8296-7e99a16ab544\",\"name\":\"Lighthouse - Dean Diemert - Pexels.mp4\",\"sha256\":\"5029ea3c92f7fd79fe154116804bb12c76b7b88669d40980443813ac62f2b88b\",\"width\":768,\"height\":432,\"duration\":4.208333333333333,\"url\":\"/media/5699b7f7-a921-4311-8296-7e99a16ab544.mp4\",\"hasAudio\":false},\"prompt\":\"A magnificent ancient stone castle with tall slender towers, ornate turrets and warm amber windows rises from the rocky coastal cliff. The castle is solid stone and remains consistent through the shot. Keep the original coastline, sunset, ocean waves and camera movement. Photorealistic cinematic fantasy visual effects.\",\"cue\":{\"start\":0.35,\"end\":3.85,\"fade\":0.35,\"feather\":0.035,\"tracking\":\"flow\",\"anchor\":1.5,\"strokes\":[{\"points\":[{\"x\":0.79,\"y\":0.25},{\"x\":0.79,\"y\":0.55},{\"x\":0.79,\"y\":0.8}],\"radius\":0.35,\"mode\":\"paint\"}]},\"seed\":2960,\"quality\":\"final\",\"trimStart\":0,\"pipeline\":\"inpaint\",\"directionStrength\":1,\"editReference\":{\"id\":\"b1262e85-c2ba-4334-bc61-8faa573b106d\",\"name\":\"Edited frame · Replace the small white lighthouse and adjacent buildings on the cliff\",\"sha256\":\"43d829b7bcc252e0c4df8d4080065428534794c159ca7e680d2dc4f315a113fa\",\"width\":768,\"height\":432,\"duration\":1,\"url\":\"/media/b1262e85-c2ba-4334-bc61-8faa573b106d.png\",\"kind\":\"image\",\"hasAudio\":false}}"
+        "recipe_json": "{\"format\":\"aftertake/1\",\"name\":\"Coastal kingdom / matched source color and framing\",\"clip\":{\"id\":\"5699b7f7-a921-4311-8296-7e99a16ab544\",\"name\":\"Lighthouse - Dean Diemert - Pexels.mp4\",\"sha256\":\"5029ea3c92f7fd79fe154116804bb12c76b7b88669d40980443813ac62f2b88b\",\"width\":768,\"height\":432,\"duration\":4.208333333333333,\"url\":\"/media/5699b7f7-a921-4311-8296-7e99a16ab544.mp4\",\"hasAudio\":false},\"prompt\":\"A magnificent ancient stone castle with tall slender towers, ornate turrets and warm amber windows rises from the rocky coastal cliff. The castle is solid stone and remains consistent through the shot. Keep the original coastline, sunset, ocean waves and camera movement. Photorealistic cinematic fantasy visual effects.\",\"cue\":{\"start\":0.35,\"end\":3.85,\"fade\":0.35,\"feather\":0.035,\"tracking\":\"flow\",\"anchor\":1.5,\"strokes\":[{\"points\":[{\"x\":0.79,\"y\":0.25},{\"x\":0.79,\"y\":0.55},{\"x\":0.79,\"y\":0.8}],\"radius\":0.35,\"mode\":\"paint\"}]},\"seed\":2960,\"quality\":\"final\",\"trimStart\":0,\"pipeline\":\"inpaint\",\"directionStrength\":1,\"matchSourceColor\":true,\"editReference\":{\"id\":\"b1262e85-c2ba-4334-bc61-8faa573b106d\",\"name\":\"Edited frame · Replace the small white lighthouse and adjacent buildings on the cliff\",\"sha256\":\"43d829b7bcc252e0c4df8d4080065428534794c159ca7e680d2dc4f315a113fa\",\"width\":768,\"height\":432,\"duration\":1,\"url\":\"/media/b1262e85-c2ba-4334-bc61-8faa573b106d.png\",\"kind\":\"image\",\"hasAudio\":false}}"
       }
     },
     "23": {
@@ -567,7 +575,7 @@
         ],
         "fps": 24,
         "filename_prefix": "aftertake/coarse",
-        "recipe_json": "{\"format\":\"aftertake/1\",\"name\":\"The coast becomes a kingdom\",\"clip\":{\"id\":\"5699b7f7-a921-4311-8296-7e99a16ab544\",\"name\":\"Lighthouse - Dean Diemert - Pexels.mp4\",\"sha256\":\"5029ea3c92f7fd79fe154116804bb12c76b7b88669d40980443813ac62f2b88b\",\"width\":768,\"height\":432,\"duration\":4.208333333333333,\"url\":\"/media/5699b7f7-a921-4311-8296-7e99a16ab544.mp4\",\"hasAudio\":false},\"prompt\":\"A magnificent ancient stone castle with tall slender towers, ornate turrets and warm amber windows rises from the rocky coastal cliff. The castle is solid stone and remains consistent through the shot. Keep the original coastline, sunset, ocean waves and camera movement. Photorealistic cinematic fantasy visual effects.\",\"cue\":{\"start\":0.35,\"end\":3.85,\"fade\":0.35,\"feather\":0.035,\"tracking\":\"flow\",\"anchor\":1.5,\"strokes\":[{\"points\":[{\"x\":0.79,\"y\":0.25},{\"x\":0.79,\"y\":0.55},{\"x\":0.79,\"y\":0.8}],\"radius\":0.35,\"mode\":\"paint\"}]},\"seed\":2960,\"quality\":\"final\",\"trimStart\":0,\"pipeline\":\"inpaint\",\"directionStrength\":1,\"editReference\":{\"id\":\"b1262e85-c2ba-4334-bc61-8faa573b106d\",\"name\":\"Edited frame · Replace the small white lighthouse and adjacent buildings on the cliff\",\"sha256\":\"43d829b7bcc252e0c4df8d4080065428534794c159ca7e680d2dc4f315a113fa\",\"width\":768,\"height\":432,\"duration\":1,\"url\":\"/media/b1262e85-c2ba-4334-bc61-8faa573b106d.png\",\"kind\":\"image\",\"hasAudio\":false}}"
+        "recipe_json": "{\"format\":\"aftertake/1\",\"name\":\"Coastal kingdom / matched source color and framing\",\"clip\":{\"id\":\"5699b7f7-a921-4311-8296-7e99a16ab544\",\"name\":\"Lighthouse - Dean Diemert - Pexels.mp4\",\"sha256\":\"5029ea3c92f7fd79fe154116804bb12c76b7b88669d40980443813ac62f2b88b\",\"width\":768,\"height\":432,\"duration\":4.208333333333333,\"url\":\"/media/5699b7f7-a921-4311-8296-7e99a16ab544.mp4\",\"hasAudio\":false},\"prompt\":\"A magnificent ancient stone castle with tall slender towers, ornate turrets and warm amber windows rises from the rocky coastal cliff. The castle is solid stone and remains consistent through the shot. Keep the original coastline, sunset, ocean waves and camera movement. Photorealistic cinematic fantasy visual effects.\",\"cue\":{\"start\":0.35,\"end\":3.85,\"fade\":0.35,\"feather\":0.035,\"tracking\":\"flow\",\"anchor\":1.5,\"strokes\":[{\"points\":[{\"x\":0.79,\"y\":0.25},{\"x\":0.79,\"y\":0.55},{\"x\":0.79,\"y\":0.8}],\"radius\":0.35,\"mode\":\"paint\"}]},\"seed\":2960,\"quality\":\"final\",\"trimStart\":0,\"pipeline\":\"inpaint\",\"directionStrength\":1,\"matchSourceColor\":true,\"editReference\":{\"id\":\"b1262e85-c2ba-4334-bc61-8faa573b106d\",\"name\":\"Edited frame · Replace the small white lighthouse and adjacent buildings on the cliff\",\"sha256\":\"43d829b7bcc252e0c4df8d4080065428534794c159ca7e680d2dc4f315a113fa\",\"width\":768,\"height\":432,\"duration\":1,\"url\":\"/media/b1262e85-c2ba-4334-bc61-8faa573b106d.png\",\"kind\":\"image\",\"hasAudio\":false}}"
       }
     },
     "45": {
@@ -637,9 +645,9 @@
       }
     }
   },
-  "jobId": "86a8d79a-b4a1-4b03-9695-7ba4b1309a25",
+  "jobId": "cfd82993-5824-4a60-97f0-f555c70eb784",
   "stage": "Complete",
-  "output": "/outputs/a1bad2db-e904-4e76-a9a3-90d467dffcd9.mp4",
-  "rawOutput": "/outputs/a1bad2db-e904-4e76-a9a3-90d467dffcd9-raw.mp4",
-  "coarseOutput": "/outputs/a1bad2db-e904-4e76-a9a3-90d467dffcd9-coarse.mp4"
+  "output": "/outputs/1139ebf1-6af1-475b-9a92-1e7d8f407f13.mp4",
+  "rawOutput": "/outputs/1139ebf1-6af1-475b-9a92-1e7d8f407f13-raw.mp4",
+  "coarseOutput": "/outputs/1139ebf1-6af1-475b-9a92-1e7d8f407f13-coarse.mp4"
 }
