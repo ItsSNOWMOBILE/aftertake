@@ -1,7 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import { filmShotSchema, filmTimeline, filmRequestSchema, filmRenderRevision, type FilmAsset, type FilmDraft } from '../src/film.js';
+import { filmShotSchema, filmTimeline, filmRequestSchema, filmRenderRevision, voiceWordTimingSchema, type FilmAsset, type FilmDraft } from '../src/film.js';
 import {canonicalJSON} from '../src/narrated-cut.js';
+import {speechPhrases} from '../src/title-motion.js';
 
 export function contentDigest(value: unknown): string {
   return createHash('sha256').update(canonicalJSON(value)).digest('hex');
@@ -17,7 +18,7 @@ export const editPlanSchema = z.object({
     voice: z.object({ assetId: z.string().uuid(), sha256: hash }).optional(),
     voiceLead: z.number().min(0).max(5).default(.12), tail: z.number().min(.08).max(5).default(.12),
     caption: z.string().trim().max(240).optional(),
-    animation: z.enum(['fade','rise','none','build','typewriter','impact','wipe']).default('fade'),
+    animation: z.enum(['fade','rise','none','build','typewriter','impact','wipe','spoken']).default('fade'),
     style:z.enum(['headline','caption','kicker']).optional(),position:z.enum(['top','center','bottom']).optional(),
     captionTail:z.number().min(0).max(5).optional(),
     fontSize: z.number().min(16).max(180).default(48),
@@ -50,8 +51,15 @@ export function compileEditPlan(input: unknown, pictures: Map<string, PlanPictur
     if (voice) audio.push({ assetId:voice.id, start:voiceStart!, sourceStart:0, sourceEnd:voice.duration, volume:1 });
     const caption = beat.caption ?? voice?.narration?.text ?? '';
     if (caption.length > 240) throw Error(`The narration for "${beat.name}" needs a shorter caption or smaller beats.`);
+    let words;
+    if(beat.animation==='spoken'){
+      const timing=voiceWordTimingSchema.safeParse(voice?.narration?.wordTiming);
+      if(!timing.success||!voice||timing.data.words.map(word=>word.text).join(' ')!==caption.replace(/\s+/g,' ')||timing.data.words.at(-1)!.end>voice.duration+.001)
+        throw Error(`"${beat.name}" needs usable word timings from this exact voice. Prepare it with Follow voice, or choose clean captions. ${voice?.narration?.wordTimingError||''}`.trim());
+      words=speechPhrases(timing.data.words);
+    }
     if (caption) titles.push({ id:randomUUID(), text:caption, start:voiceStart ?? start + Math.min(.12,(end-start)/8), end:voiceEnd!==undefined&&beat.captionTail!==undefined?Math.min(end-.08,voiceEnd+beat.captionTail):end-.08,
-      style:beat.style||'caption', position:beat.position||'bottom', animation:beat.animation, fontSize:beat.fontSize, color:beat.color });
+      style:beat.style||'caption', position:beat.position||'bottom', animation:beat.animation, fontSize:beat.fontSize, color:beat.color,...(words?{words}:{}) });
     ledger.push({ name:beat.name, start, end, voiceStart, voiceEnd, spokenText:voice?.narration?.text, caption, purpose:beat.purpose,
       shotNumbers:beat.visuals.map((_,index)=>offset+index+1) });
     offset += beat.visuals.length;

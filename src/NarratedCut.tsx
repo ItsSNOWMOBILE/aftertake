@@ -39,7 +39,7 @@ export default function NarratedCut({draft,pictureNames,disabled,onAssets,onBusy
       for(let index=0;index<snapshot.shots.length;index++){
         if(canceled.current)throw Error('Preparation stopped. Completed voices remain in your media library.');
         setProgress(`Voicing line ${index+1} of ${snapshot.shots.length}…`);
-        const asset=await post<FilmAsset>('/api/films/narration',{text:text[index],voice,speed});onAssets([asset]);
+        const asset=await post<FilmAsset>('/api/films/narration',{text:text[index],voice,speed,...(look==='spoken'?{timedWords:true}:{})});onAssets([asset]);
         const shot=snapshot.shots[index],picture=sources.find(source=>source.id===(shot.assetId||shot.renderId));
         if(!picture)throw Error('A selected picture is unavailable. Prepare this cut again.');
         beats.push({shot,text:text[index],pictureSHA256:picture.sha256,voice:{assetId:asset.id,sha256:asset.sha256}});
@@ -68,11 +68,12 @@ export default function NarratedCut({draft,pictureNames,disabled,onAssets,onBusy
     <div className="narrated-settings">
       <label>Voice<select aria-label="Narrated cut voice" disabled={disabled||preparing} value={voice} onChange={e=>setSettings({...settings,voice:e.target.value as typeof voice})}><option value="af_heart">Heart · US</option><option value="af_sarah">Sarah · US</option><option value="am_michael">Michael · US</option><option value="bm_george">George · UK</option></select></label>
       <label>Speed<input aria-label="Narrated cut speed" disabled={disabled||preparing} type="number" min={.8} max={1.3} step={.05} value={speed} onChange={e=>setSettings({...settings,speed:Number(e.target.value)})}/></label>
-      <label>Typography<select aria-label="Narrated cut typography" disabled={disabled||preparing} value={look} onChange={e=>setSettings({...settings,look:e.target.value as typeof look})}><option value="bold">Bold hook + closing line</option><option value="captions">Clean captions</option></select></label>
+      <label>Typography<select aria-label="Narrated cut typography" disabled={disabled||preparing} value={look} onChange={e=>setSettings({...settings,look:e.target.value as typeof look})}><option value="bold">Bold hook + closing line</option><option value="spoken">Follow voice · highlighted words</option><option value="captions">Clean captions</option></select></label>
       <label>Pace<select aria-label="Narrated cut pace" disabled={disabled||preparing} value={pace} onChange={e=>setSettings({...settings,pace:e.target.value as typeof pace})}><option value="quick">Quick · short breath</option><option value="relaxed">Relaxed · more breathing room</option></select></label>
       <label>Between pictures<select aria-label="Narrated cut transition" disabled={disabled||preparing} value={dissolve} onChange={e=>setSettings({...settings,dissolve:Number(e.target.value)})}><option value={0}>Cut</option><option value={.125}>Smooth · 3 frames</option><option value={.25}>Smooth · 6 frames</option></select></label>
     </div>
     <p className="narrated-help">Uses the selected In/Out ranges. Shorten a line or extend its Out trim when it needs more footage. Captions start with their spoken line; every layer remains editable.</p>
+    {look==='spoken'&&<p className="narrated-help">Word timing comes from the generated voice. Review the highlights and adjust any word in Typography. Choosing this style creates a timed voice when one is not already saved.</p>}
     {!validDraft.success&&<p role="alert">Fix the current film before preparing a narrated cut: {validDraft.error.issues[0]?.message}</p>}
     <div className="narrated-actions"><button className="button" disabled={browserDemo||disabled||preparing||!canPrepare} onClick={()=>void prepare()}>{preparing?<LoaderCircle className="spin" size={14}/>:<Mic size={14}/>}Prepare narrated cut</button>
       {preparing&&<button className="film-import" onClick={()=>{canceled.current=true;setProgress('Stopping after the current operation…');}}>Stop preparation</button>}

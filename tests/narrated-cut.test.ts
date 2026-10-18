@@ -44,7 +44,7 @@ test('narrated cuts refuse short footage, changed source or voice bytes, mismatc
 });
 test('browser exports use the native content identity, rejoin uncertain work and only retry observed failures',async()=>{
   const draft=prepareNarratedCut(input(),pictures,voices).draft,key=await filmExportKey(draft);
-  assert.equal(key,'film-r2-'+contentDigest(draft));
+  assert.equal(key,'film-r3-'+contentDigest(draft));
   assert.notEqual(await filmExportKey(draft,1),key);
   assert.equal(exportAttemptKey(key,[]),key);
   assert.equal(exportAttemptKey(key,[{requestKey:key,state:'assembling'}]),key);
@@ -55,4 +55,16 @@ test('browser exports use the native content identity, rejoin uncertain work and
   assert.notEqual(await filmExportKey({...draft,name:'Another story'}),key);
   const rows=[{assetId:picture,start:0,end:2},{assetId:voiceId,start:0,end:2}];
   assert.deepEqual(narratedRowKeys(rows).reverse(),narratedRowKeys([...rows].reverse()));
+});
+
+test('follow-voice cuts use the measured words of the selected voice and reject unavailable or changed wording',()=>{
+  const timed:FilmAsset={...voice,narration:{...voice.narration!,timedWords:true,wordTiming:{method:'kokoro-phoneme-durations/1',words:[
+    {text:'Your',start:.06,end:.24},{text:'morning',start:.3,end:.69},{text:'called.',start:.72,end:1.05}]}}};
+  const cut=prepareNarratedCut({...input(),look:'spoken'},pictures,new Map([[voiceId,timed]]));
+  assert.ok(cut.draft.titles!.every(t=>t.animation==='spoken'&&t.style==='headline'&&t.position==='center'));
+  assert.deepEqual(cut.draft.titles![0].words,timed.narration!.wordTiming!.words.map(word=>({...word,phrase:0})));
+  assert.equal(cut.draft.audio![0].sourceEnd,voice.duration);
+  assert.throws(()=>prepareNarratedCut({...input(),look:'spoken'},pictures,voices),/needs usable word timings/);
+  const changed=structuredClone(timed);changed.narration!.wordTiming!.words[0].text='Their';
+  assert.throws(()=>prepareNarratedCut({...input(),look:'spoken'},pictures,new Map([[voiceId,changed]])),/exact voice/);
 });

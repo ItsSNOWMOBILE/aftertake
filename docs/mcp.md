@@ -89,6 +89,14 @@ the caption after the full voice ends. Existing plans retain their defaults.
 The actual 20-second marketing walkthrough is in
 `examples/narrated-cut/workflow-project.json`, with its UI recordings and voices.
 
+For speech-following typography, request `aftertake_voice` with
+`timedWords: true`, then use `animation: "spoken"` in that voice's plan beat.
+The compiler derives short phrases from its validated model word timings and
+requires the caption to match the voice text. These are duration estimates from
+Kokoro, with manual word adjustment available in the native Film editor. No
+extra alignment model is needed. Missing or mismatched timings reject the plan
+with a clean-caption alternative.
+
 The returned `.project.json` imports into **Film assembly → Import film
 project** in the matching workspace. It retains editable cuts, dissolves,
 typography and whole voice clips. Repeating the same reviewed plan finds the

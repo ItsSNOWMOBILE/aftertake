@@ -14,11 +14,11 @@ export function prepareNarratedCut(input:unknown,pictures:Map<string,PlanPicture
     const start=Math.round(beat.shot.start*24),limit=Math.min(Math.round(beat.shot.end*24),Math.floor((picture.duration+.001)*24));
     const count=Math.max(6,Math.ceil((lead+voice.duration+tail)*24));
     if(start+count>limit)throw Error(`${name} needs ${(count/24).toFixed(2)}s of picture; the selected trim has ${((limit-start)/24).toFixed(2)}s. Extend its Out trim or shorten the line.`);
-    const headline=request.look==='bold'&&(index===0||index===request.beats.length-1)&&beat.text.length<=65&&beat.text.split(/\s+/).length<=8;
+    const spoken=request.look==='spoken',headline=request.look==='bold'&&(index===0||index===request.beats.length-1)&&beat.text.length<=65&&beat.text.split(/\s+/).length<=8;
     return {name,visuals:[{...beat.shot,start:start/24,end:(start+count)/24,dissolve:index?request.dissolve:0,sha256:picture.sha256}],
       voice:beat.voice,voiceLead:lead,tail,caption:voice.narration!.text.trim(),captionTail:.08,
-      style:headline?'headline' as const:'caption' as const,position:headline?'center' as const:'bottom' as const,
-      animation:headline?'impact' as const:'fade' as const,fontSize:headline?132:request.look==='bold'&&request.aspect!=='landscape'?72:48,color:headline?'#d5e991':'#ffffff'};
+      style:headline||spoken?'headline' as const:'caption' as const,position:headline||spoken?'center' as const:'bottom' as const,
+      animation:spoken?'spoken' as const:headline?'impact' as const:'fade' as const,fontSize:headline||spoken?132:request.look==='bold'&&request.aspect!=='landscape'?72:48,color:headline||spoken?'#d5e991':'#ffffff'};
   });
   return compileEditPlan({name:request.name,aspect:request.aspect,sourceVolume:0,normalizeAudio:true,beats},pictures,voices);
 }

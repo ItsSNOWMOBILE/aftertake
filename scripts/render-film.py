@@ -11,7 +11,7 @@ import av
 import imageio_ffmpeg
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
-KINETIC = {'build', 'typewriter', 'impact', 'wipe'}
+KINETIC = {'build', 'typewriter', 'impact', 'wipe', 'spoken'}
 
 
 def title_frames(title):
@@ -88,6 +88,15 @@ def title_image(title, width, height, fonts, layout=False):
     return {'image':image,'glyphs':glyphs,'background':background,'words':words,'font':font,'size':size,'characters':len(text)}
 
 
+def speech_layout(title,width,height,fonts):
+    phrases={}
+    for word in title['words']:
+        phrases.setdefault(word['phrase'],[]).append(word)
+    return {'image':Image.new('RGBA',(width,height)),'phrases':{
+        number:{'timings':words,'layout':title_image({**title,'text':' '.join(word['text']for word in words),'color':'#ffffff'},width,height,fonts,layout=True)}
+        for number,words in phrases.items()}}
+
+
 def title_motion_frame(title, layout, elapsed):
     if elapsed < 0:
         return Image.new('RGBA',layout['image'].size)
@@ -100,6 +109,17 @@ def title_motion_frame(title, layout, elapsed):
     image=layout['image'];width,height=image.size
     def opacity(picture,amount):
         result=picture.copy();result.putalpha(result.getchannel('A').point([round(i*amount) for i in range(256)]));return result
+    if title['animation']=='spoken':
+        phrase=0
+        for word in title['words']:
+            if elapsed>=word['start']:phrase=word['phrase']
+        selected=layout['phrases'][phrase];part=selected['layout'];result=part['image'].copy();draw=ImageDraw.Draw(result)
+        for word,position in zip(selected['timings'],part['words']):
+            if word['start']<=elapsed<word['end']:
+                left,top,right,bottom=position['rect'];pad=round(part['size']*.08)
+                draw.rounded_rectangle((left-pad,top-pad,right+pad,bottom+pad),radius=max(1,pad),fill=title['color'])
+                draw.text((position['x'],position['y']),position['text'],font=part['font'],fill='#17210f')
+        return opacity(result,min(clamp(elapsed/.08),clamp((length-elapsed)/.08)))
     if title['animation']=='impact':
         back=1+2.70158*(progress-1)**3+1.70158*(progress-1)**2
         zoom=1+.16*(1-back)
@@ -139,7 +159,7 @@ def title_motion_frame(title, layout, elapsed):
 
 
 def animate_title(title, width, height, fonts, output, binary):
-    layout=title_image(title,width,height,fonts,layout=True)
+    layout=speech_layout(title,width,height,fonts) if title['animation']=='spoken' else title_image(title,width,height,fonts,layout=True)
     process=subprocess.Popen([binary,'-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',f'{width}x{height}','-r','24','-i','pipe:0',
         '-an','-c:v','qtrle','-pix_fmt','argb','-threads','2',str(output)],stdin=subprocess.PIPE,stderr=subprocess.PIPE,
         creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)

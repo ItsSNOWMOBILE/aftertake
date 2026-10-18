@@ -29,6 +29,19 @@ and captions. Bold typography enlarges short opening and closing lines and
 portrait captions. Longer lines use the caption layout. Entrance animation
 remains distinct from forced word alignment.
 
+**Follow voice** highlights spoken words in short, fixed-layout phrases. It
+uses the pinned Kokoro model's phoneme-duration output from that exact generated
+WAV, including synthesis trim and pause offsets. No extra runtime model is
+downloaded. These are model timing estimates, not exact acoustic boundaries.
+In **Typography → Speech timing**, adjust any word's From/Until value relative
+to its title start. Changing title wording clears its speech timing and switches
+to Fade; prepare the revised spoken line to regenerate matching timing.
+
+The tokenizer groups expanded forms such as “20%” under the original written
+unit. Ambiguous written/spoken unit counts refuse this style; choose clean
+captions or simplify the line. The voice remains available even when its word
+mapping is unusable. The recorded example is `examples/spoken-type/project.json`.
+
 The prepared draft mutes original sound and normalizes the voice mix. Mastering
 measures the complete mix and applies one constant gain with peak headroom,
 preserving the volume envelope within each spoken line. Adjust
@@ -54,6 +67,7 @@ To reopen the recorded coffee example or walkthrough without revoicing:
 ```sh
 python scripts/import-film-project.py examples/narrated-cut/project.json --url http://127.0.0.1:4312
 python scripts/import-film-project.py examples/narrated-cut/workflow-project.json --url http://127.0.0.1:4312
+python scripts/import-film-project.py examples/spoken-type/project.json --url http://127.0.0.1:4312
 ```
 
 Then choose **Import film project** in Film and select the corresponding JSON.

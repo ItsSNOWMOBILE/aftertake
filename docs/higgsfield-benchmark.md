@@ -41,8 +41,8 @@ behavior has been inspected.
 | Dedicated upscaling/restoration delivery workflow | Missing |
 | Bulk variations, batch grids and collections | Missing |
 | Long continuous generation and native 1080p/4K delivery | Missing; current finished generation is short and film export is 720p |
-| Film cuts, imported footage/stills, typography and voiceover | Implemented locally; 48 cuts, timed type, generic local Kokoro voices and editable projects |
-| Prompt-driven motion design and kinetic typography | Partial: editable word-build, typewriter, impact and wipe title presets with timing, size and color; freeform generative motion graphics remain missing |
+| Film cuts, imported footage/stills, typography and voiceover | Implemented locally; 48 cuts, timed type, generic local Kokoro voices, a measured narrated-cut builder and editable projects |
+| Prompt-driven motion design and kinetic typography | Partial: editable entrances plus Follow voice word highlights using Kokoro timing estimates, with manual word adjustment; freeform generative motion graphics remain missing |
 | Full character/avatar audio performance workflows | Missing; local narration and audio mixing alone do not establish this capability |
 | Agent editing via MCP | Implemented locally: nine typed tools for source inspection, measured narration, persistent beat plans, native idempotent exports and decoded review; generation orchestration remains missing |
 | Managed cloud rendering, accounts, billing, shared projects and public generation API | Missing; current hosted site reviews recorded examples |

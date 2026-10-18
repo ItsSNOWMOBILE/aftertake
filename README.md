@@ -264,19 +264,25 @@ Choose a title's **Motion**, **Entrance seconds**, **Type size** and color, then
 click **Replay motion**. The expanded editor keeps its preview beside the title
 controls. Motion follows the film clock when playing or scrubbing and exports
 as actual video frames, retaining its phase across cuts. Entrance timing is
-editable; it is not automatic word alignment to speech. The editable
+editable. These entrance presets use their own rhythm. **Follow voice** instead
+uses the generated voice's model word timings, with manual per-word adjustment.
+Changing the title wording clears those timings. The editable
 [four-preset sample](examples/kinetic-type/project.json) and its
 [12-second export](examples/kinetic-type/preview.mp4) are included.
 
 **[Make a narrated cut](docs/narrated-cut.md)** pairs one written line with each
 selected picture. It measures complete local voices before setting cut lengths,
 prepares matching editable captions and shows the result in the main viewer.
-Choose quick or relaxed pacing, clean or bold typography, and frame-based
+Choose quick or relaxed pacing, clean, bold or speech-following typography, and frame-based
 dissolves. Short picture coverage is rejected with the required duration.
 Apply the reviewed cut or restore the previous one. Exact voices are reused
 after reconnecting, and unchanged exports rejoin their recorded jobs.
 The UI shares the local MCP's beat compiler. The included portrait ad, alternate
 hook and 20-second native walkthrough are under `examples/narrated-cut/`.
+The [Follow voice example](https://aftertake-studio.right-bard-9761.chatgpt.site/type/spoken.html)
+contains twelve timed words from three complete local voices. Its project and
+source receipts are in `examples/spoken-type/`. Timing is estimated and editable;
+the same pinned Kokoro model supplies it without an extra runtime download.
 
 The bounded LTX workflows now use native video encode/decode instead of forcing
 256-pixel, 32-frame tiles. Controlled same-latent comparisons exposed ghosted

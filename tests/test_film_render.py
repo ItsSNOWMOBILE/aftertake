@@ -16,6 +16,31 @@ spec.loader.exec_module(renderer)
 
 
 class FilmRenderTest(unittest.TestCase):
+    def test_spoken_highlights_follow_word_times_and_phrase_changes_across_a_cut(self):
+        with tempfile.TemporaryDirectory(prefix='aftertake-spoken-') as temporary:
+            folder=Path(temporary);Image.new('RGB',(640,360),'#123456').save(folder/'picture.png')
+            title={'text':'Make it yours. Now.','start':.13,'end':2.9,'style':'headline','position':'center',
+                'animation':'spoken','fontSize':90,'color':'#d5e991','words':[
+                    {'text':'Make','start':.1,'end':.45,'phrase':0},{'text':'it','start':.6,'end':.85,'phrase':0},
+                    {'text':'yours.','start':1.1,'end':1.4,'phrase':0},{'text':'Now.','start':1.7,'end':2,'phrase':1}]}
+            target=folder/'spoken.mp4'
+            renderer.assemble({'output':str(target),'width':640,'height':360,
+                'shots':[{'source':str(folder/'picture.png'),'kind':'image','start':0,'end':length}for length in [1,2]],
+                'titles':[title],'audio':[],'sourceVolume':0,'fonts':str(ROOT/'public/fonts'),'manifest':{'titles':[title]}})
+            with av.open(str(target))as movie:
+                self.assertEqual(json.loads(movie.metadata['comment'])['titles'],[title])
+                frames=[frame.to_ndarray(format='rgb24').astype(float)for frame in movie.decode(video=0)]
+            self.assertEqual(len(frames),72)
+            def green(frame):return (frame[:,:,1]>frame[:,:,0]+8)&(frame[:,:,1]>frame[:,:,2]+40)
+            layout=renderer.speech_layout(title,640,360,str(ROOT/'public/fonts'))
+            for word in title['words']:
+                frame=frames[round((title['start']+(word['start']+word['end'])/2)*24)]
+                ys,xs=np.where(green(frame));self.assertGreater(len(xs),100)
+                part=layout['phrases'][word['phrase']];at=part['timings'].index(word);left,top,right,bottom=part['layout']['words'][at]['rect']
+                self.assertAlmostEqual(float(xs.mean()),(left+right)/2,delta=4)
+                self.assertAlmostEqual(float(ys.mean()),(top+bottom)/2,delta=4)
+            self.assertLess(int(green(frames[round((title['start']+.52)*24)]).sum()),15)
+
     def test_normalized_mix_preserves_a_quieter_lines_envelope_after_a_mastered_clip(self):
         with tempfile.TemporaryDirectory(prefix='aftertake-levels-') as temporary:
             folder=Path(temporary);Image.new('RGB',(320,180),'#123456').save(folder/'picture.png')

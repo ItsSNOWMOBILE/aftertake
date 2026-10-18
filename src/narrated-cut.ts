@@ -3,11 +3,11 @@ import {filmShotSchema,narrationSchema,filmRenderRevision,type FilmDraft,type Fi
 
 const sha256=z.string().regex(/^[a-f0-9]{64}$/);
 export const narratedSettingsSchema=z.object({voice:narrationSchema.shape.voice.default('af_heart'),speed:narrationSchema.shape.speed.default(1.05),
-  look:z.enum(['captions','bold']).default('bold'),pace:z.enum(['quick','relaxed']).default('quick'),dissolve:z.number().min(0).max(.25).default(.125)});
+  look:z.enum(['captions','bold','spoken']).default('bold'),pace:z.enum(['quick','relaxed']).default('quick'),dissolve:z.number().min(0).max(.25).default(.125)});
 export const narratedSourcesSchema=z.object({shots:z.array(filmShotSchema).min(1).max(16)});
 export const narratedCutSchema=z.object({
   name:z.string().trim().min(1).max(100),aspect:z.enum(['landscape','portrait','square']),
-  look:z.enum(['captions','bold']).default('captions'),
+  look:z.enum(['captions','bold','spoken']).default('captions'),
   dissolve:z.number().min(0).max(.25).default(.125),
   pace:z.enum(['quick','relaxed']).default('quick'),
   beats:z.array(z.object({shot:filmShotSchema,pictureSHA256:sha256,text:z.string().trim().min(1).max(240),

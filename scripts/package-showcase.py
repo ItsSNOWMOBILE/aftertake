@@ -47,7 +47,20 @@ def main():
     # sources are also in the dedicated ad pack. Public players use the final
     # exports, so another loose copy is unnecessary.
     archive_media_prefixes = ('examples/submission-film/media/', 'examples/judges-film/media/', 'examples/social-ad/media/', 'examples/performer-focus/research/',
-                              'examples/narrated-cut/workflow-media/', 'examples/narrated-cut/variants/')
+                              'examples/narrated-cut/workflow-media/', 'examples/narrated-cut/variants/', 'examples/spoken-type/media/')
+    # Preserve legacy castle download URLs from the same verified example
+    # files, without checking redundant copies into every source archive.
+    castle_aliases={'docs/castle/source.mp4':'examples/coastal-kingdom/source.mp4',
+                    'docs/castle/transformation.mp4':'examples/coastal-kingdom/result.mp4',
+                    'docs/castle/camera-take.mp4':'examples/castle-pullback/result.mp4'}
+    for name,canonical in castle_aliases.items():
+        receipt=json.loads(blobs['docs/castle/provenance.json'])['files'][Path(name).name]
+        data=blobs[canonical]
+        if len(data)!=receipt['bytes'] or hashlib.sha256(data).hexdigest()!=receipt['sha256']:
+            raise ValueError('Castle review alias differs from its verified receipt: '+name)
+        target=(output/name.removeprefix('docs/')).resolve()
+        if output not in target.parents:raise ValueError('Castle alias path escapes output.')
+        target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)
     for prefix in archive_media_prefixes:
         loose_media = (output / prefix).resolve()
         if output not in loose_media.parents:
@@ -59,7 +72,7 @@ def main():
                         raise ValueError('Unexpected loose media path.')
                     old.unlink()
     for name, data in blobs.items():
-        if name.startswith(archive_media_prefixes):
+        if name.startswith(archive_media_prefixes) or name in castle_aliases:
             continue
         if name.startswith(('docs/assets/', 'docs/castle/', 'docs/type/', 'docs/cast/', 'docs/ads/', 'docs/agent/', 'docs/judges/', 'examples/')):
             relative = name.removeprefix('docs/') if name.startswith('docs/') else name
@@ -160,7 +173,8 @@ def main():
              'judgesSHA256': hashlib.sha256(blobs['docs/assets/aftertake-judges.mp4']).hexdigest(),
              'portraitSHA256': hashlib.sha256(blobs['docs/assets/aftertake-portrait-teaser.mp4']).hexdigest(),
              'socialAdPackage': {'files': len(ad_files), 'bytes': ad_package.stat().st_size,
-                                 'sha256': hashlib.sha256(ad_package.read_bytes()).hexdigest(), 'allSourceFilesVerified': True}}
+                                 'sha256': hashlib.sha256(ad_package.read_bytes()).hexdigest(), 'allSourceFilesVerified': True},
+             'castleHostedAliases':castle_aliases}
     (output / 'showcase.json').write_text(json.dumps(proof, indent=2) + '\n', encoding='utf-8')
     for path in output.rglob('*'):
         if path.is_file() and path.stat().st_size >= 25 * 1024 * 1024:

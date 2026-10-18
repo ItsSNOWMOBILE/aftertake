@@ -17,6 +17,8 @@ The narrated-cut builder pairs user-written lines with selected pictures,
 measures whole local voices and prepares editable cuts and captions for review.
 Changing a hook reuses unchanged body voices and media. The original draft can
 be restored after trying the prepared version.
+Its Follow voice style highlights short phrases using model word timings;
+individual word times remain editable. Changing wording clears stale timing.
 
 For generated scenes, create an image with Z-Image Turbo, edit a source or
 subject reference with Qwen Image Edit, animate a frame with LTX, or transfer
@@ -75,6 +77,9 @@ unverified industry first or full Higgsfield feature parity.
   preparation, two six-second ad variants and a native-project reveal. The final
   project was saved and exported through the local MCP. Supplied footage,
   voices, UI captures and editable projects are in `examples/narrated-cut/`.
+- Follow voice: `/type/spoken.html`, a 5.96-second native portrait export with
+  twelve timed words. Model timing estimates, manual word controls, exact voice
+  reuse and independent timing-review limits are included with the project.
 - Current complete source, workflows and media: matching showcase ZIPs
   with SHA-256 receipts. Model weights are downloaded separately.
 - Public GitHub: https://github.com/ItsSNOWMOBILE/aftertake . Its branch is

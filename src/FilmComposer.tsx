@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Clapperboard, Download, LoaderCircle, Maximize2, Minimize2, Mic, Pause, Play, Plus, Type, Upload, X } from 'lucide-react';
 import { renderDimensions, type Render } from './domain';
 import { filmDraftSchema, filmTimeline, type Film, type FilmDraft, type FilmAsset } from './film';
-import { titleMotion, wordMotion } from './title-motion';
+import { titleMotion, wordMotion, spokenTitleState, retimeSpokenWord } from './title-motion';
 import { apiFetch, browserDemo, mediaUrl } from './transport';
 import './film.css';
 import NarratedCut from './NarratedCut';
@@ -96,7 +96,11 @@ function DraftPlayer({ draft, assets, renders, time, setTime, playRequest }: { d
       {(draft.titles || []).filter(title => time >= title.start && time < title.end).map(title => {
         const motion=titleMotion(title,time), words=title.text.trim().split(/\s+/);
         let wordIndex=0,characterIndex=0;
-        const content=title.animation==='build'?title.text.split(/(\s+)/).map((word,index)=>{
+        const spoken=spokenTitleState(title,time);
+        const content=title.animation==='spoken'?<span className="spoken-words">{spoken.words.map((word,index)=>{
+          const active=title.words!.indexOf(word)===spoken.active;
+          return <span key={index}>{index>0?' ':''}<span className="spoken-word" style={{color:active?'#17210f':'#ffffff',backgroundColor:active?title.color:'transparent',boxShadow:active?`0 0 0 .08em ${title.color}`:undefined,textShadow:active?'none':undefined}}>{word.text}</span></span>;
+        })}</span>:title.animation==='build'?title.text.split(/(\s+)/).map((word,index)=>{
           if(/^\s+$/.test(word)||!word)return word;
           const part=wordMotion(wordIndex++,words.length,time-title.start,motion.duration);
           return <span className="kinetic-word" key={index}><i style={{opacity:part.opacity,transform:`translateY(${part.y}em)`}}>{word}</i></span>;
@@ -212,7 +216,8 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
       setDraft(filmDraftSchema.parse(resolved)); setTime(0);
     } catch (error) { setError((error as Error).message); }
   }
-  function titleChange(id: string, change: Partial<Title>) { setDraft({ ...draft, titles: draft.titles?.map(title => title.id === id ? {...title,...change} : title) }); }
+  function titleChange(id: string, change: Partial<Title>) { setDraft({ ...draft, titles: draft.titles?.map(title => title.id === id ? {...title,...change,
+    ...(change.text!==undefined&&change.text!==title.text&&title.words?{words:undefined,...(title.animation==='spoken'?{animation:'fade' as const}:{})}:{})} : title) }); }
   return <section className={`film-desk${focused ? ' film-focused' : ''}`} aria-label="Film assembly">
     <div className="film-heading"><div><div className="eyebrow">02 / ASSEMBLE</div><h2>Cut. Title. Tell the story.</h2></div><button className="film-focus-toggle" aria-label={focused ? 'Exit expanded film editor' : 'Expand film editor'} aria-pressed={focused} onClick={() => setFocused(!focused)}>{focused ? <Minimize2 size={18}/> : <Maximize2 size={18}/>}</button></div>
     <p>Bring your takes, footage and stills. Add timed typography and a local voiceover. Export a finished film with its editable project.</p>
@@ -272,10 +277,11 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
         <div className="film-layer-settings"><label>From<input aria-label={`Title ${index+1} start`} type="number" min={0} max={duration} step={1/24} value={display(title.start)} onChange={event => titleChange(title.id,{start:Number(event.target.value)})}/></label><label>Until<input aria-label={`Title ${index+1} end`} type="number" min={0} max={duration} step={1/24} value={display(title.end)} onChange={event => titleChange(title.id,{end:Number(event.target.value)})}/></label>
           <label>Style<select aria-label={`Title ${index+1} style`} value={title.style} onChange={event => titleChange(title.id,{style:event.target.value as Title['style']})}><option value="headline">Headline</option><option value="caption">Caption</option><option value="kicker">Kicker</option></select></label>
           <label>Position<select aria-label={`Title ${index+1} position`} value={title.position} onChange={event => titleChange(title.id,{position:event.target.value as Title['position']})}><option value="top">Top</option><option value="center">Center</option><option value="bottom">Bottom</option></select></label>
-          <label>Motion<select aria-label={`Title ${index+1} animation`} value={title.animation} onChange={event => {titleChange(title.id,{animation:event.target.value as Title['animation']});setTime(title.start);}}><option value="build">Word build</option><option value="typewriter">Typewriter</option><option value="impact">Impact</option><option value="wipe">Wipe</option><option value="rise">Rise</option><option value="fade">Fade</option><option value="none">Still</option></select></label>
+          <label>Motion<select aria-label={`Title ${index+1} animation`} value={title.animation} onChange={event => {titleChange(title.id,{animation:event.target.value as Title['animation']});setTime(title.start);}}><option value="spoken" disabled={!title.words}>Follow voice</option><option value="build">Word build</option><option value="typewriter">Typewriter</option><option value="impact">Impact</option><option value="wipe">Wipe</option><option value="rise">Rise</option><option value="fade">Fade</option><option value="none">Still</option></select></label>
           {['build','typewriter','impact','wipe'].includes(title.animation)&&<label>Entrance seconds<input aria-label={`Title ${index+1} motion duration`} type="number" min={.15} max={4} step={.05} value={title.motionDuration ?? .8} onChange={event=>titleChange(title.id,{motionDuration:Number(event.target.value)})}/></label>}
           <label>Type size<input aria-label={`Title ${index+1} font size`} type="number" min={16} max={180} step={2} value={title.fontSize ?? {headline:72,caption:48,kicker:28}[title.style]} onChange={event=>titleChange(title.id,{fontSize:Number(event.target.value)})}/></label>
           <label>Color<input aria-label={`Title ${index+1} color`} type="color" value={title.color} onChange={event => titleChange(title.id,{color:event.target.value})}/></label></div>
+        {title.words&&<details className="film-speech-timing"><summary>Speech timing · {title.words.length} words</summary><p>Model estimates, in seconds from this title's start. Review against the voice. Changing the title wording clears these timings.</p>{title.words.map((word,at)=><div className="speech-word-row" key={at}><strong>{word.text}</strong><label>From<input aria-label={`Title ${index+1} word ${at+1} start`} type="number" min={0} max={title.end-title.start} step={1/24} value={display(word.start)} onChange={event=>titleChange(title.id,{words:retimeSpokenWord(title,at,'start',Number(event.target.value))})}/></label><label>Until<input aria-label={`Title ${index+1} word ${at+1} end`} type="number" min={0} max={title.end-title.start} step={1/24} value={display(word.end)} onChange={event=>titleChange(title.id,{words:retimeSpokenWord(title,at,'end',Number(event.target.value))})}/></label></div>)}</details>}
       </div>)}
     </details>
     <details className="film-editor-section" open><summary>03 / Voice & sound <span>{draft.audio?.length || 0} clips</span></summary>

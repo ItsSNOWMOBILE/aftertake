@@ -60,5 +60,10 @@
   "models": "Local open-weight Qwen Image Edit followed by LTX-2.5 and LTX-2.3 IC in/outpainting adapter. Model licenses apply separately.",
   "audio": "Silent",
   "notice": "App demonstration excerpt and generated outputs. No creator endorsement implied.",
-  "nativeVideoCodecReview": "docs/generation-motion-evidence.json"
+  "nativeVideoCodecReview": "docs/generation-motion-evidence.json",
+  "hostedFiles": {
+    "transformation.mp4": "../examples/coastal-kingdom/result.mp4",
+    "source.mp4": "../examples/coastal-kingdom/source.mp4",
+    "camera-take.mp4": "../examples/castle-pullback/result.mp4"
+  }
 }

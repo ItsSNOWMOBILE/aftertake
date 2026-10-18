@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .runtime/
+examples/spoken-type/alignment-rerun.json
 .data/
 .data-demo/
 .env

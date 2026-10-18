@@ -1,5 +1,39 @@
 # Build evidence — October 18, 2026
 
+## Speech-following typography
+
+The narrated-cut builder now offers **Follow voice**: fixed-layout phrases with
+the current word highlighted. The pinned Kokoro ONNX model already returns
+phoneme durations. The app maps these to written words while retaining actual
+trim/pause offsets; it needs no extra runtime model. Expanded units such as
+“20%” remain one written unit. Ambiguous counts reject this style rather than
+inventing timings. All four voice presets, percentage copy and contractions
+completed actual local timing-generation checks.
+
+Timing stays editable per word in Film. Controls bound edits against adjacent
+words. Changing title copy clears its stale timing and switches to Fade. The
+native UI test verified a manual start-time change in the actual preview,
+re-preparation from the same three cached voices and unchanged export reuse.
+The final coffee film has 143 frames at 24 fps, three complete voices and
+twelve timed words; source bytes and embedded project match. Whole-voice
+correlations exceed .999. Reviewed frames cover all twelve highlights.
+
+The small Whisper model's short-line times differed by up to 230 ms. An
+independent Apache-2.0 Wav2Vec2 CTC review places these twelve starts within
+49 ms of Kokoro's estimates. Word ends differ more, and both are estimates.
+Raw transcripts retain the Your/You're ambiguity and the CTC greedy errors.
+The CTC review is optional research, with its model revision/hash pinned; it
+does not become an app dependency or a universal timing-accuracy claim.
+
+The source/project/voices and review evidence are in `examples/spoken-type/`;
+the phone review is `type/spoken.html`. Sixty-five TypeScript tests, 36 Python
+tests and the production build pass. The renderer regression checks word
+highlights, gaps and a phrase change across an actual cut. Word controls also
+fit the actual 390-pixel phone viewport without horizontal overflow. Redundant
+castle source copies were removed after byte comparison; the packager restores
+their existing public download URLs from hash-verified canonical examples.
+No submission sent.
+
 ## Narrated cuts for short-form work
 
 Film now prepares a voiced edit from up to sixteen selected pictures and one
