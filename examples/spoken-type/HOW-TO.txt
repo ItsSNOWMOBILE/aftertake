@@ -9,6 +9,8 @@ Import the supplied media and voices, then select the project in Film:
   python scripts/import-film-project.py examples/spoken-type/project.json --url http://127.0.0.1:4312
 
 No new speech or video generation is needed to reopen and export this example.
+cpu-reexport.json records an actual export in the separate CPU film runtime
+without Torch or Kokoro. All 143 decoded frames matched the original export.
 To write new lines, also run python scripts/setup-narration.py.
 
 Arrange pictures, set their In/Out ranges, open Make a narrated cut and choose

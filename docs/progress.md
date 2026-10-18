@@ -32,6 +32,10 @@ highlights, gaps and a phrase change across an actual cut. Word controls also
 fit the actual 390-pixel phone viewport without horizontal overflow. Redundant
 castle source copies were removed after byte comparison; the packager restores
 their existing public download URLs from hash-verified canonical examples.
+The supplied project was also imported and re-exported in a separate CPU film
+runtime with unavailable Comfy endpoints and no Torch or Kokoro installation.
+All 143 decoded frames match the native export exactly; all six source hashes,
+word timings and idempotent export reuse survived. See `cpu-reexport.json`.
 No submission sent.
 
 ## Narrated cuts for short-form work
