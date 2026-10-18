@@ -185,7 +185,7 @@ clock += 3.0
 if any(row['voiceEnd'] > row['end']-.15 for row in ledger):
     raise ValueError('A voice recording spills into the next visual beat.')
 
-project = {'format':'aftertake-film/2', 'name':'Aftertake — made here / review 3', 'aspect':'landscape',
+project = {'format':'aftertake-film/2', 'name':'Aftertake — made here / review 4', 'aspect':'landscape',
     'shots':shots,'titles':titles,'audio':audio,'sourceVolume':0,'normalizeAudio':True,'sourceFiles':files,
     'notes':'Narration-first paired beats. Licensed Dean Diemert / Pexels lighthouse footage, actual local outputs and actual app captures. Generation waits omitted. Review cut; not a contest submission.'}
 (OUT/'project.json').write_text(json.dumps(project,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

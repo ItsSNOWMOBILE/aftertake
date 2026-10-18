@@ -1,9 +1,9 @@
 {
-  "filmId": "3e2f3bd3-e952-41ed-a710-8b716110bc99",
+  "filmId": "4533e81a-0037-47d1-aad4-e3fbc51300b2",
   "status": "review cut; awaiting Jay",
-  "source": "Aftertake Film editor / Export film button",
-  "sha256": "73d448d7b7cf73575a0e4104495a77ebcc06c6d7d52d0fe50fe12b003cf55345",
-  "bytes": 14591615,
+  "source": "Aftertake Film assembly API / same native renderer as Export film",
+  "sha256": "f95fc1ebf4d989081bc5fb21ead1b75188af916e90203a876909974b0cf8166a",
+  "bytes": 14502355,
   "duration": 56.958333333333336,
   "frames": 1367,
   "fps": 24,
@@ -132,7 +132,8 @@
       "Motion and camera lines show the corresponding actual castle outputs.",
       "Cut, type, voice and project lines show those actual Film controls.",
       "Reveal shows the new 57-second project playing, with its moving playhead.",
-      "Each caption stays within its own paired spoken beat; credits are unvoiced."
+      "Each caption stays within its own paired spoken beat; credits are unvoiced.",
+      "Slow framing uses fractional coordinates; original source, cut order, narration and title timings are unchanged."
     ]
   },
   "finishedAudioTranscript": [
@@ -801,5 +802,7 @@
         }
       ]
     }
-  ]
+  ],
+  "audioDecodedIdenticalToReview3": true,
+  "motionAudit": "docs/film-motion-audit.json"
 }

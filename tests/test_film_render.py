@@ -55,6 +55,33 @@ class FilmRenderTest(unittest.TestCase):
             self.assertLess(areas[-1],areas[0]*4.2)
             self.assertTrue(all(b >= a-100 for a,b in zip(areas,areas[1:])))
 
+    def test_slow_off_center_framing_has_no_pixel_step_shake(self):
+        with tempfile.TemporaryDirectory(prefix='aftertake-film-smooth-') as temporary:
+            folder = Path(temporary)
+            picture = np.full((360, 640, 3), 24, dtype=np.uint8)
+            picture[80:120, 110:150] = [240, 24, 24]
+            Image.fromarray(picture).save(folder / 'marker.png')
+            target = folder / 'slow.mp4'
+            renderer.assemble({'output':str(target),'width':640,'height':360,
+                'shots':[{'source':str(folder/'marker.png'),'kind':'image','start':0,'end':3,
+                    'framing':{'zoom':1,'endZoom':1.04,'x':.7,'y':.4}}],
+                'titles':[],'audio':[],'sourceVolume':0,'fonts':str(ROOT/'public/fonts'),'manifest':{}})
+            with av.open(str(target)) as container:
+                frames = [frame.to_ndarray(format='rgb24').astype(float) for frame in container.decode(video=0)]
+            yy, xx = np.indices((360,640))
+            centers = []
+            for frame in frames:
+                # A color-weighted centroid retains subpixel motion after the
+                # actual H.264 encode; a hard threshold would quantize it again.
+                weight = np.maximum(0,frame[:,:,0]-np.maximum(frame[:,:,1],frame[:,:,2])-15)
+                centers.append([(weight*xx).sum()/weight.sum(),(weight*yy).sum()/weight.sum()])
+            centers = np.asarray(centers)
+            self.assertEqual(len(centers),72)
+            self.assertLess(float(np.linalg.norm(np.diff(centers,n=2,axis=0),axis=1).max()),.2)
+            # The movement must still reach the requested scale and anchor.
+            expected = (centers[0]-np.array([640*.7,360*.4]))*1.04+np.array([640*.7,360*.4])
+            np.testing.assert_allclose(centers[-1],expected,atol=.2)
+
     def test_normalized_narration_keeps_every_opening_burst_across_many_cuts(self):
         with tempfile.TemporaryDirectory(prefix='aftertake-film-clock-') as temporary:
             folder = Path(temporary)

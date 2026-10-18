@@ -89,7 +89,15 @@ def assemble(settings):
                 zoom, end_zoom, x, y = (framing[key] for key in ['zoom', 'endZoom', 'x', 'y'])
                 if not (1 <= zoom <= 3 and 1 <= end_zoom <= 3 and 0 <= x <= 1 and 0 <= y <= 1):
                     raise ValueError('A shot needs bounded framing settings.')
-                zoom_filter = f",zoompan=z='{zoom}+({end_zoom}-{zoom})*on/{max(1,count-1)}':x='(iw-iw/zoom)*{x}':y='(ih-ih/zoom)*{y}':d=1:s={width}x{height}:fps=24"
+                # zoompan rounds its crop rectangle to whole input pixels,
+                # making slow moves jump. Perspective maps a fractional crop
+                # to the output corners, keeping both scale and anchor smooth.
+                # Work in 4:4:4 so chroma does not snap to two-pixel boundaries.
+                # perspective's output counter starts at one.
+                z = f'({zoom}+({end_zoom}-{zoom})*(on-1)/{max(1,count-1)})'
+                left, top = f'(W-W/{z})*{x}', f'(H-H/{z})*{y}'
+                right, bottom = f'{left}+W/{z}', f'{top}+H/{z}'
+                zoom_filter = f",format=yuv444p,perspective=x0='{left}':y0='{top}':x1='{right}':y1='{top}':x2='{left}':y2='{bottom}':x3='{right}':y3='{bottom}':sense=source:eval=frame:interpolation=cubic"
             filters = [f'[0:v:0]scale={width}:{height}:force_original_aspect_ratio=decrease:force_divisible_by=2,'
                 f'pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=0x141815,setsar=1,fps=24,tpad=stop_mode=clone:stop_duration=1,'
                 f'trim=end_frame={count},setpts=N/(24*TB){zoom_filter}[picture]']
