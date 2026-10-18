@@ -3,6 +3,27 @@
 Goal remains active: win at least an RTX 5090. No award or completed submission
 has been claimed. This is a working prototype with substantial quality work left.
 
+## Editorial repair after user rejection
+
+The 116-second narrated film was rejected by Jay for poor cutting and mismatched
+text, narration and pictures. Its technical waveform checks did not establish
+editorial quality. In particular, “Cut it here” appeared over the generation
+viewer, and transformations did not coincide with their spoken descriptions.
+
+The replacement review cut is 57 seconds, follows one coastal transformation,
+and pairs 20 complete voice recordings with their pictures and captions. Its
+real painted-cue playback and film-editor playback replace several static
+captures. Text is larger; headline typography no longer uses a rounded box.
+The reveal shows the new project and moving timeline. A timing ledger is in
+`examples/submission-film/storyboard.json`. No approval or submission is claimed.
+
+The export stalled again in the global delayed-title filter graph. Typography
+now renders within each intersecting cut, retaining global fade phase across
+cut boundaries. Source audio stays PCM until the final encode, and narration
+is mastered separately. Real decoded exports test fades across cuts, framing,
+normalization, and preservation of every voice opening. These remain technical
+checks, separate from the visual/semantic review and Jay’s approval.
+
 ## Verified
 
 - RTX 5080 16 GB / 32 GB RAM, PyTorch 2.11.0 CUDA 13.0, ComfyUI 0.41.0.

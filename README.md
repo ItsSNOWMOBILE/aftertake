@@ -1,7 +1,7 @@
 # Aftertake
 
 [Try the browser editor](https://aftertake-studio.right-bard-9761.chatgpt.site/studio/) ·
-[Watch the narrated 116-second demo](https://aftertake-studio.right-bard-9761.chatgpt.site/) ·
+[Review the rebuilt 57-second demo](https://aftertake-studio.right-bard-9761.chatgpt.site/) ·
 [Build evidence](docs/progress.md)
 
 **Direct where the impossible happens. And when.**

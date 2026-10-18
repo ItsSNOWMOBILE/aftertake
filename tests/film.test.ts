@@ -84,13 +84,13 @@ test('imported film projects resolve media and voice tracks by bytes and reject 
   const url=`http://127.0.0.1:${address.port}/films`;
   try {
     const project={format:'aftertake-film/2',name:'Restored locally',aspect:'portrait',sourceVolume:.2,
-      shots:[{assetId:voiceId,start:0,end:5,sha256:hash(bytes)}],
+      shots:[{assetId:voiceId,start:0,end:5,sha256:hash(bytes),framing:{zoom:1.25,endZoom:1.8,x:.4,y:.6}}],
       titles:[{id,text:'Made here',start:1,end:3,style:'headline',position:'center',animation:'fade',color:'#d5e991'}],
       audio:[{assetId:id,start:1,sourceStart:.5,sourceEnd:3.5,volume:.8,sha256:hash(voice)}]};
     const post=()=>fetch(url+'/resolve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(project)});
     const response=await post(); assert.equal(response.status,200);
     const restored=await response.json();
-    assert.deepEqual(restored.shots,[{assetId:id,start:0,end:5}]);
+    assert.deepEqual(restored.shots,[{assetId:id,start:0,end:5,framing:project.shots[0].framing}]);
     assert.deepEqual(restored.audio,[{assetId:voiceId,start:1,sourceStart:.5,sourceEnd:3.5,volume:.8}]);
     assert.deepEqual(restored.titles,project.titles); assert.equal(restored.sourceVolume,.2);
     assert.deepEqual(Buffer.from(await (await fetch(url+`/assets/${voiceId}/media`)).arrayBuffer()),voice);

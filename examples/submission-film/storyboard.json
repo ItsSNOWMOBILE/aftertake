@@ -1,0 +1,287 @@
+{
+  "status": "review cut",
+  "duration": 56.958333333333336,
+  "beats": [
+    {
+      "name": "ordinary",
+      "start": 0,
+      "end": 2.2916666666666665,
+      "spokenText": "Take one ordinary shot.",
+      "voiceStart": 0.12,
+      "voiceEnd": 2.009333333333333,
+      "caption": "One ordinary shot.",
+      "shotNumbers": [
+        1
+      ],
+      "visual": "ordinary",
+      "placeholder": false
+    },
+    {
+      "name": "ending",
+      "start": 2.2916666666666665,
+      "end": 4.416666666666666,
+      "spokenText": "Give it a different ending.",
+      "voiceStart": 2.4116666666666666,
+      "voiceEnd": 4.014958333333333,
+      "caption": "A different ending.",
+      "shotNumbers": [
+        2
+      ],
+      "visual": "ending",
+      "placeholder": false
+    },
+    {
+      "name": "brand",
+      "start": 4.416666666666666,
+      "end": 6.249999999999999,
+      "spokenText": "This is Aftertake.",
+      "voiceStart": 4.536666666666666,
+      "voiceEnd": 5.898,
+      "caption": "AFTERTAKE",
+      "shotNumbers": [
+        3
+      ],
+      "visual": "brand",
+      "placeholder": false
+    },
+    {
+      "name": "footage",
+      "start": 6.249999999999999,
+      "end": 8.875,
+      "spokenText": "Start with your own footage.",
+      "voiceStart": 6.369999999999999,
+      "voiceEnd": 8.081333333333333,
+      "caption": "Your footage.",
+      "shotNumbers": [
+        4
+      ],
+      "visual": "footage",
+      "placeholder": false
+    },
+    {
+      "name": "paint",
+      "start": 8.875,
+      "end": 11.5,
+      "spokenText": "Paint what changes.",
+      "voiceStart": 8.995,
+      "voiceEnd": 10.480333333333332,
+      "caption": "Paint what changes.",
+      "shotNumbers": [
+        5
+      ],
+      "visual": "cue",
+      "placeholder": false
+    },
+    {
+      "name": "frame",
+      "start": 11.5,
+      "end": 13.833333333333334,
+      "spokenText": "Edit a reference frame.",
+      "voiceStart": 11.62,
+      "voiceEnd": 13.169333333333332,
+      "caption": "Edit a reference frame.",
+      "shotNumbers": [
+        6
+      ],
+      "visual": "frame",
+      "placeholder": false
+    },
+    {
+      "name": "motion",
+      "start": 13.833333333333334,
+      "end": 17.833333333333336,
+      "spokenText": "Then bring the idea into motion.",
+      "voiceStart": 13.953333333333333,
+      "voiceEnd": 15.993333333333332,
+      "caption": "Bring the idea into motion.",
+      "shotNumbers": [
+        7
+      ],
+      "visual": "motion",
+      "placeholder": false
+    },
+    {
+      "name": "camera",
+      "start": 17.833333333333336,
+      "end": 21.833333333333336,
+      "spokenText": "Or direct a new camera move from a still.",
+      "voiceStart": 17.953333333333337,
+      "voiceEnd": 20.60066666666667,
+      "caption": "Direct a new camera move.",
+      "shotNumbers": [
+        8,
+        9
+      ],
+      "visual": "camera",
+      "placeholder": false
+    },
+    {
+      "name": "receipt",
+      "start": 21.833333333333336,
+      "end": 25.708333333333336,
+      "spokenText": "Every take keeps its settings, and the workflow that ran it.",
+      "voiceStart": 21.953333333333337,
+      "voiceEnd": 25.356,
+      "caption": "Your settings. Your workflow.",
+      "shotNumbers": [
+        10
+      ],
+      "visual": "settings",
+      "placeholder": false
+    },
+    {
+      "name": "sdk",
+      "start": 25.708333333333336,
+      "end": 30.375000000000004,
+      "spokenText": "Built on the Comfy S D K, using local, open weight models.",
+      "voiceStart": 25.828333333333337,
+      "voiceEnd": 30.06166666666667,
+      "caption": "Comfy SDK.\nLocal open weights.",
+      "shotNumbers": [
+        11
+      ],
+      "visual": "sdk",
+      "placeholder": false
+    },
+    {
+      "name": "cut",
+      "start": 30.375000000000004,
+      "end": 32.625,
+      "spokenText": "Then cut the story here.",
+      "voiceStart": 30.495000000000005,
+      "voiceEnd": 32.119625000000006,
+      "caption": "Cut the story here.",
+      "shotNumbers": [
+        12
+      ],
+      "visual": "film",
+      "placeholder": false
+    },
+    {
+      "name": "titles",
+      "start": 32.625,
+      "end": 34.458333333333336,
+      "spokenText": "Add titles.",
+      "voiceStart": 32.745,
+      "voiceEnd": 33.99233333333333,
+      "caption": "Add titles.",
+      "shotNumbers": [
+        13
+      ],
+      "visual": "titles",
+      "placeholder": false
+    },
+    {
+      "name": "voice",
+      "start": 34.458333333333336,
+      "end": 36.29166666666667,
+      "spokenText": "Voice the script.",
+      "voiceStart": 34.57833333333333,
+      "voiceEnd": 35.91695833333333,
+      "caption": "Voice the script.",
+      "shotNumbers": [
+        14
+      ],
+      "visual": "voice",
+      "placeholder": false
+    },
+    {
+      "name": "project",
+      "start": 36.29166666666667,
+      "end": 38.66666666666667,
+      "spokenText": "Keep the editable project.",
+      "voiceStart": 36.41166666666667,
+      "voiceEnd": 38.313625,
+      "caption": "Keep the editable project.",
+      "shotNumbers": [
+        15
+      ],
+      "visual": "project",
+      "placeholder": false
+    },
+    {
+      "name": "twist",
+      "start": 38.66666666666667,
+      "end": 40.583333333333336,
+      "spokenText": "And here's the twist.",
+      "voiceStart": 38.78666666666667,
+      "voiceEnd": 40.242000000000004,
+      "caption": "And here's the twist.",
+      "shotNumbers": [
+        16
+      ],
+      "visual": "twist",
+      "placeholder": false
+    },
+    {
+      "name": "reveal",
+      "start": 40.583333333333336,
+      "end": 45.41666666666667,
+      "spokenText": "This demo was cut, titled, voiced, and exported in Aftertake.",
+      "voiceStart": 40.70333333333333,
+      "voiceEnd": 44.852666666666664,
+      "caption": "Made in Aftertake.",
+      "shotNumbers": [
+        17
+      ],
+      "visual": "reveal",
+      "placeholder": false
+    },
+    {
+      "name": "looking",
+      "start": 45.41666666666667,
+      "end": 48.04166666666667,
+      "spokenText": "You're looking at the project that made it.",
+      "voiceStart": 45.53666666666667,
+      "voiceEnd": 47.58795833333333,
+      "caption": "The project that made it.",
+      "shotNumbers": [
+        18
+      ],
+      "visual": "reveal",
+      "placeholder": false
+    },
+    {
+      "name": "code",
+      "start": 48.04166666666667,
+      "end": 49.583333333333336,
+      "spokenText": "Open code.",
+      "voiceStart": 48.16166666666667,
+      "voiceEnd": 49.29233333333334,
+      "caption": "Open code.",
+      "shotNumbers": [
+        19
+      ],
+      "visual": "code",
+      "placeholder": false
+    },
+    {
+      "name": "weights",
+      "start": 49.583333333333336,
+      "end": 51.25,
+      "spokenText": "Open weights.",
+      "voiceStart": 49.70333333333333,
+      "voiceEnd": 50.938,
+      "caption": "Open weights.",
+      "shotNumbers": [
+        20
+      ],
+      "visual": "weights",
+      "placeholder": false
+    },
+    {
+      "name": "yours",
+      "start": 51.25,
+      "end": 53.958333333333336,
+      "spokenText": "Make the next take yours.",
+      "voiceStart": 51.37,
+      "voiceEnd": 53.04733333333333,
+      "caption": "Make the next take yours.",
+      "shotNumbers": [
+        21
+      ],
+      "visual": "yours",
+      "placeholder": false
+    }
+  ]
+}

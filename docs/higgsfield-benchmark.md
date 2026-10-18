@@ -46,8 +46,16 @@ behavior has been inspected.
 | Managed cloud rendering, accounts, billing, shared projects and public generation API | Missing; current hosted site reviews recorded examples |
 
 The latest narrated review draft was cut, titled, voiced and exported through
-Aftertake itself. It is 116 seconds with 25 cuts, 25 title layers and nine voice
-clips. This demonstrates the local film workflow, not full suite parity.
+Aftertake itself. The rejected 116-second draft mixed unrelated visuals and
+narration. Its replacement is a 57-second review cut with 22 cuts, 24 title
+layers and 20 paired voice beats. This remains a review draft, not accepted
+submission evidence or full suite parity.
+
+Higgsfield's official [explainer skill](https://github.com/higgsfield-ai/skills/blob/main/higgsfield-video-explainer/SKILL.md)
+pairs narration and visuals, generates voice before assembly, and validates
+scene ordering. That published architecture informed the revised local
+preparer. Its skill was read as reference material; no Higgsfield paid API
+or proprietary media was used.
 
 ## What was observed
 

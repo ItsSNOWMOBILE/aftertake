@@ -1,26 +1,59 @@
-0.5s — 11.8s
-Creative tools should let you direct the shot, and keep the work. Meet Aftertake, an open studio built with the Comfy Developer Platform.
+0.120s — 2.009s
+Take one ordinary shot.
 
-12.3s — 27.7s
-Start with your own footage. Paint what changes. Protect what stays. Then choose when a new world arrives. A lighthouse becomes a kingdom. Summer gives way to winter. One shot, your direction.
+2.412s — 4.015s
+Give it a different ending.
 
-28.3s — 42.7s
-Create an edited frame with Qwen Image Edit, then use it to guide the video. Or give your shot a destination with starting and ending frames. The images guide generation; review the result.
+4.537s — 5.898s
+This is Aftertake.
 
-43.3s — 53.7s
-Direct a new shot from a still. Choose a camera move, lens character, lighting, and color. Your controls become the actual generation prompt.
+6.370s — 8.081s
+Start with your own footage.
 
-54.3s — 68.7s
-For character work, create an appearance, then transfer a performance with Wan Animate. This is our own robot driving a knitted bear. Adjust motion strength, or confine the change with a painted cue.
+8.995s — 10.480s
+Paint what changes.
 
-69.3s — 82.7s
-Every take keeps its recipe and executed workflow. The official Comfy S D K runs local open weight models. Fork the code, inspect the examples, and bring your own footage.
+11.620s — 13.169s
+Edit a reference frame.
 
-83.2s — 97.7s
-Then finish the story here. Arrange the cuts. Add animated typography. Voice a script locally with Kokoro, or import your own recording. Export the film, and keep its editable project.
+13.953s — 15.993s
+Then bring the idea into motion.
 
-98.3s — 109.7s
-And one more thing. This demo was cut, titled, voiced, and exported in Aftertake. You are looking at the project that made it.
+17.953s — 20.601s
+Or direct a new camera move from a still.
 
-110.1s — 115.7s
-Open code. Open weights. Make the next take yours.
+21.953s — 25.356s
+Every take keeps its settings, and the workflow that ran it.
+
+25.828s — 30.062s
+Built on the Comfy S D K, using local, open weight models.
+
+30.495s — 32.120s
+Then cut the story here.
+
+32.745s — 33.992s
+Add titles.
+
+34.578s — 35.917s
+Voice the script.
+
+36.412s — 38.314s
+Keep the editable project.
+
+38.787s — 40.242s
+And here's the twist.
+
+40.703s — 44.853s
+This demo was cut, titled, voiced, and exported in Aftertake.
+
+45.537s — 47.588s
+You're looking at the project that made it.
+
+48.162s — 49.292s
+Open code.
+
+49.703s — 50.938s
+Open weights.
+
+51.370s — 53.047s
+Make the next take yours.

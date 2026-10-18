@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, Clapperboard, Download, LoaderCircle, Mic, Pause, Play, Plus, Type, Upload, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Clapperboard, Download, LoaderCircle, Maximize2, Minimize2, Mic, Pause, Play, Plus, Type, Upload, X } from 'lucide-react';
 import { renderDimensions, type Render } from './domain';
 import { filmDraftSchema, type Film, type FilmDraft, type FilmAsset } from './film';
 import { apiFetch, browserDemo, mediaUrl } from './transport';
@@ -28,6 +28,9 @@ function DraftPlayer({ draft, assets, renders, time, setTime }: { draft: FilmDra
   const shot = draft.shots[current], asset = assets.find(asset => asset.id === shot?.assetId), take = renders.find(take => take.id === shot?.renderId);
   const source = asset?.url || take?.output;
   const sourceTime = shot ? shot.start + Math.max(0, Math.min(time - offset, shot.end - shot.start - 1 / 24)) : 0;
+  const framing = shot?.framing;
+  const progress = shot ? Math.min(1, Math.max(0, (time-offset) / Math.max(1/24, shot.end-shot.start-1/24))) : 0;
+  const pictureStyle = framing ? { transform: `scale(${framing.zoom + (framing.endZoom-framing.zoom)*progress})`, transformOrigin: `${framing.x*100}% ${framing.y*100}%` } : undefined;
   useEffect(() => {
     if (!playing) return;
     const start = performance.now(), origin = time;
@@ -58,7 +61,7 @@ function DraftPlayer({ draft, assets, renders, time, setTime }: { draft: FilmDra
   }, [time, playing, sourceTime, source, draft.audio, draft.sourceVolume]);
   return <div className="draft-preview">
     <div className={`draft-picture ${draft.aspect}`}>
-      {source && (asset?.kind === 'image' ? <img src={mediaUrl(source)} alt={asset.name}/> : <video key={source} ref={video} src={mediaUrl(source)} playsInline preload="auto" onLoadedMetadata={() => { if (video.current) video.current.currentTime = sourceTime; }}/>) }
+      {source && (asset?.kind === 'image' ? <img style={pictureStyle} src={mediaUrl(source)} alt={asset.name}/> : <video style={pictureStyle} key={source} ref={video} src={mediaUrl(source)} playsInline preload="auto" onLoadedMetadata={() => { if (video.current) video.current.currentTime = sourceTime; }}/>) }
       {!source && <span>Your film starts here.</span>}
       {(draft.titles || []).filter(title => time >= title.start && time < title.end).map(title => {
         const fade = Math.min(.25, (title.end - title.start) / 3);
@@ -88,11 +91,17 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
   const [error, setError] = useState(''), [busy, setBusy] = useState(''), [selected, setSelected] = useState('');
   const [choice, setChoice] = useState(''), [audioChoice, setAudioChoice] = useState(''), [time, setTime] = useState(0);
   const [text, setText] = useState(''), [voice, setVoice] = useState('af_heart'), [speed, setSpeed] = useState(1);
+  const [focused, setFocused] = useState(false);
   const upload = useRef<HTMLInputElement>(null), manifestInput = useRef<HTMLInputElement>(null);
   const finished = renders.filter(take => take.state === 'succeeded' && take.output);
   const visualAssets = assets.filter(asset => asset.kind !== 'audio'), audioAssets = assets.filter(asset => asset.kind === 'audio');
   const duration = draft.shots.reduce((sum, shot) => sum+shot.end-shot.start,0), pending = films.some(film => film.state === 'assembling');
   const preview = films.find(film => film.id === selected) || films.find(film => film.state === 'ready');
+  useEffect(() => {
+    if (!focused) return;
+    const close = (event:KeyboardEvent) => { if (event.key === 'Escape') setFocused(false); };
+    window.addEventListener('keydown',close); return () => window.removeEventListener('keydown',close);
+  },[focused]);
   useEffect(() => { localStorage.setItem('aftertake-film-draft', JSON.stringify(draft)); }, [draft]);
   useEffect(() => {
     let live = true;
@@ -142,12 +151,13 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
     try {
       if (file.size > 2*1024*1024) throw Error('Use a film manifest under 2 MB.');
       const resolved = await request<FilmDraft>('/api/films/resolve', { method:'POST',headers:{'Content-Type':'application/json'},body:await file.text() });
+      if (!browserDemo) setAssets(await request<FilmAsset[]>('/api/films/assets'));
       setDraft(filmDraftSchema.parse(resolved)); setTime(0);
     } catch (error) { setError((error as Error).message); }
   }
   function titleChange(id: string, change: Partial<Title>) { setDraft({ ...draft, titles: draft.titles?.map(title => title.id === id ? {...title,...change} : title) }); }
-  return <section className="film-desk" aria-label="Film assembly">
-    <div className="film-heading"><div><div className="eyebrow">02 / ASSEMBLE</div><h2>Cut. Title. Tell the story.</h2></div><Clapperboard size={24}/></div>
+  return <section className={`film-desk${focused ? ' film-focused' : ''}`} aria-label="Film assembly">
+    <div className="film-heading"><div><div className="eyebrow">02 / ASSEMBLE</div><h2>Cut. Title. Tell the story.</h2></div><button className="film-focus-toggle" aria-label={focused ? 'Exit expanded film editor' : 'Expand film editor'} aria-pressed={focused} onClick={() => setFocused(!focused)}>{focused ? <Minimize2 size={18}/> : <Maximize2 size={18}/>}</button></div>
     <p>Bring your takes, footage and stills. Add timed typography and a local voiceover. Export a finished film with its editable project.</p>
     <div className="film-tools"><button className="button" disabled={browserDemo || !!busy} onClick={() => upload.current?.click()}><Upload size={14}/>Import media</button>
       <button className="film-import" disabled={browserDemo} onClick={() => manifestInput.current?.click()}>Import film project ↗</button>
@@ -170,8 +180,19 @@ export default function FilmComposer({ renders, titles }: { renders: Render[]; t
           setDraft({...draft,shots:draft.shots.map((shot,i) => i === index ? next : shot)});
         }
         function move(delta:number) { const shots=[...draft.shots]; [shots[index],shots[index+delta]]=[shots[index+delta],shots[index]]; setDraft({...draft,shots}); }
+        function reframe(key:'zoom'|'endZoom'|'x'|'y', value:number) {
+          if (!Number.isFinite(value)) return;
+          const framing = {...(shot.framing || {zoom:1,endZoom:1,x:.5,y:.5}),[key]:Math.max(key === 'zoom' || key === 'endZoom' ? 1 : 0,Math.min(key === 'zoom' || key === 'endZoom' ? 3 : 1,value))};
+          setDraft({...draft,shots:draft.shots.map((item,i) => i === index ? {...item,framing} : item)});
+        }
         return <li key={index}><span className="film-shot-number">{String(index+1).padStart(2,'0')}</span><div className="film-shot-body"><strong>{take ? titles[take.id] || take.recipe.name : asset?.name || 'Import the original media'}</strong>
-          <div className="film-trims"><label>In<input aria-label={`Shot ${index+1} in`} type="number" min={0} max={shot.end-.25} step={1/24} value={display(shot.start)} onChange={event => change('start',Number(event.target.value))}/></label><label>Out<input aria-label={`Shot ${index+1} out`} type="number" min={shot.start+.25} max={max} step={1/24} value={display(shot.end)} onChange={event => change('end',Number(event.target.value))}/></label><span>{(shot.end-shot.start).toFixed(2)}s</span></div></div>
+          <div className="film-trims"><label>In<input aria-label={`Shot ${index+1} in`} type="number" min={0} max={shot.end-.25} step={1/24} value={display(shot.start)} onChange={event => change('start',Number(event.target.value))}/></label><label>Out<input aria-label={`Shot ${index+1} out`} type="number" min={shot.start+.25} max={max} step={1/24} value={display(shot.end)} onChange={event => change('end',Number(event.target.value))}/></label><span>{(shot.end-shot.start).toFixed(2)}s</span></div>
+          <details className="film-framing"><summary>Framing & zoom</summary><div className="film-layer-settings">
+            <label>Start zoom<input aria-label={`Shot ${index+1} starting zoom`} type="number" min={1} max={3} step={.05} value={shot.framing?.zoom ?? 1} onChange={event => reframe('zoom',Number(event.target.value))}/></label>
+            <label>End zoom<input aria-label={`Shot ${index+1} ending zoom`} type="number" min={1} max={3} step={.05} value={shot.framing?.endZoom ?? 1} onChange={event => reframe('endZoom',Number(event.target.value))}/></label>
+            <label>Focus X<input aria-label={`Shot ${index+1} horizontal focus`} type="number" min={0} max={1} step={.05} value={shot.framing?.x ?? .5} onChange={event => reframe('x',Number(event.target.value))}/></label>
+            <label>Focus Y<input aria-label={`Shot ${index+1} vertical focus`} type="number" min={0} max={1} step={.05} value={shot.framing?.y ?? .5} onChange={event => reframe('y',Number(event.target.value))}/></label>
+          </div></details></div>
           <div className="film-order"><button title={`Move shot ${index+1} up`} disabled={!index} onClick={() => move(-1)}><ArrowUp size={14}/></button><button title={`Move shot ${index+1} down`} disabled={index === draft.shots.length-1} onClick={() => move(1)}><ArrowDown size={14}/></button><button title={`Remove shot ${index+1}`} onClick={() => setDraft({...draft,shots:draft.shots.filter((_,i) => i !== index)})}><X size={14}/></button></div></li>;
       })}</ol>
     </details>

@@ -97,7 +97,7 @@ def main():
                     'instructions': 'Download every ZIP and extract them into the same empty folder. These are independent ZIPs with different files. Model weights are separate. Use a Git checkout for history-dependent development checks.'}
     (downloads / 'source-packages.json').write_text(json.dumps(source_index, indent=2) + '\n', encoding='utf-8')
     links = ' · '.join(f'<a href="downloads/{part["file"]}" download>Part {i}</a>' for i, part in enumerate(parts, 1))
-    section = '<section class="details" aria-label="Complete source downloads"><p><strong>Complete source snapshot, workflows and media.</strong><br/>' + links + '<br/>Download every part and extract them into the same empty folder. Model weights are separate.</p><p>App code is MIT; media and models retain their own licenses. <a href="downloads/source-packages.json">Package checksums and instructions</a></p></section>\n'
+    section = '<section class="details" id="source-downloads" aria-label="Complete source downloads"><p><strong>Complete source snapshot, workflows and media.</strong><br/>' + links + '<br/>Download every part and extract them into the same empty folder. Model weights are separate.</p><p>App code is MIT; media and models retain their own licenses. <a href="downloads/source-packages.json">Package checksums and instructions</a></p></section>\n'
     page = blobs['docs/index.html'].decode('utf-8')
     if page.count('</main>') != 1:
         raise ValueError('Unexpected landing-page structure.')

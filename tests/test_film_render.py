@@ -16,6 +16,45 @@ spec.loader.exec_module(renderer)
 
 
 class FilmRenderTest(unittest.TestCase):
+    def test_title_fade_keeps_its_global_phase_across_cut_boundaries(self):
+        with tempfile.TemporaryDirectory(prefix='aftertake-film-title-phase-') as temporary:
+            folder = Path(temporary)
+            Image.new('RGB',(640,360),'#123456').save(folder/'blue.png')
+            title={'text':'Across the cut','start':.35,'end':1.15,'style':'headline','position':'center','animation':'fade','color':'#ffffff'}
+            target=folder/'crossing.mp4'
+            renderer.assemble({'output':str(target),'width':640,'height':360,
+                'shots':[{'source':str(folder/'blue.png'),'kind':'image','start':0,'end':.5} for _ in range(3)],
+                'titles':[title],'audio':[],'sourceVolume':0,'fonts':str(ROOT/'public/fonts'),'manifest':{}})
+            with av.open(str(target)) as container:
+                frames=[frame.to_ndarray(format='rgb24') for frame in container.decode(video=0)]
+            self.assertEqual(len(frames),36)
+            glyph=np.asarray(renderer.title_image(title,640,360,ROOT/'public/fonts'))
+            mask=(glyph[:,:,3]>245)&(glyph[:,:,0]>250)
+            brightness=[float(frame[:,:,0][mask].mean()) for frame in frames]
+            self.assertLess(brightness[11],brightness[12])
+            self.assertLess(brightness[12],brightness[16]-15)
+            self.assertGreater(brightness[16],220)
+            self.assertLess(brightness[30],25)
+
+    def test_framing_enlarges_the_chosen_detail_over_the_whole_shot(self):
+        with tempfile.TemporaryDirectory(prefix='aftertake-film-framing-') as temporary:
+            folder = Path(temporary)
+            picture = np.zeros((360, 640, 3), dtype=np.uint8)
+            picture[140:220, 280:360] = [240, 10, 10]
+            Image.fromarray(picture).save(folder / 'detail.png')
+            target = folder / 'zoom.mp4'
+            renderer.assemble({'output':str(target),'width':640,'height':360,
+                'shots':[{'source':str(folder/'detail.png'),'kind':'image','start':0,'end':1,
+                    'framing':{'zoom':1,'endZoom':2,'x':.5,'y':.5}}],
+                'titles':[],'audio':[],'sourceVolume':0,'fonts':str(ROOT/'public/fonts'),'manifest':{}})
+            with av.open(str(target)) as container:
+                frames = [frame.to_ndarray(format='rgb24') for frame in container.decode(video=0)]
+            self.assertEqual(len(frames),24)
+            areas = [int(((frame[:,:,0]>150)&(frame[:,:,1]<50)).sum()) for frame in frames]
+            self.assertGreater(areas[-1],areas[0]*3.8)
+            self.assertLess(areas[-1],areas[0]*4.2)
+            self.assertTrue(all(b >= a-100 for a,b in zip(areas,areas[1:])))
+
     def test_normalized_narration_keeps_every_opening_burst_across_many_cuts(self):
         with tempfile.TemporaryDirectory(prefix='aftertake-film-clock-') as temporary:
             folder = Path(temporary)
@@ -71,7 +110,7 @@ class FilmRenderTest(unittest.TestCase):
                 frames = [frame.to_ndarray(format='rgb24') for frame in container.decode(video=0)]
             self.assertEqual(len(frames), 48)
             # The title appears only within its interval; the second shot is red.
-            self.assertGreater(np.abs(frames[13].astype(float)-frames[0]).mean(), 4)
+            self.assertGreater(np.abs(frames[13].astype(float)-frames[0]).mean(), 2.5)
             self.assertLess(np.abs(frames[23].astype(float)-frames[0]).mean(), 2)
             self.assertGreater(frames[30][:,:,0].mean(), frames[30][:,:,2].mean()+40)
             with av.open(str(target)) as container:

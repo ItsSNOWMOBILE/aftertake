@@ -2,6 +2,8 @@ import { z } from 'zod';
 import type { Recipe } from './domain';
 
 export const filmShotSchema = z.object({ renderId: z.string().uuid().optional(), assetId: z.string().uuid().optional(),
+  framing: z.object({ zoom: z.number().min(1).max(3), endZoom: z.number().min(1).max(3),
+    x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).optional(),
   start: z.number().min(0).max(600), end: z.number().positive().max(600) })
   .refine(shot => !!shot.renderId !== !!shot.assetId, 'Choose one take or imported asset.')
   .refine(shot => !shot.renderId || shot.end <= 12, 'A generated take is at most twelve seconds.')
