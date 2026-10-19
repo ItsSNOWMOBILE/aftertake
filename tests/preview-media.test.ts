@@ -234,3 +234,25 @@ test('direct-media browser builds keep native video URLs and never prepare blobs
   assert.equal(await transport.prepare('/one'), '/assets/one.mp4');
   assert.deepEqual(calls, ['/snapshot.json']);
 });
+
+test('missing recorded media shows a bounded error while an absent preview stays idle', async () => {
+  const calls: string[] = [];
+  const transport = createBrowserTransport({
+    blobPreviews: true,
+    fetch: async (url) => {
+      calls.push(url);
+      return Response.json(snapshot());
+    },
+  });
+  await transport.initialize('/snapshot.json');
+  assert.deepEqual(transport.source(undefined), { status: 'idle' });
+  assert.deepEqual(transport.source(''), { status: 'idle' });
+  assert.deepEqual(transport.source('/missing-video'), {
+    status: 'error',
+    error: 'This recorded video is unavailable. Choose another recorded take.',
+  });
+  await assert.rejects(transport.prepare('/missing-video', true), /recorded asset is unavailable/);
+  assert.equal(transport.source('/missing-video').status, 'error');
+  assert.equal(transport.source('/one').status, 'idle');
+  assert.deepEqual(calls, ['/snapshot.json'], 'Do not fetch the page or an empty URL as media.');
+});

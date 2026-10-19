@@ -77,7 +77,19 @@ export default function CharacterStudio({
   const videos = clips.filter((c) => c.kind !== 'image'),
     photos = clips.filter((c) => c.kind === 'image');
   const recordedExample = browserDemo
-    ? jobs.find((job) => job.kind === 'replacement' && job.state === 'succeeded' && job.clip)
+    ? jobs.find((job) => {
+        if (job.kind !== 'replacement' || job.state !== 'succeeded' || !job.clip) return false;
+        const request = job.request as CharacterRequest;
+        const selected = jobs.find((item) => item.id === request.selectionId);
+        if (selected?.kind !== 'selection') return false;
+        return Boolean(
+          findImportedClip(clips, (selected.request as CharacterSelectionRequest).clip) &&
+          findImportedClip(clips, request.reference) &&
+          (request.identityReferences || []).every((entry) =>
+            findImportedClip(clips, entry.reference),
+          ),
+        );
+      })
     : undefined;
   const openedRecordedExample = useRef(false);
   const [sourceId, setSourceId] = useState(
@@ -410,19 +422,23 @@ export default function CharacterStudio({
   function reuse(job: CharacterJob, nextView: 'selection' | 'result' = 'selection') {
     const r = job.request as CharacterRequest,
       s = jobs.find((j) => j.id === r.selectionId);
-    if (!s) return setError('This result is missing its original person selection.');
+    if (!s) {
+      setError('This result is missing its original person selection.');
+      return false;
+    }
     const selected = s.request as CharacterSelectionRequest,
       clip = findImportedClip(clips, selected.clip),
       photo = findImportedClip(clips, r.reference);
-    if (!clip || !photo)
-      return setError(
-        'Import the matching source video and character photo before reusing this recipe.',
-      );
+    if (!clip || !photo) {
+      setError('Import the matching source video and character photo before reusing this recipe.');
+      return false;
+    }
     let supporting: CharacterIdentityReference[];
     try {
       supporting = resolveIdentityPhotos(r.identityReferences);
     } catch (failure) {
-      return setError((failure as Error).message);
+      setError((failure as Error).message);
+      return false;
     }
     setSourceId(clip.id);
     setReferenceId(photo.id);
@@ -447,11 +463,11 @@ export default function CharacterStudio({
         ? 'Recorded take loaded. Compare the source, tracked person and result; download its original recipe or workflow.'
         : 'Settings restored. Review the selection before creating a new take.',
     );
+    return true;
   }
   useEffect(() => {
     if (!recordedExample || openedRecordedExample.current) return;
-    openedRecordedExample.current = true;
-    reuse(recordedExample, 'result');
+    if (reuse(recordedExample, 'result')) openedRecordedExample.current = true;
   }, [recordedExample?.id]);
   async function importRecipe(file?: File) {
     if (!file) return;

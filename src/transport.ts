@@ -13,6 +13,11 @@ export function createBrowserTransport(
   const fetchAsset = options.fetch || ((url: string) => fetch(url));
   const previews = createRecordedPreviewCache({ ...options, fetch: fetchAsset });
   const directSources = new Map<string, PreviewSource>();
+  const noSource: PreviewSource = Object.freeze({ status: 'idle' });
+  const unavailableSource: PreviewSource = Object.freeze({
+    status: 'error',
+    error: 'This recorded video is unavailable. Choose another recorded take.',
+  });
   let demo: ReturnType<typeof createDemoRuntime> | undefined;
   function resolve(url?: string) {
     return url ? demo?.mediaUrl(url) || '' : '';
@@ -21,7 +26,9 @@ export function createBrowserTransport(
     return Boolean(options.blobPreviews && /\.mp4(?:[?#]|$)/i.test(url));
   }
   function source(url?: string): PreviewSource {
+    if (!url) return noSource;
     const resolved = resolve(url);
+    if (!resolved) return unavailableSource;
     if (lazy(resolved)) return previews.get(resolved);
     if (!directSources.has(resolved))
       directSources.set(resolved, { status: 'ready', src: resolved || undefined });
