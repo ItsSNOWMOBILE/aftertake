@@ -1,5 +1,6 @@
 .character-backdrop {
   z-index: 65;
+  grid-template-columns: minmax(0, 1fr);
 }
 .character-studio {
   width: min(1220px, 96vw);
@@ -406,7 +407,7 @@
   }
   .character-studio {
     padding: 22px !important;
-    max-height: 96vh;
+    max-height: min(96vh, calc(100dvh - 40px));
   }
   .character-studio h2 {
     font-size: 25px;
