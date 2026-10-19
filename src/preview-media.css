@@ -19,7 +19,7 @@
     sans-serif;
   pointer-events: none;
 }
-.recorded-media-error {
+.recorded-media-status.recorded-media-error {
   display: flex;
   align-items: center;
   justify-content: space-between;
